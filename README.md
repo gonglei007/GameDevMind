@@ -110,7 +110,7 @@
     <td align="center">
       <p><strong>GGFramework · Unity 游戏客户端框架</strong></p>
       <p>从项目总览进入各模块的源码仓库，查看架构与接入文档。</p>
-      <p><strong><a href="https://github.com/gonglei007/GGFramework-Docs">前往 GGFramework GitHub 项目 →</a></strong> · <a href="https://github.com/gonglei007/GGFramework-Demo">查看 Demo 源码</a></p>
+      <p><strong><a href="https://github.com/gonglei007/GGFramework-Docs">GitHub 项目 →</a></strong> · <a href="https://github.com/gonglei007/GGFramework-Demo">Demo 源码</a></p>
     </td>
   </tr>
 </table>
