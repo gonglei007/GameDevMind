@@ -105,15 +105,12 @@
 
 通过作者维护的 Unity Demo，把状态、资源、网络、UI、SDK 与 Lua 放进同一工程观察：先运行，再沿调用理解模块协作与释放责任。
 
-<table width="100%">
-  <tr>
-    <td align="center">
-      <p><strong>GGFramework · Unity 游戏客户端框架</strong></p>
-      <p>从项目总览进入各模块的源码仓库，查看架构与接入文档。</p>
-      <p><strong><a href="https://github.com/gonglei007/GGFramework-Docs">GitHub 项目 →</a></strong> · <a href="https://github.com/gonglei007/GGFramework-Demo">Demo 源码</a></p>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://github.com/gonglei007/GGFramework-Docs"><img src="./images/brand/ggframework-cover.webp" width="640" alt="GGFramework · Unity 模块化游戏框架"></a>
+</p>
+<p align="center">
+  <strong><a href="https://github.com/gonglei007/GGFramework-Docs">项目总览与接入文档 →</a></strong> · <a href="https://github.com/gonglei007/GGFramework-Demo">Demo 源码</a>
+</p>
 
 **[GGFramework 实践导读](docs/工程实践/GGFramework.md)** · **[运行 Demo 与查看验证记录](docs/工程实践/GGFrameworkUnity验证记录.md)**
 
