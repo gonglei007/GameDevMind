@@ -27,6 +27,13 @@
 
 </div>
 
+> [!TIP]
+> **GGFramework · Unity 工程实践**
+>
+> 跑一遍 Unity Demo，观察资源如何加载和释放、网络请求失败后如何恢复，以及界面关闭后如何清理。
+>
+> **[查看六篇实践与验证记录 →](#ggframework-工程实践)** · [运行 Unity Demo](docs/工程实践/GGFramework.md#运行一次完整体验)
+
 ## 从这里开始
 
 按当前任务进入，首次使用可先看 [阅读说明](mds/阅读说明.md)。
@@ -97,6 +104,16 @@
 ## GGFramework：把知识点放进真实工程
 
 通过作者维护的 Unity Demo，把状态、资源、网络、UI、SDK 与 Lua 放进同一工程观察：先运行，再沿调用理解模块协作与释放责任。
+
+<table width="100%">
+  <tr>
+    <td align="center">
+      <p><strong>GGFramework · Unity 游戏客户端框架</strong></p>
+      <p>从项目总览进入各模块的源码仓库，查看架构与接入文档。</p>
+      <p><strong><a href="https://github.com/gonglei007/GGFramework-Docs">前往 GGFramework GitHub 项目 →</a></strong> · <a href="https://github.com/gonglei007/GGFramework-Demo">查看 Demo 源码</a></p>
+    </td>
+  </tr>
+</table>
 
 **[GGFramework 实践导读](docs/工程实践/GGFramework.md)** · **[运行 Demo 与查看验证记录](docs/工程实践/GGFrameworkUnity验证记录.md)**
 
