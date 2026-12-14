@@ -73,7 +73,8 @@ async function auditPromotion(page,testInfo) {
   const topic=article.getByRole('heading',{name:featureTitle,exact:true});
   const cover=article.getByRole('img',{name:coverAlt,exact:true});
   const project=article.getByRole('link',{name:'项目总览与接入文档 →',exact:true});
-  const demo=article.getByRole('link',{name:'Demo 源码',exact:true});
+  const demoLabel='Demo 源码';
+  const demo=article.getByRole('link',{name:demoLabel,exact:true});
   const start=article.getByRole('heading',{name:'从这里开始',exact:true});
   await expect(spotlight).toBeVisible();
   await expect(start).toBeVisible();
@@ -94,11 +95,18 @@ async function auditPromotion(page,testInfo) {
       expect(coverBounds.width).toBeGreaterThan(0);
       expect(coverBounds.x).toBeGreaterThanOrEqual(0);
       expect(coverBounds.x+coverBounds.width).toBeLessThanOrEqual(width+1);
-      const [projectBounds,demoBounds]=await Promise.all([project.boundingBox(),demo.boundingBox()]);
-      expect(Math.abs(projectBounds.y-demoBounds.y)).toBeLessThanOrEqual(2);
-      for(const link of [project,demo]) {
-        expect(await link.evaluate(el=>el.getClientRects().length),'Repository link wraps').toBe(1);
-      }
+      // Read both links in the same animation frame while the anchor scroll settles.
+      const layout=await project.evaluate((link,label)=>{
+        const demoLink=[...link.closest('p').querySelectorAll('a')].find(a=>a.textContent.trim()===label);
+        if(!demoLink)throw new Error('Demo link is missing from the promotion links');
+        return {
+          projectLines:link.getClientRects().length,
+          demoLines:demoLink.getClientRects().length,
+          verticalGap:Math.abs(link.getBoundingClientRect().top-demoLink.getBoundingClientRect().top),
+        };
+      },demoLabel);
+      expect(layout).toMatchObject({projectLines:1,demoLines:1});
+      expect(layout.verticalGap,'Repository links should share a row').toBeLessThanOrEqual(2);
       if(width===320)await screenshot(page,testInfo,'ggframework-promotion-320');
     });
   }
