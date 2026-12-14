@@ -14,8 +14,9 @@ const exampleSummary='展开精选示例与案例';
 const featureTitle='GGFramework：把知识点放进真实工程';
 const summaries=['展开知识全景预览',exampleSummary,'邮箱联系、项目资料、贡献者与鸣谢'];
 const exampleNames=['内存池','客户端网络生命周期','SLG 循环引用','MOBA 角色回弹复核','四叉树','帧同步 vs 状态同步','开放世界卡顿复核'];
+const coverAlt='GGFramework · Unity 模块化游戏框架';
 const imageAlts=['AI 游戏开发：人工决策、AI 执行与验证','基础能力','技术能力','研发能力','生产能力','管理能力','运营能力',
-  '游戏开发技术图谱全景预览','Vika','顶游社','GameDevMind Logo'];
+  '游戏开发技术图谱全景预览','Vika','顶游社','GameDevMind Logo',coverAlt];
 const localLinks=[
   ['阅读说明','mds/阅读说明.md'],['文档索引','INDEX.md'],['关键词索引','KEYWORDS.md'],
   ['代码示例','code/README.md'],['案例与诊断练习','cases/README.md'],['AI 研发与应用资料中心','docs/AI/README.md'],
@@ -57,6 +58,7 @@ async function assertExamples(article,open) {
 }
 async function assertFeature(article) {
   await expect(article.getByRole('heading',{name:featureTitle,exact:true})).toBeVisible();
+  await expect(article.getByRole('link',{name:coverAlt,exact:true})).toHaveAttribute('href','https://github.com/gonglei007/GGFramework-Docs');
   for(const name of ['GGFramework 实践导读','运行 Demo 与查看验证记录','自动化回归与 CI 复现',...practices.map(p=>p.label)]) {
     const link=article.getByRole('link',{name,exact:true});
     await expect(link).toHaveCount(1);await expect(link).toBeVisible();
