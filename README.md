@@ -109,7 +109,7 @@
   <a href="https://github.com/gonglei007/GGFramework-Docs"><img src="./images/brand/ggframework-cover.webp" width="640" alt="GGFramework · Unity 模块化游戏框架"></a>
 </p>
 <p align="center">
-  <strong><a href="https://github.com/gonglei007/GGFramework-Docs">项目总览与接入文档 →</a></strong> · <a href="https://github.com/gonglei007/GGFramework-Demo">Demo 源码</a>
+  <strong><a href="https://github.com/gonglei007/GGFramework-Docs">项目总览 →</a></strong> · <a href="https://github.com/gonglei007/GGFramework-Demo">Demo 源码</a>
 </p>
 
 **[GGFramework 实践导读](docs/工程实践/GGFramework.md)** · **[运行 Demo 与查看验证记录](docs/工程实践/GGFrameworkUnity验证记录.md)**

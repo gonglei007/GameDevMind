@@ -15,6 +15,8 @@ const featureTitle='GGFramework：把知识点放进真实工程';
 const summaries=['展开知识全景预览',exampleSummary,'邮箱联系、项目资料、贡献者与鸣谢'];
 const exampleNames=['内存池','客户端网络生命周期','SLG 循环引用','MOBA 角色回弹复核','四叉树','帧同步 vs 状态同步','开放世界卡顿复核'];
 const coverAlt='GGFramework · Unity 模块化游戏框架';
+const projectUrl='https://github.com/gonglei007/GGFramework-Docs';
+const demoUrl='https://github.com/gonglei007/GGFramework-Demo';
 const imageAlts=['AI 游戏开发：人工决策、AI 执行与验证','基础能力','技术能力','研发能力','生产能力','管理能力','运营能力',
   '游戏开发技术图谱全景预览','Vika','顶游社','GameDevMind Logo',coverAlt];
 const localLinks=[
@@ -58,11 +60,66 @@ async function assertExamples(article,open) {
 }
 async function assertFeature(article) {
   await expect(article.getByRole('heading',{name:featureTitle,exact:true})).toBeVisible();
-  await expect(article.getByRole('link',{name:coverAlt,exact:true})).toHaveAttribute('href','https://github.com/gonglei007/GGFramework-Docs');
+  await expect(article.getByRole('link',{name:coverAlt,exact:true})).toHaveAttribute('href',projectUrl);
   for(const name of ['GGFramework 实践导读','运行 Demo 与查看验证记录','自动化回归与 CI 复现',...practices.map(p=>p.label)]) {
     const link=article.getByRole('link',{name,exact:true});
     await expect(link).toHaveCount(1);await expect(link).toBeVisible();
   }
+}
+async function auditPromotion(page,testInfo) {
+  const article=page.getByRole('article');
+  const spotlight=article.locator('.markdown-alert-tip').filter({hasText:'GGFramework · Unity 工程实践'});
+  const jump=spotlight.getByRole('link',{name:'查看六篇实践与验证记录 →',exact:true});
+  const topic=article.getByRole('heading',{name:featureTitle,exact:true});
+  const cover=article.getByRole('img',{name:coverAlt,exact:true});
+  const project=article.getByRole('link',{name:'项目总览 →',exact:true});
+  const demoLabel='Demo 源码';
+  const demo=article.getByRole('link',{name:demoLabel,exact:true});
+  const start=article.getByRole('heading',{name:'从这里开始',exact:true});
+  await expect(spotlight).toBeVisible();
+  await expect(start).toBeVisible();
+  expect((await spotlight.boundingBox()).y).toBeLessThan((await start.boundingBox()).y);
+  await expect(project).toHaveAttribute('href',projectUrl);
+  await expect(demo).toHaveAttribute('href',demoUrl);
+
+  for(const [width,height] of [[1440,1000],[390,844],[320,740]]) {
+    await test.step(`GGFramework promotion at ${width}px`,async()=>{
+      await page.setViewportSize({width,height});
+      expect(await spotlight.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+      await jump.click();
+      await expect.poll(()=>decodeURIComponent(new URL(page.url()).hash)).toBe('#ggframework-工程实践');
+      await expect(topic).toBeInViewport();
+
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+      const coverBounds=await cover.boundingBox();
+      expect(coverBounds.width).toBeGreaterThan(0);
+      expect(coverBounds.x).toBeGreaterThanOrEqual(0);
+      expect(coverBounds.x+coverBounds.width).toBeLessThanOrEqual(width+1);
+      // Read both links in the same animation frame while the anchor scroll settles.
+      const layout=await project.evaluate((link,label)=>{
+        const demoLink=[...link.closest('p').querySelectorAll('a')].find(a=>a.textContent.trim()===label);
+        if(!demoLink)throw new Error('Demo link is missing from the promotion links');
+        return {
+          projectLines:link.getClientRects().length,
+          demoLines:demoLink.getClientRects().length,
+          verticalGap:Math.abs(link.getBoundingClientRect().top-demoLink.getBoundingClientRect().top),
+        };
+      },demoLabel);
+      expect(layout).toMatchObject({projectLines:1,demoLines:1});
+      expect(layout.verticalGap,'Repository links should share a row').toBeLessThanOrEqual(2);
+      if(width===320)await screenshot(page,testInfo,'ggframework-promotion-320');
+    });
+  }
+
+  const topicPage=page.url();
+  for(const [link,target] of [[project,projectUrl],[demo,demoUrl]]) {
+    await link.click();
+    await expect(page).toHaveURL(target);
+    await expect(page.getByRole('article')).toBeVisible({timeout:45000});
+    await page.goBack({waitUntil:'domcontentloaded'});
+    await expect(page).toHaveURL(topicPage);
+  }
+  await page.setViewportSize({width:390,height:844});
 }
 async function committedPath(page,destination) {
   await expect.poll(()=>decodeURIComponent(new URL(page.url()).pathname)).toBe(`/${repository}/blob/${ref}/${destination}`);
@@ -192,6 +249,7 @@ async function audit(page,testInfo,url) {
     expect(badge.href).toMatch(new RegExp('^'+repo.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'/'));
   }
   await testInfo.attach('external-badges',{body:JSON.stringify(badges,null,2),contentType:'application/json'});
+  await auditPromotion(page,testInfo);
 }
 
 test('commit README: images, disclosures, important entry points and mobile geometry',async({page},testInfo)=>{
