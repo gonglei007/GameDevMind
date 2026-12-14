@@ -72,7 +72,7 @@ async function auditPromotion(page,testInfo) {
   const jump=spotlight.getByRole('link',{name:'查看六篇实践与验证记录 →',exact:true});
   const topic=article.getByRole('heading',{name:featureTitle,exact:true});
   const cover=article.getByRole('img',{name:coverAlt,exact:true});
-  const project=article.getByRole('link',{name:'项目总览与接入文档 →',exact:true});
+  const project=article.getByRole('link',{name:'项目总览 →',exact:true});
   const demoLabel='Demo 源码';
   const demo=article.getByRole('link',{name:demoLabel,exact:true});
   const start=article.getByRole('heading',{name:'从这里开始',exact:true});
