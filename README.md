@@ -160,10 +160,13 @@
 
 ## 参与与联系
 
-- **参与**　[贡献指南](CONTRIBUTING.md) · [更新记录](HISTORY.md)
-- **交流**　[讨论区](https://github.com/gonglei007/GameDevMind/discussions) · [QQ群 242500383](https://qm.qq.com/cgi-bin/qm/qr?k=fy4Z65nE-5Jd1ay8FkJpDc9iPJyW3d38&jump_from=webapi)
-- **专栏**　[知乎《游戏开发图谱》](https://www.zhihu.com/column/c_2015116242835482449)
-- **咨询**　[顶游社](https://www.gltop.com?from=gamedevmind) · [gonglei@gltop.com](mailto:gonglei@gltop.com)
+**参与**　[贡献指南](CONTRIBUTING.md) · [更新记录](HISTORY.md)
+
+**交流**　[讨论区](https://github.com/gonglei007/GameDevMind/discussions) · [QQ 群 242500383](https://qm.qq.com/cgi-bin/qm/qr?k=fy4Z65nE-5Jd1ay8FkJpDc9iPJyW3d38&jump_from=webapi)
+
+**专栏**　[知乎《游戏开发图谱》](https://www.zhihu.com/column/c_2015116242835482449)
+
+**咨询**　[顶游社](https://www.gltop.com?from=gamedevmind) · [gonglei@gltop.com](mailto:gonglei@gltop.com)
 
 <details>
 <summary><strong>贡献者与鸣谢</strong></summary>
