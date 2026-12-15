@@ -100,10 +100,10 @@
 在本知识库作者维护的 Unity Demo 中，试着重复加载同一资源、取消网络重试或关闭窗口，再对照源码追踪各模块的处理过程。
 
 <p align="center">
-  <a href="https://github.com/gonglei007/GGFramework-Docs"><img src="./images/brand/ggframework-cover.webp" width="640" alt="GGFramework · Unity 模块化游戏框架"></a>
+  <a href="https://github.com/gonglei007/GGFramework-Docs#readme"><img src="./images/brand/ggframework-cover.webp" width="640" alt="GGFramework · Unity 模块化游戏框架"></a>
 </p>
 <p align="center">
-  <strong><a href="https://github.com/gonglei007/GGFramework-Docs">项目总览 →</a></strong> · <a href="https://github.com/gonglei007/GGFramework-Demo">Demo 源码</a>
+  <strong><a href="https://github.com/gonglei007/GGFramework-Docs#readme">项目总览 →</a></strong> · <a href="https://github.com/gonglei007/GGFramework-Demo#readme">Demo 源码</a>
 </p>
 
 **[实践导读](docs/工程实践/GGFramework.md)** · **[运行步骤](docs/工程实践/GGFramework.md#运行一次完整体验)** · [验证记录](docs/工程实践/GGFrameworkUnity验证记录.md)
@@ -112,7 +112,7 @@
 - [客户端网络](docs/工程实践/GGFramework客户端网络实践.md) · [UI 管理](docs/工程实践/GGFrameworkUI管理实践.md)
 - [用户与 SDK](docs/工程实践/GGFramework用户与SDK接入实践.md) · [Lua 与热更新](docs/工程实践/GGFrameworkLua与热更新实践.md)
 
-导读列出适用条件和验证范围。<br>
+六篇实践固定在 Demo `e2a7586`（Unity 6000.3.13f1、Core v0.3.0）。复现请按导读检出该提交，体验当前版本请看项目总览。<br>
 [自动化回归与 CI 复现](docs/工程实践/GGFramework自动化回归与CI.md)涵盖重复播放、退出流程与资源释放。
 
 <a id="精选-ai-协作记录"></a>

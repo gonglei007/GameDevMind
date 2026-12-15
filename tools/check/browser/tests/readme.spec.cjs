@@ -15,8 +15,8 @@ const featureTitle='GGFramework · Unity 模块化游戏框架';
 const summaries=['展开知识全景预览',exampleSummary,'贡献者与鸣谢'];
 const exampleNames=['内存池','客户端网络生命周期','SLG 循环引用','MOBA 角色回弹复核','四叉树','帧同步 vs 状态同步','开放世界卡顿复核'];
 const coverAlt='GGFramework · Unity 模块化游戏框架';
-const projectUrl='https://github.com/gonglei007/GGFramework-Docs';
-const demoUrl='https://github.com/gonglei007/GGFramework-Demo';
+const projectUrl='https://github.com/gonglei007/GGFramework-Docs#readme';
+const demoUrl='https://github.com/gonglei007/GGFramework-Demo#readme';
 const imageAlts=['AI 游戏开发：人工决策、AI 执行与验证','基础能力','技术能力','研发能力','生产能力','管理能力','运营能力',
   '游戏开发技术图谱全景预览','Vika','顶游社','GameDevMind Logo',coverAlt];
 const localLinks=[
@@ -129,10 +129,13 @@ async function auditPromotion(page,testInfo,readmeRef) {
   }
 
   const topicPage=page.url();
-  for(const [link,target] of [[project,projectUrl],[demo,demoUrl]]) {
+  for(const [link,target,title] of [
+    [cover,projectUrl,'GGFramework'],[project,projectUrl,'GGFramework'],[demo,demoUrl,'GGFramework-Demo'],
+  ]) {
     await link.click();
     await expect(page).toHaveURL(target);
-    await expect(page.getByRole('article')).toBeVisible({timeout:45000});
+    const heading=page.getByRole('article').getByRole('heading',{name:title,exact:true,level:1});
+    await expect(heading).toBeInViewport({timeout:45000});
     await page.goBack({waitUntil:'domcontentloaded'});
     await expect(page).toHaveURL(topicPage);
   }
