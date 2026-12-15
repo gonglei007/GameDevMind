@@ -77,7 +77,9 @@ class CatalogChecks(TestCase):
             "mds/1.基础能力/1.1.编程语言.md": "## 编程语言\n<!-- BEGIN GENERATED:section-index -->\n<!-- END GENERATED:section-index -->\n",
             "mds/1.基础能力/1.1.3.C#语言.md": "## C#语言\n**关键词:**<br/>\n*C#,语言*\n**标签:**\n*等级: 初级|中级, 角色: 客户端开发*\n",
             "mds/topics/推荐阅读路径.md": "<!-- BEGIN GENERATED:document-count -->\n<!-- END GENERATED:document-count -->\n## 路径 A：新人入门线\n[C#](../1.基础能力/1.1.3.C%23语言.md)\n## 路径 B：研发实战线\n[C#](../1.基础能力/1.1.3.C%23语言.md)\n## 路径 C：上线运营线\n[C#](../1.基础能力/1.1.3.C%23语言.md)\n",
-            "README.md": "Preserve my prose\n<!-- BEGIN GENERATED:content-stats -->\n<!-- END GENERATED:content-stats -->\n",
+            "README.md": ("Preserve my prose\n<!-- BEGIN GENERATED:content-stats -->\n<!-- END GENERATED:content-stats -->\n"
+                          "<!-- BEGIN GENERATED:ai-stats -->\n<!-- END GENERATED:ai-stats -->\n"),
+            "ai-cases/example.md": "# Example\n",
         }
         for name, text in sources.items():
             path = root / name
@@ -96,7 +98,8 @@ class CatalogChecks(TestCase):
             generated = outputs(root)
             self.assertIn("新增", generated[root / "INDEX.md"])
             self.assertIn("[新增](1.1.4.新增.md)", generated[root / "mds/1.基础能力/1.1.编程语言.md"])
-            self.assertIn("5 篇文档", generated[root / "README.md"])
+            self.assertIn("[5 篇文档](INDEX.md#统计口径)", generated[root / "README.md"])
+            self.assertIn("[进入资料中心 →](docs/AI/README.md)** · 1 条 AI 协作记录", generated[root / "README.md"])
             self.assertIn("Preserve my prose", generated[root / "README.md"])
             self.assertIn("C%23语言.md", generated[root / "KEYWORDS.md"])
             self.assertEqual(generated, outputs(root))
