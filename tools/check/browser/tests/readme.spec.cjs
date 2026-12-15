@@ -3,7 +3,7 @@ const {test,expect}=require('@playwright/test');
 const {execFileSync}=require('node:child_process');
 const fs=require('node:fs');
 const path=require('node:path');
-const {root,screenshot}=require('../helpers.cjs');
+const {root,screenshot,stats}=require('../helpers.cjs');
 const repository=process.env.GITHUB_REPOSITORY || 'gonglei007/GameDevMind';
 const ref=process.env.README_REF || execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
 if(!/^[\w.-]+\/[\w.-]+$/.test(repository) || !/^[a-f0-9]{40,64}$/.test(ref))throw new Error('Expected repository owner/name and an immutable commit SHA');
@@ -11,8 +11,8 @@ const committed=execFileSync('git',['show',`${ref}:README.md`],{cwd:root,encodin
 if(committed.replace(/\r\n/g,'\n')!==fs.readFileSync(path.join(root,'README.md'),'utf8').replace(/\r\n/g,'\n'))throw new Error('README.md differs from README_REF: the live GitHub test must match the checked-out README');
 const repo=`https://github.com/${repository}`;
 const exampleSummary='展开精选示例与案例';
-const featureTitle='GGFramework：把知识点放进真实工程';
-const summaries=['展开知识全景预览',exampleSummary,'邮箱联系、项目资料、贡献者与鸣谢'];
+const featureTitle='GGFramework · Unity 模块化游戏框架';
+const summaries=['展开知识全景预览',exampleSummary,'贡献者与鸣谢'];
 const exampleNames=['内存池','客户端网络生命周期','SLG 循环引用','MOBA 角色回弹复核','四叉树','帧同步 vs 状态同步','开放世界卡顿复核'];
 const coverAlt='GGFramework · Unity 模块化游戏框架';
 const projectUrl='https://github.com/gonglei007/GGFramework-Docs';
@@ -21,9 +21,9 @@ const imageAlts=['AI 游戏开发：人工决策、AI 执行与验证','基础�
   '游戏开发技术图谱全景预览','Vika','顶游社','GameDevMind Logo',coverAlt];
 const localLinks=[
   ['阅读说明','mds/阅读说明.md'],['文档索引','INDEX.md'],['关键词索引','KEYWORDS.md'],
-  ['代码示例','code/README.md'],['案例与诊断练习','cases/README.md'],['AI 研发与应用资料中心','docs/AI/README.md'],
-  ['GGFramework 实践导读','docs/工程实践/GGFramework.md'],
-  ['运行 Demo 与查看验证记录','docs/工程实践/GGFrameworkUnity验证记录.md'],
+  ['代码示例','code/README.md'],['案例诊断','cases/README.md'],['AI 资料中心','docs/AI/README.md'],
+  ['进入资料中心 →','docs/AI/README.md'],['实践导读','docs/工程实践/GGFramework.md'],
+  ['验证记录','docs/工程实践/GGFrameworkUnity验证记录.md'],
   ['自动化回归与 CI 复现','docs/工程实践/GGFramework自动化回归与CI.md'],
   ['内存池','code/gamedevmind/1.基础能力/1.1.2.C++语言/memory_pool/'],
   ['客户端网络生命周期','code/gamedevmind/3.研发能力/3.1.4.客户端网络系统/client_network/'],
@@ -44,12 +44,13 @@ const practices=[
     section:'两条实现路径',image:'ggframework-network',nodes:[{label:'客户端网络系统',path:'mds/3.研发能力/3.1.4.客户端网络系统.md'}]},
   {label:'UI 管理实践',file:'GGFrameworkUI管理实践.md',title:'GGFramework UI 管理实践：页面栈、窗口归属与生命周期',
     section:'NGUI、UGUI 与 Demo 的支持状态',image:'ggframework-ui',nodes:[{label:'UI系统',path:'mds/3.研发能力/3.1.6.UI系统.md'},commonNode]},
-  {label:'用户与 SDK 接入实践',file:'GGFramework用户与SDK接入实践.md',title:'GGFramework 用户与 SDK 接入实践：登录状态与支付验证边界',
+  {label:'用户与 SDK 接入实践',short:'用户与 SDK',file:'GGFramework用户与SDK接入实践.md',title:'GGFramework 用户与 SDK 接入实践：登录状态与支付验证边界',
     section:'支付回调与服务端验单',image:'ggframework-user-sdk',nodes:[{label:'用户与帐号系统',path:'mds/3.研发能力/3.3.5.用户与帐号系统.md'},
       {label:'支付与变现',path:'mds/6.运营能力/6.3.2.帐号与支付.md'}]},
   {label:'Lua 与热更新实践',file:'GGFrameworkLua与热更新实践.md',title:'GGFramework Lua 与热更新实践：脚本加载、互调与释放',
     section:'本地执行与生产热更新的边界',image:'ggframework-lua',nodes:[updateNode,commonNode]},
 ];
+const homePractices=practices.map(p=>[p.short || p.label.replace(/实践$/,''),'docs/工程实践/'+p.file]);
 async function assertExamples(article,open) {
   for(const name of exampleNames) {
     const link=article.getByRole('link',{name,exact:true,includeHidden:true});
@@ -61,15 +62,15 @@ async function assertExamples(article,open) {
 async function assertFeature(article) {
   await expect(article.getByRole('heading',{name:featureTitle,exact:true})).toBeVisible();
   await expect(article.getByRole('link',{name:coverAlt,exact:true})).toHaveAttribute('href',projectUrl);
-  for(const name of ['GGFramework 实践导读','运行 Demo 与查看验证记录','自动化回归与 CI 复现',...practices.map(p=>p.label)]) {
+  for(const name of ['实践导读','运行步骤','验证记录','自动化回归与 CI 复现',...homePractices.map(([name])=>name)]) {
     const link=article.getByRole('link',{name,exact:true});
     await expect(link).toHaveCount(1);await expect(link).toBeVisible();
   }
 }
-async function auditPromotion(page,testInfo) {
+async function auditPromotion(page,testInfo,readmeRef) {
   const article=page.getByRole('article');
-  const spotlight=article.locator('.markdown-alert-tip').filter({hasText:'GGFramework · Unity 工程实践'});
-  const jump=spotlight.getByRole('link',{name:'查看六篇实践与验证记录 →',exact:true});
+  const spotlight=article.locator('.markdown-alert-tip').filter({hasText:'GGFramework · Unity 实践'});
+  const jump=spotlight.getByRole('link',{name:'查看六篇实践 →',exact:true});
   const topic=article.getByRole('heading',{name:featureTitle,exact:true});
   const cover=article.getByRole('img',{name:coverAlt,exact:true});
   const project=article.getByRole('link',{name:'项目总览 →',exact:true});
@@ -81,10 +82,26 @@ async function auditPromotion(page,testInfo) {
   expect((await spotlight.boundingBox()).y).toBeLessThan((await start.boundingBox()).y);
   await expect(project).toHaveAttribute('href',projectUrl);
   await expect(demo).toHaveAttribute('href',demoUrl);
+  for(const name of ['运行 Demo','运行步骤']) {
+    const href=await article.getByRole('link',{name,exact:true}).getAttribute('href');
+    const target=new URL(href,repo);
+    expect(target.origin).toBe('https://github.com');
+    expect(decodeURIComponent(target.pathname)).toBe(`/${repository}/blob/${readmeRef}/docs/工程实践/GGFramework.md`);
+    expect(decodeURIComponent(target.hash)).toBe('#运行一次完整体验');
+  }
 
   for(const [width,height] of [[1440,1000],[390,844],[320,740]]) {
     await test.step(`GGFramework promotion at ${width}px`,async()=>{
       await page.setViewportSize({width,height});
+      const title=article.getByRole('heading',{level:1});
+      expect(await title.evaluate(el=>el.clientHeight < 1.5*parseFloat(getComputedStyle(el).lineHeight)),
+        'README title fits on one line').toBe(true);
+      const tasks=article.getByRole('link',{name:'新人入门',exact:true}).locator('xpath=ancestor::ul[1]');
+      await expect(tasks.locator('li')).toHaveCount(5);
+      expect(await tasks.locator('a').evaluateAll(links=>links.filter(a=>a.getClientRects().length>1).map(a=>a.textContent)),
+        'Task links should not split across lines').toEqual([]);
+      const ai=article.getByRole('img',{name:imageAlts[0],exact:true});
+      expect((await ai.boundingBox()).width).toBeGreaterThanOrEqual(160);
       expect(await spotlight.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
       await jump.click();
       await expect.poll(()=>decodeURIComponent(new URL(page.url()).hash)).toBe('#ggframework-工程实践');
@@ -178,14 +195,18 @@ async function auditSeries(page,testInfo) {
 async function audit(page,testInfo,url) {
   await page.goto(url,{waitUntil:'domcontentloaded'});
   const article=page.getByRole('article');
-  await expect(article.getByRole('heading',{name:'游戏开发 · 技术图谱',exact:true})).toBeVisible({timeout:45000});
+  await expect(article.getByRole('heading',{name:'游戏开发技术图谱',exact:true})).toBeVisible({timeout:45000});
+  await expect(article.getByRole('link',{name:`${stats.documents} 篇文档`,exact:true})).toHaveAttribute('href',/INDEX\.md#.+$/);
+  await expect(article).toContainText(`${stats.codeCollections} 类代码示例 · ${stats.cases} 个案例`);
+  await expect(article).toContainText(`${stats.aiCases} 条 AI 协作记录`);
+  await expect(article.getByRole('link',{name:'gonglei@gltop.com',exact:true})).toBeVisible();
   await assertFeature(article);
   await assertExamples(article,false);
   const headings=await article.getByRole('heading',{level:2}).allTextContents();
   expect(headings.indexOf(featureTitle)).toBeGreaterThan(headings.indexOf('六大核心能力域'));
   expect(headings.indexOf(featureTitle)).toBeLessThan(headings.indexOf('AI 研发与应用'));
   const ids=await article.locator('a[id]').evaluateAll(anchors=>anchors.map(a=>a.id));
-  for(const id of ['可立即使用的资源','精选代码示例','精选实战案例','ggframework-工程实践']) {
+  for(const id of ['游戏开发--技术图谱','ggframework把知识点放进真实工程','可立即使用的资源','精选代码示例','精选实战案例','ggframework-工程实践']) {
     expect(ids.some(value=>value===id || value==='user-content-'+id),id+' compatibility anchor').toBe(true);
   }
   await expect(article.locator('details')).toHaveCount(3);
@@ -198,8 +219,8 @@ async function audit(page,testInfo,url) {
     await control.click();await expect(detail).toHaveJSProperty('open',false);
     await control.click();await expect(detail).toHaveJSProperty('open',true);
   }
-  await expect(article.locator('img')).toHaveCount(imageAlts.length+3);
-  await expect(article.locator('details').last().getByRole('link',{name:'gonglei@gltop.com',exact:true}))
+  await expect(article.locator('img')).toHaveCount(imageAlts.length+1);
+  await expect(article.getByRole('link',{name:'gonglei@gltop.com',exact:true}))
     .toHaveAttribute('href','mailto:gonglei@gltop.com');
   for(const alt of imageAlts) {
     const img=article.getByRole('img',{name:alt,exact:true});
@@ -207,7 +228,7 @@ async function audit(page,testInfo,url) {
     await expect.poll(()=>img.evaluate(i=>i.complete && i.naturalWidth>0),{timeout:45000,message:`Missing README image: ${alt}`}).toBe(true);
     await expect(img).toBeVisible();
   }
-  for(const [name,destination] of [...localLinks,...practices.map(p=>[p.label,'docs/工程实践/'+p.file])]) {
+  for(const [name,destination] of [...localLinks,...homePractices]) {
     const href=await article.getByRole('link',{name,exact:true}).getAttribute('href');
     const target=new URL(href,repo);
     expect(target.origin,name).toBe('https://github.com');
@@ -242,14 +263,13 @@ async function audit(page,testInfo,url) {
   }
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await screenshot(page,testInfo,'readme-mobile',article);
-  const badges=await article.locator('img').evaluateAll(imgs=>imgs.filter(i=>['GitHub Stars','GitHub Forks','Contributors'].includes(i.alt)).map(i=>({alt:i.alt,src:i.getAttribute('data-canonical-src')||i.src,href:i.closest('a')?.href,loaded:i.complete && i.naturalWidth>0})));
-  expect(badges).toHaveLength(3);
-  for(const badge of badges) {
-    expect(badge.src).toMatch(/^https:\/\/img\.shields\.io\/github\/(stars|forks|contributors)\//);
-    expect(badge.href).toMatch(new RegExp('^'+repo.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'/'));
-  }
-  await testInfo.attach('external-badges',{body:JSON.stringify(badges,null,2),contentType:'application/json'});
-  await auditPromotion(page,testInfo);
+  const badge=await article.getByRole('img',{name:'GitHub Stars',exact:true}).evaluate(i=>({
+    src:i.getAttribute('data-canonical-src')||i.src,href:i.closest('a')?.href,loaded:i.complete && i.naturalWidth>0,
+  }));
+  expect(badge.src).toBe(`https://img.shields.io/github/stars/${repository}.svg`);
+  expect(badge.href).toBe(repo+'/stargazers');
+  await testInfo.attach('external-badges',{body:JSON.stringify([badge],null,2),contentType:'application/json'});
+  await auditPromotion(page,testInfo,url===repo?'main':ref);
 }
 
 test('commit README: images, disclosures, important entry points and mobile geometry',async({page},testInfo)=>{
@@ -264,7 +284,11 @@ test('commit README: images, disclosures, important entry points and mobile geom
   await expect.poll(()=>decodeURIComponent(new URL(page.url()).pathname)).toContain('/mds/topics/推荐阅读路径.md');
   await expect(page.getByRole('article').getByRole('heading',{name:/路径 A/})).toBeVisible({timeout:45000});
   await page.goBack();
-  await page.getByRole('article').getByRole('link',{name:'GGFramework 实践导读',exact:true}).click();
+  await article.getByRole('link',{name:'运行步骤',exact:true}).click();
+  await committedPath(page,'docs/工程实践/GGFramework.md');
+  await expect(article.getByRole('heading',{name:'运行一次完整体验',exact:true})).toBeInViewport({timeout:45000});
+  await page.goBack();
+  await article.getByRole('link',{name:'实践导读',exact:true}).click();
   await expect(page.getByRole('article').getByRole('heading',{name:'从知识点到 Unity 工程：GGFramework 实践导读',exact:true})).toBeVisible({timeout:45000});
   await auditSeries(page,testInfo);
   await page.getByRole('article').getByRole('link',{name:'返回首页',exact:true}).click();

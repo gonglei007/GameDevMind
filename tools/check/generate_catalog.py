@@ -80,11 +80,11 @@ def outputs(root: Path = ROOT) -> dict[Path, str]:
 
     source = root / "README.md"
     text = source.read_text(encoding="utf-8-sig")
-    body = (f"**📚 {stats['documents']} 篇文档** · **💻 {stats['codeCollections']} 类代码示例** · "
-            f"**🏥 {stats['cases']} 个案例与诊断练习** · "
-            f"**🤖 [AI 研发与应用](docs/AI/README.md)**（{stats['aiCases']} 个协作记录）\n\n"
-            "文档数按 `mds/` 统计，详见 [统计口径](INDEX.md#统计口径)。")
+    body = (f"[{stats['documents']} 篇文档](INDEX.md#统计口径) · "
+            f"{stats['codeCollections']} 类代码示例 · {stats['cases']} 个案例")
     text = replace_block(text, "content-stats", body)
+    text = replace_block(text, "ai-stats",
+                         f"**[进入资料中心 →](docs/AI/README.md)** · {stats['aiCases']} 条 AI 协作记录")
     text = re.sub(r"查看全部 \d+ 个案例", f"查看全部 {stats['cases']} 个案例", text)
     result[source] = text
     source = root / "mds/topics/推荐阅读路径.md"
