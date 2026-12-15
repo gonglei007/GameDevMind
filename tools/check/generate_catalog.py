@@ -81,7 +81,7 @@ def outputs(root: Path = ROOT) -> dict[Path, str]:
     source = root / "README.md"
     text = source.read_text(encoding="utf-8-sig")
     body = (f"[{stats['documents']} 篇文档](INDEX.md#统计口径) · "
-            f"{stats['codeCollections']} 类代码示例 · {stats['cases']} 个案例")
+            f"{stats['codeCollections']} 类示例 · {stats['cases']} 个案例")
     text = replace_block(text, "content-stats", body)
     text = replace_block(text, "ai-stats",
                          f"**[进入资料中心 →](docs/AI/README.md)** · {stats['aiCases']} 条 AI 协作记录")

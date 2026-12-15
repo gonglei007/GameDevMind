@@ -195,9 +195,9 @@ async function auditSeries(page,testInfo) {
 async function audit(page,testInfo,url) {
   await page.goto(url,{waitUntil:'domcontentloaded'});
   const article=page.getByRole('article');
-  await expect(article.getByRole('heading',{name:'游戏开发技术图谱',exact:true})).toBeVisible({timeout:45000});
+  await expect(article.getByRole('heading',{name:'游戏开发图谱',exact:true})).toBeVisible({timeout:45000});
   await expect(article.getByRole('link',{name:`${stats.documents} 篇文档`,exact:true})).toHaveAttribute('href',/INDEX\.md#.+$/);
-  await expect(article).toContainText(`${stats.codeCollections} 类代码示例 · ${stats.cases} 个案例`);
+  await expect(article).toContainText(`${stats.codeCollections} 类示例 · ${stats.cases} 个案例`);
   await expect(article).toContainText(`${stats.aiCases} 条 AI 协作记录`);
   await expect(article.getByRole('link',{name:'gonglei@gltop.com',exact:true})).toBeVisible();
   await assertFeature(article);

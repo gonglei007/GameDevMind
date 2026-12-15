@@ -6,9 +6,9 @@
 
 <a id="游戏开发--技术图谱"></a>
 
-# 游戏开发技术图谱
+# 游戏开发图谱
 
-面向游戏程序员和技术负责人的知识库，覆盖从基础原理到上线运营的全过程。
+游戏程序员与技术负责人的知识库<br>从技术原理到上线运营
 
 <p>
   <a href="https://github.com/gonglei007/GameDevMind/stargazers"><img src="https://img.shields.io/github/stars/gonglei007/GameDevMind.svg" alt="GitHub Stars"></a>
@@ -18,7 +18,7 @@
 [能力图谱](#六大核心能力域) · [工程实践](#ggframework-工程实践) · [AI 研发](#ai-研发与应用) · [交流](#参与与联系)
 
 <!-- BEGIN GENERATED:content-stats -->
-[124 篇文档](INDEX.md#统计口径) · 2 类代码示例 · 8 个案例
+[124 篇文档](INDEX.md#统计口径) · 2 类示例 · 8 个案例
 <!-- END GENERATED:content-stats -->
 
 </div>
@@ -26,7 +26,7 @@
 > [!TIP]
 > **GGFramework · Unity 实践**
 >
-> 同一资源加载两次，应该释放几次？请求失败后，如何恢复？在 Demo 里动手验证。
+> 同一资源加载两次，应该释放几次？网络请求失败后，如何恢复？
 >
 > **[查看六篇实践 →](#ggframework-工程实践)** · [运行 Demo](docs/工程实践/GGFramework.md#运行一次完整体验)
 
@@ -112,7 +112,8 @@
 - [客户端网络](docs/工程实践/GGFramework客户端网络实践.md) · [UI 管理](docs/工程实践/GGFrameworkUI管理实践.md)
 - [用户与 SDK](docs/工程实践/GGFramework用户与SDK接入实践.md) · [Lua 与热更新](docs/工程实践/GGFrameworkLua与热更新实践.md)
 
-导读列出适用条件和验证范围。要重复验证退出与资源释放，可按[自动化回归与 CI 复现](docs/工程实践/GGFramework自动化回归与CI.md)操作。
+导读列出适用条件和验证范围。<br>
+[自动化回归与 CI 复现](docs/工程实践/GGFramework自动化回归与CI.md)涵盖重复播放、退出流程与资源释放。
 
 <a id="精选-ai-协作记录"></a>
 
@@ -152,7 +153,7 @@
 
 <a id="延伸专题"></a>
 
-延伸阅读：[职业发展路径](mds/topics/游戏程序员职业发展路径.md) · [SLG 手游研运资产样例](mds/游戏研运资产样例-SLG手游（2D）.md) · [常见问题](mds/topics/常见问题.md)
+[职业路径](mds/topics/游戏程序员职业发展路径.md) · [SLG 研运](mds/游戏研运资产样例-SLG手游（2D）.md) · [常见问题](mds/topics/常见问题.md)
 
 <a id="参与与交流"></a>
 <a id="联系我们"></a>
@@ -160,7 +161,7 @@
 ## 参与与联系
 
 - **参与**　[贡献指南](CONTRIBUTING.md) · [更新记录](HISTORY.md)
-- **交流**　[讨论区](https://github.com/gonglei007/GameDevMind/discussions) · [QQ 群 242500383](https://qm.qq.com/cgi-bin/qm/qr?k=fy4Z65nE-5Jd1ay8FkJpDc9iPJyW3d38&jump_from=webapi)
+- **交流**　[讨论区](https://github.com/gonglei007/GameDevMind/discussions) · [QQ群 242500383](https://qm.qq.com/cgi-bin/qm/qr?k=fy4Z65nE-5Jd1ay8FkJpDc9iPJyW3d38&jump_from=webapi)
 - **专栏**　[知乎《游戏开发图谱》](https://www.zhihu.com/column/c_2015116242835482449)
 - **咨询**　[顶游社](https://www.gltop.com?from=gamedevmind) · [gonglei@gltop.com](mailto:gonglei@gltop.com)
 
