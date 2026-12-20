@@ -27,3 +27,5 @@ python3 hot_reload.py
 ### 延伸阅读
 
 - 开源合集：https://github.com/gonglei007/GameDevMind
+
+[返回知识图谱 · 产品热更新](../../../../mds/6.运营能力/6.2.3.产品热更新.md#延伸实践)

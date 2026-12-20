@@ -34,3 +34,5 @@ python3 game_math.py
 ### 延伸阅读
 
 - 开源合集：https://github.com/gonglei007/GameDevMind
+
+[返回知识图谱 · 数学](../../../../mds/1.基础能力/1.3.1.数学.md#延伸实践)

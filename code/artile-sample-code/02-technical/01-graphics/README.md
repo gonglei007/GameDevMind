@@ -38,3 +38,5 @@ python shader_demo.py
 - `shininess`：高光锐度
 - 模型旋转角度（`mat4_rotate_y`/`mat4_rotate_x`）
 - 相机距离（`mat4_translate` 的 Z 分量）
+
+[返回知识图谱 · 图形与渲染](../../../../mds/2.技术能力/2.1.1.图形与渲染.md#延伸实践)
