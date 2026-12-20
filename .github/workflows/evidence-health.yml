@@ -1,0 +1,30 @@
+name: Evidence health
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 2 * * 1'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  audit:
+    name: Verify historical runs and Unity inputs
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r tools/check/requirements.txt
+      - run: python tools/check/check_quality.py --check
+      - name: Compare the recorded Git trees and Actions jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/check/check_evidence_health.py --history

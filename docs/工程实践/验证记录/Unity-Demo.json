@@ -1,0 +1,2287 @@
+{
+  "schemaVersion": 1,
+  "repository": "gonglei007/GGFramework-Demo",
+  "commit": "8de2f16411e299903c898bc01b2e49e4ec0aaa1a",
+  "unityVersion": "6000.7.0f1",
+  "result": "Passed",
+  "stages": [
+    {
+      "name": "sample-bundles",
+      "startedUtc": "2026-12-20T16:34:04.2344808+00:00",
+      "finishedUtc": "2026-12-20T16:37:07.8055599+00:00",
+      "exitCode": 0,
+      "mode": "method",
+      "graphicsEnabled": false,
+      "reports": [],
+      "producedFiles": [
+        {
+          "file": "Assets/StreamingAssets/ShowcaseBundles/manifest.json",
+          "sha256": "a6bcddfdd41b3074645f5d4f1853e39f01b89928b95bb0cf3abe0db3db19a77c"
+        },
+        {
+          "file": "Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency",
+          "sha256": "2599d268f4a996a85efadda25692ec2c913ad522549b0d52c9a30a80090ddd4d"
+        },
+        {
+          "file": "Assets/StreamingAssets/ShowcaseBundles/HotUpdate/v3/checksums.json",
+          "sha256": "75a96303c8d4528f905a6abb9e22d1a6df69d243d85d03d76c6ad8855131d8ea"
+        }
+      ]
+    },
+    {
+      "name": "core-editmode",
+      "startedUtc": "2026-12-20T16:37:08.4960956+00:00",
+      "finishedUtc": "2026-12-20T16:39:14.7312711+00:00",
+      "exitCode": 0,
+      "mode": "nunit",
+      "graphicsEnabled": false,
+      "testPlatform": "EditMode",
+      "reports": [
+        {
+          "kind": "nunit",
+          "total": 250,
+          "passed": 250,
+          "failed": 0,
+          "skipped": 0,
+          "inconclusive": 0,
+          "cases": [
+            {
+              "name": "FileStorageTests.first write preserves UTF8 bytes without a BOM",
+              "result": "Passed"
+            },
+            {
+              "name": "FileStorageTests.replacement retains the previous bytes as backup",
+              "result": "Passed"
+            },
+            {
+              "name": "FileStorageTests.replacement preserves legacy BOM and line endings in backup",
+              "result": "Passed"
+            },
+            {
+              "name": "FileStorageTests.a bare filename works relative to the current directory",
+              "result": "Passed"
+            },
+            {
+              "name": "FileStorageTests.stale CAS changes neither data backup nor staging",
+              "result": "Passed"
+            },
+            {
+              "name": "FileStorageTests.independent instances observe persisted changes",
+              "result": "Passed"
+            },
+            {
+              "name": "FileStorageTests.exclusive writer gate blocks then releases",
+              "result": "Passed"
+            },
+            {
+              "name": "FileStorageTests.staging I/O failure keeps the save and supports retry",
+              "result": "Passed"
+            },
+            {
+              "name": "FileStorageTests.missing and empty raw values remain distinct",
+              "result": "Passed"
+            },
+            {
+              "name": "FileStorageTests.raw comparison is ordinal and performs no normalization",
+              "result": "Passed"
+            },
+            {
+              "name": "FileStorageTests.only the immediate previous version remains in backup",
+              "result": "Passed"
+            },
+            {
+              "name": "FileStorageTests.reads do not create the supplied parent directories",
+              "result": "Passed"
+            },
+            {
+              "name": "FileStorageTests.a destination directory is never overwritten by fallback",
+              "result": "Passed"
+            },
+            {
+              "name": "FileStorageTests.null next text retains File.WriteAllText empty semantics",
+              "result": "Passed"
+            },
+            {
+              "name": "FileStorageTests.initial creation uses the original sidecar names",
+              "result": "Passed"
+            },
+            {
+              "name": "FileStorageTests.two simultaneous writers never both commit the same expected state",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Core.Persistence.Tests.OperationTests.Contract",
+              "result": "Passed"
+            },
+            {
+              "name": "CoreStructureTests.CoroutineUtil_DerivesFrom_SingletonOfCoroutineUtil",
+              "result": "Passed"
+            },
+            {
+              "name": "CoreStructureTests.CoroutineUtil_ExposesStaticDoCoroutine",
+              "result": "Passed"
+            },
+            {
+              "name": "CoreStructureTests.Singleton_And_CoroutineUtil_AreInGlobalNamespace",
+              "result": "Passed"
+            },
+            {
+              "name": "CoreStructureTests.Singleton_IsMonoBehaviour_WithMonoBehaviourConstraint",
+              "result": "Passed"
+            },
+            {
+              "name": "CoreStructureTests.TaskSystem_And_GTask_LiveIn_GGTaskNamespace",
+              "result": "Passed"
+            },
+            {
+              "name": "CoreStructureTests.TaskSystem_DerivesFrom_SingletonOfTaskSystem",
+              "result": "Passed"
+            },
+            {
+              "name": "EventBusTests.Clear_RemovesAllSubscribers",
+              "result": "Passed"
+            },
+            {
+              "name": "EventBusTests.Publish_HandlerThrowing_DoesNotBreakOthers",
+              "result": "Passed"
+            },
+            {
+              "name": "EventBusTests.Publish_HandlerUnsubscribingDuringDispatch_IsSafe",
+              "result": "Passed"
+            },
+            {
+              "name": "EventBusTests.Publish_NotifiesAllSubscribers_InOrder",
+              "result": "Passed"
+            },
+            {
+              "name": "EventBusTests.Publish_NotifiesSubscriber_WithPayload",
+              "result": "Passed"
+            },
+            {
+              "name": "EventBusTests.Publish_WithoutSubscriber_IsNoOp",
+              "result": "Passed"
+            },
+            {
+              "name": "EventBusTests.Subscribe_IsSegregatedByEventType",
+              "result": "Passed"
+            },
+            {
+              "name": "EventBusTests.Subscribe_NullHandler_Throws",
+              "result": "Passed"
+            },
+            {
+              "name": "EventBusTests.Subscribe_SameHandlerTwice_IsDeduplicated",
+              "result": "Passed"
+            },
+            {
+              "name": "EventBusTests.Unsubscribe_StopsNotifications",
+              "result": "Passed"
+            },
+            {
+              "name": "FormatUtilTests.DataSize_FormatsBytesAndScalesThroughUnits",
+              "result": "Passed"
+            },
+            {
+              "name": "FormatUtilTests.Md5Hex_IsLowercase32Hex",
+              "result": "Passed"
+            },
+            {
+              "name": "FormatUtilTests.Md5Hex_KnownVector",
+              "result": "Passed"
+            },
+            {
+              "name": "FormatUtilTests.UnixTimestampMs_PositiveAndCloseToNow",
+              "result": "Passed"
+            },
+            {
+              "name": "GenerationScopeTests.BackgroundResultCannotUpdateAnOwnerAfterAdvance",
+              "result": "Passed"
+            },
+            {
+              "name": "GenerationScopeTests.CaptureSharesGenerationAndAdvanceInvalidatesEverySnapshot",
+              "result": "Passed"
+            },
+            {
+              "name": "GenerationScopeTests.DefaultTokenIsInvalid",
+              "result": "Passed"
+            },
+            {
+              "name": "GenerationScopeTests.DisposePermanentlyInvalidatesSnapshots",
+              "result": "Passed"
+            },
+            {
+              "name": "GenerationScopeTests.DisposeRacingAdvanceCannotReopenTheScope",
+              "result": "Passed"
+            },
+            {
+              "name": "GenerationScopeTests.IndependentOwnersCannotInvalidateEachOther",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Core.Tests.GZipTextTests.DecodesExistingGZipFixtureFromBase64",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Core.Tests.GZipTextTests.InvalidBase64RemainsAnError",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Core.Tests.GZipTextTests.RoundTripsUtf8Text(\"\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Core.Tests.GZipTextTests.RoundTripsUtf8Text(\"hello\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Core.Tests.GZipTextTests.RoundTripsUtf8Text(\"旧协议 😀\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GTaskTests.GTask_Dispose_IsIdempotentAndDoesNotThrow",
+              "result": "Passed"
+            },
+            {
+              "name": "GTaskTests.GTask_FastJob_AlwaysCallsCompletion",
+              "result": "Passed"
+            },
+            {
+              "name": "GTaskTests.GTask_Start_RunsThreadStartDelegate",
+              "result": "Passed"
+            },
+            {
+              "name": "MainThreadDispatcherTests.Enqueue_DefersUntilProcessQueue",
+              "result": "Passed"
+            },
+            {
+              "name": "MainThreadDispatcherTests.IsMainThread_TrueOnTestThread",
+              "result": "Passed"
+            },
+            {
+              "name": "MainThreadDispatcherTests.PendingCount_ReflectsQueue",
+              "result": "Passed"
+            },
+            {
+              "name": "MainThreadDispatcherTests.Post_NullAction_NoThrow",
+              "result": "Passed"
+            },
+            {
+              "name": "MainThreadDispatcherTests.Post_OnMainThread_ExecutesImmediately",
+              "result": "Passed"
+            },
+            {
+              "name": "MainThreadDispatcherTests.ProcessQueue_DrainsInFifoOrder",
+              "result": "Passed"
+            },
+            {
+              "name": "MainThreadDispatcherTests.ProcessQueue_IsolatesException_ContinuesRemaining",
+              "result": "Passed"
+            },
+            {
+              "name": "NetUtilTests.HostFromUrl_ExtractsHost",
+              "result": "Passed"
+            },
+            {
+              "name": "NetUtilTests.Sign_DeterministicForSameInput",
+              "result": "Passed"
+            },
+            {
+              "name": "NetUtilTests.Sign_MissingQuery_Throws",
+              "result": "Passed"
+            },
+            {
+              "name": "NetUtilTests.Sign_ParamOrderInsensitive",
+              "result": "Passed"
+            },
+            {
+              "name": "ObjectPoolTests.GameObjectPool_Get_ReturnsActiveInstance",
+              "result": "Passed"
+            },
+            {
+              "name": "ObjectPoolTests.GameObjectPool_MaxSize_DropsExcessOnRelease",
+              "result": "Passed"
+            },
+            {
+              "name": "ObjectPoolTests.GameObjectPool_NullPrefab_Throws",
+              "result": "Passed"
+            },
+            {
+              "name": "ObjectPoolTests.GameObjectPool_ReleaseThenGet_ReusesInstance",
+              "result": "Passed"
+            },
+            {
+              "name": "ObjectPoolTests.Pool_Clear_EmptiesInactive",
+              "result": "Passed"
+            },
+            {
+              "name": "ObjectPoolTests.Pool_Get_CreatesViaFactory_WhenEmpty",
+              "result": "Passed"
+            },
+            {
+              "name": "ObjectPoolTests.Pool_MaxSize_DropsExcessOnRelease",
+              "result": "Passed"
+            },
+            {
+              "name": "ObjectPoolTests.Pool_NullFactory_Throws",
+              "result": "Passed"
+            },
+            {
+              "name": "ObjectPoolTests.Pool_OnGet_ResetsState",
+              "result": "Passed"
+            },
+            {
+              "name": "ObjectPoolTests.Pool_OnGetAndOnRelease_AreInvoked",
+              "result": "Passed"
+            },
+            {
+              "name": "ObjectPoolTests.Pool_Preload_FillsInactiveUpfront",
+              "result": "Passed"
+            },
+            {
+              "name": "ObjectPoolTests.Pool_ReleaseNull_IsIgnored",
+              "result": "Passed"
+            },
+            {
+              "name": "ObjectPoolTests.Pool_ReleaseThenGet_ReusesInstance_WithoutNewFactoryCall",
+              "result": "Passed"
+            },
+            {
+              "name": "PersistentPathResolverTests.Candidates_IncludesApplicationPersistentDataPath_AndBestNotNull",
+              "result": "Passed"
+            },
+            {
+              "name": "PersistentPathResolverTests.FileExists_TrueForRealFile_FalseForMissing",
+              "result": "Passed"
+            },
+            {
+              "name": "PersistentPathResolverTests.IsDirectoryWritable_NonExistent_False",
+              "result": "Passed"
+            },
+            {
+              "name": "PersistentPathResolverTests.IsDirectoryWritable_ProbeFileCleanedUp",
+              "result": "Passed"
+            },
+            {
+              "name": "PersistentPathResolverTests.IsDirectoryWritable_TempDir_True",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.active resources may exceed budget; ending scope evicts oldest idle value",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.lookup updates recency across scopes",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.repeated access pins only once",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.trim unused releases idle values but protects current use",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.budget changes evict idle data immediately",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.duplicate keys leave existing ownership intact",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.negative weights reject before transfer",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.weight overflow rejects before transfer",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.zero-weight resources still release on explicit clear",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.all release failures are reported after accounting and other releases",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.release callback cannot reenter cache mutation",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.clear releases protected entries exactly once",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.cache comparer preserves ordinal resource path identity",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.cache miss neither pins nor changes ownership",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.queued and active requests share one lease and factory",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.queue schedules FIFO within its concurrency limit",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.scope cancellation invalidates queued and running work before replacement",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.queued and duplicate completions cannot decrement active work",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.lowering concurrency preserves active requests and stops new admission",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.raising concurrency admits additional queued work",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.synchronous completion and pump reentry do not grow recursion",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.start failure releases its admission slot and permits later work",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.factory failure leaves no queued request and can retry",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.null factories and invalid concurrency fail without poisoning queue",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.request paths use the configured comparer",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.cancellation during start cannot complete a same-key replacement",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.null pump callback leaves pending work intact",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.factory cannot recursively register the same key",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.factory cannot cancel or admit existing work or change its limit",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.foreign and null leases cannot consume an active request",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.existing requests do not need another factory",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.start failure after cancellation preserves replacement for the next pump",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.synchronous completion followed by start failure does not double decrement",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.clear attempts every release including pinned values after failures",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.all release-time cache mutations are rejected before state changes",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.negative trim target and reduced budget still preserve current ownership",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.invalid cache keys and missing release callback fail without ownership transfer",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceManagementTests.many obsolete leases cannot consume the current request",
+              "result": "Passed"
+            },
+            {
+              "name": "SingletonLifetimeTests.Instance_WhenQuitting_ReturnsNull_WithoutCreatingObject",
+              "result": "Passed"
+            },
+            {
+              "name": "SingletonLifetimeTests.IsQuitting_IsSettableStaticBool",
+              "result": "Passed"
+            },
+            {
+              "name": "StateMachineTests.AddTransitionGuard_NullGuard_Throws",
+              "result": "Passed"
+            },
+            {
+              "name": "StateMachineTests.ChangeState_InvokesExitThenEnter",
+              "result": "Passed"
+            },
+            {
+              "name": "StateMachineTests.ChangeState_SetsCurrent_AndReturnsTrue",
+              "result": "Passed"
+            },
+            {
+              "name": "StateMachineTests.ChangeState_ToSameState_ReturnsFalse_AndNoCallback",
+              "result": "Passed"
+            },
+            {
+              "name": "StateMachineTests.ChangeState_ToUnconfiguredState_StillWorks",
+              "result": "Passed"
+            },
+            {
+              "name": "StateMachineTests.Clear_ResetsState",
+              "result": "Passed"
+            },
+            {
+              "name": "StateMachineTests.InitialState_HasNoState",
+              "result": "Passed"
+            },
+            {
+              "name": "StateMachineTests.StateChanged_FiresWithPreviousAndNext",
+              "result": "Passed"
+            },
+            {
+              "name": "StateMachineTests.TransitionGuard_BlocksWhenFalse_AllowsWhenTrue",
+              "result": "Passed"
+            },
+            {
+              "name": "StateMachineTests.Update_BeforeAnyState_IsNoOp",
+              "result": "Passed"
+            },
+            {
+              "name": "StateMachineTests.Update_ForwardsDeltaTime_ToCurrentStateOnly",
+              "result": "Passed"
+            },
+            {
+              "name": "TaskSystemTests.TimedOutJob_DoesNotBlockFollowingJob_AndInitIsIdempotent",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.LegacyZipTests.ExistingLuaBindingsDecodeLegacyGZipAndExposeGameDebugger",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.LegacyZipTests.ExtractsArchiveAndReportsCompletionOnce(\"ExtractGZipFile\",False)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.LegacyZipTests.ExtractsArchiveAndReportsCompletionOnce(\"FastExtractZipFile\",False)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.LegacyZipTests.ExtractsArchiveAndReportsCompletionOnce(\"ExtractGZipFile\",True)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.LegacyZipTests.ExtractsArchiveAndReportsCompletionOnce(\"FastExtractZipFile\",True)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.LegacyZipTests.LegacyFrameworkPrefabRetainsTheGameDebuggerComponent",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.LegacyZipTests.ReadsTextProducedByThePreviousSharpZipLibCodec",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.LegacyZipTests.RejectsArchiveOutsideDestinationAndReportsFailureOnce(\"ExtractGZipFile\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.LegacyZipTests.RejectsArchiveOutsideDestinationAndReportsFailureOnce(\"FastExtractZipFile\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseConfigurationTests.EffectRecipesRejectDuplicatesAndInvalidValues",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseConfigurationTests.EffectRecipesUseConfiguredAssetAndColor",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseConfigurationTests.StartupAppliesConfiguredEndpointAndPolicy",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseConfigurationTests.StartupRejectsInvalidSettings(\"\\\"allowFallback\\\":false\",\"\\\"allowFallback\\\":false,\\\"maxRecoveryRetries\\\":-1\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseConfigurationTests.StartupRejectsInvalidSettings(\"\\\"allowFallback\\\":false\",\"\\\"allowFallback\\\":false,\\\"recoveryDelayMs\\\":10001\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseConfigurationTests.StartupRejectsInvalidSettings(\"\\\"loopback\\\"\",\"\\\"http\\\"\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseConfigurationTests.StartupRejectsInvalidSettings(\"\\\"loopback\\\"\",\"\\\"http\\\",\\\"updateBaseUrl\\\":\\\"file:///updates\\\"\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseConfigurationTests.StartupRejectsInvalidSettings(\"\\\"updateTimeoutSeconds\\\":12\",\"\\\"updateTimeoutSeconds\\\":0\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseConfigurationTests.StartupRejectsInvalidSettings(\"\\\"maxDownloadRetries\\\":0\",\"\\\"maxDownloadRetries\\\":6\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.UguiShowcaseTests.DemoSceneRunsTheFrameworkFlowInPlayMode",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.UguiShowcaseTests.GameServerAuthRefreshesThenRelogsAndRevokesSession",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.UguiShowcaseTests.LegacyDataRowsKeepTheirLuaCompatibleShape",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.UguiShowcaseTests.LegacyLauncherRetainsTheSerializedUiController",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.UguiShowcaseTests.PageGenerationDropsLateLoadsAfterSwitchingInBothDirections",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.UguiShowcaseTests.ResourceGroupsLoadInParallelAndKeepSharedAssetUntilLastRelease",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.UguiShowcaseTests.ShowcaseAuthAndHttpUseTheHostJsonParser",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.UguiShowcaseTests.WebSocketEchoPushAndReconnectThroughLoopback",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Flow.Tests.ClientFlowTests.CancelThenRetryDiscardsLateResultAndProgress",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Flow.Tests.ClientFlowTests.CommitReportsExitFailureWithoutRestoringDisposedStage",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Flow.Tests.ClientFlowTests.PreparationFailureKeepsPreviousStage",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Flow.Tests.FlowBoundaryTests.InlineLoaderCompletionDuringParentReleaseCannotCommit",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Flow.Tests.FlowBoundaryTests.ProgressIsMonotonicBoundedAndStartsOverForEachCandidate",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Flow.Tests.FlowBoundaryTests.RollbackKeepsCurrentStageAndBothPreparationAndCleanupErrors",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Flow.Tests.FlowBoundaryTests.SwitchingAccountRejectsPendingSceneEvenWhenLoaderIgnoresCancellation",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Recovery.Tests.ClientRecoveryTests.ConcurrentSignalsShareOneRestoration",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Recovery.Tests.ClientRecoveryTests.EndingSessionCancelsWaitAndIgnoresLateSuccess(True)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Recovery.Tests.ClientRecoveryTests.EndingSessionCancelsWaitAndIgnoresLateSuccess(False)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Recovery.Tests.ClientRecoveryTests.RetriesOnlyTransientErrorsAndStopsAtLimit",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Recovery.Tests.RecoveryBoundaryTests.FailureDoesNotPoisonNextRecovery(True)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Recovery.Tests.RecoveryBoundaryTests.FailureDoesNotPoisonNextRecovery(False)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Recovery.Tests.RecoveryBoundaryTests.NextRecoveryAfterSuccessHasAnIndependentBudget",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Recovery.Tests.RecoveryBoundaryTests.ParentCleanupCannotCompleteOldRecoveryWithSuccess",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Recovery.Tests.RecoveryBoundaryTests.ZeroBudgetMakesExactlyOneAttemptAndPolicyRejectsNegativeArguments",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Runtime.Tests.GameClientTests.DuplicateAndLateOwnershipAreSafe",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Runtime.Tests.GameClientTests.FailingModuleRollsBackPartialResourcesAndKeepsBothErrors",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Runtime.Tests.GameClientTests.GuardsRegistrationAndNotificationReentry",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Runtime.Tests.GameClientTests.InvalidatesEntireTreeBeforeAnyCallbackAndContinuesAfterErrors",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Runtime.Tests.GameClientTests.LifecycleOrdersModulesAndRecreatesScopes",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Runtime.Tests.GameClientTests.SessionSwitchKeepsGlobalServicesAndReleasesOldSceneOnce",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Runtime.Tests.GameClientTests.StopWhileStartingDoesNotPublishIntoRestart",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Runtime.Tests.RuntimeBoundaryTests.MultipleStopFailuresDoNotSkipOtherModulesOrRetryTheirCleanup",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Runtime.Tests.RuntimeBoundaryTests.ReplacementIsUsableEvenWhenOldSessionCleanupThrows",
+              "result": "Passed"
+            },
+            {
+              "name": "StartupFlowTests.CancelledAttemptCannotPublishSuccessOrFailureOverRetry(False)",
+              "result": "Passed"
+            },
+            {
+              "name": "StartupFlowTests.CancelledAttemptCannotPublishSuccessOrFailureOverRetry(True)",
+              "result": "Passed"
+            },
+            {
+              "name": "StartupFlowTests.DisposeInvalidatesPendingAttempt",
+              "result": "Passed"
+            },
+            {
+              "name": "StartupFlowTests.RunsStagesInOrderAndReportsProgress",
+              "result": "Passed"
+            },
+            {
+              "name": "StartupFlowTests.StageFailureStopsExecutionAndAllowsFullRetry",
+              "result": "Passed"
+            },
+            {
+              "name": "StartupHandoffTests.CancelReleasesImmediatelyAndDisposesFreshLateResourceWithoutTouchingRetry",
+              "result": "Passed"
+            },
+            {
+              "name": "StartupHandoffTests.CleanupErrorsReleaseOtherResourcesAndPreventHandoff",
+              "result": "Passed"
+            },
+            {
+              "name": "StartupHandoffTests.DuplicateRegistrationDoesNotReleaseTheSameResourceTwice",
+              "result": "Passed"
+            },
+            {
+              "name": "StartupHandoffTests.InitializationFailureReleasesAllInReverseOrderAndKeepsOriginalError",
+              "result": "Passed"
+            },
+            {
+              "name": "StartupHandoffTests.NewAttemptOrFlowDisposalReleasesUnclaimedHandoff",
+              "result": "Passed"
+            },
+            {
+              "name": "StartupHandoffTests.SuccessReleasesTemporaryResourcesAndAllowsOneClaim",
+              "result": "Passed"
+            },
+            {
+              "name": "StartupHandoffTests.SynchronousCancellationCallbackStillWaitsForCleanup",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGData.Config.Tests.ConfigTests.BadDocumentDoesNotPublish(\"broken\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGData.Config.Tests.ConfigTests.BadDocumentDoesNotPublish(\"{}\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGData.Config.Tests.ConfigTests.BadDocumentDoesNotPublish(\"{\\\"version\\\":\\\"a\\\",\\\"items\\\":[{\\\"id\\\":\\\"p\\\",\\\"cost\\\":1,\\\"next\\\":\\\"q\\\"},{\\\"id\\\":\\\"q\\\",\\\"cost\\\":2}]}{}\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGData.Config.Tests.ConfigTests.BadDocumentDoesNotPublish(\"{\\\"version\\\":\\\"b\\\",\\\"items\\\":[]}\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGData.Config.Tests.ConfigTests.BadDocumentDoesNotPublish(\"{\\\"version\\\":\\\"b\\\",\\\"version\\\":\\\"c\\\",\\\"items\\\":[{\\\"id\\\":\\\"x\\\",\\\"cost\\\":1}]}\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGData.Config.Tests.ConfigTests.BadDocumentDoesNotPublish(\"{\\\"items\\\":[{\\\"id\\\":\\\"p\\\",\\\"cost\\\":1}]}\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGData.Config.Tests.ConfigTests.BadLaterRowCannotLeakAnEarlierRow(\"null\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGData.Config.Tests.ConfigTests.BadLaterRowCannotLeakAnEarlierRow(\"{\\\"id\\\":\\\"x\\\",\\\"cost\\\":2}\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGData.Config.Tests.ConfigTests.BadLaterRowCannotLeakAnEarlierRow(\"{\\\"id\\\":\\\" z\\\",\\\"cost\\\":2}\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGData.Config.Tests.ConfigTests.BadLaterRowCannotLeakAnEarlierRow(\"{\\\"id\\\":\\\"z\\\"}\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGData.Config.Tests.ConfigTests.BadLaterRowCannotLeakAnEarlierRow(\"{\\\"cost\\\":2}\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGData.Config.Tests.ConfigTests.BadLaterRowCannotLeakAnEarlierRow(\"{\\\"id\\\":\\\"z\\\",\\\"cost\\\":-1}\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGData.Config.Tests.ConfigTests.BadLaterRowCannotLeakAnEarlierRow(\"{\\\"id\\\":\\\"z\\\",\\\"cost\\\":\\\"bad\\\"}\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGData.Config.Tests.ConfigTests.BadLaterRowCannotLeakAnEarlierRow(\"{\\\"id\\\":\\\"z\\\",\\\"cost\\\":1,\\\"typo\\\":2}\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGData.Config.Tests.ConfigTests.BadLaterRowCannotLeakAnEarlierRow(\"{\\\"id\\\":\\\"z\\\",\\\"cost\\\":1,\\\"next\\\":\\\"p\\\"}\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGData.Config.Tests.ConfigTests.FailedFirstLoadAndRetryLeaveOlderSnapshotsIntact",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGData.Config.Tests.ConfigTests.NestedUpdateAndValidatorFailureKeepPublishedRows",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGData.Config.Tests.ConfigTests.ReadsTypedRowsAndForwardReferencesWithoutAnAdapter",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGRendering.Effects.Tests.EffectPlayerTests.CancellationDuringLoadDoesNotStopAnotherCaller",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGRendering.Effects.Tests.EffectPlayerTests.ClearingDuringLoadDisposesLateLeaseAndDoesNotAffectReplacement",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGRendering.Effects.Tests.EffectPlayerTests.ClearReportsEveryFailureAfterDrainingAllSlotsAndAllowsReuse",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGRendering.Effects.Tests.EffectPlayerTests.DeduplicatesLoadAndReusesStoppedInstance",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGRendering.Effects.Tests.EffectPlayerTests.DestroyLogsCleanupFailureAndReleasesRemainingLeases",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGRendering.Effects.Tests.EffectPlayerTests.FailedLoadCanBeRetried",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.BorrowDoesNotRetainAndCachedDeliveryIsInline",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.CancellingInsideDeliverySkipsNextCallbackAndReleasesItsHold",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.CancellingOneConsumerDoesNotCancelTheReadOrItsPeer",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.ClearInsideDeliveryInvalidatesHandlesBeforeReturnAndAllowsReuse",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.DiscardedOwnedResultsAreCollectedButLiveSharesSurvive",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.DisposedManagerCannotPublishOrStartNewWork",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.EmptyOrFailedReadAllowsExplicitCancellationAndRetry(False)",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.EmptyOrFailedReadAllowsExplicitCancellationAndRetry(True)",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.LateCompletionCannotChangeLoadingOfReusedRequest(False)",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.LateCompletionCannotChangeLoadingOfReusedRequest(True)",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.ThrowingConsumerReturnsOnlyItsOwnHold",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.TwoHandlesSurviveNameReleaseAndRetireIndependently",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceGroupsTests.ClearingOneGroupIgnoresLateAndDuplicateCompletion",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceGroupsTests.EmptyBatchesCompleteAndFailuresReachBothCallbacks",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceGroupsTests.ReplacementRetainsOldAssetUntilTheLastHandleIsReleased",
+              "result": "Passed"
+            },
+            {
+              "name": "ResourceGroupsTests.RetainingByNameKeepsAReplacedAssetUntilGroupClear",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Versioning.Tests.SelectionRecoveryTests.InterruptedFirstActivationLeavesNoSelectedVersionAndCanBeRetried",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Versioning.Tests.SelectionRecoveryTests.InterruptedReplacementPreservesActiveAndPreviousVersions(False)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGResource.Versioning.Tests.SelectionRecoveryTests.InterruptedReplacementPreservesActiveAndPreviousVersions(True)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Channels.Tests.ChannelSdkSessionTests.EachPaymentOutcomePublishesOnce(Succeeded,PaymentSucceeded)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Channels.Tests.ChannelSdkSessionTests.EachPaymentOutcomePublishesOnce(Failed,PaymentFailed)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Channels.Tests.ChannelSdkSessionTests.EachPaymentOutcomePublishesOnce(Canceled,PaymentCanceled)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Channels.Tests.ChannelSdkSessionTests.FailedInitializationCanBeRetriedThroughLogin",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Channels.Tests.ChannelSdkSessionTests.FailedLoginCanRetryAndIgnoresThePreviousCompletion",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Channels.Tests.ChannelSdkSessionTests.LoginRequestedByInitializationSubscriberIsNotDispatchedTwice",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGUser.Channels.Tests.ChannelSdkSessionTests.LogoutClearsIdentityAndClosedSessionCannotAffectAReopenedOwner",
+              "result": "Passed"
+            },
+            {
+              "name": "GameServerStartupTests.CancelledTicketProviderCannotCreateASessionLate",
+              "result": "Passed"
+            },
+            {
+              "name": "GameServerStartupTests.LateLoginSuccessAfterCancelCannotPublishIntoRetry",
+              "result": "Passed"
+            },
+            {
+              "name": "GameServerStartupTests.RejectedLoginOrLaterFailureClearsTheAttempt(False)",
+              "result": "Passed"
+            },
+            {
+              "name": "GameServerStartupTests.RejectedLoginOrLaterFailureClearsTheAttempt(True)",
+              "result": "Passed"
+            },
+            {
+              "name": "GameServerStartupTests.SuccessfulHandoffKeepsSessionUsableUntilOwnerDisposesIt",
+              "result": "Passed"
+            }
+          ],
+          "rawReportSha256": "10de5188bea908753844e9693e73420c36ce34b3f51bc389780fc4dfee339ce8"
+        }
+      ],
+      "producedFiles": []
+    },
+    {
+      "name": "optional-audio-playmode",
+      "startedUtc": "2026-12-20T16:39:15.2523339+00:00",
+      "finishedUtc": "2026-12-20T16:39:38.3655475+00:00",
+      "exitCode": 0,
+      "mode": "nunit",
+      "graphicsEnabled": true,
+      "testPlatform": "PlayMode",
+      "reports": [
+        {
+          "kind": "nunit",
+          "total": 15,
+          "passed": 15,
+          "failed": 0,
+          "skipped": 0,
+          "inconclusive": 0,
+          "cases": [
+            {
+              "name": "AudioChannelsTests.AuxiliaryIsLazyReusedAndNotPartOfEffectCap",
+              "result": "Passed"
+            },
+            {
+              "name": "AudioChannelsTests.DisablingEffectsStopsBothEffectKindsAndPreservesMusic",
+              "result": "Passed"
+            },
+            {
+              "name": "AudioChannelsTests.DisposalReleasesOnlyOwnedSourcesAndKeepsCallerClips",
+              "result": "Passed"
+            },
+            {
+              "name": "AudioChannelsTests.EffectVoicesActuallyPlayAndReuseRoundRobin",
+              "result": "Passed"
+            },
+            {
+              "name": "AudioChannelsTests.FocusAndApplicationPauseHaveIndependentGates",
+              "result": "Passed"
+            },
+            {
+              "name": "AudioChannelsTests.MusicPauseAndResumePreserveItsPlaybackPosition",
+              "result": "Passed"
+            },
+            {
+              "name": "AudioChannelsTests.MusicReplacementReturnsCallerOwnedPreviousClip",
+              "result": "Passed"
+            },
+            {
+              "name": "AudioChannelsTests.OutputVolumeIsImmediateAndSettingsDoNotInventANewDuckPolicy",
+              "result": "Passed"
+            },
+            {
+              "name": "AudioChannelsTests.OwnedPlaybackReusesItsSourceAndReleasesOnlyAcceptedClips",
+              "result": "Passed"
+            },
+            {
+              "name": "AudioChannelsTests.StartsWithAuthoredMusicUnassignedAndBoundedSources",
+              "result": "Passed"
+            },
+            {
+              "name": "AudioChannelsTests.TwoOwnersOnOneObjectCannotDisposeEachOthersSources",
+              "result": "Passed"
+            },
+            {
+              "name": "Pcm16WaveTests.DecoderSkipsOddSizedMetadataWithRiffPadding",
+              "result": "Passed"
+            },
+            {
+              "name": "Pcm16WaveTests.EncoderRejectsIncompleteFrames",
+              "result": "Passed"
+            },
+            {
+              "name": "Pcm16WaveTests.StereoRoundTripKeepsInterleavingAndClampsSamples",
+              "result": "Passed"
+            },
+            {
+              "name": "Pcm16WaveTests.TruncatedPayloadAndConfiguredLimitsReturnNoDecodedData",
+              "result": "Passed"
+            }
+          ],
+          "rawReportSha256": "c2fead18c5147489933f1d1e5a36e6047a75a2d223f753028784569446da8fa7"
+        }
+      ],
+      "producedFiles": []
+    },
+    {
+      "name": "editor-smoke",
+      "startedUtc": "2026-12-20T16:39:38.9074146+00:00",
+      "finishedUtc": "2026-12-20T16:40:34.7356968+00:00",
+      "exitCode": 0,
+      "mode": "method",
+      "graphicsEnabled": true,
+      "reports": [
+        {
+          "kind": "text",
+          "passedAssertions": 140,
+          "assertions": [
+            "PASS: FSM guard rejects without coins",
+            "PASS: Typed event delivers payload",
+            "PASS: Unsubscribe stops delivery",
+            "PASS: FSM guard permits after event",
+            "PASS: Pool reuses same instance",
+            "PASS: Async completion observed on main thread",
+            "PASS: Audio reuses two voices for three effect plays",
+            "PASS: Audio pauses music and holds its position",
+            "PASS: Audio resumes music from the paused position",
+            "PASS: Persistence rejects stale write and retains backup (run 1)",
+            "PASS: Persistence rejects stale write and retains backup (run 2)",
+            "PASS: Groups cancelling a waiter preserves a legacy listener",
+            "PASS: Groups named releases cannot consume a handle",
+            "PASS: Groups last handle evicts a mixed legacy entry",
+            "PASS: Groups pending shop subscriptions are not holds",
+            "PASS: Config reads typed shop rows and forward references",
+            "PASS: Config owns loaded shop icons",
+            "PASS: Config swaps the entire catalog immediately",
+            "PASS: Config preserves V2 and icons on Duplicate",
+            "PASS: Config preserves V2 and icons on Missing",
+            "PASS: Config preserves V2 and icons on Broken",
+            "PASS: Config ignores old icons across rapid swaps",
+            "PASS: Config closes pending shop without late writes",
+            "PASS: Groups reopened shop owns only current icons",
+            "PASS: Config releases icons on page exit and reopen",
+            "PASS: Effects starts an asynchronous GGResource read",
+            "PASS: Effects plays real hit particles with a resource lease",
+            "PASS: Effects early stop clears and pools the instance",
+            "PASS: Effects reuses the same instance and ignores stale stops",
+            "PASS: Groups concurrent effects share one prefab handle",
+            "PASS: Effects scene unload clears active and idle instances and releases the prefab",
+            "PASS: Effects cancels a pending load when the owner scene unloads",
+            "PASS: Effects reopens after unload and automatically pools at the end of playback",
+            "PASS: Effects loads two 2D prefabs in parallel and animates their sprite and particles",
+            "PASS: Effects resets pooled sprite scale and opacity on stop",
+            "PASS: Effects replays a 2D shockwave without reloading",
+            "PASS: Effects camera shake and zoom restore the pose and lens at timeScale zero",
+            "PASS: Effects starts a fullscreen flash",
+            "PASS: Effects replaces the flash with a fullscreen vignette",
+            "PASS: Effects fullscreen fade ends at timeScale zero",
+            "PASS: Effects scene unload destroys camera and overlay and releases all 2D assets",
+            "PASS: GGResource Groups loads a runtime copy from Unity Resources",
+            "PASS: Groups repeated config borrows add no holds",
+            "PASS: Resource cache preserves identity and retains",
+            "PASS: Missing Resources read preserves the retained cache entry",
+            "PASS: Shared resource survives first release",
+            "PASS: Groups extra config release is harmless",
+            "PASS: Final Groups release destroys the runtime copy and preserves its source",
+            "PASS: Missing Resources read finishes with an empty cache",
+            "PASS: Successful Resources reload recovers after a miss",
+            "PASS: Simulation loads source asset: Simulation 加载成功：{",
+            "PASS: Manifest and real AssetBundle: AssetBundle 加载成功：{",
+            "PASS: Both group batches complete in parallel",
+            "PASS: Groups shared copy has one handle per group",
+            "PASS: First group release preserves the shared asset and its bundles",
+            "PASS: Final group release destroys the shared asset and unloads both bundles",
+            "PASS: File download streams and commits the complete large payload",
+            "PASS: Active file download accepted cancellation",
+            "PASS: File download cancels an active transfer and removes its temporary file",
+            "PASS: Waiting file download accepted cancellation",
+            "PASS: File download cancels during retry wait without another request",
+            "PASS: File download failure preserves the original file and removes its temporary file",
+            "PASS: File download owner disposes its active transfer",
+            "PASS: File download owner closes independently and can reopen the same destination",
+            "PASS: HttpDNS concurrent loopback lookups send one resolver request",
+            "PASS: HttpDNS reuses a cached answer before its TTL",
+            "PASS: HttpDNS requests a fresh answer at the TTL boundary",
+            "PASS: HttpDNS failure discards expired data and sends the request to the original domain",
+            "PASS: HttpDNS disposal cancels waiters and discards a late loopback answer",
+            "PASS: Legacy HTTP GET keeps signing, headers, handle state and main-thread callbacks",
+            "PASS: Legacy ToLua POST keeps JSON signing, UTF-8 body and string callback",
+            "PASS: Legacy HTTP POST overloads preserve string form and WWWForm multipart data",
+            "PASS: Legacy HTTP retry reports HTTP status to C# and ToLua and sends one confirmed retry",
+            "PASS: Legacy HTTP business warnings, declined retries and aborts preserve callback behavior",
+            "PASS: Legacy HTTP timeouts complete the handle and request retry confirmation",
+            "PASS: ToLua low-level GET and POST return readable Demo request handles",
+            "PASS: ToLua HTTP and download Abort notify their handle callbacks exactly once",
+            "PASS: Legacy DownloadSystem leaves .NET certificate validation untouched",
+            "PASS: Legacy DownloadSystem reports progress while preserving the installed file",
+            "PASS: Legacy DownloadSystem reports total bytes and completes once after committing the file",
+            "PASS: Legacy DownloadSystem Abort and ClearDownLoad each notify cancellation once after cleanup",
+            "PASS: Legacy DownloadSystem failure preserves the original and cancelled retries never resend",
+            "PASS: Legacy PackageSystem startup callbacks still complete immediately",
+            "PASS: Legacy PackageSystem retries and syncs the manifest, file and version",
+            "PASS: Legacy PackageSystem preserves its progress and completion callbacks",
+            "PASS: Legacy PackageSystem cancels a partial transfer and preserves the installed cache",
+            "PASS: Legacy PackageSystem reports failure once and preserves staged and installed files",
+            "PASS: Native HTTP loader reads the loopback Bundle",
+            "PASS: Hot update downloads the v1 manifest and Bundle over HTTP",
+            "PASS: Hot update activates v1 and reads its real Bundle",
+            "PASS: Hot update switches to v2 and keeps v1",
+            "PASS: Hot update rejects corrupt v3 and still reads v2",
+            "PASS: Hot update recovers the v1 Bundle after active v2 is lost",
+            "PASS: Budget cache protects active textures above budget",
+            "PASS: Budget scope retains A and destroys idle B",
+            "PASS: Zero budget still preserves protected textures",
+            "PASS: Ending budget scope releases all idle textures",
+            "PASS: Budget LRU touch keeps newest idle A",
+            "PASS: Budget queue deduplicates and bounds admission",
+            "PASS: Budget queue completion pumps FIFO C",
+            "PASS: Budget queue ignores duplicate completion",
+            "PASS: Budget queue rejects cancelled same-key callback",
+            "PASS: Budget queue applies concurrency changes",
+            "PASS: Budget queue reaches empty terminal state",
+            "PASS: Scope page change retires Home and ignores duplicate Inventory",
+            "PASS: Packaged GGUI opens a window owned by the current page",
+            "PASS: HideAllWindows tolerates dictionary removal",
+            "PASS: Back restores page and hides owned window without dialog",
+            "PASS: Scope back destroys old page cards and preserves the shared badge",
+            "PASS: Packaged GGUI ignores the previous page result when opening Inventory",
+            "PASS: Packaged GGUI ignores the previous page result when opening Home",
+            "PASS: Scope reopening Inventory rejects its own stale load and restores holds",
+            "PASS: Channel SDK emits one login failure",
+            "PASS: Channel SDK retries login successfully",
+            "PASS: Channel SDK emits one payment success",
+            "PASS: Channel SDK emits one payment failure",
+            "PASS: Channel SDK emits one payment cancellation",
+            "PASS: Channel SDK emits one logout and clears the session",
+            "PASS: Channel SDK can relogin with the saved UID",
+            "PASS: Game server login reads the protected profile",
+            "PASS: Game server 401 refreshes and retries",
+            "PASS: Rejected game server refresh requires a fresh login",
+            "PASS: Fresh game server login restores access",
+            "PASS: Game server logout revokes the session",
+            "PASS: Concurrent game server 401 responses share one refresh",
+            "PASS: Late successful refresh cannot restore a logged-out game server session",
+            "PASS: WebSocket handshake returns a session and initial push",
+            "PASS: WebSocket request echoes Unicode",
+            "PASS: WebSocket notification receives server push",
+            "PASS: WebSocket peer close reconnects with a new session",
+            "PASS: WebSocket request succeeds after reconnect",
+            "PASS: WebSocket disconnect cancels a pending reconnect",
+            "PASS: WebSocket ignores a late push from a previous session",
+            "PASS: Real loopback HTTP 200",
+            "PASS: Business error feedback",
+            "PASS: Manual HTTP retry sends exactly one request",
+            "PASS: Cancel retry leaves HTTP idle",
+            "PASS: Cancel in-flight HTTP request clears the active attempt",
+            "PASS: HTTP recovers after failure",
+            "PASS: ToLua executes editable rule and returns result"
+          ],
+          "requiredEvidence": [
+            "Effects starts an asynchronous GGResource read",
+            "Effects plays real hit particles with a resource lease",
+            "Effects early stop clears and pools the instance",
+            "Effects reuses the same instance and ignores stale stops",
+            "Effects scene unload clears active and idle instances and releases the prefab",
+            "Effects cancels a pending load when the owner scene unloads",
+            "Effects reopens after unload and automatically pools at the end of playback",
+            "Effects loads two 2D prefabs in parallel and animates their sprite and particles",
+            "Effects resets pooled sprite scale and opacity on stop",
+            "Effects replays a 2D shockwave without reloading",
+            "Effects camera shake and zoom restore the pose and lens at timeScale zero",
+            "Effects starts a fullscreen flash",
+            "Effects replaces the flash with a fullscreen vignette",
+            "Effects fullscreen fade ends at timeScale zero",
+            "Effects scene unload destroys camera and overlay and releases all 2D assets",
+            "Audio reuses two voices for three effect plays",
+            "Audio pauses music and holds its position",
+            "Audio resumes music from the paused position",
+            "Manual HTTP retry sends exactly one request",
+            "Cancel in-flight HTTP request clears the active attempt",
+            "Channel SDK emits one login failure",
+            "Channel SDK retries login successfully",
+            "Channel SDK emits one payment success",
+            "Channel SDK emits one payment failure",
+            "Channel SDK emits one payment cancellation",
+            "Channel SDK emits one logout and clears the session",
+            "Channel SDK can relogin with the saved UID",
+            "Game server login reads the protected profile",
+            "Game server 401 refreshes and retries",
+            "Rejected game server refresh requires a fresh login",
+            "Fresh game server login restores access",
+            "Game server logout revokes the session",
+            "Concurrent game server 401 responses share one refresh",
+            "Late successful refresh cannot restore a logged-out game server session",
+            "WebSocket handshake returns a session and initial push",
+            "WebSocket request echoes Unicode",
+            "WebSocket notification receives server push",
+            "WebSocket peer close reconnects with a new session",
+            "WebSocket request succeeds after reconnect",
+            "WebSocket disconnect cancels a pending reconnect",
+            "WebSocket ignores a late push from a previous session",
+            "GGResource Groups loads a runtime copy from Unity Resources",
+            "Resource cache preserves identity and retains",
+            "Missing Resources read preserves the retained cache entry",
+            "Shared resource survives first release",
+            "Final Groups release destroys the runtime copy and preserves its source",
+            "Missing Resources read finishes with an empty cache",
+            "Successful Resources reload recovers after a miss",
+            "Both group batches complete in parallel",
+            "First group release preserves the shared asset and its bundles",
+            "Final group release destroys the shared asset and unloads both bundles",
+            "Native HTTP loader reads the loopback Bundle",
+            "Persistence rejects stale write and retains backup (run 1)",
+            "Persistence rejects stale write and retains backup (run 2)",
+            "File download streams and commits the complete large payload",
+            "File download cancels an active transfer and removes its temporary file",
+            "File download cancels during retry wait without another request",
+            "File download failure preserves the original file and removes its temporary file",
+            "File download owner closes independently and can reopen the same destination",
+            "Packaged GGUI opens a window owned by the current page",
+            "Back restores page and hides owned window without dialog",
+            "Packaged GGUI ignores the previous page result when opening Inventory",
+            "Packaged GGUI ignores the previous page result when opening Home",
+            "Legacy HTTP GET keeps signing, headers, handle state and main-thread callbacks",
+            "Legacy ToLua POST keeps JSON signing, UTF-8 body and string callback",
+            "Legacy HTTP POST overloads preserve string form and WWWForm multipart data",
+            "Legacy HTTP retry reports HTTP status to C# and ToLua and sends one confirmed retry",
+            "Legacy HTTP business warnings, declined retries and aborts preserve callback behavior",
+            "HttpDNS concurrent loopback lookups send one resolver request",
+            "HttpDNS reuses a cached answer before its TTL",
+            "HttpDNS requests a fresh answer at the TTL boundary",
+            "HttpDNS failure discards expired data and sends the request to the original domain",
+            "HttpDNS disposal cancels waiters and discards a late loopback answer",
+            "Legacy HTTP timeouts complete the handle and request retry confirmation",
+            "ToLua low-level GET and POST return readable Demo request handles",
+            "ToLua HTTP and download Abort notify their handle callbacks exactly once",
+            "Legacy DownloadSystem leaves .NET certificate validation untouched",
+            "Legacy DownloadSystem reports progress while preserving the installed file",
+            "Legacy DownloadSystem reports total bytes and completes once after committing the file",
+            "Legacy DownloadSystem Abort and ClearDownLoad each notify cancellation once after cleanup",
+            "Legacy DownloadSystem failure preserves the original and cancelled retries never resend",
+            "Legacy PackageSystem startup callbacks still complete immediately",
+            "Legacy PackageSystem retries and syncs the manifest, file and version",
+            "Legacy PackageSystem preserves its progress and completion callbacks",
+            "Legacy PackageSystem cancels a partial transfer and preserves the installed cache",
+            "Legacy PackageSystem reports failure once and preserves staged and installed files",
+            "Hot update downloads the v1 manifest and Bundle over HTTP",
+            "Hot update activates v1 and reads its real Bundle",
+            "Hot update switches to v2 and keeps v1",
+            "Hot update rejects corrupt v3 and still reads v2",
+            "Hot update recovers the v1 Bundle after active v2 is lost",
+            "Budget cache protects active textures above budget",
+            "Budget scope retains A and destroys idle B",
+            "Budget LRU touch keeps newest idle A",
+            "Budget queue deduplicates and bounds admission",
+            "Budget queue rejects cancelled same-key callback",
+            "Budget queue reaches empty terminal state",
+            "Config reads typed shop rows and forward references",
+            "Config owns loaded shop icons",
+            "Config swaps the entire catalog immediately",
+            "Config preserves V2 and icons on Duplicate",
+            "Config preserves V2 and icons on Missing",
+            "Config preserves V2 and icons on Broken",
+            "Config ignores old icons across rapid swaps",
+            "Config closes pending shop without late writes",
+            "Config releases icons on page exit and reopen",
+            "Groups cancelling a waiter preserves a legacy listener",
+            "Groups named releases cannot consume a handle",
+            "Groups last handle evicts a mixed legacy entry",
+            "Groups repeated config borrows add no holds",
+            "Groups extra config release is harmless",
+            "Groups shared copy has one handle per group",
+            "Groups pending shop subscriptions are not holds",
+            "Groups reopened shop owns only current icons",
+            "Groups concurrent effects share one prefab handle",
+            "Scope page change retires Home and ignores duplicate Inventory",
+            "Scope back destroys old page cards and preserves the shared badge",
+            "Scope reopening Inventory rejects its own stale load and restores holds"
+          ],
+          "rawReportSha256": "0532a940e4cc517f977e2e6d57b5a1db18cb221c7630943575be3d67d60f7977"
+        }
+      ],
+      "producedFiles": []
+    },
+    {
+      "name": "editor-lifecycle",
+      "startedUtc": "2026-12-20T16:40:35.2988073+00:00",
+      "finishedUtc": "2026-12-20T16:40:56.2259132+00:00",
+      "exitCode": 0,
+      "mode": "method",
+      "graphicsEnabled": true,
+      "reports": [
+        {
+          "kind": "text",
+          "passedAssertions": 44,
+          "assertions": [
+            "PASS: Showcase initialized",
+            "PASS: Guard rejects without coins",
+            "PASS: Unsubscribed coin event has no effect",
+            "PASS: Restored subscription delivers once",
+            "PASS: Guard permits after coin event",
+            "PASS: Repeated same-state entry rejected",
+            "PASS: Edited Lua rule returns value without changing C# coins; Lua reward: 384",
+            "PASS: First temporary Lua VM starts fresh",
+            "PASS: Next temporary Lua VM has no prior globals",
+            "PASS: Lua syntax error is reported",
+            "PASS: Lua executes again after syntax error",
+            "PASS: First load owns one runtime copy; cached=1, status=Unity Resources → GGResource Groups 缓存成功",
+            "PASS: Imported source and runtime copy differ",
+            "PASS: Second load retains the same cache identity",
+            "PASS: First release preserves other owner",
+            "PASS: Final release removes cache and destroys runtime TextAsset",
+            "PASS: Imported source survives runtime-copy release",
+            "PASS: Missing resource reaches failure terminal state",
+            "PASS: Normal resource reload works after missing asset",
+            "PASS: Real local Bundle reads configuration",
+            "PASS: Temporary Bundle loader leaves no additional sample Bundle; before=0, after=0",
+            "PASS: Owned page and window are active before close",
+            "PASS: Channel SDK signs out before the showcase exits",
+            "PASS: Borrowed pool instances are destroyed with their owner",
+            "PASS: Scope lobby shutdown releases the last badge and page handles",
+            "PASS: Exit releases shop icon holds",
+            "PASS: Exit releases audio and removes temporary save files",
+            "PASS: Exit releases all exclusive showcase cache holds",
+            "PASS: Exit clears budget cache and destroys owned textures",
+            "PASS: Exit invalidates budget request leases",
+            "PASS: Exit removes owned event subscriptions",
+            "PASS: Publishing on retired bus cannot update old owner",
+            "PASS: Late background/coroutine results cannot update destroyed owner",
+            "PASS: Exit closes the loopback listener",
+            "PASS: Exit destroys the owned GGUI instance and its root",
+            "PASS: Exit destroys the owned page and window",
+            "PASS: Exit preserves another owner's UI registration",
+            "PASS: Showcase can reopen in the same Play Mode session",
+            "PASS: Reopened budget state starts empty",
+            "PASS: Reopened UI stays under its owner root",
+            "PASS: Reopened showcase starts with a fresh signed-out channel SDK",
+            "PASS: Reopened showcase logs in once with the saved channel UID",
+            "PASS: Reopened owner has exactly one coin subscription",
+            "PASS: Second exit destroys the new GGUI instance and its page"
+          ],
+          "requiredEvidence": [
+            "Exit releases audio and removes temporary save files",
+            "Channel SDK signs out before the showcase exits",
+            "Reopened showcase starts with a fresh signed-out channel SDK",
+            "Reopened showcase logs in once with the saved channel UID",
+            "Exit destroys the owned GGUI instance and its root",
+            "Exit destroys the owned page and window",
+            "Exit preserves another owner's UI registration",
+            "Exit releases all exclusive showcase cache holds",
+            "Borrowed pool instances are destroyed with their owner",
+            "Exit removes owned event subscriptions",
+            "Late background/coroutine results cannot update destroyed owner",
+            "Exit closes the loopback listener",
+            "Showcase can reopen in the same Play Mode session",
+            "Second exit destroys the new GGUI instance and its page",
+            "Exit clears budget cache and destroys owned textures",
+            "Exit invalidates budget request leases",
+            "Reopened budget state starts empty",
+            "Exit releases shop icon holds",
+            "Scope lobby shutdown releases the last badge and page handles"
+          ],
+          "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+        },
+        {
+          "kind": "text",
+          "passedAssertions": 44,
+          "assertions": [
+            "PASS: Showcase initialized",
+            "PASS: Guard rejects without coins",
+            "PASS: Unsubscribed coin event has no effect",
+            "PASS: Restored subscription delivers once",
+            "PASS: Guard permits after coin event",
+            "PASS: Repeated same-state entry rejected",
+            "PASS: Edited Lua rule returns value without changing C# coins; Lua reward: 384",
+            "PASS: First temporary Lua VM starts fresh",
+            "PASS: Next temporary Lua VM has no prior globals",
+            "PASS: Lua syntax error is reported",
+            "PASS: Lua executes again after syntax error",
+            "PASS: First load owns one runtime copy; cached=1, status=Unity Resources → GGResource Groups 缓存成功",
+            "PASS: Imported source and runtime copy differ",
+            "PASS: Second load retains the same cache identity",
+            "PASS: First release preserves other owner",
+            "PASS: Final release removes cache and destroys runtime TextAsset",
+            "PASS: Imported source survives runtime-copy release",
+            "PASS: Missing resource reaches failure terminal state",
+            "PASS: Normal resource reload works after missing asset",
+            "PASS: Real local Bundle reads configuration",
+            "PASS: Temporary Bundle loader leaves no additional sample Bundle; before=0, after=0",
+            "PASS: Owned page and window are active before close",
+            "PASS: Channel SDK signs out before the showcase exits",
+            "PASS: Borrowed pool instances are destroyed with their owner",
+            "PASS: Scope lobby shutdown releases the last badge and page handles",
+            "PASS: Exit releases shop icon holds",
+            "PASS: Exit releases audio and removes temporary save files",
+            "PASS: Exit releases all exclusive showcase cache holds",
+            "PASS: Exit clears budget cache and destroys owned textures",
+            "PASS: Exit invalidates budget request leases",
+            "PASS: Exit removes owned event subscriptions",
+            "PASS: Publishing on retired bus cannot update old owner",
+            "PASS: Late background/coroutine results cannot update destroyed owner",
+            "PASS: Exit closes the loopback listener",
+            "PASS: Exit destroys the owned GGUI instance and its root",
+            "PASS: Exit destroys the owned page and window",
+            "PASS: Exit preserves another owner's UI registration",
+            "PASS: Showcase can reopen in the same Play Mode session",
+            "PASS: Reopened budget state starts empty",
+            "PASS: Reopened UI stays under its owner root",
+            "PASS: Reopened showcase starts with a fresh signed-out channel SDK",
+            "PASS: Reopened showcase logs in once with the saved channel UID",
+            "PASS: Reopened owner has exactly one coin subscription",
+            "PASS: Second exit destroys the new GGUI instance and its page"
+          ],
+          "requiredEvidence": [
+            "Exit releases audio and removes temporary save files",
+            "Channel SDK signs out before the showcase exits",
+            "Reopened showcase starts with a fresh signed-out channel SDK",
+            "Reopened showcase logs in once with the saved channel UID",
+            "Exit destroys the owned GGUI instance and its root",
+            "Exit destroys the owned page and window",
+            "Exit preserves another owner's UI registration",
+            "Exit releases all exclusive showcase cache holds",
+            "Borrowed pool instances are destroyed with their owner",
+            "Exit removes owned event subscriptions",
+            "Late background/coroutine results cannot update destroyed owner",
+            "Exit closes the loopback listener",
+            "Showcase can reopen in the same Play Mode session",
+            "Second exit destroys the new GGUI instance and its page",
+            "Exit clears budget cache and destroys owned textures",
+            "Exit invalidates budget request leases",
+            "Reopened budget state starts empty",
+            "Exit releases shop icon holds",
+            "Scope lobby shutdown releases the last badge and page handles"
+          ],
+          "rawReportSha256": "2695c68eec3b17123bcc5f4076ddee0723bfca95e2bf0deda2b00374a60bbbad"
+        },
+        {
+          "kind": "text",
+          "passedAssertions": 44,
+          "assertions": [
+            "PASS: Showcase initialized",
+            "PASS: Guard rejects without coins",
+            "PASS: Unsubscribed coin event has no effect",
+            "PASS: Restored subscription delivers once",
+            "PASS: Guard permits after coin event",
+            "PASS: Repeated same-state entry rejected",
+            "PASS: Edited Lua rule returns value without changing C# coins; Lua reward: 384",
+            "PASS: First temporary Lua VM starts fresh",
+            "PASS: Next temporary Lua VM has no prior globals",
+            "PASS: Lua syntax error is reported",
+            "PASS: Lua executes again after syntax error",
+            "PASS: First load owns one runtime copy; cached=1, status=Unity Resources → GGResource Groups 缓存成功",
+            "PASS: Imported source and runtime copy differ",
+            "PASS: Second load retains the same cache identity",
+            "PASS: First release preserves other owner",
+            "PASS: Final release removes cache and destroys runtime TextAsset",
+            "PASS: Imported source survives runtime-copy release",
+            "PASS: Missing resource reaches failure terminal state",
+            "PASS: Normal resource reload works after missing asset",
+            "PASS: Real local Bundle reads configuration",
+            "PASS: Temporary Bundle loader leaves no additional sample Bundle; before=0, after=0",
+            "PASS: Owned page and window are active before close",
+            "PASS: Channel SDK signs out before the showcase exits",
+            "PASS: Borrowed pool instances are destroyed with their owner",
+            "PASS: Scope lobby shutdown releases the last badge and page handles",
+            "PASS: Exit releases shop icon holds",
+            "PASS: Exit releases audio and removes temporary save files",
+            "PASS: Exit releases all exclusive showcase cache holds",
+            "PASS: Exit clears budget cache and destroys owned textures",
+            "PASS: Exit invalidates budget request leases",
+            "PASS: Exit removes owned event subscriptions",
+            "PASS: Publishing on retired bus cannot update old owner",
+            "PASS: Late background/coroutine results cannot update destroyed owner",
+            "PASS: Exit closes the loopback listener",
+            "PASS: Exit destroys the owned GGUI instance and its root",
+            "PASS: Exit destroys the owned page and window",
+            "PASS: Exit preserves another owner's UI registration",
+            "PASS: Showcase can reopen in the same Play Mode session",
+            "PASS: Reopened budget state starts empty",
+            "PASS: Reopened UI stays under its owner root",
+            "PASS: Reopened showcase starts with a fresh signed-out channel SDK",
+            "PASS: Reopened showcase logs in once with the saved channel UID",
+            "PASS: Reopened owner has exactly one coin subscription",
+            "PASS: Second exit destroys the new GGUI instance and its page"
+          ],
+          "requiredEvidence": [
+            "Exit releases audio and removes temporary save files",
+            "Channel SDK signs out before the showcase exits",
+            "Reopened showcase starts with a fresh signed-out channel SDK",
+            "Reopened showcase logs in once with the saved channel UID",
+            "Exit destroys the owned GGUI instance and its root",
+            "Exit destroys the owned page and window",
+            "Exit preserves another owner's UI registration",
+            "Exit releases all exclusive showcase cache holds",
+            "Borrowed pool instances are destroyed with their owner",
+            "Exit removes owned event subscriptions",
+            "Late background/coroutine results cannot update destroyed owner",
+            "Exit closes the loopback listener",
+            "Showcase can reopen in the same Play Mode session",
+            "Second exit destroys the new GGUI instance and its page",
+            "Editor settings restored; completed Play Mode exits=2",
+            "Exit clears budget cache and destroys owned textures",
+            "Exit invalidates budget request leases",
+            "Reopened budget state starts empty",
+            "Exit releases shop icon holds",
+            "Scope lobby shutdown releases the last badge and page handles"
+          ],
+          "rawReportSha256": "4bafc09b5a26c5c65190168cfe745703c74472c97967fce201cbe14fbcc60fa2"
+        },
+        {
+          "kind": "text",
+          "passedAssertions": 3,
+          "assertions": [
+            "PASS: UISwitch_AllComplete; missing=0; UISprite=8; plain UIWidget=1",
+            "PASS: UISwitch_in; missing=0; UISprite=8; plain UIWidget=1",
+            "PASS: UISwitch_out; missing=0; UISprite=8; plain UIWidget=1"
+          ],
+          "requiredEvidence": [
+            "missing=0; UISprite=8; plain UIWidget=1"
+          ],
+          "rawReportSha256": "126a83e9bee48cc3eefa416d30290afd6cd873f1ae1203ea20cdd3ca2aebe9d8"
+        }
+      ],
+      "producedFiles": []
+    },
+    {
+      "name": "editor-startup",
+      "startedUtc": "2026-12-20T16:40:56.7755863+00:00",
+      "finishedUtc": "2026-12-20T16:41:20.7575529+00:00",
+      "exitCode": 0,
+      "mode": "method",
+      "graphicsEnabled": true,
+      "reports": [
+        {
+          "kind": "text",
+          "passedAssertions": 42,
+          "assertions": [
+            "PASS: Default entry opens ClientStartup alone before choosing a mode",
+            "PASS: Startup activates and reads v2",
+            "PASS: Normal startup enters the lobby",
+            "PASS: Offline startup skips game-server authentication",
+            "PASS: Lobby receives live startup data exactly once",
+            "PASS: Lobby unload releases handed-off data",
+            "PASS: Startup rejects corrupt v3 and reads retained v1",
+            "PASS: Fallback startup enters the lobby",
+            "PASS: Initialization failure releases prepared data and skips the lobby",
+            "PASS: Cancel immediately invalidates startup",
+            "PASS: Cancel releases prepared data before the old callback arrives",
+            "PASS: Late result cannot publish or advance the retry",
+            "PASS: Retry completes with its own data",
+            "PASS: Only the successful retry hands its data to the lobby",
+            "PASS: Lobby owns live resources before a simulated release failure",
+            "PASS: A failed handoff release is reported once and other startup resources are released",
+            "PASS: Lobby still clears effects, cache, event listeners and pooled objects after a release failure",
+            "PASS: Scope cleanup survives a throwing handoff and repeated shutdown",
+            "PASS: Online lobby reads a protected profile with the handed-off session",
+            "PASS: Leaving the online lobby releases the handed-off session",
+            "PASS: Rejected authentication releases the attempt session",
+            "PASS: Initialization failure after login releases the attempt session",
+            "PASS: Cancel releases the online session before the login response arrives",
+            "PASS: Late online login cannot restore the old session or alter the retry",
+            "PASS: Retry hands off only the new online session",
+            "PASS: Runtime initialization failure rolls back the partial module",
+            "PASS: Runtime restart ignores the previous session callback",
+            "PASS: Repeated runtime shutdown releases each lease once",
+            "PASS: Scope scene commit destroys a replaced asset exactly once after the last hold",
+            "PASS: Runtime modules suspend and resume in the live lobby",
+            "PASS: Scope global account and page hold one shared badge each",
+            "PASS: Scope candidate and current scene coexist with separate cards",
+            "PASS: Failed scene preparation retains the live room",
+            "PASS: Scope failed scene releases only the candidate and keeps the old card readable",
+            "PASS: Scope cancelled scene releases its card before same-name retry",
+            "PASS: Scene switch commits the new room and unloads the previous one",
+            "PASS: Scope successful retry replaces only the previous scene",
+            "PASS: ClientRecovery retries a transient 503 using the handed-off session",
+            "PASS: Account switch releases the session and room while retaining client services",
+            "PASS: Scope account replacement clears old page window room and account",
+            "PASS: Scope new account reuses the live global badge with fresh private cards",
+            "PASS: Main entry activates the lobby and unloads startup after handoff"
+          ],
+          "requiredEvidence": [
+            "Default entry opens ClientStartup alone before choosing a mode",
+            "Startup activates and reads v2",
+            "Normal startup enters the lobby",
+            "Lobby receives live startup data exactly once",
+            "Lobby unload releases handed-off data",
+            "Startup rejects corrupt v3 and reads retained v1",
+            "Fallback startup enters the lobby",
+            "Initialization failure releases prepared data and skips the lobby",
+            "Cancel immediately invalidates startup",
+            "Cancel releases prepared data before the old callback arrives",
+            "Late result cannot publish or advance the retry",
+            "Retry completes with its own data",
+            "Only the successful retry hands its data to the lobby",
+            "Offline startup skips game-server authentication",
+            "Online lobby reads a protected profile with the handed-off session",
+            "Leaving the online lobby releases the handed-off session",
+            "Rejected authentication releases the attempt session",
+            "Initialization failure after login releases the attempt session",
+            "Cancel releases the online session before the login response arrives",
+            "Late online login cannot restore the old session or alter the retry",
+            "Retry hands off only the new online session",
+            "Lobby owns live resources before a simulated release failure",
+            "A failed handoff release is reported once and other startup resources are released",
+            "Lobby still clears effects, cache, event listeners and pooled objects after a release failure",
+            "Runtime initialization failure rolls back the partial module",
+            "Runtime restart ignores the previous session callback",
+            "Repeated runtime shutdown releases each lease once",
+            "Runtime modules suspend and resume in the live lobby",
+            "Failed scene preparation retains the live room",
+            "Scene switch commits the new room and unloads the previous one",
+            "ClientRecovery retries a transient 503 using the handed-off session",
+            "Account switch releases the session and room while retaining client services",
+            "Main entry activates the lobby and unloads startup after handoff",
+            "Scope global account and page hold one shared badge each",
+            "Scope candidate and current scene coexist with separate cards",
+            "Scope failed scene releases only the candidate and keeps the old card readable",
+            "Scope cancelled scene releases its card before same-name retry",
+            "Scope successful retry replaces only the previous scene",
+            "Scope account replacement clears old page window room and account",
+            "Scope new account reuses the live global badge with fresh private cards",
+            "Scope cleanup survives a throwing handoff and repeated shutdown",
+            "Scope scene commit destroys a replaced asset exactly once after the last hold"
+          ],
+          "rawReportSha256": "3eb233fd9dc329842ebb0f0ef37f4e66a0d74ff8f5d0a71086a24482c997baa8"
+        }
+      ],
+      "producedFiles": []
+    },
+    {
+      "name": "windows-player-build",
+      "startedUtc": "2026-12-20T16:41:21.2967460+00:00",
+      "finishedUtc": "2026-12-20T16:42:25.2483617+00:00",
+      "exitCode": 0,
+      "mode": "method",
+      "graphicsEnabled": false,
+      "reports": [],
+      "producedFiles": [
+        {
+          "file": "output/showcase/GGFrameworkDemo.exe",
+          "sha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab"
+        }
+      ]
+    },
+    {
+      "name": "player-smoke",
+      "startedUtc": "2026-12-20T16:42:26.0010993+00:00",
+      "finishedUtc": "2026-12-20T16:43:10.0878812+00:00",
+      "exitCode": 0,
+      "mode": "player",
+      "graphicsEnabled": false,
+      "reports": [
+        {
+          "kind": "text",
+          "passedAssertions": 139,
+          "assertions": [
+            "PASS: FSM guard rejects without coins",
+            "PASS: Typed event delivers payload",
+            "PASS: Unsubscribe stops delivery",
+            "PASS: FSM guard permits after event",
+            "PASS: Pool reuses same instance",
+            "PASS: Async completion observed on main thread",
+            "PASS: Audio reuses two voices for three effect plays",
+            "PASS: Audio pauses music and holds its position",
+            "PASS: Audio resumes music from the paused position",
+            "PASS: Persistence rejects stale write and retains backup (run 1)",
+            "PASS: Persistence rejects stale write and retains backup (run 2)",
+            "PASS: Groups cancelling a waiter preserves a legacy listener",
+            "PASS: Groups named releases cannot consume a handle",
+            "PASS: Groups last handle evicts a mixed legacy entry",
+            "PASS: Groups pending shop subscriptions are not holds",
+            "PASS: Config reads typed shop rows and forward references",
+            "PASS: Config owns loaded shop icons",
+            "PASS: Config swaps the entire catalog immediately",
+            "PASS: Config preserves V2 and icons on Duplicate",
+            "PASS: Config preserves V2 and icons on Missing",
+            "PASS: Config preserves V2 and icons on Broken",
+            "PASS: Config ignores old icons across rapid swaps",
+            "PASS: Config closes pending shop without late writes",
+            "PASS: Groups reopened shop owns only current icons",
+            "PASS: Config releases icons on page exit and reopen",
+            "PASS: Effects starts an asynchronous GGResource read",
+            "PASS: Effects plays real hit particles with a resource lease",
+            "PASS: Effects early stop clears and pools the instance",
+            "PASS: Effects reuses the same instance and ignores stale stops",
+            "PASS: Groups concurrent effects share one prefab handle",
+            "PASS: Effects scene unload clears active and idle instances and releases the prefab",
+            "PASS: Effects cancels a pending load when the owner scene unloads",
+            "PASS: Effects reopens after unload and automatically pools at the end of playback",
+            "PASS: Effects loads two 2D prefabs in parallel and animates their sprite and particles",
+            "PASS: Effects resets pooled sprite scale and opacity on stop",
+            "PASS: Effects replays a 2D shockwave without reloading",
+            "PASS: Effects camera shake and zoom restore the pose and lens at timeScale zero",
+            "PASS: Effects starts a fullscreen flash",
+            "PASS: Effects replaces the flash with a fullscreen vignette",
+            "PASS: Effects fullscreen fade ends at timeScale zero",
+            "PASS: Effects scene unload destroys camera and overlay and releases all 2D assets",
+            "PASS: GGResource Groups loads a runtime copy from Unity Resources",
+            "PASS: Groups repeated config borrows add no holds",
+            "PASS: Resource cache preserves identity and retains",
+            "PASS: Missing Resources read preserves the retained cache entry",
+            "PASS: Shared resource survives first release",
+            "PASS: Groups extra config release is harmless",
+            "PASS: Final Groups release destroys the runtime copy and preserves its source",
+            "PASS: Missing Resources read finishes with an empty cache",
+            "PASS: Successful Resources reload recovers after a miss",
+            "PASS: Manifest and real AssetBundle: AssetBundle 加载成功：{",
+            "PASS: Both group batches complete in parallel",
+            "PASS: Groups shared copy has one handle per group",
+            "PASS: First group release preserves the shared asset and its bundles",
+            "PASS: Final group release destroys the shared asset and unloads both bundles",
+            "PASS: File download streams and commits the complete large payload",
+            "PASS: Active file download accepted cancellation",
+            "PASS: File download cancels an active transfer and removes its temporary file",
+            "PASS: Waiting file download accepted cancellation",
+            "PASS: File download cancels during retry wait without another request",
+            "PASS: File download failure preserves the original file and removes its temporary file",
+            "PASS: File download owner disposes its active transfer",
+            "PASS: File download owner closes independently and can reopen the same destination",
+            "PASS: HttpDNS concurrent loopback lookups send one resolver request",
+            "PASS: HttpDNS reuses a cached answer before its TTL",
+            "PASS: HttpDNS requests a fresh answer at the TTL boundary",
+            "PASS: HttpDNS failure discards expired data and sends the request to the original domain",
+            "PASS: HttpDNS disposal cancels waiters and discards a late loopback answer",
+            "PASS: Legacy HTTP GET keeps signing, headers, handle state and main-thread callbacks",
+            "PASS: Legacy ToLua POST keeps JSON signing, UTF-8 body and string callback",
+            "PASS: Legacy HTTP POST overloads preserve string form and WWWForm multipart data",
+            "PASS: Legacy HTTP retry reports HTTP status to C# and ToLua and sends one confirmed retry",
+            "PASS: Legacy HTTP business warnings, declined retries and aborts preserve callback behavior",
+            "PASS: Legacy HTTP timeouts complete the handle and request retry confirmation",
+            "PASS: ToLua low-level GET and POST return readable Demo request handles",
+            "PASS: ToLua HTTP and download Abort notify their handle callbacks exactly once",
+            "PASS: Legacy DownloadSystem leaves .NET certificate validation untouched",
+            "PASS: Legacy DownloadSystem reports progress while preserving the installed file",
+            "PASS: Legacy DownloadSystem reports total bytes and completes once after committing the file",
+            "PASS: Legacy DownloadSystem Abort and ClearDownLoad each notify cancellation once after cleanup",
+            "PASS: Legacy DownloadSystem failure preserves the original and cancelled retries never resend",
+            "PASS: Legacy PackageSystem startup callbacks still complete immediately",
+            "PASS: Legacy PackageSystem retries and syncs the manifest, file and version",
+            "PASS: Legacy PackageSystem preserves its progress and completion callbacks",
+            "PASS: Legacy PackageSystem cancels a partial transfer and preserves the installed cache",
+            "PASS: Legacy PackageSystem reports failure once and preserves staged and installed files",
+            "PASS: Native HTTP loader reads the loopback Bundle",
+            "PASS: Hot update downloads the v1 manifest and Bundle over HTTP",
+            "PASS: Hot update activates v1 and reads its real Bundle",
+            "PASS: Hot update switches to v2 and keeps v1",
+            "PASS: Hot update rejects corrupt v3 and still reads v2",
+            "PASS: Hot update recovers the v1 Bundle after active v2 is lost",
+            "PASS: Budget cache protects active textures above budget",
+            "PASS: Budget scope retains A and destroys idle B",
+            "PASS: Zero budget still preserves protected textures",
+            "PASS: Ending budget scope releases all idle textures",
+            "PASS: Budget LRU touch keeps newest idle A",
+            "PASS: Budget queue deduplicates and bounds admission",
+            "PASS: Budget queue completion pumps FIFO C",
+            "PASS: Budget queue ignores duplicate completion",
+            "PASS: Budget queue rejects cancelled same-key callback",
+            "PASS: Budget queue applies concurrency changes",
+            "PASS: Budget queue reaches empty terminal state",
+            "PASS: Scope page change retires Home and ignores duplicate Inventory",
+            "PASS: Packaged GGUI opens a window owned by the current page",
+            "PASS: HideAllWindows tolerates dictionary removal",
+            "PASS: Back restores page and hides owned window without dialog",
+            "PASS: Scope back destroys old page cards and preserves the shared badge",
+            "PASS: Packaged GGUI ignores the previous page result when opening Inventory",
+            "PASS: Packaged GGUI ignores the previous page result when opening Home",
+            "PASS: Scope reopening Inventory rejects its own stale load and restores holds",
+            "PASS: Channel SDK emits one login failure",
+            "PASS: Channel SDK retries login successfully",
+            "PASS: Channel SDK emits one payment success",
+            "PASS: Channel SDK emits one payment failure",
+            "PASS: Channel SDK emits one payment cancellation",
+            "PASS: Channel SDK emits one logout and clears the session",
+            "PASS: Channel SDK can relogin with the saved UID",
+            "PASS: Game server login reads the protected profile",
+            "PASS: Game server 401 refreshes and retries",
+            "PASS: Rejected game server refresh requires a fresh login",
+            "PASS: Fresh game server login restores access",
+            "PASS: Game server logout revokes the session",
+            "PASS: Concurrent game server 401 responses share one refresh",
+            "PASS: Late successful refresh cannot restore a logged-out game server session",
+            "PASS: WebSocket handshake returns a session and initial push",
+            "PASS: WebSocket request echoes Unicode",
+            "PASS: WebSocket notification receives server push",
+            "PASS: WebSocket peer close reconnects with a new session",
+            "PASS: WebSocket request succeeds after reconnect",
+            "PASS: WebSocket disconnect cancels a pending reconnect",
+            "PASS: WebSocket ignores a late push from a previous session",
+            "PASS: Real loopback HTTP 200",
+            "PASS: Business error feedback",
+            "PASS: Manual HTTP retry sends exactly one request",
+            "PASS: Cancel retry leaves HTTP idle",
+            "PASS: Cancel in-flight HTTP request clears the active attempt",
+            "PASS: HTTP recovers after failure",
+            "PASS: ToLua executes editable rule and returns result"
+          ],
+          "requiredEvidence": [
+            "Effects starts an asynchronous GGResource read",
+            "Effects plays real hit particles with a resource lease",
+            "Effects early stop clears and pools the instance",
+            "Effects reuses the same instance and ignores stale stops",
+            "Effects scene unload clears active and idle instances and releases the prefab",
+            "Effects cancels a pending load when the owner scene unloads",
+            "Effects reopens after unload and automatically pools at the end of playback",
+            "Effects loads two 2D prefabs in parallel and animates their sprite and particles",
+            "Effects resets pooled sprite scale and opacity on stop",
+            "Effects replays a 2D shockwave without reloading",
+            "Effects camera shake and zoom restore the pose and lens at timeScale zero",
+            "Effects starts a fullscreen flash",
+            "Effects replaces the flash with a fullscreen vignette",
+            "Effects fullscreen fade ends at timeScale zero",
+            "Effects scene unload destroys camera and overlay and releases all 2D assets",
+            "Audio reuses two voices for three effect plays",
+            "Audio pauses music and holds its position",
+            "Audio resumes music from the paused position",
+            "Manual HTTP retry sends exactly one request",
+            "Cancel in-flight HTTP request clears the active attempt",
+            "Channel SDK emits one login failure",
+            "Channel SDK retries login successfully",
+            "Channel SDK emits one payment success",
+            "Channel SDK emits one payment failure",
+            "Channel SDK emits one payment cancellation",
+            "Channel SDK emits one logout and clears the session",
+            "Channel SDK can relogin with the saved UID",
+            "Game server login reads the protected profile",
+            "Game server 401 refreshes and retries",
+            "Rejected game server refresh requires a fresh login",
+            "Fresh game server login restores access",
+            "Game server logout revokes the session",
+            "Concurrent game server 401 responses share one refresh",
+            "Late successful refresh cannot restore a logged-out game server session",
+            "WebSocket handshake returns a session and initial push",
+            "WebSocket request echoes Unicode",
+            "WebSocket notification receives server push",
+            "WebSocket peer close reconnects with a new session",
+            "WebSocket request succeeds after reconnect",
+            "WebSocket disconnect cancels a pending reconnect",
+            "WebSocket ignores a late push from a previous session",
+            "GGResource Groups loads a runtime copy from Unity Resources",
+            "Resource cache preserves identity and retains",
+            "Missing Resources read preserves the retained cache entry",
+            "Shared resource survives first release",
+            "Final Groups release destroys the runtime copy and preserves its source",
+            "Missing Resources read finishes with an empty cache",
+            "Successful Resources reload recovers after a miss",
+            "Both group batches complete in parallel",
+            "First group release preserves the shared asset and its bundles",
+            "Final group release destroys the shared asset and unloads both bundles",
+            "Native HTTP loader reads the loopback Bundle",
+            "Persistence rejects stale write and retains backup (run 1)",
+            "Persistence rejects stale write and retains backup (run 2)",
+            "File download streams and commits the complete large payload",
+            "File download cancels an active transfer and removes its temporary file",
+            "File download cancels during retry wait without another request",
+            "File download failure preserves the original file and removes its temporary file",
+            "File download owner closes independently and can reopen the same destination",
+            "Packaged GGUI opens a window owned by the current page",
+            "Back restores page and hides owned window without dialog",
+            "Packaged GGUI ignores the previous page result when opening Inventory",
+            "Packaged GGUI ignores the previous page result when opening Home",
+            "Legacy HTTP GET keeps signing, headers, handle state and main-thread callbacks",
+            "Legacy ToLua POST keeps JSON signing, UTF-8 body and string callback",
+            "Legacy HTTP POST overloads preserve string form and WWWForm multipart data",
+            "Legacy HTTP retry reports HTTP status to C# and ToLua and sends one confirmed retry",
+            "Legacy HTTP business warnings, declined retries and aborts preserve callback behavior",
+            "HttpDNS concurrent loopback lookups send one resolver request",
+            "HttpDNS reuses a cached answer before its TTL",
+            "HttpDNS requests a fresh answer at the TTL boundary",
+            "HttpDNS failure discards expired data and sends the request to the original domain",
+            "HttpDNS disposal cancels waiters and discards a late loopback answer",
+            "Legacy HTTP timeouts complete the handle and request retry confirmation",
+            "ToLua low-level GET and POST return readable Demo request handles",
+            "ToLua HTTP and download Abort notify their handle callbacks exactly once",
+            "Legacy DownloadSystem leaves .NET certificate validation untouched",
+            "Legacy DownloadSystem reports progress while preserving the installed file",
+            "Legacy DownloadSystem reports total bytes and completes once after committing the file",
+            "Legacy DownloadSystem Abort and ClearDownLoad each notify cancellation once after cleanup",
+            "Legacy DownloadSystem failure preserves the original and cancelled retries never resend",
+            "Legacy PackageSystem startup callbacks still complete immediately",
+            "Legacy PackageSystem retries and syncs the manifest, file and version",
+            "Legacy PackageSystem preserves its progress and completion callbacks",
+            "Legacy PackageSystem cancels a partial transfer and preserves the installed cache",
+            "Legacy PackageSystem reports failure once and preserves staged and installed files",
+            "Hot update downloads the v1 manifest and Bundle over HTTP",
+            "Hot update activates v1 and reads its real Bundle",
+            "Hot update switches to v2 and keeps v1",
+            "Hot update rejects corrupt v3 and still reads v2",
+            "Hot update recovers the v1 Bundle after active v2 is lost",
+            "Budget cache protects active textures above budget",
+            "Budget scope retains A and destroys idle B",
+            "Budget LRU touch keeps newest idle A",
+            "Budget queue deduplicates and bounds admission",
+            "Budget queue rejects cancelled same-key callback",
+            "Budget queue reaches empty terminal state",
+            "Config reads typed shop rows and forward references",
+            "Config owns loaded shop icons",
+            "Config swaps the entire catalog immediately",
+            "Config preserves V2 and icons on Duplicate",
+            "Config preserves V2 and icons on Missing",
+            "Config preserves V2 and icons on Broken",
+            "Config ignores old icons across rapid swaps",
+            "Config closes pending shop without late writes",
+            "Config releases icons on page exit and reopen",
+            "Groups cancelling a waiter preserves a legacy listener",
+            "Groups named releases cannot consume a handle",
+            "Groups last handle evicts a mixed legacy entry",
+            "Groups repeated config borrows add no holds",
+            "Groups extra config release is harmless",
+            "Groups shared copy has one handle per group",
+            "Groups pending shop subscriptions are not holds",
+            "Groups reopened shop owns only current icons",
+            "Groups concurrent effects share one prefab handle",
+            "Scope page change retires Home and ignores duplicate Inventory",
+            "Scope back destroys old page cards and preserves the shared badge",
+            "Scope reopening Inventory rejects its own stale load and restores holds"
+          ],
+          "rawReportSha256": "721e1defdb486eb8625738ef28d15fd5a95c5357a99372d18a6170ee5872873e"
+        }
+      ],
+      "producedFiles": []
+    },
+    {
+      "name": "player-ugui",
+      "startedUtc": "2026-12-20T16:43:10.0933544+00:00",
+      "finishedUtc": "2026-12-20T16:43:14.9184274+00:00",
+      "exitCode": 0,
+      "mode": "player",
+      "graphicsEnabled": true,
+      "reports": [
+        {
+          "kind": "text",
+          "passedAssertions": 14,
+          "assertions": [
+            "PASS: UGUI scene binds the packaged runtime",
+            "PASS: Dialog Canvas stays above an overridden Page Canvas",
+            "PASS: Current page opens its local window",
+            "PASS: Modal dialog takes the existing EventSystem focus",
+            "PASS: Visible focus outline marks the selected dialog button without intercepting input",
+            "PASS: Tab moves the focus outline to the next modal button",
+            "PASS: Shift+Tab returns the focus outline to the original modal button",
+            "PASS: Closing a modal restores the previous focus",
+            "PASS: Closing a modal returns the focus outline to the invoking button",
+            "PASS: Switching pages hides the previous page-owned window",
+            "PASS: Back restores the previous page",
+            "PASS: Waiting appears and dismisses through the packaged overlay",
+            "PASS: Loading reports progress and dismisses",
+            "PASS: UGUI sample returns to ClientStartup without creating a lobby"
+          ],
+          "requiredEvidence": [
+            "UGUI scene binds the packaged runtime",
+            "Dialog Canvas stays above an overridden Page Canvas",
+            "Switching pages hides the previous page-owned window",
+            "Closing a modal restores the previous focus",
+            "Waiting appears and dismisses through the packaged overlay",
+            "Loading reports progress and dismisses",
+            "UGUI sample returns to ClientStartup without creating a lobby"
+          ],
+          "rawReportSha256": "d41a37b6577f00da2cb51c438d250e8b778f7d6e251f2ecc57c93e0d87489c35"
+        }
+      ],
+      "producedFiles": []
+    },
+    {
+      "name": "player-lifecycle",
+      "startedUtc": "2026-12-20T16:43:14.9233362+00:00",
+      "finishedUtc": "2026-12-20T16:43:19.5589070+00:00",
+      "exitCode": 0,
+      "mode": "player",
+      "graphicsEnabled": false,
+      "reports": [
+        {
+          "kind": "text",
+          "passedAssertions": 44,
+          "assertions": [
+            "PASS: Showcase initialized",
+            "PASS: Guard rejects without coins",
+            "PASS: Unsubscribed coin event has no effect",
+            "PASS: Restored subscription delivers once",
+            "PASS: Guard permits after coin event",
+            "PASS: Repeated same-state entry rejected",
+            "PASS: Edited Lua rule returns value without changing C# coins; Lua reward: 384",
+            "PASS: First temporary Lua VM starts fresh",
+            "PASS: Next temporary Lua VM has no prior globals",
+            "PASS: Lua syntax error is reported",
+            "PASS: Lua executes again after syntax error",
+            "PASS: First load owns one runtime copy; cached=1, status=Unity Resources → GGResource Groups 缓存成功",
+            "PASS: Imported source and runtime copy differ",
+            "PASS: Second load retains the same cache identity",
+            "PASS: First release preserves other owner",
+            "PASS: Final release removes cache and destroys runtime TextAsset",
+            "PASS: Imported source survives runtime-copy release",
+            "PASS: Missing resource reaches failure terminal state",
+            "PASS: Normal resource reload works after missing asset",
+            "PASS: Real local Bundle reads configuration",
+            "PASS: Temporary Bundle loader leaves no additional sample Bundle; before=0, after=0",
+            "PASS: Owned page and window are active before close",
+            "PASS: Channel SDK signs out before the showcase exits",
+            "PASS: Borrowed pool instances are destroyed with their owner",
+            "PASS: Scope lobby shutdown releases the last badge and page handles",
+            "PASS: Exit releases shop icon holds",
+            "PASS: Exit releases audio and removes temporary save files",
+            "PASS: Exit releases all exclusive showcase cache holds",
+            "PASS: Exit clears budget cache and destroys owned textures",
+            "PASS: Exit invalidates budget request leases",
+            "PASS: Exit removes owned event subscriptions",
+            "PASS: Publishing on retired bus cannot update old owner",
+            "PASS: Late background/coroutine results cannot update destroyed owner",
+            "PASS: Exit closes the loopback listener",
+            "PASS: Exit destroys the owned GGUI instance and its root",
+            "PASS: Exit destroys the owned page and window",
+            "PASS: Exit preserves another owner's UI registration",
+            "PASS: Showcase can reopen in the same Play Mode session",
+            "PASS: Reopened budget state starts empty",
+            "PASS: Reopened UI stays under its owner root",
+            "PASS: Reopened showcase starts with a fresh signed-out channel SDK",
+            "PASS: Reopened showcase logs in once with the saved channel UID",
+            "PASS: Reopened owner has exactly one coin subscription",
+            "PASS: Second exit destroys the new GGUI instance and its page"
+          ],
+          "requiredEvidence": [
+            "Exit releases audio and removes temporary save files",
+            "Channel SDK signs out before the showcase exits",
+            "Reopened showcase starts with a fresh signed-out channel SDK",
+            "Reopened showcase logs in once with the saved channel UID",
+            "Exit destroys the owned GGUI instance and its root",
+            "Exit destroys the owned page and window",
+            "Exit preserves another owner's UI registration",
+            "Exit releases all exclusive showcase cache holds",
+            "Borrowed pool instances are destroyed with their owner",
+            "Exit removes owned event subscriptions",
+            "Late background/coroutine results cannot update destroyed owner",
+            "Exit closes the loopback listener",
+            "Showcase can reopen in the same Play Mode session",
+            "Second exit destroys the new GGUI instance and its page",
+            "Exit clears budget cache and destroys owned textures",
+            "Exit invalidates budget request leases",
+            "Reopened budget state starts empty",
+            "Exit releases shop icon holds",
+            "Scope lobby shutdown releases the last badge and page handles"
+          ],
+          "rawReportSha256": "a17b89555088d61fa3ecb3cfceda1479a5bbdf7f134ab30e8ca807650975cf14"
+        }
+      ],
+      "producedFiles": []
+    },
+    {
+      "name": "player-startup",
+      "startedUtc": "2026-12-20T16:43:19.5651373+00:00",
+      "finishedUtc": "2026-12-20T16:43:23.0243868+00:00",
+      "exitCode": 0,
+      "mode": "player",
+      "graphicsEnabled": false,
+      "reports": [
+        {
+          "kind": "text",
+          "passedAssertions": 42,
+          "assertions": [
+            "PASS: Default entry opens ClientStartup alone before choosing a mode",
+            "PASS: Startup activates and reads v2",
+            "PASS: Normal startup enters the lobby",
+            "PASS: Offline startup skips game-server authentication",
+            "PASS: Lobby receives live startup data exactly once",
+            "PASS: Lobby unload releases handed-off data",
+            "PASS: Startup rejects corrupt v3 and reads retained v1",
+            "PASS: Fallback startup enters the lobby",
+            "PASS: Initialization failure releases prepared data and skips the lobby",
+            "PASS: Cancel immediately invalidates startup",
+            "PASS: Cancel releases prepared data before the old callback arrives",
+            "PASS: Late result cannot publish or advance the retry",
+            "PASS: Retry completes with its own data",
+            "PASS: Only the successful retry hands its data to the lobby",
+            "PASS: Lobby owns live resources before a simulated release failure",
+            "PASS: A failed handoff release is reported once and other startup resources are released",
+            "PASS: Lobby still clears effects, cache, event listeners and pooled objects after a release failure",
+            "PASS: Scope cleanup survives a throwing handoff and repeated shutdown",
+            "PASS: Online lobby reads a protected profile with the handed-off session",
+            "PASS: Leaving the online lobby releases the handed-off session",
+            "PASS: Rejected authentication releases the attempt session",
+            "PASS: Initialization failure after login releases the attempt session",
+            "PASS: Cancel releases the online session before the login response arrives",
+            "PASS: Late online login cannot restore the old session or alter the retry",
+            "PASS: Retry hands off only the new online session",
+            "PASS: Runtime initialization failure rolls back the partial module",
+            "PASS: Runtime restart ignores the previous session callback",
+            "PASS: Repeated runtime shutdown releases each lease once",
+            "PASS: Scope scene commit destroys a replaced asset exactly once after the last hold",
+            "PASS: Runtime modules suspend and resume in the live lobby",
+            "PASS: Scope global account and page hold one shared badge each",
+            "PASS: Scope candidate and current scene coexist with separate cards",
+            "PASS: Failed scene preparation retains the live room",
+            "PASS: Scope failed scene releases only the candidate and keeps the old card readable",
+            "PASS: Scope cancelled scene releases its card before same-name retry",
+            "PASS: Scene switch commits the new room and unloads the previous one",
+            "PASS: Scope successful retry replaces only the previous scene",
+            "PASS: ClientRecovery retries a transient 503 using the handed-off session",
+            "PASS: Account switch releases the session and room while retaining client services",
+            "PASS: Scope account replacement clears old page window room and account",
+            "PASS: Scope new account reuses the live global badge with fresh private cards",
+            "PASS: Main entry activates the lobby and unloads startup after handoff"
+          ],
+          "requiredEvidence": [
+            "Default entry opens ClientStartup alone before choosing a mode",
+            "Startup activates and reads v2",
+            "Normal startup enters the lobby",
+            "Lobby receives live startup data exactly once",
+            "Lobby unload releases handed-off data",
+            "Startup rejects corrupt v3 and reads retained v1",
+            "Fallback startup enters the lobby",
+            "Initialization failure releases prepared data and skips the lobby",
+            "Cancel immediately invalidates startup",
+            "Cancel releases prepared data before the old callback arrives",
+            "Late result cannot publish or advance the retry",
+            "Retry completes with its own data",
+            "Only the successful retry hands its data to the lobby",
+            "Offline startup skips game-server authentication",
+            "Online lobby reads a protected profile with the handed-off session",
+            "Leaving the online lobby releases the handed-off session",
+            "Rejected authentication releases the attempt session",
+            "Initialization failure after login releases the attempt session",
+            "Cancel releases the online session before the login response arrives",
+            "Late online login cannot restore the old session or alter the retry",
+            "Retry hands off only the new online session",
+            "Lobby owns live resources before a simulated release failure",
+            "A failed handoff release is reported once and other startup resources are released",
+            "Lobby still clears effects, cache, event listeners and pooled objects after a release failure",
+            "Runtime initialization failure rolls back the partial module",
+            "Runtime restart ignores the previous session callback",
+            "Repeated runtime shutdown releases each lease once",
+            "Runtime modules suspend and resume in the live lobby",
+            "Failed scene preparation retains the live room",
+            "Scene switch commits the new room and unloads the previous one",
+            "ClientRecovery retries a transient 503 using the handed-off session",
+            "Account switch releases the session and room while retaining client services",
+            "Main entry activates the lobby and unloads startup after handoff",
+            "Scope global account and page hold one shared badge each",
+            "Scope candidate and current scene coexist with separate cards",
+            "Scope failed scene releases only the candidate and keeps the old card readable",
+            "Scope cancelled scene releases its card before same-name retry",
+            "Scope successful retry replaces only the previous scene",
+            "Scope account replacement clears old page window room and account",
+            "Scope new account reuses the live global badge with fresh private cards",
+            "Scope cleanup survives a throwing handoff and repeated shutdown",
+            "Scope scene commit destroys a replaced asset exactly once after the last hold"
+          ],
+          "rawReportSha256": "3eb233fd9dc329842ebb0f0ef37f4e66a0d74ff8f5d0a71086a24482c997baa8"
+        }
+      ],
+      "producedFiles": []
+    }
+  ],
+  "environment": {
+    "batchmode": true,
+    "os": "Microsoft Windows 10.0.26300",
+    "architecture": "X64",
+    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf"
+  }
+}

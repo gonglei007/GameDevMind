@@ -37,7 +37,7 @@ python tools/check/check_quality.py --write
 
 1. 参考[工程验证](../../docs/工程实践/GGFramework工程验证.md#本次运行记录)，在记录章节写明日期（YYYY-MM-DD）、环境、工具版本、提交短号和阶段结果表。文中链接到完整提交。保留失败、重测方法和未覆盖项。
 2. 在 [runtime_evidence.json](runtime_evidence.json) 登记记录文件 `source`、记录标题 `record`、环境 `environment`、版本 `version` 与 40 位提交 `revision`。在 `topics` 下按正文编号填写实验标题 `scope` 和阶段 `stage`。阶段表前两列分别填写反引号包裹的阶段名、实际结果。
-3. 正文链接到实验标题，实验小节链接回正文。核实阶段确实覆盖所写行为。CI 核对登记与仓库内的记录，不执行 Unity，也不判断外部链接可用性或实验结论是否正确。
+3. 正文链接到实验标题，实验小节链接回正文。核实阶段确实覆盖所写行为。PR 离线核对登记与仓库内的记录。Unity 在 Demo 仓库执行，在线检查另行运行，实验结论仍需人工审读。
 
 ### 登记仓库 CI
 
@@ -47,7 +47,13 @@ python tools/check/check_quality.py --write
 2. 登记 `kind` 为 `ci`，`run_id` 为运行编号，`revision` 为完整提交，`version` 填固定提交上的工作流名，`environment` 填 GitHub Actions。记录章节链接到该提交下的工作流文件。每项 `topics` 的 `jobs` 列出该阶段所有作业编号，结果表同一行链接对应运行下的各作业。
 3. 本地记录默认 `kind` 为 `local`，沿用工具版本和源码提交。正文可同时关联两类证据，报告分组展示，运行验证总数按正文去重。`--json` 可查看每篇的来源与作业编号。
 
-检查器离线核对提交链接、记录字段、锚点、回链和作业链接集合。远端状态、作业所属提交和实际断言由登记者复核。归档工作流和命令便于日志过期后重新执行。
+### 核对证据有效性
+
+- 每组记录填写 `repository`、北京时间 `date`、`boundary` 和 `level`。规则与样例用 `example`，实际调用文件系统、数据库等组件用 `component`，Unity 编辑器与桌面 Player 用 `unity`。单项可覆盖组别。真机和生产列保留为空，接入前须补设备或部署身份及相应检查。
+- CI 还要登记 `attempt`。PR 的 `revision` 是 GitHub 运行的 head SHA，不能当作合成合并提交。知识库 CI 的 `inputs` 填相关代码、测试目录或文件，共用同一作业时用 `step` 指明测试步骤。保留完整 Git 历史，用 `python tools/check/evidence.py 运行编号` 从登记提交读取指纹填入 `inputs_sha256`。命令不会替换历史记录。
+- PR 的质量门禁比较当前工作区和登记指纹，包含指定路径的非 Markdown 源文件、测试、夹具与对应执行步骤，忽略常见构建目录和换行差异。其他作业变化不影响这组指纹。指纹变化时，先在分支复跑相关测试，核对新提交下的作业与日志，再更新记录与报告。保留旧的失败背景。环境镜像和外部工具更新仍需人工判断。
+- Demo 记录同时固定工作流、锁文件和契约。把对应作业的脱敏 `results.json` 原样保存为 `docs/工程实践/验证记录/Unity-Demo.json`，文本摘要统一按 LF 计算。用下载 ZIP 的 SHA-256 比对 Actions 返回的 `digest`，保存产物编号、摘要和到期时间到 `artifact`。只保存已经检查过的公开结果，不提交原始日志、临时路径或账号信息。用每个主题下的 `witness` 登记阶段原文中的一条断言或构建产物路径。校验器比对 11 个阶段、结果表和这些依据，两轮播放与汇总分开处理。
+- [在线检查](../../.github/workflows/evidence-health.yml)在 main 每周一和手动触发，使用只读权限。本地在完整克隆中登录 GitHub CLI 后执行 `python tools/check/check_evidence_health.py --history`。它核对历史输入、指定尝试与作业、共享步骤、Demo 主线变更和 Docs 快照。失败或不可访问需要调查，网络波动不阻塞 PR。超过 90 天提示复测，产物过期提示查仓内归档。两者都不改写历史结论。
 
 ### 如何处理检查结果
 

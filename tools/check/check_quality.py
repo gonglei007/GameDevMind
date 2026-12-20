@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import re
 
+from evidence import KB, DEMO, LEVELS, WORKFLOWS, verify_offline
 from content_catalog import build_catalog, doc_id, md_link, relative
 from lib_config import ROOT
 from lib_links import links_in, local_target, visible_text
@@ -157,7 +158,7 @@ def ci_jobs_match(run, item, row):
     if (not isinstance(run_id, int) or run_id <= 0 or not isinstance(jobs, list) or not jobs
             or not all(isinstance(job, int) and job > 0 for job in jobs) or len(set(jobs)) != len(jobs)):
         return False
-    base = f"https://github.com/gonglei007/GameDevMind/actions/runs/{run_id}/job/"
+    base = f"https://github.com/{run['repository']}/actions/runs/{run_id}/job/"
     urls = [link.target for link in links_in(row)]
     return sorted(urls) == sorted(f"{base}{job}" for job in jobs)
 
@@ -168,6 +169,7 @@ def check_evidence(root, audit, targets):
     runs = json.loads((root / REGISTRY).read_text(encoding="utf-8-sig"))
     if not isinstance(runs, list) or not all(isinstance(r, dict) for r in runs):
         raise ValueError(f"{REGISTRY} must be an array of run records")
+    seen = set()
     for run in runs:
         source, record, version, env = (run.get(k, "").strip() for k in
                                        ("source", "record", "version", "environment"))
@@ -176,22 +178,45 @@ def check_evidence(root, audit, targets):
             audit.errors.append(Finding("run-source", REGISTRY.as_posix(), 1, f"缺少运行记录 {source}"))
             continue
         text = visible_text(path.read_text(encoding="utf-8-sig"))
-        parts = {h: body for h, _, body in sections(text)}
+        headings = list(sections(text))
+        parts = {h: body for h, _, body in headings}
+        if sum(h == record for h, _, _ in headings) != 1:
+            audit.errors.append(Finding("run-metadata", source, 1, f"运行章节「{record}」缺失或重复"))
+            continue
         result = parts.get(record, "")
         revision = run.get("revision", "")
         date = re.search(r"\b\d{4}-\d{2}-\d{2}", result)
         kind = run.get("kind", "local")
+        identity = (source, record)
+        if identity in seen:
+            audit.errors.append(Finding("run-metadata", source, 1, f"重复登记「{record}」"))
+            continue
+        seen.add(identity)
+        repo = run.get("repository")
+        if repo not in WORKFLOWS:
+            audit.errors.append(Finding("run-metadata", source, 1, "未知证据仓库"))
+            continue
         if kind == "ci":
             # The workflow revision pins the matrix, each row links specific jobs.
-            pinned = f"https://github.com/gonglei007/GameDevMind/blob/{revision}/.github/workflows/"
-            versioned = not empty(version) and any(link.target.startswith(pinned) for link in links_in(result))
+            pinned = f"https://github.com/{repo}/blob/{revision}/{WORKFLOWS[repo]}"
+            versioned = not empty(version) and any(link.target == pinned for link in links_in(result))
         else:
             versioned = (kind == "local" and re.search(r"\d+\.\d+", version)
-                         and any(f"/{revision}/" in link.target for link in links_in(text)))
+                         and any(link.target.startswith((f"https://github.com/{repo}/blob/{revision}/",
+                                                        f"https://github.com/{repo}/tree/{revision}/"))
+                                 for link in links_in(text)))
         if (not versioned or empty(env) or version not in result or env not in result
                 or not isinstance(run.get("topics"), dict) or not run["topics"] or not date
                 or not re.fullmatch("[a-f0-9]{40}", revision) or revision[:7] not in result):
             audit.errors.append(Finding("run-metadata", source, 1, f"「{record}」缺版本、环境、日期、提交依据或主题登记"))
+            continue
+        try:
+            stages = re.findall(r"^\|\s*`([^`]+)`\s*\|([^|\n]+)\|", result, re.M)
+            if len(dict(stages)) != len(stages):
+                raise ValueError("重复阶段")
+            verify_offline(root, run, date[0], {s: v.strip() for s, v in stages})
+        except (KeyError, ValueError, TypeError, OSError, AttributeError) as exc:
+            audit.errors.append(Finding("run-validity", source, 1, f"「{record}」{exc}"))
             continue
         for ident, item in run["topics"].items():
             article = articles.get(ident)
@@ -205,10 +230,13 @@ def check_evidence(root, audit, targets):
                 audit.errors.append(Finding("run-proof", source, 1, f"{ident} 缺少对应实验、回链或阶段结果 {stage}"))
                 continue
             article.evidence.append(dict(kind=kind, source=source, scope=scope, stage=stage, record=record,
-                                         version=version, environment=env, date=date[0],
+                                         version=version, environment=env, date=date[0], repository=repo,
+                                         boundary=run["boundary"], level=item.get("level", run["level"]),
                                          revision=revision, result=row[1].strip()))
             if kind == "ci":
-                article.evidence[-1].update(run_id=run["run_id"], jobs=item["jobs"])
+                article.evidence[-1].update(run_id=run["run_id"], jobs=item["jobs"], attempt=run["attempt"])
+                if "witness" in item:
+                    article.evidence[-1]["witness"] = item["witness"]
 
 
 def populated(dest):
@@ -332,6 +360,8 @@ def render(audit: Audit, root: Path = ROOT) -> str:
     groups = defaultdict(list)
     for article in audit.articles:
         groups[article.domain].append(article)
+    ci_sources = {repo: {a.path for a in audit.articles if any(
+        e["kind"] == "ci" and e["repository"] == repo for e in a.evidence)} for repo in (KB, DEMO)}
     by_kind = {k: sum(any(e["kind"] == k for e in a.evidence) for a in audit.articles)
                for k in ("local", "ci")}
     shared = sum(set(e["kind"] for e in a.evidence) == {"local", "ci"} for a in audit.articles)
@@ -353,19 +383,44 @@ def render(audit: Audit, root: Path = ROOT) -> str:
               "未登记、只有操作步骤或待执行计划均不计入。", "",
               "## 运行证据", "",
               f"本地实跑关联 {by_kind['local']} 篇，仓库 CI 关联 {by_kind['ci']} 篇，"
-              f"其中 {shared} 篇同时具备两类记录。概览按正文去重。", ""]
+              f"其中 {shared} 篇同时具备两类记录。概览按正文去重。", "",
+              f"GameDevMind CI 关联 {len(ci_sources[KB])} 篇，Demo 的 Unity CI 关联 {len(ci_sources[DEMO])} 篇，"
+              f"两仓重叠 {len(ci_sources[KB] & ci_sources[DEMO])} 篇。"
+              "同一次集成运行可以支持多个问题，覆盖篇数与独立实验次数分别统计。", ""]
+    lines += ["### 验证深度与有效性", "",
+              "按正文统计各层的登记范围，同一篇可以出现在多层。组件集成包括本地文件、回环或测试数据库。"
+              "桌面 Player 不计入移动真机。没有登记只表示缺少相应证据。", "",
+              "| 验证层级 | 关联正文 |", "|---|---:|"]
+    for key, title in LEVELS.items():
+        total = sum(any(e["level"] == key for e in a.evidence) for a in audit.articles)
+        lines.append(f"| {title} | {total} |")
+    lines += ["", "本地记录保留历史结果。知识库 CI 按记录提交核对示例、测试和相关命令的内容摘要。"
+              "Unity CI 按固定提交核对归档和阶段表。外部链接、主线变化与产物保留状态见"
+              "[在线复核](https://github.com/gonglei007/GameDevMind/actions/workflows/evidence-health.yml)。"
+              "静态报告不保证外部服务当前可用。", ""]
     runs = defaultdict(list)
     for a in audit.articles:
         for item in a.evidence:
             runs[(item["source"], item["record"], item["version"], item["environment"],
                   item["date"], item["revision"])].append((a, item))
     for (source, record, version, environment, date, revision), rows in runs.items():
-        lines += [f"### {environment} · {version}", "", f"{date} · `{revision[:7]}`", "",
+        first = rows[0][1]
+        provenance = f"{date} · `{revision[:7]}`"
+        if first["kind"] == "ci":
+            url = f"https://github.com/{first['repository']}/actions/runs/{first['run_id']}/attempts/{first['attempt']}"
+            provenance += f" · [CI {first['run_id']} / 第 {first['attempt']} 次]({url})"
+        lines += [f"### {Path(source).stem} · {environment} · {version}", "",
+                  f"{provenance} · {first['boundary']}", "",
                   link("运行记录与限制", source, record) + "。表中数量按阶段统计，多个主题可共用同一阶段。", "",
-                  "| 正文 | 验证范围 | 阶段及结果 |", "|---|---|---|"]
+                  "| 正文 | 级别 | 验证范围 | 阶段及结果 |", "|---|---|---|---|"]
         for a, item in rows:
-            lines.append(f"| {link(a.title, a.path)} | {link(item['scope'], source, item['scope'])} | "
+            lines.append(f"| {link(a.title, a.path)} | {LEVELS[item['level']]} | {link(item['scope'], source, item['scope'])} | "
                          f"`{item['stage']}` · {item['result']} |")
+        if first["kind"] == "ci" and first["repository"] == DEMO:
+            lines += ["", "<details>", "<summary>核对 Unity 断言和产物</summary>", "",
+                      "[脱敏归档](工程实践/验证记录/Unity-Demo.json)", ""]
+            lines += [f"- {item['scope']}　`{item['witness']}`" for _, item in rows]
+            lines += ["", "</details>"]
         lines.append("")
     if not runs:
         lines += ["暂无已登记的运行证据。", ""]
@@ -373,7 +428,9 @@ def render(audit: Audit, root: Path = ROOT) -> str:
         lines += [f"## {domain}", "", "| 正文 | 指南 | 配套 | 运行范围 |", "|---|---|---|---|"]
         for a in rows:
             practice = link(str(len(a.practice)) + " 项", a.path, "延伸实践") if a.practice else "—"
-            proof = " · ".join(link(e["scope"], e["source"], e["scope"]) for e in a.evidence)
+            proof = " · ".join(link(("CI " if e["kind"] == "ci" else "本地 ") + e["scope"],
+                                    e["source"], e["record"] if e["repository"] == DEMO and e["kind"] == "ci"
+                                    else e["scope"]) for e in a.evidence)
             lines.append(f"| {link(a.title, a.path)} | {'有' if a.guide else '—'} | {practice} | {proof or '—'} |")
         lines += ["", "[回到概览](#覆盖概览)", ""]
     return "\n".join(lines)

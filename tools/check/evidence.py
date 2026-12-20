@@ -1,0 +1,192 @@
+"""Reproducible evidence checks. Offline by default, no API access in pull requests."""
+from datetime import date
+from hashlib import sha256
+import io
+import json
+from pathlib import Path
+import re
+import subprocess
+import tarfile
+
+import yaml
+
+KB = "gonglei007/GameDevMind"
+DEMO = "gonglei007/GGFramework-Demo"
+WORKFLOWS = {KB: ".github/workflows/format-check.yml", DEMO: ".github/workflows/unity-regression.yml"}
+LEVELS = {"example": "规则与样例", "component": "组件集成", "unity": "Unity 与桌面端",
+          "device": "移动真机", "live": "生产环境"}
+REGISTRY = Path("tools/check/runtime_evidence.json")
+STAGES = ("sample-bundles", "core-editmode", "optional-audio-playmode", "editor-smoke",
+          "editor-lifecycle", "editor-startup", "windows-player-build", "player-smoke",
+          "player-ugui", "player-lifecycle", "player-startup")
+HEX = r"[a-f0-9]{64}"
+
+
+def digest(data):
+    return sha256(data).hexdigest()
+
+
+def paths_for(run):
+    paths = run["inputs"]
+    if not paths or any(not p.startswith("code/") or ".." in p or "\\" in p for p in paths):
+        raise ValueError("需要 code/ 下的明确输入")
+    return paths
+
+
+def include(name):
+    return not name.endswith(".md") and not set(Path(name).parts) & {
+        "__pycache__", "bin", "obj", "node_modules", ".pytest_cache", "build", ".venv", ".vs"
+    } and not name.endswith((".pyc", ".exe", ".o", ".pdb", ".class"))
+
+
+def fingerprint(paths, files, workflow):
+    """Bind the relevant workflow steps, not unrelated jobs added later."""
+    commands = {}
+    for key, job in yaml.safe_load(workflow)["jobs"].items():
+        selected = [step for step in job["steps"] if any(
+            path in step.get("run", "") or path in step.get("working-directory", "") for path in paths)]
+        if selected or any(p in job.get("defaults", {}).get("run", {}).get("working-directory", "") for p in paths):
+            if key != "check-format":
+                commands[key] = job
+            else:
+                commands[key] = {**job, "steps": selected}
+    if not commands or not files:
+        raise ValueError("缺少测试输入或执行步骤")
+    for path in paths:
+        if not any(name == path or name.startswith(path + "/") for name in files):
+            raise ValueError("缺少输入 " + path)
+        if path not in json.dumps(commands, ensure_ascii=False):
+            raise ValueError("工作流未使用 " + path)
+    hashes = {k: digest(v.replace(b"\r\n", b"\n")) for k, v in files.items()}
+    return digest(json.dumps([hashes, commands], sort_keys=True).encode())
+
+
+def historical(root, run):
+    """Derive a baseline only from the recorded commit, never the working tree."""
+    paths = paths_for(run)
+    revision = run["revision"]
+    if not re.fullmatch("[a-f0-9]{40}", revision):
+        raise ValueError("提交必须完整")
+    data = subprocess.check_output(["git", "archive", "--format=tar", revision, "--",
+                                    WORKFLOWS[KB], *paths], cwd=root)
+    with tarfile.open(fileobj=io.BytesIO(data)) as archive:
+        files = {f.name: archive.extractfile(f).read() for f in archive if f.isfile() and include(f.name)}
+    workflow = files.pop(WORKFLOWS[KB]).decode("utf-8-sig")
+    return fingerprint(paths, files, workflow)
+
+
+def current(root, run):
+    paths = paths_for(run)
+    files = {}
+    for name in paths:
+        base = root / name
+        for p in ([base] if base.is_file() else base.rglob("*")):
+            rel = p.relative_to(root).as_posix()
+            if include(rel) and p.is_file():
+                files[rel] = p.read_bytes()
+    return fingerprint(paths, files, (root / WORKFLOWS[KB]).read_text(encoding="utf-8-sig"))
+
+
+def check_unity(run, raw):
+    artifact = run["artifact"]
+    if (type(artifact["id"]) is not int or artifact["id"] <= 0
+            or not re.fullmatch("sha256:" + HEX, artifact["digest"])):
+        raise ValueError("Unity 归档标识或摘要格式不正确")
+    if digest(raw.replace(b"\r\n", b"\n")) != run["results_sha256"]:
+        raise ValueError("Unity 归档摘要不一致")
+    data = json.loads(raw)
+    if (data["repository"] != DEMO or data["commit"] != run["revision"]
+            or data["result"] != "Passed" or "Unity " + data["unityVersion"] != run["version"]
+            or tuple(s["name"] for s in data["stages"]) != STAGES):
+        raise ValueError("Unity 版本、提交、结果或阶段不匹配")
+    env = data["environment"]
+    if ("Windows" not in env["os"] or env["architecture"] != "X64"
+            or not env["batchmode"] or not env["editorProductVersion"].startswith(data["unityVersion"] + "_")):
+        raise ValueError("Unity 运行环境不一致")
+    counts = {}
+    witnesses = {}
+    for s in data["stages"]:
+        name = s["name"]
+        reports = s["reports"]
+        built = name in {"sample-bundles", "windows-player-build"}
+        if (s["exitCode"] != 0 or len(reports) != (0 if built else 4 if name == "editor-lifecycle" else 1)
+                or (built and not s["producedFiles"])):
+            raise ValueError("阶段异常或证据不完整 " + name)
+        totals = []
+        for r in reports:
+            if not re.fullmatch(HEX, r["rawReportSha256"]):
+                raise ValueError("缺原始报告摘要")
+            if r["kind"] == "nunit":
+                if (r["total"] != len(r["cases"]) or any(c["result"] != "Passed" for c in r["cases"])
+                        or r["total"] != r["passed"] or any(r[k] for k in ("skipped", "failed", "inconclusive"))):
+                    raise ValueError("NUnit 结果不完整")
+                totals.append(r["passed"])
+            else:
+                if (r["kind"] != "text" or r["passedAssertions"] != len(r["assertions"])
+                        or any(not a.startswith("PASS: ") for a in r["assertions"])):
+                    raise ValueError("断言数不一致")
+                totals.append(r["passedAssertions"])
+        if any(type(n) is not int or n <= 0 for n in totals):
+            raise ValueError("阶段没有通过断言")
+        if built:
+            if any(not re.fullmatch(HEX, f["sha256"]) for f in s["producedFiles"]):
+                raise ValueError("缺少构建产物摘要")
+            witnesses[name] = {f["file"] for f in s["producedFiles"]}
+        else:
+            witnesses[name] = {a for r in reports for a in r.get("assertions", [])}
+        if name == "editor-lifecycle":
+            if totals[1] != totals[2]:
+                raise ValueError("末轮汇总不匹配")
+            counts[name] = f"两轮 {totals[0]}、{totals[1]} 项，另 {totals[3]} 项"
+        else:
+            counts[name] = f"{totals[0]} 项" if totals else "产物已核验"
+    for ident, item in run["topics"].items():
+        if not item.get("witness") or item["witness"] not in witnesses[item["stage"]]:
+            raise ValueError(f"{ident} 的断言或文件不在登记阶段")
+    return counts
+
+
+def verify_offline(root, run, recorded_date, rows):
+    repo = run["repository"]
+    date.fromisoformat(recorded_date)
+    if (repo not in WORKFLOWS or not run["boundary"].strip()
+            or recorded_date != run["date"] or run["level"] not in LEVELS
+            or any(t.get("level", run["level"]) not in LEVELS for t in run["topics"].values())):
+        raise ValueError("未知仓库、层级、空边界或日期冲突")
+    if any(t.get("level", run["level"]) in ("live", "device") for t in run["topics"].values()):
+        raise ValueError("真机或生产证据需要独立的环境及审查规则")
+    if any((t.get("level", run["level"]) == "unity") != (repo == DEMO) for t in run["topics"].values()):
+        raise ValueError("Unity 层级与执行仓库不一致")
+    if run.get("kind") != "ci":
+        return
+    if type(run["attempt"]) is not int or run["attempt"] < 1:
+        raise ValueError("缺少运行尝试编号")
+    if repo == KB:
+        steps = {step.get("name") for job in yaml.safe_load(
+            (root / WORKFLOWS[KB]).read_text(encoding="utf-8-sig"))["jobs"].values() for step in job["steps"]}
+        if any(("step" in topic and topic["step"] not in steps)
+               or (topic["stage"].endswith("-ci") and not topic.get("step")) for topic in run["topics"].values()):
+            raise ValueError("缺少共享作业中的命名测试步骤")
+        if current(root, run) != run["inputs_sha256"]:
+            raise ValueError("代码、测试或命令已变化，请复跑并登记新证据")
+    else:
+        if not re.fullmatch(HEX, run["lock_sha256"]) or not re.fullmatch(HEX, run["contract_sha256"]):
+            raise ValueError("缺少锁或契约摘要")
+        if (type(run["run_id"]) is not int or run["run_id"] <= 0
+                or any(t["stage"] not in STAGES for t in run["topics"].values())):
+            raise ValueError("Unity 运行编号或登记阶段错误")
+        raw = (root / "docs/工程实践/验证记录/Unity-Demo.json").read_bytes()
+        counts = check_unity(run, raw)
+        if rows != counts:
+            raise ValueError("Unity 阶段表与实际结果不符")
+
+
+if __name__ == "__main__":
+    import argparse
+    root = Path(__file__).resolve().parents[2]
+    parser = argparse.ArgumentParser(description="从登记的 Git 提交生成指纹，只显示，不覆盖运行证据")
+    parser.add_argument("run_id", type=int)
+    number = parser.parse_args().run_id
+    runs = json.loads((root / REGISTRY).read_text(encoding="utf-8-sig"))
+    run, = [r for r in runs if r.get("run_id") == number and r["repository"] == KB]
+    print(historical(root, run))
