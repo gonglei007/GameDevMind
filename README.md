@@ -18,7 +18,7 @@
 [能力图谱](#六大核心能力域) · [工程实践](#ggframework-工程实践) · [AI 研发](#ai-研发与应用) · [交流](#参与与联系)
 
 <!-- BEGIN GENERATED:content-stats -->
-[124 篇文档](INDEX.md#统计口径) · 2 类示例 · 18 个案例
+[124 篇文档](INDEX.md#统计口径) · 2 类示例 · 26 个案例
 <!-- END GENERATED:content-stats -->
 
 </div>

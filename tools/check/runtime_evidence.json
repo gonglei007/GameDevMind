@@ -289,5 +289,113 @@
         ]
       }
     }
+  },
+  {
+    "source": "docs/战斗回放验证.md",
+    "record": "本地回归记录",
+    "version": "Python 3.12.14",
+    "environment": "Windows 11 x64",
+    "revision": "e430f1089878e5606e098c2d7ab2c510ca41e915",
+    "topics": {
+      "3.1.7": {
+        "scope": "插件回调",
+        "stage": "adapter"
+      },
+      "3.1.2": {
+        "scope": "区块交接",
+        "stage": "chunks"
+      },
+      "3.3.1": {
+        "scope": "镜头避障",
+        "stage": "camera"
+      },
+      "3.3.4": {
+        "scope": "追击重选",
+        "stage": "target"
+      },
+      "3.3.2": {
+        "scope": "指令仲裁",
+        "stage": "action"
+      },
+      "2.1.5": {
+        "scope": "动作重播",
+        "stage": "effects"
+      },
+      "2.1.2": {
+        "scope": "弹道命中",
+        "stage": "sweep"
+      },
+      "3.3.3": {
+        "scope": "任务结算",
+        "stage": "reward"
+      }
+    }
+  },
+  {
+    "source": "docs/战斗回放验证.md",
+    "record": "仓库回归记录",
+    "kind": "ci",
+    "run_id": 50602411330,
+    "environment": "GitHub Actions",
+    "version": "Format Check",
+    "revision": "5f6c15222925bc94d701c4e6ce56ddc486b50cec",
+    "topics": {
+      "3.1.7": {
+        "scope": "插件回调回归",
+        "stage": "adapter-ci",
+        "jobs": [
+          156140139492
+        ]
+      },
+      "3.1.2": {
+        "scope": "区块交接回归",
+        "stage": "chunks-ci",
+        "jobs": [
+          156140139492
+        ]
+      },
+      "3.3.1": {
+        "scope": "镜头避障回归",
+        "stage": "camera-ci",
+        "jobs": [
+          156140139492
+        ]
+      },
+      "3.3.4": {
+        "scope": "追击重选回归",
+        "stage": "target-ci",
+        "jobs": [
+          156140139492
+        ]
+      },
+      "3.3.2": {
+        "scope": "指令仲裁回归",
+        "stage": "action-ci",
+        "jobs": [
+          156140139492
+        ]
+      },
+      "2.1.5": {
+        "scope": "动作重播回归",
+        "stage": "effects-ci",
+        "jobs": [
+          156140139492
+        ]
+      },
+      "2.1.2": {
+        "scope": "弹道命中回归",
+        "stage": "sweep-ci",
+        "jobs": [
+          156140139492
+        ]
+      },
+      "3.3.3": {
+        "scope": "任务结算回归",
+        "stage": "reward-ci",
+        "jobs": [
+          156140139492
+        ]
+      }
+    }
   }
 ]

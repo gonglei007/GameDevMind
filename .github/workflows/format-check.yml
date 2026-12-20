@@ -45,6 +45,22 @@ jobs:
         run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery' -p 'test_network.py' -v
       - name: Verify consumer backlog and recovery alarms
         run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery' -p 'test_operations.py' -v
+      - name: Verify plugin session callbacks
+        run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/gameplay_replay' -p 'test_adapter.py' -v
+      - name: Verify chunk ownership on return
+        run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/gameplay_replay' -p 'test_chunks.py' -v
+      - name: Verify camera obstruction recovery
+        run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/gameplay_replay' -p 'test_camera.py' -v
+      - name: Verify pursuit target selection
+        run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/gameplay_replay' -p 'test_target.py' -v
+      - name: Verify same tick action priority
+        run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/gameplay_replay' -p 'test_action.py' -v
+      - name: Verify animation event replay
+        run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/gameplay_replay' -p 'test_effects.py' -v
+      - name: Verify swept projectile contacts
+        run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/gameplay_replay' -p 'test_sweep.py' -v
+      - name: Verify quest reward routing
+        run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/gameplay_replay' -p 'test_reward.py' -v
       - name: Check content maturity and article quality
         run: python tools/check/check_quality.py --check --summary "$GITHUB_STEP_SUMMARY"
       - name: Run checker regression tests
