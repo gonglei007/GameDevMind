@@ -117,6 +117,30 @@ jobs:
         run: python -m unittest discover -s 'code/gamedevmind/6.运营能力/6.2.7.LiveOps/liveops_rollout' -p 'test_score.py' -v
       - name: Verify SDK review inventory
         run: python -m unittest discover -s 'code/gamedevmind/6.运营能力/6.2.7.LiveOps/liveops_rollout' -p 'test_disclosure.py' -v
+      - name: Verify moving marker index
+        run: python -m unittest discover -s 'code/gamedevmind/2.技术能力/2.1.6.游戏引擎概念与应用/minimap_replay' -p 'test_grid.py' -v
+      - name: Verify weighted grid path
+        run: python -m unittest discover -s 'code/gamedevmind/2.技术能力/2.1.6.游戏引擎概念与应用/minimap_replay' -p 'test_path.py' -v
+      - name: Verify minimap coordinates
+        run: python -m unittest discover -s 'code/gamedevmind/2.技术能力/2.1.6.游戏引擎概念与应用/minimap_replay' -p 'test_projection.py' -v
+      - name: Verify blocked movement metrics
+        run: python -m unittest discover -s 'code/gamedevmind/2.技术能力/2.1.6.游戏引擎概念与应用/minimap_replay' -p 'test_metrics.py' -v
+      - name: Verify route compression equivalence
+        run: python -m unittest discover -s 'code/gamedevmind/2.技术能力/2.1.6.游戏引擎概念与应用/minimap_replay' -p 'test_compact.py' -v
+      - name: Verify scene callback lifetime
+        run: python -m unittest discover -s 'code/gamedevmind/2.技术能力/2.1.6.游戏引擎概念与应用/minimap_replay' -p 'test_scene.py' -v
+      - name: Verify scene frame handoff
+        run: python -m unittest discover -s 'code/gamedevmind/2.技术能力/2.1.6.游戏引擎概念与应用/minimap_replay' -p 'test_frame.py' -v
+      - name: Verify shared marker ownership
+        run: python -m unittest discover -s 'code/gamedevmind/2.技术能力/2.1.6.游戏引擎概念与应用/minimap_replay' -p 'test_lease.py' -v
+      - name: Verify marker alpha blending
+        run: python -m unittest discover -s 'code/gamedevmind/2.技术能力/2.1.6.游戏引擎概念与应用/minimap_replay' -p 'test_blend.py' -v
+      - name: Verify modal gesture handling
+        run: python -m unittest discover -s 'code/gamedevmind/2.技术能力/2.1.6.游戏引擎概念与应用/minimap_replay' -p 'test_pointer.py' -v
+      - name: Verify arrival cue PCM
+        run: python -m unittest discover -s 'code/gamedevmind/2.技术能力/2.1.6.游戏引擎概念与应用/minimap_replay' -p 'test_mix.py' -v
+      - name: Verify resume event ordering
+        run: python -m unittest discover -s 'code/gamedevmind/2.技术能力/2.1.6.游戏引擎概念与应用/minimap_replay' -p 'test_resume.py' -v
       - name: Check content maturity and article quality
         run: python tools/check/check_quality.py --check --summary "$GITHUB_STEP_SUMMARY"
       - name: Run checker regression tests
