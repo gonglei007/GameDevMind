@@ -100,6 +100,8 @@ node --test tools/check/test_navigation_controls.cjs
 
 ## 案例回归
 
+[房间结算与退场排障](../../docs/结算排障验证.md#复跑命令)在 Check Markdown Format 中复跑 C++17、.NET 10、Node 22、Go 和 Python 示例。Go 使用竞态检测。回环只绑定本机，文件实验使用临时目录。
+
 [小地图演练](../../docs/小地图验证.md#复跑命令)使用 Python 标准库，覆盖 12 组 48 项测试。逐帧交付步骤还会输出六帧回放的摘要。
 
 [跨区活动运营实验](../../docs/跨区活动验证.md#复跑命令)覆盖换日、通知降级与数据补算等十组规则。Linux 日志测试需要可读的 `/proc/self/fd`，其他平台关闭写端后改名。
