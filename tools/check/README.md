@@ -100,6 +100,8 @@ node --test tools/check/test_navigation_controls.cjs
 
 ## 案例回归
 
+[支付、恢复、跨服与验收](../../docs/交易与验收验证.md#复跑命令)共四组独立测试，使用 Python 标准库和隔离临时数据库。验收示例的阻断样本预期退出码为 1，CI 运行单元测试核对该行为。
+
 [补发与配置导出](../../docs/补发与导出验证.md#如何复跑)使用两组独立的 Python 测试。按复跑说明安装工作簿依赖并分别执行。两组测试由必需作业 `Check Markdown Format` 直接运行，任一步失败都会阻断合并。
 
 [循环引用案例](../../cases/memory-leak-slg.md) 有独立 C++17 生命周期验证程序。CI 在 Ubuntu 下启用 AddressSanitizer、LeakSanitizer 与 UndefinedBehaviorSanitizer；使用 CMake 时也可在示例目录构建后执行 `ctest --test-dir build --output-on-failure`。

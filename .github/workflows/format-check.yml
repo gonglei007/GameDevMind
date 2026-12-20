@@ -27,6 +27,14 @@ jobs:
         run: python -m unittest discover -s 'code/artile-sample-code/06-operations/02-gm-backend' -p 'test_*.py' -v
       - name: Verify configuration validation and atomic export
         run: python -m unittest discover -s 'code/gamedevmind/4.生产能力/4.2.3.游戏数据文件/excel_to_json' -p 'test_*.py' -v
+      - name: Verify payment fulfillment and reconciliation
+        run: python -m unittest discover -s 'code/artile-sample-code/06-operations/06-payment' -p 'test_*.py' -v
+      - name: Verify backup restore and compensation
+        run: python -m unittest discover -s 'code/gamedevmind/6.运营能力/6.1.2.数据存储/recovery' -p 'test_*.py' -v
+      - name: Verify cross-region reward delivery
+        run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.5.服务端业务架构/settlement' -p 'test_*.py' -v
+      - name: Verify release acceptance decisions
+        run: python -m unittest discover -s 'code/artile-sample-code/05-management/06-qa' -p 'test_*.py' -v
       - name: Check content maturity and article quality
         run: python tools/check/check_quality.py --check --summary "$GITHUB_STEP_SUMMARY"
       - name: Run checker regression tests
