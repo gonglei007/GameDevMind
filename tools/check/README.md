@@ -100,6 +100,8 @@ node --test tools/check/test_navigation_controls.cjs
 
 ## 案例回归
 
+[技能资源交付](../../docs/技能资源交付验证.md#复跑命令)在 Check Markdown Format 中分九步执行。构建组另起 Python 子进程，在临时目录验证预览、错误码、重复构建与旧包保护。
+
 [战斗交互回放](../../docs/战斗回放验证.md#复跑命令)在 Check Markdown Format 中分八步执行。任务结算组还会用两个临时数据库重跑相同输入，核对从进场到领奖的整组输出。
 
 [服务器故障恢复回归](../../docs/服务器故障恢复验证.md#复跑命令)使用临时 SQLite 文件和本机 TCP。Format Check 将房间、榜单、邮件、网络和积压拆为五步执行，任一步失败均阻断合并。
