@@ -21,6 +21,12 @@ jobs:
           python-version: '3.11'
       - name: Install check dependencies
         run: pip install -r tools/check/requirements.txt
+      - name: Install workbook dependency
+        run: python -m pip install -r 'code/gamedevmind/4.生产能力/4.2.3.游戏数据文件/excel_to_json/requirements.txt'
+      - name: Verify GM approvals and idempotent grants
+        run: python -m unittest discover -s 'code/artile-sample-code/06-operations/02-gm-backend' -p 'test_*.py' -v
+      - name: Verify configuration validation and atomic export
+        run: python -m unittest discover -s 'code/gamedevmind/4.生产能力/4.2.3.游戏数据文件/excel_to_json' -p 'test_*.py' -v
       - name: Check content maturity and article quality
         run: python tools/check/check_quality.py --check --summary "$GITHUB_STEP_SUMMARY"
       - name: Run checker regression tests
