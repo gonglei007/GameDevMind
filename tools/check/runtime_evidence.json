@@ -684,5 +684,86 @@
         "stage": "disclosure"
       }
     }
+  },
+  {
+    "source": "docs/跨区活动验证.md",
+    "record": "仓库回归记录",
+    "kind": "ci",
+    "run_id": 50612172688,
+    "environment": "GitHub Actions",
+    "version": "Format Check",
+    "revision": "e615eb9311a9e016c44e9f5ad811b227d3a14736",
+    "topics": {
+      "6.1.3": {
+        "scope": "资产核对回归",
+        "stage": "inventory-ci",
+        "jobs": [
+          156170775775
+        ]
+      },
+      "6.1.4": {
+        "scope": "日志增长回归",
+        "stage": "disk-ci",
+        "jobs": [
+          156170775775
+        ]
+      },
+      "6.1.6": {
+        "scope": "访问边界回归",
+        "stage": "access-ci",
+        "jobs": [
+          156170775775
+        ]
+      },
+      "6.2.2": {
+        "scope": "次日留存回归",
+        "stage": "retention-ci",
+        "jobs": [
+          156170775775
+        ]
+      },
+      "6.2.4": {
+        "scope": "译文校验回归",
+        "stage": "locale-ci",
+        "jobs": [
+          156170775775
+        ]
+      },
+      "6.2.6": {
+        "scope": "反馈核查回归",
+        "stage": "feedback-ci",
+        "jobs": [
+          156170775775
+        ]
+      },
+      "6.2.7": {
+        "scope": "跨日领取回归",
+        "stage": "calendar-ci",
+        "jobs": [
+          156170775775
+        ]
+      },
+      "6.3.3": {
+        "scope": "推送降级回归",
+        "stage": "provider-ci",
+        "jobs": [
+          156170775775
+        ]
+      },
+      "6.3.1": {
+        "scope": "积分复核回归",
+        "stage": "score-ci",
+        "jobs": [
+          156170775775
+        ]
+      },
+      "6.3.4": {
+        "scope": "材料核验回归",
+        "stage": "disclosure-ci",
+        "jobs": [
+          156170775775
+        ]
+      }
+    }
   }
 ]
