@@ -43,5 +43,70 @@
         "stage": "editor-smoke"
       }
     }
+  },
+  {
+    "source": "docs/仓库CI验证.md",
+    "record": "本次回归记录",
+    "kind": "ci",
+    "run_id": 50592737811,
+    "environment": "GitHub Actions",
+    "version": "Format Check",
+    "revision": "eff34a4bff0b0b4c8ec1cad982f4405574e57382",
+    "topics": {
+      "1.1.2": {
+        "scope": "公会与成员所有权",
+        "stage": "ownership",
+        "jobs": [
+          156110028442
+        ]
+      },
+      "2.2.1": {
+        "scope": "消息与回环通信",
+        "stage": "protocol",
+        "jobs": [
+          156110028588,
+          156110028751
+        ]
+      },
+      "2.2.2": {
+        "scope": "数据库事务",
+        "stage": "transactions",
+        "jobs": [
+          156110028708,
+          156110028634,
+          156110028728
+        ]
+      },
+      "3.1.3": {
+        "scope": "渲染引用审计",
+        "stage": "render-audit",
+        "jobs": [
+          156110028679
+        ]
+      },
+      "3.1.4": {
+        "scope": "连接与迟到响应",
+        "stage": "lifecycle",
+        "jobs": [
+          156110028628,
+          156110028599
+        ]
+      },
+      "3.2.2": {
+        "scope": "确定性与状态校正",
+        "stage": "sync",
+        "jobs": [
+          156110028607
+        ]
+      },
+      "3.2.3": {
+        "scope": "排行榜与锁序",
+        "stage": "server",
+        "jobs": [
+          156110028562,
+          156110028672
+        ]
+      }
+    }
   }
 ]

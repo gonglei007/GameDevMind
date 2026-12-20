@@ -138,6 +138,57 @@ class InventoryTests(unittest.TestCase):
         self.write(self.article, self.body + "[示例](../../code/project/samples/demo/)")
         self.assertIn("empty-target", rules(audit_content(self.root).errors))
 
+    def test_code_aliases_and_collection_do_not_inflate_examples(self):
+        base = "code/samples/network/demo"
+        self.write(f"{base}/README.md", "## 步骤\n交替发送短包和长包。")
+        self.write("code/samples/network/README.md", "## 网络\n[示例](demo/)")
+        self.write(self.article, self.body + "\n".join(
+            f"[示例](../../{path})" for path in
+            ("code/samples/network/", base + "/", base + "/README.md#步骤")))
+        audit = audit_content(self.root)
+        self.assertFalse(audit.errors)
+        self.assertCountEqual([self.case, self.source, base], audit.articles[0].practice)
+
+    def test_legacy_stub_is_not_a_sample_but_mixed_material_is(self):
+        path = "code/project/examples/qa/README.md"
+        stub = ("## 管理实践\n对应文章：质量管理\n> 正文已瘦身，示例脚本待补充。\n"
+                "> 🚧 代码示例待补充。欢迎贡献！\n")
+        self.write(self.article, self.body + f"[示例](../../{path})")
+        self.write(path, stub)
+        audit = audit_content(self.root)
+        self.assertEqual({"empty-target"}, rules(audit.errors))
+        self.assertNotIn(str(Path(path).parent.as_posix()), audit.articles[0].practice)
+        self.write(path, stub + "对照构建号和失败截图，记录首个失败步骤。\n")
+        self.assertFalse(audit_content(self.root).errors)
+
+    def test_ci_job_binding_and_cross_source_totals(self):
+        base = "https://github.com/gonglei007/GameDevMind"
+        source = "docs/ci.md"
+        local, = json.loads((self.root / REGISTRY).read_text(encoding="utf-8"))
+        ci = dict(local, kind="ci", run_id=42, source=source, version="Format Check",
+                  environment="GitHub Actions",
+                  topics={"4.1.3": dict(scope="审计", stage="audit", jobs=[11, 12])})
+        self.write(REGISTRY, json.dumps([local, ci]))
+        self.write(self.article, self.body + "[审计](../../docs/ci.md#审计)")
+        url = f"{base}/actions/runs/42/job"
+        page = (f"## 审计\n{self.back.replace('../../', '../')}\n## 记录\n2026-12-20 GitHub Actions Format Check "
+                f"[abcdef0]({base}/blob/{ci['revision']}/.github/workflows/check.yml)\n"
+                f"| `audit` | 通过 | [Linux]({url}/11) [Windows]({url}/12) |\n")
+        self.write(source, page)
+        audit = audit_content(self.root)
+        self.assertFalse(audit.errors)
+        self.assertEqual(2, len(audit.articles[0].evidence))
+        report = render(audit, self.root)
+        self.assertIn("| 合计 | 1 | 0 | 1 | 1 |", report)
+        self.assertIn("1 篇同时具备两类记录", report)
+        for old, new in (("/42/", "/43/"), ("/12)", "/13)"), ("workflows/", "elsewhere/"),
+                         ("[Windows]", "\n[Windows]"), ("通过", "未执行")):
+            with self.subTest(value=old):
+                self.write(source, page.replace(old, new))
+                audit = audit_content(self.root)
+                self.assertTrue({"run-proof", "run-metadata"} & rules(audit.errors))
+                self.assertEqual(["local"], [e["kind"] for e in audit.articles[0].evidence])
+
     def test_metadata_and_run_proof_are_required(self):
         for value in ("2026-12-20", "Unity 6.0", "Windows x64", "abcdef01" * 5, self.back,
                       "`smoke`", "首轮失败，复测通过"):

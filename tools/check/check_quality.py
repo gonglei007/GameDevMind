@@ -150,6 +150,18 @@ def inspect_text(path, text, audit):
     return set(GUIDE).issubset(fields)
 
 
+def ci_jobs_match(run, item, row):
+    """Verify the registered jobs belong to this run and this exact table row."""
+    jobs = item.get("jobs")
+    run_id = run.get("run_id")
+    if (not isinstance(run_id, int) or run_id <= 0 or not isinstance(jobs, list) or not jobs
+            or not all(isinstance(job, int) and job > 0 for job in jobs) or len(set(jobs)) != len(jobs)):
+        return False
+    base = f"https://github.com/gonglei007/GameDevMind/actions/runs/{run_id}/job/"
+    urls = [link.target for link in links_in(row)]
+    return sorted(urls) == sorted(f"{base}{job}" for job in jobs)
+
+
 def check_evidence(root, audit, targets):
     """Only credit a registered, versioned run linked to this specific exercise."""
     articles = {doc_id(Path(a.path)): a for a in audit.articles}
@@ -168,25 +180,35 @@ def check_evidence(root, audit, targets):
         result = parts.get(record, "")
         revision = run.get("revision", "")
         date = re.search(r"\b\d{4}-\d{2}-\d{2}", result)
-        if (not re.search(r"\d+\.\d+", version) or empty(env) or version not in result or env not in result
+        kind = run.get("kind", "local")
+        if kind == "ci":
+            # The workflow revision pins the matrix, each row links specific jobs.
+            pinned = f"https://github.com/gonglei007/GameDevMind/blob/{revision}/.github/workflows/"
+            versioned = not empty(version) and any(link.target.startswith(pinned) for link in links_in(result))
+        else:
+            versioned = (kind == "local" and re.search(r"\d+\.\d+", version)
+                         and any(f"/{revision}/" in link.target for link in links_in(text)))
+        if (not versioned or empty(env) or version not in result or env not in result
                 or not isinstance(run.get("topics"), dict) or not run["topics"] or not date
-                or not re.fullmatch("[a-f0-9]{40}", revision) or revision[:7] not in result
-                or not any(f"/{revision}/" in link.target for link in links_in(text))):
+                or not re.fullmatch("[a-f0-9]{40}", revision) or revision[:7] not in result):
             audit.errors.append(Finding("run-metadata", source, 1, f"「{record}」缺版本、环境、日期、提交依据或主题登记"))
             continue
         for ident, item in run["topics"].items():
             article = articles.get(ident)
             scope, stage = item.get("scope", ""), item.get("stage", "")
             backlinks = {p for p, _, _ in destinations(path, parts.get(scope, ""), root)}
-            row = re.search(r"^\|\s*`" + re.escape(stage) + r"`\s*\|([^|]+)\|", result, re.M)
+            row = re.search(r"^\|\s*`" + re.escape(stage) + r"`\s*\|([^|\n]+)\|[^\n]*", result, re.M)
             if (not article or article.path not in backlinks or not scope or not stage
                     or (source, scope) not in targets[article.path] or not row or empty(row[1])
+                    or (kind == "ci" and not ci_jobs_match(run, item, row[0]))
                     or re.match(r"(?:计划|待执行|未执行|未运行|未验证|待测|跳过|暂无|TODO|TBD)", clean(row[1]), re.I)):
                 audit.errors.append(Finding("run-proof", source, 1, f"{ident} 缺少对应实验、回链或阶段结果 {stage}"))
                 continue
-            article.evidence.append(dict(source=source, scope=scope, stage=stage, record=record,
+            article.evidence.append(dict(kind=kind, source=source, scope=scope, stage=stage, record=record,
                                          version=version, environment=env, date=date[0],
                                          revision=revision, result=row[1].strip()))
+            if kind == "ci":
+                article.evidence[-1].update(run_id=run["run_id"], jobs=item["jobs"])
 
 
 def populated(dest):
@@ -194,9 +216,29 @@ def populated(dest):
         return any(populated(p) for p in dest.rglob("*") if p.is_file() and not p.name.startswith("."))
     if not dest.is_file() or not dest.stat().st_size:
         return False
-    if dest.suffix == ".md":
-        return has_material(visible_text(dest.read_text(encoding="utf-8-sig")))
-    return True
+    if dest.suffix != ".md":
+        return True
+    # Legacy sample stubs have a heading, a source label and a quoted invitation.
+    lines = []
+    for line in visible_text(dest.read_text(encoding="utf-8-sig")).splitlines():
+        line = line.lstrip(" >")
+        if re.match(r"^(?:对应文章|对应文档)[：:]", line):
+            continue
+        if re.search(r"待补(?:充)?|欢迎贡献", line) and not line.startswith("|"):
+            continue
+        lines.append(line)
+    return has_material("\n".join(lines))
+
+
+def practice_targets(paths):
+    """Count a code directory and its README once, prefer specific subprojects."""
+    canonical = set()
+    for path in paths:
+        if path.startswith("code/") and path.endswith("/README.md"):
+            path = path.removesuffix("/README.md")
+        canonical.add(path)
+    return sorted(p for p in canonical if not p.startswith("code/")
+                  or not any(other.startswith(p + "/") for other in canonical))
 
 
 def audit_content(root: Path = ROOT) -> Audit:
@@ -268,7 +310,7 @@ def audit_content(root: Path = ROOT) -> Audit:
                 audit.errors.append(Finding("empty-target", name, 1, f"配套目标不存在或无内容 {q}"))
                 continue
             practice.append(q)
-        audit.articles.append(Article(name, doc["t"], domains[doc["c"]], guide, practice))
+        audit.articles.append(Article(name, doc["t"], domains[doc["c"]], guide, practice_targets(practice)))
     check_evidence(root, audit, targets)
     for article in audit.articles:
         if not article.evidence:
@@ -290,6 +332,9 @@ def render(audit: Audit, root: Path = ROOT) -> str:
     groups = defaultdict(list)
     for article in audit.articles:
         groups[article.domain].append(article)
+    by_kind = {k: sum(any(e["kind"] == k for e in a.evidence) for a in audit.articles)
+               for k in ("local", "ci")}
+    shared = sum(set(e["kind"] for e in a.evidence) == {"local", "ci"} for a in audit.articles)
     lines = [
         "# 内容成熟度报告", "",
         "由 `python tools/check/check_quality.py --write` 生成。"
@@ -303,17 +348,19 @@ def render(audit: Audit, root: Path = ROOT) -> str:
     lines += ["| 合计 | " + " | ".join(map(str, counts(audit.articles))) + " |", "",
               "- **知识索引**　已进入目录的全部正文。以下各表每行都是一篇。",
               "- **工程指南**　有适用条件、方案取舍、不适用场景和验证方法四项内容。基础概念等文章无需凑齐四项。",
-              "- **实践配套**　正文直接关联具体案例、AI 协作记录、示例代码或工程实践。链接数不代表测试数。",
+              "- **实践配套**　正文直接关联具体案例、AI 协作记录、示例代码或工程实践。同一代码目录与 README 合并，有子项目时只计具体入口。",
               "- **运行验证**　仅限[已登记的实验](#运行证据)。记录包括失败与复测，不等于全部通过。"
               "未登记、只有操作步骤或待执行计划均不计入。", "",
-              "## 运行证据", ""]
+              "## 运行证据", "",
+              f"本地实跑关联 {by_kind['local']} 篇，仓库 CI 关联 {by_kind['ci']} 篇，"
+              f"其中 {shared} 篇同时具备两类记录。概览按正文去重。", ""]
     runs = defaultdict(list)
     for a in audit.articles:
         for item in a.evidence:
             runs[(item["source"], item["record"], item["version"], item["environment"],
                   item["date"], item["revision"])].append((a, item))
     for (source, record, version, environment, date, revision), rows in runs.items():
-        lines += [f"**{date} · {environment} · {version} · `{revision[:7]}`**", "",
+        lines += [f"### {environment} · {version}", "", f"{date} · `{revision[:7]}`", "",
                   link("运行记录与限制", source, record) + "。表中数量按阶段统计，多个主题可共用同一阶段。", "",
                   "| 正文 | 验证范围 | 阶段及结果 |", "|---|---|---|"]
         for a, item in rows:
