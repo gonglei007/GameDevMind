@@ -330,5 +330,72 @@
         "stage": "reward"
       }
     }
+  },
+  {
+    "source": "docs/战斗回放验证.md",
+    "record": "仓库回归记录",
+    "kind": "ci",
+    "run_id": 50602411330,
+    "environment": "GitHub Actions",
+    "version": "Format Check",
+    "revision": "5f6c15222925bc94d701c4e6ce56ddc486b50cec",
+    "topics": {
+      "3.1.7": {
+        "scope": "插件回调回归",
+        "stage": "adapter-ci",
+        "jobs": [
+          156140139492
+        ]
+      },
+      "3.1.2": {
+        "scope": "区块交接回归",
+        "stage": "chunks-ci",
+        "jobs": [
+          156140139492
+        ]
+      },
+      "3.3.1": {
+        "scope": "镜头避障回归",
+        "stage": "camera-ci",
+        "jobs": [
+          156140139492
+        ]
+      },
+      "3.3.4": {
+        "scope": "追击重选回归",
+        "stage": "target-ci",
+        "jobs": [
+          156140139492
+        ]
+      },
+      "3.3.2": {
+        "scope": "指令仲裁回归",
+        "stage": "action-ci",
+        "jobs": [
+          156140139492
+        ]
+      },
+      "2.1.5": {
+        "scope": "动作重播回归",
+        "stage": "effects-ci",
+        "jobs": [
+          156140139492
+        ]
+      },
+      "2.1.2": {
+        "scope": "弹道命中回归",
+        "stage": "sweep-ci",
+        "jobs": [
+          156140139492
+        ]
+      },
+      "3.3.3": {
+        "scope": "任务结算回归",
+        "stage": "reward-ci",
+        "jobs": [
+          156140139492
+        ]
+      }
+    }
   }
 ]
