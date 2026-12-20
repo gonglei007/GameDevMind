@@ -100,6 +100,8 @@ node --test tools/check/test_navigation_controls.cjs
 
 ## 案例回归
 
+[跨区活动运营实验](../../docs/跨区活动验证.md#复跑命令)覆盖换日、通知降级与数据补算等十组规则。Linux 日志测试需要可读的 `/proc/self/fd`，其他平台关闭写端后改名。
+
 [活动热修与发布决策](../../docs/活动热修验证.md#复跑命令)在 Check Markdown Format 中分九步执行。版本组需要 Git，使用独立临时仓库演练分支、标签和合并。其余组使用 Python 标准库及 SQLite，不会发布真实活动。
 
 [技能资源交付](../../docs/技能资源交付验证.md#复跑命令)在 Check Markdown Format 中分九步执行。构建组另起 Python 子进程，在临时目录验证预览、错误码、重复构建与旧包保护。

@@ -27,7 +27,7 @@ class EngineeringRouteTests(TestCase):
         self.assertIn((index, ""), self.destinations(self.root / "README.md"))
         for name in ("客户端框架", "可靠热更新", "登录与支付", "性能排查", "上线准备",
                      "游戏服务器架构与故障恢复", "战斗交互与回放", "技能资源生产与交付",
-                     "活动热修与发布决策"):
+                     "活动热修与发布决策", "跨区活动运营与复盘"):
             with self.subTest(name=name):
                 page = folder / f"{name}.md"
                 self.assertIn((page, ""), entries)
@@ -43,6 +43,8 @@ class EngineeringRouteTests(TestCase):
                                       "5.1.1", "5.1.2", "5.1.3"},
                     "活动热修与发布决策": {"5.2.1", "5.2.3", "5.3.1", "5.3.2", "5.3.3", "5.3.4",
                                        "5.3.5", "5.3.6", "6.2.5"},
+                    "跨区活动运营与复盘": {"5.3.2", "6.1.3", "6.1.4", "6.1.6", "6.2.2", "6.2.4",
+                                       "6.2.6", "6.2.7", "6.3.1", "6.3.3", "6.3.4"},
                 }.get(name)
                 if expected:
                     self.assertEqual(expected, {".".join(p.name.split(".")[:3]) for p in topics})
