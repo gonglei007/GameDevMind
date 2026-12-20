@@ -20,7 +20,7 @@ const demoUrl='https://github.com/gonglei007/GGFramework-Demo#readme';
 const imageAlts=['AI 游戏开发：人工决策、AI 执行与验证','基础能力','技术能力','研发能力','生产能力','管理能力','运营能力',
   '游戏开发技术图谱全景预览','Vika','顶游社','GameDevMind Logo',coverAlt];
 const localLinks=[
-  ['工程专题','docs/工程专题/README.md'],['技术选型与成本','docs/工程专题/技术负责人决策指南.md'],
+  ['工程专题','docs/工程专题/README.md'],['技术决策','docs/工程专题/技术负责人决策指南.md'],
   ['阅读说明','mds/阅读说明.md'],['文档索引','INDEX.md'],['关键词索引','KEYWORDS.md'],
   ['代码示例','code/README.md'],['案例诊断','cases/README.md'],['AI 资料中心','docs/AI/README.md'],
   ['进入资料中心 →','docs/AI/README.md'],['实践导读','docs/工程实践/GGFramework.md'],
