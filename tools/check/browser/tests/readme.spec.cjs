@@ -20,6 +20,7 @@ const demoUrl='https://github.com/gonglei007/GGFramework-Demo#readme';
 const imageAlts=['AI 游戏开发：人工决策、AI 执行与验证','基础能力','技术能力','研发能力','生产能力','管理能力','运营能力',
   '游戏开发技术图谱全景预览','Vika','顶游社','GameDevMind Logo',coverAlt];
 const localLinks=[
+  ['工程专题','docs/工程专题/README.md'],['技术决策','docs/工程专题/技术负责人决策指南.md'],
   ['阅读说明','mds/阅读说明.md'],['文档索引','INDEX.md'],['关键词索引','KEYWORDS.md'],
   ['代码示例','code/README.md'],['案例诊断','cases/README.md'],['AI 资料中心','docs/AI/README.md'],
   ['进入资料中心 →','docs/AI/README.md'],['实践导读','docs/工程实践/GGFramework.md'],
@@ -97,7 +98,7 @@ async function auditPromotion(page,testInfo,readmeRef) {
       expect(await title.evaluate(el=>el.clientHeight < 1.5*parseFloat(getComputedStyle(el).lineHeight)),
         'README title fits on one line').toBe(true);
       const tasks=article.getByRole('link',{name:'新人入门',exact:true}).locator('xpath=ancestor::ul[1]');
-      await expect(tasks.locator('li')).toHaveCount(5);
+      await expect(tasks.locator('li')).toHaveCount(6);
       expect(await tasks.locator('a').evaluateAll(links=>links.filter(a=>a.getClientRects().length>1).map(a=>a.textContent)),
         'Task links should not split across lines').toEqual([]);
       const ai=article.getByRole('img',{name:imageAlts[0],exact:true});
@@ -300,6 +301,32 @@ test('commit README: images, disclosures, important entry points and mobile geom
   // Old article footers still target this alias; verify the real GitHub anchor jump.
   await page.goto(`${repo}/blob/${ref}/README.md#${encodeURIComponent('可立即使用的资源')}`,{waitUntil:'domcontentloaded'});
   await expect(page.getByRole('article').getByRole('heading',{name:featureTitle,exact:true})).toBeInViewport({timeout:45000});
+});
+
+test('engineering routes link the decision guide, UI exercise and versioned Demo at 320px',async({page})=>{
+  test.setTimeout(120000);
+  await page.setViewportSize({width:320,height:740});
+  await page.goto(repo+'/blob/'+ref+'/README.md',{waitUntil:'domcontentloaded'});
+  const article=page.getByRole('article');
+  const link=name=>article.getByRole('link',{name,exact:true});
+  async function follow(name,destination,heading) {
+    await link(name).click({timeout:30000});
+    await committedPath(page,destination);
+    await expect(article.getByRole('heading',{name:heading,exact:true})).toBeVisible({timeout:30000});
+    await expect.poll(()=>article.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+  }
+  await follow('工程专题','docs/工程专题/README.md','按工程任务阅读');
+  for(const title of ['客户端框架','可靠热更新','登录与支付','性能排查','上线准备','技术负责人决策指南']) {
+    const target=new URL(await link(title).getAttribute('href'),repo);
+    expect(decodeURIComponent(target.pathname)).toBe('/'+repository+'/blob/'+ref+'/docs/工程专题/'+title+'.md');
+  }
+  await follow('客户端框架','docs/工程专题/客户端框架.md','客户端框架');
+  const ui='mds/3.研发能力/3.1.6.UI系统.md';
+  await follow('UI系统',ui,'背包切页与迟到结果');
+  await follow('GGFramework 实操与边界','docs/工程实践/GGFramework工程验证.md','页面与窗口');
+  await expect(article.getByRole('heading',{name:'页面与窗口',exact:true})).toBeInViewport({timeout:20000});
+  await follow('返回UI系统',ui,'延伸实践');
+  await expect(article.getByRole('heading',{name:'延伸实践',exact:true})).toBeInViewport({timeout:20000});
 });
 
 // A PR's candidate README is rendered above; the public homepage represents main.

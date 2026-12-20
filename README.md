@@ -35,6 +35,7 @@
 - **入门**　[新人入门](mds/topics/推荐阅读路径.md#路径-a新人入门线) · [阅读说明](mds/阅读说明.md)
 - **进阶**　[研发实战](mds/topics/推荐阅读路径.md#路径-b研发实战线) · [上线运营](mds/topics/推荐阅读路径.md#路径-c上线运营线)
 - **查找**　[文档索引](INDEX.md) · [关键词索引](KEYWORDS.md)
+- **方案**　[工程专题](docs/工程专题/README.md) · [技术决策](docs/工程专题/技术负责人决策指南.md)
 - **动手**　[代码示例](code/README.md) · [案例诊断](cases/README.md)
 - **AI 研发**　[AI 资料中心](docs/AI/README.md)
 

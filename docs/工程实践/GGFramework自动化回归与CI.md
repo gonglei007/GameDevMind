@@ -1,5 +1,7 @@
 # GGFramework 自动化回归与 CI 复现
 
+**版本提示**　本文保留原固定提交。使用新版启动大厅、UGUI、特效或热更切换时，请按[九项工程验证](GGFramework工程验证.md#先选版本)选择版本，测试数量与支持范围分开核对。
+
 本页把[首次 Unity 实跑记录](GGFrameworkUnity验证记录.md)中的操作与退出检查组织为可重复执行的 CI。环境仍为 Windows / Unity **6000.3.13f1**；Demo Player 为 Windows x64 Mono Development。阅读入口：[GGFramework 实践导读](GGFramework.md)。
 
 ## 六仓的执行契约
