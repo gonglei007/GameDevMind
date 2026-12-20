@@ -1,0 +1,64 @@
+{
+  "build": "demo-42",
+  "scope": "test-android-B",
+  "open_blockers": [
+    "BUG-7"
+  ],
+  "checks": [
+    {
+      "journey": "purchase",
+      "build": "demo-42",
+      "scope": "test-android-B",
+      "tester": "演练员甲",
+      "expected": "同笔一次，换号不串账",
+      "actual": "原角色 +10，新角色 +0",
+      "evidence": "模拟记录 QA-01",
+      "repeats": 2,
+      "status": "pass"
+    },
+    {
+      "journey": "settlement",
+      "build": "demo-42",
+      "scope": "test-android-B",
+      "tester": "演练员甲",
+      "expected": "原两服各收一次",
+      "actual": "A +10、B +3，未决 0",
+      "evidence": "模拟记录 QA-02",
+      "repeats": 2,
+      "status": "pass"
+    },
+    {
+      "journey": "recovery",
+      "build": "demo-42",
+      "scope": "test-android-B",
+      "tester": "演练员甲",
+      "expected": "A、C 各一次，排除 B",
+      "actual": "恢复后 150，再次补偿仍 150",
+      "evidence": "模拟记录 QA-03",
+      "repeats": 2,
+      "status": "pass"
+    },
+    {
+      "journey": "overnight",
+      "build": "demo-42",
+      "scope": "test-android-B",
+      "tester": "演练员甲",
+      "expected": "跨日只刷新一次",
+      "actual": "刷新 1 次",
+      "evidence": "模拟记录 QA-04",
+      "repeats": 2,
+      "status": "pass"
+    },
+    {
+      "journey": "compatibility",
+      "build": "demo-42",
+      "scope": "test-android-B",
+      "tester": "演练员甲",
+      "expected": "旧包收到可执行升级提示",
+      "actual": "渠道未上架，旧包进入更新循环",
+      "evidence": "模拟记录 QA-05",
+      "repeats": 2,
+      "status": "fail"
+    }
+  ]
+}
