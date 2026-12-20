@@ -97,6 +97,26 @@ jobs:
         run: python -m unittest discover -s 'code/gamedevmind/5.管理能力/5.3.2.版本管理/release_rehearsal' -p 'test_schedule.py' -v
       - name: Verify event stop consistency
         run: python -m unittest discover -s 'code/gamedevmind/5.管理能力/5.3.2.版本管理/release_rehearsal' -p 'test_stop.py' -v
+      - name: Verify campaign asset coverage
+        run: python -m unittest discover -s 'code/gamedevmind/6.运营能力/6.2.7.LiveOps/liveops_rollout' -p 'test_inventory.py' -v
+      - name: Verify log rotation and growth
+        run: python -m unittest discover -s 'code/gamedevmind/6.运营能力/6.2.7.LiveOps/liveops_rollout' -p 'test_disk.py' -v
+      - name: Verify temporary access scope
+        run: python -m unittest discover -s 'code/gamedevmind/6.运营能力/6.2.7.LiveOps/liveops_rollout' -p 'test_access.py' -v
+      - name: Verify local day retention
+        run: python -m unittest discover -s 'code/gamedevmind/6.运营能力/6.2.7.LiveOps/liveops_rollout' -p 'test_retention.py' -v
+      - name: Verify localized reward messages
+        run: python -m unittest discover -s 'code/gamedevmind/6.运营能力/6.2.7.LiveOps/liveops_rollout' -p 'test_locale.py' -v
+      - name: Verify feedback evidence coverage
+        run: python -m unittest discover -s 'code/gamedevmind/6.运营能力/6.2.7.LiveOps/liveops_rollout' -p 'test_feedback.py' -v
+      - name: Verify campaign daily receipts
+        run: python -m unittest discover -s 'code/gamedevmind/6.运营能力/6.2.7.LiveOps/liveops_rollout' -p 'test_calendar.py' -v
+      - name: Verify notification fallback
+        run: python -m unittest discover -s 'code/gamedevmind/6.运营能力/6.2.7.LiveOps/liveops_rollout' -p 'test_provider.py' -v
+      - name: Verify authoritative score replay
+        run: python -m unittest discover -s 'code/gamedevmind/6.运营能力/6.2.7.LiveOps/liveops_rollout' -p 'test_score.py' -v
+      - name: Verify SDK review inventory
+        run: python -m unittest discover -s 'code/gamedevmind/6.运营能力/6.2.7.LiveOps/liveops_rollout' -p 'test_disclosure.py' -v
       - name: Check content maturity and article quality
         run: python tools/check/check_quality.py --check --summary "$GITHUB_STEP_SUMMARY"
       - name: Run checker regression tests
