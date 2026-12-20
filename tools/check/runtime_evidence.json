@@ -108,5 +108,22 @@
         ]
       }
     }
+  },
+  {
+    "source": "docs/补发与导出验证.md",
+    "record": "本地回归记录",
+    "version": "Python 3.12.14",
+    "environment": "Windows 11 x64",
+    "revision": "aee604f5721cc34fc4e6c9294244ab72549bef98",
+    "topics": {
+      "4.2.3": {
+        "scope": "配置校验与发布",
+        "stage": "config-export"
+      },
+      "6.2.1": {
+        "scope": "补发与审批",
+        "stage": "gm-grant"
+      }
+    }
   }
 ]
