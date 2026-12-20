@@ -12,9 +12,13 @@
 
 ## 修改正文后
 
+案例、AI 协作记录、GGFramework 实践和配套示例说明引用具体正文时，正文也要提供返回入口。单元测试接受指向示例目录或其 README 的链接，链接检查另行验证锚点。
+
 ```bash
 python tools/check/generate_catalog.py
 ```
+
+正文标题下的 `article-nav` 由目录关系生成，按逻辑归属回到首页、能力域和上一级。新正文首次生成会自动插入标记。请将手写简介与实践链接放在生成区块以外，勿在标记内维护正文。
 
 命令统一更新 `INDEX.md`、`KEYWORDS.md`、`nav/content-data.js`、能力域和二级目录、README 统计与阅读路径篇数。两个导航页共用 `content-data.js`。一级页的 `module-index` 包含完整子树，二级页的 `section-index` 只列直接子篇，两者都使用逻辑归属。新增有子篇的二级页时，在「目录」标题下预留一对 `BEGIN GENERATED:section-index` / `END GENERATED:section-index` HTML 注释。场景速查、配套实践和图谱放在生成区块之外，由编辑维护。
 

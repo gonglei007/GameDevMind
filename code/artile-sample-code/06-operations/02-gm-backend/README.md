@@ -28,3 +28,5 @@ python3 gm_commands.py
 ### 延伸阅读
 
 - 开源合集：https://github.com/gonglei007/GameDevMind
+
+[返回知识图谱 · GM后台](../../../../mds/6.运营能力/6.2.1.GM后台.md#延伸实践)

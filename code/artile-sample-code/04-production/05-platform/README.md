@@ -33,3 +33,5 @@ python3 platform_abs.py
 ### 延伸阅读
 
 - 开源合集：https://github.com/gonglei007/GameDevMind
+
+[返回知识图谱 · 平台开发](../../../../mds/2.技术能力/2.1.7.平台开发.md#延伸实践)

@@ -20,6 +20,21 @@ def replace_block(text: str, name: str, body: str) -> str:
     return re.sub(pattern, lambda _: f"{start}\n{body.strip()}\n{end}", text, flags=re.S)
 
 
+def article_navigation(text: str, body: str) -> str:
+    """Insert once after the document title. Never consume unmarked prose."""
+    name = "article-nav"
+    start, end = f"<!-- BEGIN GENERATED:{name} -->", f"<!-- END GENERATED:{name} -->"
+    if start in text or end in text:
+        if text.count(start) != 1 or text.count(end) != 1:
+            raise ValueError("Invalid article-nav markers")
+        return replace_block(text, name, body)
+    heading = re.search(r"^#{1,6}[ \t]+[^\n]+", text, re.M)
+    if not heading:
+        raise ValueError("Cannot insert article navigation without a heading")
+    block = f"\n\n{start}\n{body}\n{end}\n"
+    return text[:heading.end()] + block + text[heading.end():]
+
+
 def directory_lines(docs: list[dict], source: Path, root: Path = ROOT, category: int | None = None) -> list[str]:
     depth: dict[str, int] = {}
     lines = []
@@ -70,6 +85,20 @@ def outputs(root: Path = ROOT) -> dict[Path, str]:
                 for child in children_by_parent[doc["p"]]
             )
             result[source] = replace_block(source.read_text(encoding="utf-8-sig"), "section-index", body)
+    by_path = {doc["p"]: doc for doc in docs}
+    for doc in docs:
+        if not doc["parent"] or doc["p"] in children_by_parent:
+            continue
+        source = root / doc["p"]
+        parents = []
+        parent = doc["parent"]
+        while parent:
+            ancestor = by_path[parent]
+            parents.append(md_link(ancestor["t"], relative(parent, source, root)))
+            parent = ancestor["parent"]
+        links = [md_link("首页", relative("README.md", source, root)), *reversed(parents)]
+        result[source] = article_navigation(source.read_text(encoding="utf-8-sig"), " › ".join(links))
+
     lines += ["## 专题与说明", ""]
     lines += ["- " + md_link(title_of(root / p), p) for p in catalog["supplementary"]]
     lines += ["", "## 统计口径", "", f"- **总文档数**: {stats['documents']}（`mds/` 下全部 Markdown 文件）",

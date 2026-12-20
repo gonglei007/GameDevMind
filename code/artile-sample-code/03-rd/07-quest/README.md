@@ -34,3 +34,5 @@ python3 quest_system.py
 ### 延伸阅读
 
 - 开源合集：https://github.com/gonglei007/GameDevMind
+
+[返回知识图谱 · 综合游戏系统](../../../../mds/3.研发能力/3.3.3.综合业务层功能.md#延伸实践)

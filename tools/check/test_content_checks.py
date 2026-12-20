@@ -8,8 +8,34 @@ from unittest.mock import patch
 
 from check_images import collect_references
 from content_catalog import build_catalog, md_link, title_of
-from generate_catalog import main as generate_main, outputs, replace_block
-from lib_links import anchors_in, check_links, content_files, links_in
+from generate_catalog import article_navigation, main as generate_main, outputs, replace_block
+from lib_links import anchors_in, check_links, content_files, links_in, local_target
+
+
+class PracticeNavigationTests(TestCase):
+    def test_practice_references_have_a_way_back_from_articles(self):
+        root = Path(__file__).resolve().parents[2]
+        articles = set((root / "mds").glob("[1-6].*/[1-6].[0-9]*.[0-9]*.*.md"))
+        self.assertTrue(articles)
+
+        def destinations(page):
+            for link in links_in(page.read_text(encoding="utf-8-sig")):
+                target = local_target(page, link.target, root)
+                if target:
+                    yield target[0]
+
+        returns = {}
+        for pattern in ("cases/*.md", "ai-cases/*.md", "docs/工程实践/*实践.md",
+                        "code/gamedevmind/*/*/*/README.md", "code/artile-sample-code/*/*/README.md"):
+            for page in root.glob(pattern):
+                if page.name == "README.md" and page.parent.parent == root:
+                    continue
+                for article in articles.intersection(destinations(page)):
+                    if article not in returns:
+                        returns[article] = set(destinations(article))
+                    candidates = {page, page.parent} if page.name == "README.md" else {page}
+                    with self.subTest(practice=page.name, article=article.name):
+                        self.assertTrue(candidates & returns[article], f"Missing return link to {page}")
 
 
 class LinkChecks(TestCase):
@@ -104,6 +130,17 @@ class CatalogChecks(TestCase):
             self.assertIn("C%23语言.md", generated[root / "KEYWORDS.md"])
             self.assertEqual(generated, outputs(root))
 
+    def test_article_navigation_preserves_prose_and_rejects_partial_blocks(self):
+        text = "## Example\n<p>Existing intro</p>\n"
+        updated = article_navigation(text, "Home")
+        self.assertIn("<p>Existing intro</p>", updated)
+        self.assertEqual(updated, article_navigation(updated, "Home"))
+        self.assertIn("Index", article_navigation(updated, "Index"))
+        for invalid in (updated + "<!-- END GENERATED:article-nav -->",
+                        updated.replace("BEGIN GENERATED", "missing"), "No heading"):
+            with self.assertRaises(ValueError):
+                article_navigation(invalid, "Home")
+
     def test_mismatched_generated_markers_fail_instead_of_erasing_prose(self):
         with self.assertRaises(ValueError):
             replace_block("handwritten prose", "missing", "new data")
@@ -125,6 +162,10 @@ class CatalogChecks(TestCase):
                     contents += f"<!-- BEGIN GENERATED:{block} -->\n<!-- END GENERATED:{block} -->\n"
                 p.write_text(contents, encoding="utf-8")
             doc = next(d for d in build_catalog(root)["docs"] if d["t"] == "引擎")
+            article = outputs(root)[root / doc["p"]]
+            self.assertIn("[首页](../../README.md) › [技术能力](../2.技术能力/2.技术能力.md)", article)
+            self.assertIn("[客户端技术](../2.技术能力/2.1.客户端技术.md)", article)
+            self.assertNotIn("[游戏生产]", article)
             self.assertEqual(doc["c"], 2)
             self.assertEqual(doc["parent"], "mds/2.技术能力/2.1.客户端技术.md")
             generated = outputs(root)
