@@ -301,7 +301,8 @@ const DOCS = [
     "c": 2,
     "l": 1,
     "r": "客户端,服务端",
-    "parent": "mds/2.技术能力/2.3.开发者工具箱.md"
+    "parent": "mds/2.技术能力/2.3.开发者工具箱.md",
+    "code": "code/gamedevmind/2.技术能力/2.3.1.通用工具/"
   },
   {
     "t": "客户端开发工具",
@@ -921,7 +922,7 @@ const CONTENT_STATS = {
   "documents": 124,
   "core": 112,
   "supplementary": 12,
-  "cases": 66,
+  "cases": 80,
   "aiCases": 5,
   "codeCollections": 2
 };

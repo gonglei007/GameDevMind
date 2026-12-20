@@ -917,5 +917,66 @@
         ]
       }
     }
+  },
+  {
+    "source": "docs/结算排障验证.md",
+    "record": "本地回归记录",
+    "version": "Python 3.12.14",
+    "environment": "Windows 11 x64",
+    "revision": "05382fc9863344ba4fa9aa880ebec2fb78ad04c5",
+    "topics": {
+      "1.1.1": {
+        "scope": "伤害边界",
+        "stage": "damage"
+      },
+      "1.1.2": {
+        "scope": "房间所有权",
+        "stage": "ownership"
+      },
+      "1.1.3": {
+        "scope": "面板复用",
+        "stage": "panel"
+      },
+      "1.1.4": {
+        "scope": "异步退场",
+        "stage": "promise"
+      },
+      "1.1.7": {
+        "scope": "闭包取消",
+        "stage": "closure"
+      },
+      "1.3.3": {
+        "scope": "转账锁序",
+        "stage": "locks"
+      },
+      "1.3.4": {
+        "scope": "访问布局",
+        "stage": "layout"
+      },
+      "1.3.5": {
+        "scope": "消息分帧",
+        "stage": "stream"
+      },
+      "2.3.1": {
+        "scope": "复现清单",
+        "stage": "manifest"
+      },
+      "2.3.2": {
+        "scope": "采集开销",
+        "stage": "capture"
+      },
+      "2.3.3": {
+        "scope": "区间归因",
+        "stage": "spans"
+      },
+      "2.3.4": {
+        "scope": "原型出口",
+        "stage": "prototype"
+      },
+      "2.3.5": {
+        "scope": "归档冲突",
+        "stage": "archive"
+      }
+    }
   }
 ]
