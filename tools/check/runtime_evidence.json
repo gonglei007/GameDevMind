@@ -442,5 +442,79 @@
         "stage": "impact"
       }
     }
+  },
+  {
+    "source": "docs/技能资源交付验证.md",
+    "record": "仓库回归记录",
+    "kind": "ci",
+    "run_id": 50604617964,
+    "environment": "GitHub Actions",
+    "version": "Format Check",
+    "revision": "799564855efaa17b4e7a2d4f73af399a9fd48ed0",
+    "topics": {
+      "4.1.1": {
+        "scope": "依赖入库回归",
+        "stage": "assets-ci",
+        "jobs": [
+          156147049029
+        ]
+      },
+      "4.1.2": {
+        "scope": "候选复核回归",
+        "stage": "review-ci",
+        "jobs": [
+          156147049029
+        ]
+      },
+      "4.2.1": {
+        "scope": "改名预览回归",
+        "stage": "rename-ci",
+        "jobs": [
+          156147049029
+        ]
+      },
+      "4.2.2": {
+        "scope": "构建发布回归",
+        "stage": "build-ci",
+        "jobs": [
+          156147049029
+        ]
+      },
+      "4.3.1": {
+        "scope": "实现替换回归",
+        "stage": "loader-ci",
+        "jobs": [
+          156147049029
+        ]
+      },
+      "4.3.2": {
+        "scope": "故障复现回归",
+        "stage": "support-ci",
+        "jobs": [
+          156147049029
+        ]
+      },
+      "5.1.1": {
+        "scope": "规则验收回归",
+        "stage": "acceptance-ci",
+        "jobs": [
+          156147049029
+        ]
+      },
+      "5.1.2": {
+        "scope": "页面状态回归",
+        "stage": "states-ci",
+        "jobs": [
+          156147049029
+        ]
+      },
+      "5.1.3": {
+        "scope": "变更重验回归",
+        "stage": "impact-ci",
+        "jobs": [
+          156147049029
+        ]
+      }
+    }
   }
 ]
