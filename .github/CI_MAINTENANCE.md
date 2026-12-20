@@ -28,7 +28,7 @@ CI 失败、必需检查未产生或仍在运行时不能合并；分支落后�
 |---|---|---|
 | 1 | `Check Internal Links` | [check-links.yml](workflows/check-links.yml) |
 | 2 | `Check Navigation Indexes and Statistics` | [generate-index.yml](workflows/generate-index.yml) |
-| 3 | `Check Markdown Format` | [format-check.yml](workflows/format-check.yml) |
+| 3 | `Check Markdown Format` | [format-check.yml](workflows/format-check.yml) · [内容成熟度与质量检查](../tools/check/README.md#内容成熟度与质量检查) |
 | 4 | `Check Guild Ownership Case` | [format-check.yml](workflows/format-check.yml) |
 | 5 | `Check Network Synchronization Examples` | [format-check.yml](workflows/format-check.yml) |
 | 6 | `Check Network Protocol and Sockets (ubuntu-latest)` | [format-check.yml](workflows/format-check.yml) |

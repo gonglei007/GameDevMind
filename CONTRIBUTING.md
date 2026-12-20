@@ -114,6 +114,8 @@
 
 ### 内容要求
 
+提交前对照[内容成熟度报告](docs/内容成熟度.md)，核实配套链接、版本和运行范围。参照[检查规则](tools/check/README.md#内容成熟度与质量检查)处理错误与人工复核提示。
+
 遵循[正文维护与复核](docs/文档命名规范.md#正文维护与复核)。将读者要做的决定和适用条件放在前面。用可复现的练习说明判断依据，代码和案例回链对应正文。AI 协作任务写清输入、约束与人工验收方法。
 
 ---
@@ -290,11 +292,13 @@ Closes #123
 3. 运行文档检查：
    ```bash
    python tools/check/generate_catalog.py
+   python tools/check/check_quality.py --write
    python -m unittest discover -s tools/check -p 'test_*.py' -v
    python tools/check/check_docs.py
    python tools/check/check_links.py
    python tools/check/check_images.py
    python tools/check/generate_catalog.py --check
+   python tools/check/check_quality.py --check
    ```
 4. 预览更改效果
 

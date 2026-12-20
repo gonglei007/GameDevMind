@@ -1,0 +1,189 @@
+"""Regression fixtures for the offline article audit and the CI entry point."""
+from contextlib import redirect_stdout
+from io import StringIO
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from check_quality import Audit, REGISTRY, REPORT, audit_content, inspect_text, main, render
+
+
+def rules(items):
+    return {x.rule for x in items}
+
+
+class StructureTests(unittest.TestCase):
+    def inspect(self, body):
+        audit = Audit()
+        return inspect_text("example.md", body, audit), audit
+
+    def test_fields_accept_multiple_structures_and_exclude_examples(self):
+        body = """**适用条件**　多端同时写入
+| 方案取舍 | 采用条件 |
+|---|---|
+| 串行化 | 写入量小 |
+## 不适用场景
+离线模式
+## 验证方法
+并发提交同一订单，核对最终余额
+"""
+        self.assertTrue(self.inspect(body)[0])
+        self.assertFalse(self.inspect(body.replace("| 串行化 | 写入量小 |", ""))[0])
+        self.assertFalse(self.inspect("```md\n" + body + "```\n")[0])
+        self.assertFalse(self.inspect("<!--\n" + body + "-->\n")[0])
+        self.assertFalse(self.inspect("[适用条件](#适用条件)\n" + body.partition("\n")[2])[0])
+
+    def test_empty_sections_entries_and_nested_material(self):
+        for entry in ("## 更多资料\n<!-- TODO -->\n## 其他\n文字",
+                      "## 延伸实践\n- 暂无", "## 参考资料\n|名称|链接|\n|---|---|",
+                      "| 配套代码 | 待补充 |", "- 代码示例　[入口]()",
+                      "## 参考资料\n[外部资料](#)"):
+            with self.subTest(entry=entry):
+                self.assertTrue(self.inspect(entry)[1].errors)
+        self.assertFalse(self.inspect("## 更多资料\n### 在线资料\n- [链接](demo.md)")[1].errors)
+
+    def test_distinguish_duplicated_rows_from_related_concepts(self):
+        row = "| **作用** | 归还句柄。 |\n"
+        self.assertIn("duplicate-purpose", rules(self.inspect(row + "| 做什么的 | 归还句柄 |")[1].errors))
+        self.assertIn("review-purpose", rules(self.inspect(row + "| 做什么的 | 取消订阅 |")[1].warnings))
+        self.assertFalse(self.inspect(row + "\n" + row)[1].errors)
+        self.assertFalse(self.inspect("| 作用 | `x` |\n| 作用 | `y` |")[1].errors)
+
+    def test_review_only_hints_ignore_examples(self):
+        _, audit = self.inspect("已实测此路径。首选组件 A\n`最流行`\n```\n## 更多资料\n```")
+        self.assertEqual([1, 1], [w.line for w in audit.warnings])
+        self.assertEqual({"review-advice", "review-run"}, rules(audit.warnings))
+        self.assertFalse(audit.errors)
+
+
+class InventoryTests(unittest.TestCase):
+    # Use a historical ID with a logical parent that differs from the filename.
+    article = "mds/4.生产/4.1.3.C#.md"
+    case = "cases/ref.md"
+    source = "docs/工程实践/实验.md"
+    body = """## C#
+<!-- BEGIN GENERATED:article-nav -->
+[首页](../../README.md) › [技术](../2.技术/2.技术.md) › [工具](../2.技术/2.1.工具.md)
+<!-- END GENERATED:article-nav -->
+## 延伸实践
+[案例](../../cases/ref.md) [复核](../../cases/ref.md#证据)
+[实操](../../docs/工程实践/实验.md#退出)
+"""
+    back = "[C#](../../mds/4.生产/4.1.3.C%23.md)"
+    record = """## 退出
+%s
+## 记录
+2026-12-20，Windows x64，Unity 6.0，[abcdef0](https://example.com/blob/%s/run)
+| 阶段 | 结果 |
+|---|---|
+| `smoke` | 首轮失败，复测通过 |
+""" % (back, "abcdef01" * 5)
+
+    def write(self, path, text):
+        target = self.root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8")
+
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.write("mds/topics/推荐阅读路径.md", "".join(f"## 路径 {c}：说明\n" for c in "ABC"))
+        self.write("mds/2.技术/2.技术.md", "## 技术")
+        self.write("mds/2.技术/2.1.工具.md", "## 工具")
+        self.write(self.article, self.body)
+        self.write(self.case, "## 证据\n" + self.back.replace("../../", "../"))
+        self.write(self.source, self.record)
+        self.write(REGISTRY, json.dumps([dict(
+            source=self.source, record="记录", version="Unity 6.0", environment="Windows x64",
+            revision="abcdef01" * 5, topics={"4.1.3": {"scope": "退出", "stage": "smoke"}})]))
+
+    def test_logical_domain_deduplication_and_evidence(self):
+        audit = audit_content(self.root)
+        self.assertFalse(audit.errors + audit.warnings)
+        article, = audit.articles
+        self.assertEqual("技术", article.domain)
+        self.assertCountEqual([self.case, self.source], article.practice)
+        content = render(audit, self.root)
+        self.assertIn("首轮失败，复测通过", content)
+        self.assertIn("C%23.md", content)
+        self.assertIn("| 合计 | 1 | 0 | 1 | 1 |", content)
+
+    def test_case_pair_in_both_directions(self):
+        self.write(self.article, self.body.replace("cases/ref.md", "cases/other.md"))
+        self.assertIn("missing-return", rules(audit_content(self.root).errors))
+        self.write(self.article, self.body)
+        self.write(self.case, "正文没有返回链接")
+        self.assertEqual({"orphan-case", "missing-return"}, rules(audit_content(self.root).errors))
+
+    def test_wrong_parent_and_alias_review(self):
+        self.write(self.article, self.body.replace("2.1.工具.md", "2.技术.md") +
+                   "\n[工具](../2.技术/2.技术.md)")
+        audit = audit_content(self.root)
+        self.assertEqual({"article-nav"}, rules(audit.errors))
+        self.assertIn("review-title", rules(audit.warnings))
+
+    def test_unknown_title_is_advisory_but_section_labels_are_free(self):
+        self.write(self.article, self.body + "[错名](../2.技术/2.1.工具.md)\n"
+                   "[查看步骤](../2.技术/2.1.工具.md#步骤)")
+        audit = audit_content(self.root)
+        self.assertEqual(["review-title"], [w.rule for w in audit.warnings])
+        self.assertFalse(audit.errors)
+
+    def test_empty_code_target(self):
+        self.write("code/project/samples/demo/README.md", "## 示例\n待补充")
+        self.write(self.article, self.body + "[示例](../../code/project/samples/demo/)")
+        self.assertIn("empty-target", rules(audit_content(self.root).errors))
+
+    def test_metadata_and_run_proof_are_required(self):
+        for value in ("2026-12-20", "Unity 6.0", "Windows x64", "abcdef01" * 5, self.back,
+                      "`smoke`", "首轮失败，复测通过"):
+            with self.subTest(value=value):
+                self.write(self.source, self.record.replace(value, "未执行（环境缺失）"))
+                audit = audit_content(self.root)
+                self.assertTrue({"run-proof", "run-metadata"} & rules(audit.errors))
+                self.assertFalse(audit.articles[0].evidence)
+        self.write(self.source, self.record)
+        self.write(self.article, self.body.replace("#退出", "#其他"))
+        self.assertIn("run-proof", rules(audit_content(self.root).errors))
+
+    def cli(self, *args):
+        out = StringIO()
+        with patch.object(sys, "argv", ["quality", *args]), redirect_stdout(out):
+            status = main(self.root)
+        return status, out.getvalue()
+
+    def test_ci_read_only_report_drift_and_nonblocking_summary(self):
+        self.assertEqual(0, self.cli("--write")[0])
+        path = self.root / REPORT
+        data = path.read_bytes()
+        self.assertEqual(0, self.cli("--check")[0])
+        self.write(self.article, self.body + "官方推荐 <b>请核对</b>\n")
+        summary = self.root / "summary.md"
+        status, output = self.cli("--check", "--json", "--summary", str(summary))
+        self.assertEqual(0, status)
+        self.assertEqual("review-advice", json.loads(output)["warnings"][0]["rule"])
+        self.assertIn("review-advice", summary.read_text(encoding="utf-8"))
+        path.write_bytes(data + b"old")
+        status, output = self.cli("--check")
+        self.assertEqual(1, status)
+        self.assertIn("stale-report", output)
+        self.assertEqual(data + b"old", path.read_bytes())
+        self.assertEqual(0, self.cli("--write")[0])
+        self.assertEqual(data, path.read_bytes())
+
+    def test_unregistered_claim_cannot_overwrite_report(self):
+        self.write(REGISTRY, "[]")
+        self.write(self.article, self.body + "\n**已运行验证**\n")
+        self.write(REPORT, "保留原报告")
+        status, output = self.cli("--write")
+        self.assertEqual(1, status)
+        self.assertIn("unproven-run", output)
+        self.assertEqual("保留原报告", (self.root / REPORT).read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()

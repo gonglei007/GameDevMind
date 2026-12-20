@@ -1,0 +1,47 @@
+[
+  {
+    "source": "docs/工程实践/GGFramework工程验证.md",
+    "record": "本次运行记录",
+    "version": "Unity 6000.7.0f1",
+    "environment": "Windows x64",
+    "revision": "d20207c02c1436338ed3f36ba75e47ed475c0b20",
+    "topics": {
+      "1.1.6": {
+        "scope": "资源引用",
+        "stage": "editor-smoke"
+      },
+      "1.2.1": {
+        "scope": "状态与复用",
+        "stage": "editor-smoke"
+      },
+      "3.1.1": {
+        "scope": "启动与退出",
+        "stage": "editor-startup"
+      },
+      "3.1.4": {
+        "scope": "取消与重连",
+        "stage": "editor-smoke"
+      },
+      "3.1.5": {
+        "scope": "特效租约",
+        "stage": "editor-smoke"
+      },
+      "3.1.6": {
+        "scope": "页面与窗口",
+        "stage": "editor-smoke"
+      },
+      "3.3.5": {
+        "scope": "身份切换",
+        "stage": "player-startup"
+      },
+      "4.3.3": {
+        "scope": "构建与回归",
+        "stage": "windows-player-build"
+      },
+      "6.2.3": {
+        "scope": "本地版本回退",
+        "stage": "editor-smoke"
+      }
+    }
+  }
+]
