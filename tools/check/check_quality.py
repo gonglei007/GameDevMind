@@ -1,0 +1,372 @@
+#!/usr/bin/env python3
+"""Audit article structure and render the versioned evidence inventory offline."""
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict
+from dataclasses import asdict, dataclass, field
+from html import escape
+import json
+from pathlib import Path
+import re
+
+from content_catalog import build_catalog, doc_id, md_link, relative
+from lib_config import ROOT
+from lib_links import links_in, local_target, visible_text
+
+REPORT = Path("docs/内容成熟度.md")
+REGISTRY = Path("tools/check/runtime_evidence.json")
+GUIDE = ("适用条件", "方案取舍", "不适用场景", "验证方法")
+RESOURCES = re.compile(r"^(?:更多资料|参考资料|在线资料|视频资料|电子文档|延伸实践|"
+                       r"代码示例|配套代码示例|(?:配套|相关|实战)(?:代码|示例|案例|实践)(?:入口)?)$")
+PLACEHOLDER = re.compile(r"(?:暂无|待补(?:充)?|待完善|待添加|待验证|待执行|待测|未执行|未验证|无|TODO|TBD|N/A|[-–—…./]+)[。！!]*", re.I)
+HEADING = re.compile(r"^(#{1,6})[ \t]+(.+?)[ \t]*$", re.M)
+DECLARED = re.compile(r"^(?:#{1,6}\s+|\*\*)?已运行验证(?:\*\*|[：:\s]|$)")
+CLAIM = re.compile(r"已(?:运行验证|实测|运行通过|验证通过)|实跑结果|^#{1,6}\s+运行验证$")
+REVIEW = re.compile(r"已停止(?:更新|维护|支持)|不再维护|已弃用|已废弃|官方推荐|首选|最流行|唯一选择|"
+                    r"目前(?:主流|最常用)|(?:建议|推荐)(?:使用|采用)|截至\s*20\d\d")
+
+
+@dataclass
+class Finding:
+    rule: str
+    path: str
+    line: int
+    message: str
+
+
+@dataclass
+class Article:
+    path: str
+    title: str
+    domain: str
+    guide: bool
+    practice: list[str]
+    evidence: list[dict] = field(default_factory=list)
+
+
+@dataclass
+class Audit:
+    articles: list[Article] = field(default_factory=list)
+    errors: list[Finding] = field(default_factory=list)
+    warnings: list[Finding] = field(default_factory=list)
+
+
+def sections(text):
+    headings = list(HEADING.finditer(text))
+    for i, h in enumerate(headings):
+        end = next((m.start() for m in headings[i+1:] if len(m[1]) <= len(h[1])), len(text))
+        yield h[2].strip("* "), text.count("\n", 0, h.start()) + 1, text[h.end():end]
+
+
+def clean(value):
+    return re.sub(r"<[^>]+>|[*`]|\s+", "", value)
+
+
+def empty(value):
+    value = re.sub(r"\[[^\]]*\]\(\s*#?\s*\)", "", value)
+    token = clean(value).strip("`：:。•-")
+    return not token or bool(PLACEHOLDER.fullmatch(token))
+
+
+def has_material(body):
+    lines = body.splitlines()
+    for i, line in enumerate(lines):
+        line = line.strip()
+        if HEADING.match(line) or re.match(r"^\|?[ :|-]+\|?$", line):
+            continue
+        if line.startswith("|"):
+            if i + 1 < len(lines) and re.fullmatch(r"\s*\|[ :|-]+\|\s*", lines[i + 1]):
+                continue
+            cells = line.strip("|").split("|")
+            if len(cells) > 1 and all(empty(v) for v in cells[1:]):
+                continue
+        if not empty(line):
+            return True
+    return False
+
+
+def destinations(page, text, root):
+    """Retain actual source lines, including reference-style Markdown links."""
+    for link in links_in(text):
+        if not link.image and link.target:
+            dest = local_target(page, link.target, root)
+            if dest and dest[0].is_relative_to(root):
+                yield dest[0].relative_to(root).as_posix(), dest[1], link.line
+
+
+def inspect_text(path, text, audit):
+    # Ignore TOC links, code examples, comments and generated anchors as evidence.
+    visible = re.sub(r"(`+)[^`\n]*?\1", lambda m: " " * len(m[0]), visible_text(text))
+    fields = set()
+    for title, line, body in sections(visible):
+        filled = has_material(body)
+        if not filled and (RESOURCES.fullmatch(title) or title in GUIDE):
+            audit.errors.append(Finding("empty-section", path, line, f"「{title}」没有内容"))
+        if filled and title in GUIDE:
+            fields.add(title)
+
+    previous = {}
+    originals = text.splitlines()
+    lines = visible.splitlines()
+    for number, line in enumerate(lines, 1):
+        if not line.lstrip().startswith("|"):
+            previous.clear()
+        if REVIEW.search(line):
+            audit.warnings.append(Finding("review-advice", path, number, "核对技术建议的适用版本、日期与替代条件"))
+        if CLAIM.search(line) and not DECLARED.match(line):
+            audit.warnings.append(Finding("review-run", path, number, "运行声明需注明环境、固定版本与可追溯结果"))
+        label = re.match(r"^\*\*([^*]+)\*\*[\s：:]*(.*)", line)
+        if label and not empty(label[2]):
+            fields.add(label[1].rstrip("：:"))
+        entry = re.match(r"^\s*(?:[-*+]\s+)?\**(配套代码示例|配套代码|配套案例|配套实践|代码示例)\**(?:[：:\s]+|$)(.*)", line)
+        if entry and empty(entry[2]):
+            audit.errors.append(Finding("empty-entry", path, number, f"「{entry[1]}」配套入口为空"))
+        if not line.lstrip().startswith("|"):
+            continue
+        cells = line.strip().strip("|").split("|")
+        key = clean(cells[0]).rstrip("：:")
+        value = "|".join(cells[1:])
+        if key in GUIDE:
+            # Allow a key/value row or a column heading over an actual data row.
+            following = lines[number:number + 2]
+            if following and re.fullmatch(r"\s*\|[ :|-]+\|\s*", following[0]):
+                if len(following) == 2 and following[1].startswith("|") and has_material(following[1]):
+                    fields.add(key)
+            elif not empty(value.replace("|", "")):
+                fields.add(key)
+        if RESOURCES.fullmatch(key) and empty(value):
+            audit.errors.append(Finding("empty-entry", path, number, f"「{key}」配套入口为空"))
+        if key in {"作用", "做什么的", "做什么"}:
+            # Compare original values so distinct inline code is not collapsed.
+            actual = originals[number - 1].strip().strip("|").partition("|")[2]
+            actual = re.sub(r"\s+|\*\*", "", actual).rstrip("。.")
+            if actual and actual in previous:
+                audit.errors.append(Finding("duplicate-purpose", path, number,
+                                            f"与第 {previous[actual]} 行作用说明重复"))
+            elif previous:
+                audit.warnings.append(Finding("review-purpose", path, number, "同一节有多条作用说明，检查是否重复"))
+            previous[actual] = number
+    return set(GUIDE).issubset(fields)
+
+
+def check_evidence(root, audit, targets):
+    """Only credit a registered, versioned run linked to this specific exercise."""
+    articles = {doc_id(Path(a.path)): a for a in audit.articles}
+    runs = json.loads((root / REGISTRY).read_text(encoding="utf-8-sig"))
+    if not isinstance(runs, list) or not all(isinstance(r, dict) for r in runs):
+        raise ValueError(f"{REGISTRY} must be an array of run records")
+    for run in runs:
+        source, record, version, env = (run.get(k, "").strip() for k in
+                                       ("source", "record", "version", "environment"))
+        path = (root / source).resolve()
+        if not path.is_relative_to(root) or not path.is_file() or path.suffix != ".md":
+            audit.errors.append(Finding("run-source", REGISTRY.as_posix(), 1, f"缺少运行记录 {source}"))
+            continue
+        text = visible_text(path.read_text(encoding="utf-8-sig"))
+        parts = {h: body for h, _, body in sections(text)}
+        result = parts.get(record, "")
+        revision = run.get("revision", "")
+        date = re.search(r"\b\d{4}-\d{2}-\d{2}", result)
+        if (not re.search(r"\d+\.\d+", version) or empty(env) or version not in result or env not in result
+                or not isinstance(run.get("topics"), dict) or not run["topics"] or not date
+                or not re.fullmatch("[a-f0-9]{40}", revision) or revision[:7] not in result
+                or not any(f"/{revision}/" in link.target for link in links_in(text))):
+            audit.errors.append(Finding("run-metadata", source, 1, f"「{record}」缺版本、环境、日期、提交依据或主题登记"))
+            continue
+        for ident, item in run["topics"].items():
+            article = articles.get(ident)
+            scope, stage = item.get("scope", ""), item.get("stage", "")
+            backlinks = {p for p, _, _ in destinations(path, parts.get(scope, ""), root)}
+            row = re.search(r"^\|\s*`" + re.escape(stage) + r"`\s*\|([^|]+)\|", result, re.M)
+            if (not article or article.path not in backlinks or not scope or not stage
+                    or (source, scope) not in targets[article.path] or not row or empty(row[1])
+                    or re.match(r"(?:计划|待执行|未执行|未运行|未验证|待测|跳过|暂无|TODO|TBD)", clean(row[1]), re.I)):
+                audit.errors.append(Finding("run-proof", source, 1, f"{ident} 缺少对应实验、回链或阶段结果 {stage}"))
+                continue
+            article.evidence.append(dict(source=source, scope=scope, stage=stage, record=record,
+                                         version=version, environment=env, date=date[0],
+                                         revision=revision, result=row[1].strip()))
+
+
+def populated(dest):
+    if dest.is_dir():
+        return any(populated(p) for p in dest.rglob("*") if p.is_file() and not p.name.startswith("."))
+    if not dest.is_file() or not dest.stat().st_size:
+        return False
+    if dest.suffix == ".md":
+        return has_material(visible_text(dest.read_text(encoding="utf-8-sig")))
+    return True
+
+
+def audit_content(root: Path = ROOT) -> Audit:
+    root = root.resolve()
+    docs = build_catalog(root)["docs"]
+    parents = {d["p"]: d["parent"] for d in docs}
+    domains = {d["c"]: d["t"] for d in docs if not d["parent"]}
+    titles = {d["p"]: d["t"] for d in docs}
+    cases = {p.relative_to(root).as_posix() for name in ("cases", "ai-cases")
+             for p in (root / name).glob("*.md") if p.name != "README.md"}
+    leaves = {p for p in parents if parents[p]} - set(parents.values())
+    audit = Audit()
+    targets = defaultdict(set)
+    texts = {}
+    for name in sorted(leaves | cases):
+        page = root / name
+        text = page.read_text(encoding="utf-8-sig")
+        texts[name] = text
+        lines = visible_text(text).splitlines()
+        for dest, fragment, n in destinations(page, text, root):
+            targets[name].add((dest, fragment))
+            if dest in titles and dest != name:
+                for label, href in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", lines[n - 1]):
+                    resolved = local_target(page, href, root)
+                    if not resolved or resolved[0] != root / dest:
+                        continue
+                    title = re.sub(r"^\d+(?:\.\d+)*[.、\s]+", "", label)
+                    number = re.match(r"^(\d+(?:\.\d+)*)[.、\s]+", label)
+                    if ((number and number[1] != doc_id(Path(dest))) or
+                            (clean(title) != clean(titles[dest]) and (not resolved[1] or title in titles.values() or number))):
+                        audit.warnings.append(Finding("review-title", name, n,
+                                                      f"「{label}」指向「{titles[dest]}」，核对简称与标题"))
+
+    edges = {p: {q for q, _ in targets[p]} for p in leaves | cases}
+    for name in sorted(cases | leaves):
+        peers = edges[name] & (leaves if name in cases else cases)
+        if name in cases and not peers:
+            audit.errors.append(Finding("orphan-case", name, 1, "案例缺少对应的正文入口"))
+        for peer in sorted(peers):
+            if name not in edges[peer]:
+                audit.errors.append(Finding("missing-return", peer, 1, f"缺少返回 {name} 的链接"))
+
+    for doc in docs:
+        name = doc["p"]
+        if name not in leaves:
+            continue
+        page = root / name
+        text = texts[name]
+        guide = inspect_text(name, text, audit)
+        trail = []
+        parent = doc["parent"]
+        while parent:
+            trail.append(parent)
+            parent = parents[parent]
+        nav = re.search(r"<!-- BEGIN GENERATED:article-nav -->(.*?)<!-- END GENERATED:article-nav -->",
+                        text, re.S)
+        actual = [q for q, _, _ in destinations(page, nav[1], root)] if nav else []
+        if actual != ["README.md", *reversed(trail)]:
+            audit.errors.append(Finding("article-nav", name, 1, "上级导航不符，运行 generate_catalog.py"))
+        practice = []
+        for q in sorted(edges[name]):
+            dest = root / q
+            code = q.startswith("code/") and len(Path(q).parts) >= 4
+            exercise = q.startswith("docs/工程实践/") and (
+                q.endswith("实践.md") or any(p == q and anchor for p, anchor in targets[name]))
+            if q not in cases and not code and not exercise:
+                continue
+            if not populated(dest):
+                audit.errors.append(Finding("empty-target", name, 1, f"配套目标不存在或无内容 {q}"))
+                continue
+            practice.append(q)
+        audit.articles.append(Article(name, doc["t"], domains[doc["c"]], guide, practice))
+    check_evidence(root, audit, targets)
+    for article in audit.articles:
+        if not article.evidence:
+            for n, line in enumerate(visible_text(texts[article.path]).splitlines(), 1):
+                if DECLARED.match(line):
+                    audit.errors.append(Finding("unproven-run", article.path, n, "明确声明已运行验证，需登记证据"))
+    return audit
+
+
+def render(audit: Audit, root: Path = ROOT) -> str:
+    def link(label, path, anchor=""):
+        value = md_link(label, relative(path, root / REPORT, root))
+        return value[:-1] + "#" + anchor + ")" if anchor else value
+
+    def counts(rows):
+        return [len(rows), sum(a.guide for a in rows),
+                sum(bool(a.practice) for a in rows), sum(bool(a.evidence) for a in rows)]
+
+    groups = defaultdict(list)
+    for article in audit.articles:
+        groups[article.domain].append(article)
+    lines = [
+        "# 内容成熟度报告", "",
+        "由 `python tools/check/check_quality.py --write` 生成。"
+        "[维护与检查](../tools/check/README.md#内容成熟度与质量检查) · [文档索引](../INDEX.md) · [工程专题](工程专题/README.md)", "",
+        "## 覆盖概览", "",
+        "只统计能力目录下的正文，按逻辑归属分组。四项标记可以重叠，不能相加。"
+        "它们说明可以找到哪些材料，不代表整篇结论已经通过生产验收。", "",
+        "| 能力域 | 知识索引 | 工程指南 | 实践配套 | 运行验证 |", "|---|---:|---:|---:|---:|"]
+    for domain, rows in groups.items():
+        lines.append(f"| [{domain}](#{domain}) | " + " | ".join(map(str, counts(rows))) + " |")
+    lines += ["| 合计 | " + " | ".join(map(str, counts(audit.articles))) + " |", "",
+              "- **知识索引**　已进入目录的全部正文。以下各表每行都是一篇。",
+              "- **工程指南**　有适用条件、方案取舍、不适用场景和验证方法四项内容。基础概念等文章无需凑齐四项。",
+              "- **实践配套**　正文直接关联具体案例、AI 协作记录、示例代码或工程实践。链接数不代表测试数。",
+              "- **运行验证**　仅限[已登记的实验](#运行证据)。记录包括失败与复测，不等于全部通过。"
+              "未登记、只有操作步骤或待执行计划均不计入。", "",
+              "## 运行证据", ""]
+    runs = defaultdict(list)
+    for a in audit.articles:
+        for item in a.evidence:
+            runs[(item["source"], item["record"], item["version"], item["environment"],
+                  item["date"], item["revision"])].append((a, item))
+    for (source, record, version, environment, date, revision), rows in runs.items():
+        lines += [f"**{date} · {environment} · {version} · `{revision[:7]}`**", "",
+                  link("运行记录与限制", source, record) + "。表中数量按阶段统计，多个主题可共用同一阶段。", "",
+                  "| 正文 | 验证范围 | 阶段及结果 |", "|---|---|---|"]
+        for a, item in rows:
+            lines.append(f"| {link(a.title, a.path)} | {link(item['scope'], source, item['scope'])} | "
+                         f"`{item['stage']}` · {item['result']} |")
+        lines.append("")
+    if not runs:
+        lines += ["暂无已登记的运行证据。", ""]
+    for domain, rows in groups.items():
+        lines += [f"## {domain}", "", "| 正文 | 指南 | 配套 | 运行范围 |", "|---|---|---|---|"]
+        for a in rows:
+            practice = link(str(len(a.practice)) + " 项", a.path, "延伸实践") if a.practice else "—"
+            proof = " · ".join(link(e["scope"], e["source"], e["scope"]) for e in a.evidence)
+            lines.append(f"| {link(a.title, a.path)} | {'有' if a.guide else '—'} | {practice} | {proof or '—'} |")
+        lines += ["", "[回到概览](#覆盖概览)", ""]
+    return "\n".join(lines)
+
+
+def main(root: Path = ROOT) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--write", action="store_true", help="Refresh the report after structural checks pass")
+    mode.add_argument("--check", action="store_true", help="Read-only check (default)")
+    parser.add_argument("--summary", type=Path, help="Append a review queue to the GitHub Actions summary")
+    parser.add_argument("--json", action="store_true", help="Emit the full inventory and findings on stdout")
+    args = parser.parse_args()
+    audit = audit_content(root)
+    target = root / REPORT
+    content = render(audit, root)
+    if args.write:
+        if not audit.errors:
+            target.write_text(content, encoding="utf-8", newline="\n")
+    elif not target.is_file() or target.read_text(encoding="utf-8-sig") != content:
+        audit.errors.append(Finding("stale-report", REPORT.as_posix(), 1,
+                                    "请运行 python tools/check/check_quality.py --write"))
+    totals = f"{len(audit.articles)} 篇正文，{len(audit.errors)} 项错误，{len(audit.warnings)} 项人工复核"
+    messages = [f"{item.path}:{item.line} [{item.rule}] {item.message}"
+                for item in audit.errors + audit.warnings]
+    if args.json:
+        print(json.dumps(asdict(audit), ensure_ascii=False, indent=2))
+    else:
+        print(totals)
+        for msg in messages:
+            print("  " + msg)
+    if args.summary:
+        with args.summary.open("a", encoding="utf-8") as f:
+            f.write(f"## 内容质量检查\n\n{totals}。review- 开头的提示不阻断合并。\n\n")
+            if messages:
+                f.write("<pre>" + escape("\n".join(messages[:60])) + "</pre>\n")
+                if len(messages) > 60:
+                    f.write("\n其余条目见检查日志。\n")
+    return int(bool(audit.errors))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

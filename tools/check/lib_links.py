@@ -11,7 +11,7 @@ from urllib.parse import unquote, urlsplit
 
 from lib_config import ROOT
 
-CONTENT_DIRS = ("mds", "cases", "ai-cases", "code", "docs", "tools", "nav", ".github")
+CONTENT_DIRS = ("mds", "cases", "ai-cases", "code", "docs", "template", "tools", "nav", ".github")
 SKIP_DIRS = {"node_modules", "__pycache__", "build", "build_debug", "build_release", ".git", "venv", ".venv"}
 
 

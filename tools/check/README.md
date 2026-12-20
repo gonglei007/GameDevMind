@@ -18,11 +18,38 @@
 
 ```bash
 python tools/check/generate_catalog.py
+python tools/check/check_quality.py --write
 ```
 
 正文标题下的 `article-nav` 由目录关系生成，按逻辑归属回到首页、能力域和上一级。新正文首次生成会自动插入标记。请将手写简介与实践链接放在生成区块以外，勿在标记内维护正文。
 
 命令统一更新 `INDEX.md`、`KEYWORDS.md`、`nav/content-data.js`、能力域和二级目录、README 统计与阅读路径篇数。两个导航页共用 `content-data.js`。一级页的 `module-index` 包含完整子树，二级页的 `section-index` 只列直接子篇，两者都使用逻辑归属。新增有子篇的二级页时，在「目录」标题下预留一对 `BEGIN GENERATED:section-index` / `END GENERATED:section-index` HTML 注释。场景速查、配套实践和图谱放在生成区块之外，由编辑维护。
+
+## 内容成熟度与质量检查
+
+[内容成熟度报告](../../docs/内容成熟度.md)由 [check_quality.py](check_quality.py) 离线生成。先更新目录，再用 `--write` 刷新报告。只读模式 `--check` 检查内容与报告是否一致，`--check --json` 输出逐篇路径、配套目标、证据和问题行号。报告过期时将新报告和正文放在同一个 PR 中审查。
+
+- **知识索引**按目录树的叶子节点统计，沿用逻辑上级。**工程指南**识别含有效内容的“适用条件、方案取舍、不适用场景、验证方法”标题、加粗字段或表格字段，目录链接和代码示意不计。该标记只检查结构，方案是否合理仍需评审。
+- **实践配套**按正文直接链接的具体案例、AI 协作记录、代码样例路径和工程实践去重。同一目标的不同锚点只算一次。通用目录、正文内练习和外站链接不计。建议把配套链接集中在“延伸实践”。
+- **运行验证**仅登记有版本依据、运行结果与双向链接的实验。一个阶段可服务多个主题，失败和复测也保留。没有标记只表示未按此口径登记。四项允许重叠，不用于给作者排名。
+
+### 登记一项运行证据
+
+1. 参考[工程验证](../../docs/工程实践/GGFramework工程验证.md#本次运行记录)，在记录章节写明日期（YYYY-MM-DD）、环境、工具版本、提交短号和阶段结果表。文中链接到完整提交。保留失败、重测方法和未覆盖项。
+2. 在 [runtime_evidence.json](runtime_evidence.json) 登记记录文件 `source`、记录标题 `record`、环境 `environment`、版本 `version` 与 40 位提交 `revision`。在 `topics` 下按正文编号填写实验标题 `scope` 和阶段 `stage`。阶段表前两列分别填写反引号包裹的阶段名、实际结果。
+3. 正文链接到实验标题，实验小节链接回正文。核实阶段确实覆盖所写行为。CI 核对登记与仓库内的记录，不执行 Unity，也不判断外部链接可用性或实验结论是否正确。
+
+### 如何处理检查结果
+
+| 发现 | 处理方式 |
+|---|---|
+| 作用与做什么的说明重复，资料章节或配套入口为空 | 合并同表重复行，补齐材料或移除空栏 |
+| 上级导航错误，案例与正文缺少互链 | 重新生成导航，在双方补充具体入口 |
+| 正式声明“已运行验证”但无登记，或已登记的版本、回链、阶段结果不完整 | 补充证据或改为待执行方案，禁止把计划写成实测 |
+| 报告过期 | 运行 `python tools/check/check_quality.py --write` 后检查差异 |
+| `review-` 提醒 | 人工复核引用名和正文标题、近似作用行、自由表述的运行声明、时效性或绝对化建议。检查版本、平台和来源，合理的别名与引用可保留 |
+
+前四类会阻断合并。最后一类是启发式提示，不能据此判定技术过时。GitHub Actions 的任务摘要展示问题位置，完整列表见该步骤日志。新增规则先用 [正反例](test_quality.py) 验证。
 
 ## 提交前验证
 
@@ -32,6 +59,7 @@ python tools/check/check_docs.py
 python tools/check/check_links.py
 python tools/check/check_images.py
 python tools/check/generate_catalog.py --check
+python tools/check/check_quality.py --check
 node --test tools/check/test_navigation_urls.cjs
 node --test tools/check/test_navigation_interactions.cjs
 node --test tools/check/test_navigation_controls.cjs

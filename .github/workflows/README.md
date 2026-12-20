@@ -7,7 +7,7 @@ main 的实际保护配置、17 项必需检查、正反向验收证据和 PR �
 所有检查均在 main 的 Push、Pull Request 和手动触发时执行，只需 `contents: read` 权限。
 
 - [check-links.yml](check-links.yml)：离线验证发布内容的内部文件、图片链接与标题锚点。外链网络可达性不在此门禁范围内。
-- [format-check.yml](format-check.yml)：检查器单元测试、正文必填字段、图片引用；另以 C++17 和 sanitizers 执行循环引用案例与网络同步回归，使用 .NET 10 执行客户端只读渲染审计的引用身份、候选过滤和快照回归。
+- [format-check.yml](format-check.yml)：[内容成熟度与正文质量](../../tools/check/README.md#内容成熟度与质量检查)、检查器单元测试、正文必填字段、图片引用；另以 C++17 和 sanitizers 执行循环引用案例与网络同步回归，使用 .NET 10 执行客户端只读渲染审计的引用身份、候选过滤和快照回归。
 - [generate-index.yml](generate-index.yml)：验证两个导航页共用的数据、模块目录、文档索引、关键词索引与统计是否和正文一致。
 - [browser-regression.yml](browser-regression.yml)：以锁定版本的 Playwright/Chromium 执行当前 checkout 的导航、全景、手机触屏、键盘回归，并检查提交 SHA 对应的 GitHub README 展示；main push 另查公共首页。
 
@@ -41,7 +41,9 @@ main 的实际保护配置、17 项必需检查、正反向验收证据和 PR �
 
 ```bash
 python tools/check/generate_catalog.py
+python tools/check/check_quality.py --write
 python tools/check/generate_catalog.py --check
+python tools/check/check_quality.py --check
 ```
 
 生成脚本只更新指定生成区块，不覆盖其余手工内容。`generate-index.yml` 现在执行只读一致性检查，不再在 main 上自动提交文件；过期输出应与正文一起在 PR 中审查。

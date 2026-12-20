@@ -5,7 +5,7 @@
 *Keywords*
 
 ## Map
-![image loading...](../exports-en/8.1.Title.png?raw=true)
+Link the exported map here after checking the image exists in the repository.
 
 ## Sub Subjects
 

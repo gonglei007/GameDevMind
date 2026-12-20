@@ -334,6 +334,7 @@ set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -fsanitize=address -fno-omit
 |--------|------|----------|
 | C++ 语言 — 智能指针 | [C++语言](../mds/1.基础能力/1.1.2.C++语言.md) | shared_ptr / weak_ptr / unique_ptr 的使用场景与陷阱 |
 | 内存管理 | [内存管理](../mds/1.基础能力/1.1.6.内存管理.md) | 循环引用检测、内存泄漏排查方法论 |
+| 客户端优化 | [客户端优化](../mds/3.研发能力/3.1.3.客户端优化.md) | 通过进出场景前后的持有链区分峰值与泄漏 |
 | 配套代码示例 | [智能指针陷阱](../code/gamedevmind/1.基础能力/1.1.2.C++语言/smart_pointer/) | 循环引用的最小可复现示例与修复方案 |
 
 ---

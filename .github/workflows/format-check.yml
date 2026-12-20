@@ -21,6 +21,8 @@ jobs:
           python-version: '3.11'
       - name: Install check dependencies
         run: pip install -r tools/check/requirements.txt
+      - name: Check content maturity and article quality
+        run: python tools/check/check_quality.py --check --summary "$GITHUB_STEP_SUMMARY"
       - name: Run checker regression tests
         run: python -m unittest discover -s tools/check -p 'test_*.py' -v
       - uses: actions/setup-node@v4
