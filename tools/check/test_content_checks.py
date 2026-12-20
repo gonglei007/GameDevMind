@@ -25,7 +25,8 @@ class EngineeringRouteTests(TestCase):
         index = folder / "README.md"
         entries = self.destinations(index)
         self.assertIn((index, ""), self.destinations(self.root / "README.md"))
-        for name in ("客户端框架", "可靠热更新", "登录与支付", "性能排查", "上线准备", "游戏服务器架构与故障恢复"):
+        for name in ("客户端框架", "可靠热更新", "登录与支付", "性能排查", "上线准备",
+                     "游戏服务器架构与故障恢复", "战斗交互与回放"):
             with self.subTest(name=name):
                 page = folder / f"{name}.md"
                 self.assertIn((page, ""), entries)
@@ -34,8 +35,11 @@ class EngineeringRouteTests(TestCase):
                 topics = {p for p, _ in steps if p.parent.parent == self.root / "mds"}
                 self.assertGreaterEqual(len({p.parent for p in topics}), 2)
                 self.assertTrue(any((page, "") in self.destinations(p) for p in topics))
-                if name == "游戏服务器架构与故障恢复":
-                    expected = {"2.2.3", "3.2.1", "3.2.4", "6.1.1", "6.1.5"}
+                expected = {
+                    "游戏服务器架构与故障恢复": {"2.2.3", "3.2.1", "3.2.4", "6.1.1", "6.1.5"},
+                    "战斗交互与回放": {"3.1.7", "3.1.2", "3.3.1", "3.3.4", "3.3.2", "2.1.5", "2.1.2", "3.3.3"},
+                }.get(name)
+                if expected:
                     self.assertEqual(expected, {".".join(p.name.split(".")[:3]) for p in topics})
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
