@@ -563,7 +563,8 @@ const DOCS = [
     "c": 4,
     "l": 2,
     "r": "客户端,服务端",
-    "parent": "mds/4.生产能力/4.2.工具开发.md"
+    "parent": "mds/4.生产能力/4.2.工具开发.md",
+    "code": "code/gamedevmind/4.生产能力/4.2.2.工具开发与应用/"
   },
   {
     "t": "游戏数据文件",
@@ -917,7 +918,7 @@ const CONTENT_STATS = {
   "documents": 124,
   "core": 112,
   "supplementary": 12,
-  "cases": 26,
+  "cases": 35,
   "aiCases": 5,
   "codeCollections": 2
 };

@@ -1,0 +1,106 @@
+{
+  "version": "s1",
+  "assets": [
+    {
+      "id": "rig",
+      "name": "HeroRig",
+      "data": "bones-v1",
+      "deps": [],
+      "origin": "team"
+    },
+    {
+      "id": "clip",
+      "name": "Attack",
+      "data": "pose-v1",
+      "deps": [
+        "rig"
+      ],
+      "origin": "team"
+    },
+    {
+      "id": "fx",
+      "name": "Flash",
+      "data": "marker-4",
+      "deps": [
+        "clip"
+      ],
+      "origin": "team"
+    },
+    {
+      "id": "icon",
+      "name": "SkillIcon",
+      "data": "blue-v1",
+      "deps": [],
+      "origin": "candidate",
+      "source": "brief-17",
+      "review": {
+        "source": "brief-17",
+        "data": "blue-v1",
+        "by": "art-lead",
+        "decision": "accept"
+      }
+    },
+    {
+      "id": "skill",
+      "name": "Slash",
+      "data": "cost=3",
+      "deps": [
+        "fx",
+        "icon"
+      ],
+      "origin": "team"
+    },
+    {
+      "id": "music",
+      "name": "Theme",
+      "data": "track-v1",
+      "deps": [],
+      "origin": "team"
+    }
+  ],
+  "transitions": {
+    "loading": {
+      "done": "ready",
+      "none": "empty",
+      "timeout": "error"
+    },
+    "error": {
+      "retry": "loading"
+    },
+    "empty": {
+      "refresh": "loading"
+    },
+    "ready": {
+      "refresh": "loading"
+    }
+  },
+  "records": [
+    {
+      "id": "cast",
+      "version": "s1",
+      "mana": 6,
+      "hit": false,
+      "state": "cast",
+      "left": 3,
+      "owner": "combat-qa"
+    },
+    {
+      "id": "low",
+      "version": "s1",
+      "mana": 2,
+      "hit": false,
+      "state": "denied",
+      "left": 2,
+      "owner": "combat-qa"
+    },
+    {
+      "id": "interrupted",
+      "version": "s1",
+      "mana": 6,
+      "hit": true,
+      "state": "hit",
+      "left": 6,
+      "owner": "combat-qa"
+    }
+  ]
+}
