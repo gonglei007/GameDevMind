@@ -153,7 +153,7 @@ $results = Join-Path (Split-Path $PWD.Path -Parent) ("demo-results-" + [guid]::N
 
 Edit Mode 包含该宿主解析的测试集合。Editor 关闭 Domain Reload 连续播放两轮，报告另有末轮汇总和三项旧 Prefab 检查。Player 退出单独计数。九个主题按对应阶段的具体断言或产物登记，同一阶段的总数只统计一次。手工操作用于复现，没有逐一点击验收。未覆盖移动真机、IL2CPP、WebGL、生产渠道或 CDN。
 
-**本轮增量**　[I1-06 验收](https://github.com/gonglei007/GGFramework-Demo/blob/4416f0baf4b4e90646ffb2f69621fdee83a5c409/documents/showcase-verification.md#i1-06-资源生命周期验收)在四类作用域上补了两个问题。其一，同名背包重开时，旧请求的结果能否污染新页面。其二，场景切换提交后，被替换的旧对象能否活到最后一份持有归还，随后只销毁一次。前者由双端冒烟验证，后者用独立的 ClientFlow 和运行时对象计数，不能据此推断所有原生对象的销毁时刻。可与[补测提交的作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50647533782)对照。
+**本轮增量**　[I1-06 验收](https://github.com/gonglei007/GGFramework-Demo/blob/4416f0baf4b4e90646ffb2f69621fdee83a5c409/documents/showcase-verification.md#i1-06-资源生命周期验收)在四类作用域上补了两个问题。其一，同名背包重开时，旧请求的结果能否污染新页面。其二，场景切换提交后，被替换的旧对象能否活到最后一份持有归还，随后只销毁一次。前者由双端冒烟验证，后者用独立的 ClientFlow 和运行时对象计数，不能据此推断所有原生对象的销毁时刻。可与[补测提交的 Unity 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50647533782/job/156281596144)对照。
 
 **保留失败与复测**　Demo PR #4 合入 I1-06 之前，`d3d4056` 的[首次尝试](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50645962260/attempts/1)在构建示例包时缺少 `manifest.json`。项目的 UPM 日志记录了 GGAudio 拉取连接重置，包缓存也缺少该包。确认可访问后，[同一提交重新运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50645962260/job/156280618180)通过。没有复用旧 Bundle 或减少断言。这次复测与下方 d20207c 的启动失败分别记录。
 
