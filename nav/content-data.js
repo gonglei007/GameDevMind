@@ -864,7 +864,8 @@ const DOCS = [
     "c": 6,
     "l": 2,
     "r": "客户端,服务端",
-    "parent": "mds/6.运营能力/6.2.产品运营支持.md"
+    "parent": "mds/6.运营能力/6.2.产品运营支持.md",
+    "code": "code/gamedevmind/6.运营能力/6.2.7.LiveOps/"
   },
   {
     "t": "商业化与产品分发",
@@ -919,7 +920,7 @@ const CONTENT_STATS = {
   "documents": 124,
   "core": 112,
   "supplementary": 12,
-  "cases": 44,
+  "cases": 54,
   "aiCases": 5,
   "codeCollections": 2
 };
