@@ -79,6 +79,24 @@ jobs:
         run: python -m unittest discover -s 'code/gamedevmind/4.生产能力/4.2.2.工具开发与应用/asset_delivery' -p 'test_states.py' -v
       - name: Verify rig revision impact
         run: python -m unittest discover -s 'code/gamedevmind/4.生产能力/4.2.2.工具开发与应用/asset_delivery' -p 'test_impact.py' -v
+      - name: Verify reward defect reproducer
+        run: python -m unittest discover -s 'code/gamedevmind/5.管理能力/5.3.2.版本管理/release_rehearsal' -p 'test_review.py' -v
+      - name: Verify workaround retirement
+        run: python -m unittest discover -s 'code/gamedevmind/5.管理能力/5.3.2.版本管理/release_rehearsal' -p 'test_debt.py' -v
+      - name: Verify milestone evidence
+        run: python -m unittest discover -s 'code/gamedevmind/5.管理能力/5.3.2.版本管理/release_rehearsal' -p 'test_milestone.py' -v
+      - name: Verify hotfix return to development
+        run: python -m unittest discover -s 'code/gamedevmind/5.管理能力/5.3.2.版本管理/release_rehearsal' -p 'test_hotfix.py' -v
+      - name: Verify sprint capacity
+        run: python -m unittest discover -s 'code/gamedevmind/5.管理能力/5.3.2.版本管理/release_rehearsal' -p 'test_sprint.py' -v
+      - name: Verify release responsibilities
+        run: python -m unittest discover -s 'code/gamedevmind/5.管理能力/5.3.2.版本管理/release_rehearsal' -p 'test_roles.py' -v
+      - name: Verify blocked work grouping
+        run: python -m unittest discover -s 'code/gamedevmind/5.管理能力/5.3.2.版本管理/release_rehearsal' -p 'test_blockers.py' -v
+      - name: Verify release critical path
+        run: python -m unittest discover -s 'code/gamedevmind/5.管理能力/5.3.2.版本管理/release_rehearsal' -p 'test_schedule.py' -v
+      - name: Verify event stop consistency
+        run: python -m unittest discover -s 'code/gamedevmind/5.管理能力/5.3.2.版本管理/release_rehearsal' -p 'test_stop.py' -v
       - name: Check content maturity and article quality
         run: python tools/check/check_quality.py --check --summary "$GITHUB_STEP_SUMMARY"
       - name: Run checker regression tests

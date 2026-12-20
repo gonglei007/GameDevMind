@@ -701,7 +701,8 @@ const DOCS = [
     "c": 5,
     "l": 1,
     "r": "客户端,服务端",
-    "parent": "mds/5.管理能力/5.3.项目管理.md"
+    "parent": "mds/5.管理能力/5.3.项目管理.md",
+    "code": "code/gamedevmind/5.管理能力/5.3.2.版本管理/"
   },
   {
     "t": "SCRUM",
@@ -918,7 +919,7 @@ const CONTENT_STATS = {
   "documents": 124,
   "core": 112,
   "supplementary": 12,
-  "cases": 35,
+  "cases": 44,
   "aiCases": 5,
   "codeCollections": 2
 };

@@ -100,6 +100,8 @@ node --test tools/check/test_navigation_controls.cjs
 
 ## 案例回归
 
+[活动热修与发布决策](../../docs/活动热修验证.md#复跑命令)在 Check Markdown Format 中分九步执行。版本组需要 Git，使用独立临时仓库演练分支、标签和合并。其余组使用 Python 标准库及 SQLite，不会发布真实活动。
+
 [技能资源交付](../../docs/技能资源交付验证.md#复跑命令)在 Check Markdown Format 中分九步执行。构建组另起 Python 子进程，在临时目录验证预览、错误码、重复构建与旧包保护。
 
 [战斗交互回放](../../docs/战斗回放验证.md#复跑命令)在 Check Markdown Format 中分八步执行。任务结算组还会用两个临时数据库重跑相同输入，核对从进场到领奖的整组输出。

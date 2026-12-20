@@ -516,5 +516,124 @@
         ]
       }
     }
+  },
+  {
+    "source": "docs/活动热修验证.md",
+    "record": "本地回归记录",
+    "version": "Python 3.12.14",
+    "environment": "Windows 11 x64",
+    "revision": "38998731f8c7cc1f3908c44e30c7c5fd1e962c6f",
+    "topics": {
+      "5.2.1": {
+        "scope": "缺陷复测",
+        "stage": "review"
+      },
+      "5.2.3": {
+        "scope": "债务复查",
+        "stage": "debt"
+      },
+      "5.3.1": {
+        "scope": "阶段证据",
+        "stage": "milestone"
+      },
+      "5.3.2": {
+        "scope": "补丁回合并",
+        "stage": "hotfix"
+      },
+      "5.3.3": {
+        "scope": "迭代减项",
+        "stage": "sprint"
+      },
+      "5.3.4": {
+        "scope": "交接责任",
+        "stage": "roles"
+      },
+      "5.3.5": {
+        "scope": "阻塞复盘",
+        "stage": "blockers"
+      },
+      "5.3.6": {
+        "scope": "排期推演",
+        "stage": "schedule"
+      },
+      "6.2.5": {
+        "scope": "活动停发",
+        "stage": "stop"
+      }
+    }
+  },
+  {
+    "source": "docs/活动热修验证.md",
+    "record": "仓库回归记录",
+    "kind": "ci",
+    "run_id": 50609029987,
+    "environment": "GitHub Actions",
+    "version": "Format Check",
+    "revision": "c38969c98a9d1e8b4fbed77843780e3a0e935a41",
+    "topics": {
+      "5.2.1": {
+        "scope": "缺陷复测回归",
+        "stage": "review-ci",
+        "jobs": [
+          156160916072
+        ]
+      },
+      "5.2.3": {
+        "scope": "债务复查回归",
+        "stage": "debt-ci",
+        "jobs": [
+          156160916072
+        ]
+      },
+      "5.3.1": {
+        "scope": "阶段证据回归",
+        "stage": "milestone-ci",
+        "jobs": [
+          156160916072
+        ]
+      },
+      "5.3.2": {
+        "scope": "补丁回合并回归",
+        "stage": "hotfix-ci",
+        "jobs": [
+          156160916072
+        ]
+      },
+      "5.3.3": {
+        "scope": "迭代减项回归",
+        "stage": "sprint-ci",
+        "jobs": [
+          156160916072
+        ]
+      },
+      "5.3.4": {
+        "scope": "交接责任回归",
+        "stage": "roles-ci",
+        "jobs": [
+          156160916072
+        ]
+      },
+      "5.3.5": {
+        "scope": "阻塞复盘回归",
+        "stage": "blockers-ci",
+        "jobs": [
+          156160916072
+        ]
+      },
+      "5.3.6": {
+        "scope": "排期推演回归",
+        "stage": "schedule-ci",
+        "jobs": [
+          156160916072
+        ]
+      },
+      "6.2.5": {
+        "scope": "活动停发回归",
+        "stage": "stop-ci",
+        "jobs": [
+          156160916072
+        ]
+      }
+    }
   }
 ]
