@@ -456,7 +456,8 @@ const DOCS = [
     "c": 3,
     "l": 3,
     "r": "服务端",
-    "parent": "mds/3.研发能力/3.2.服务端产品研发.md"
+    "parent": "mds/3.研发能力/3.2.服务端产品研发.md",
+    "code": "code/gamedevmind/3.研发能力/3.2.5.服务端业务架构/"
   },
   {
     "t": "游戏系统与玩法研发",
@@ -761,7 +762,8 @@ const DOCS = [
     "c": 6,
     "l": 2,
     "r": "服务端",
-    "parent": "mds/6.运营能力/6.1.运维技术.md"
+    "parent": "mds/6.运营能力/6.1.运维技术.md",
+    "code": "code/gamedevmind/6.运营能力/6.1.2.数据存储/"
   },
   {
     "t": "资产管理",
@@ -913,7 +915,7 @@ const CONTENT_STATS = {
   "documents": 124,
   "core": 112,
   "supplementary": 12,
-  "cases": 10,
+  "cases": 13,
   "aiCases": 5,
   "codeCollections": 2
 };

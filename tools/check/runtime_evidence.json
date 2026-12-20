@@ -150,5 +150,30 @@
         ]
       }
     }
+  },
+  {
+    "source": "docs/交易与验收验证.md",
+    "record": "本地回归记录",
+    "version": "Python 3.12.14",
+    "environment": "Windows 11 x64",
+    "revision": "e46317caad88d07bb68fb1cea4ee2b91f9fdd9ed",
+    "topics": {
+      "6.3.2": {
+        "scope": "支付发放",
+        "stage": "payment"
+      },
+      "6.1.2": {
+        "scope": "隔离恢复",
+        "stage": "restore"
+      },
+      "3.2.5": {
+        "scope": "跨服发奖",
+        "stage": "settlement"
+      },
+      "5.2.2": {
+        "scope": "放行预检",
+        "stage": "acceptance"
+      }
+    }
   }
 ]
