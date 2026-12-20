@@ -108,5 +108,47 @@
         ]
       }
     }
+  },
+  {
+    "source": "docs/补发与导出验证.md",
+    "record": "本地回归记录",
+    "version": "Python 3.12.14",
+    "environment": "Windows 11 x64",
+    "revision": "aee604f5721cc34fc4e6c9294244ab72549bef98",
+    "topics": {
+      "4.2.3": {
+        "scope": "配置校验与发布",
+        "stage": "config-export"
+      },
+      "6.2.1": {
+        "scope": "补发与审批",
+        "stage": "gm-grant"
+      }
+    }
+  },
+  {
+    "source": "docs/补发与导出验证.md",
+    "record": "仓库回归记录",
+    "kind": "ci",
+    "run_id": 50596049444,
+    "environment": "GitHub Actions",
+    "version": "Format Check",
+    "revision": "73c7aaa4466a1927c78879e26a5206f8af0c49c6",
+    "topics": {
+      "4.2.3": {
+        "scope": "导出回归",
+        "stage": "export-ci",
+        "jobs": [
+          156120209707
+        ]
+      },
+      "6.2.1": {
+        "scope": "补发回归",
+        "stage": "grant-ci",
+        "jobs": [
+          156120209707
+        ]
+      }
+    }
   }
 ]

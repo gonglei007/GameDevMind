@@ -100,6 +100,8 @@ node --test tools/check/test_navigation_controls.cjs
 
 ## 案例回归
 
+[补发与配置导出](../../docs/补发与导出验证.md#如何复跑)使用两组独立的 Python 测试。按复跑说明安装工作簿依赖并分别执行。两组测试由必需作业 `Check Markdown Format` 直接运行，任一步失败都会阻断合并。
+
 [循环引用案例](../../cases/memory-leak-slg.md) 有独立 C++17 生命周期验证程序。CI 在 Ubuntu 下启用 AddressSanitizer、LeakSanitizer 与 UndefinedBehaviorSanitizer；使用 CMake 时也可在示例目录构建后执行 `ctest --test-dir build --output-on-failure`。
 
 [网络同步示例](../../code/gamedevmind/2.技术能力/2.2.1.网络与通信/network_sync/README.md) 还会逐帧比较确定性状态，验证输入确认、过期快照与停止输入后的预测收敛；CI 同样通过 CTest 和 sanitizers 运行。示例通过不代表真实弱网与容量指标已达标。
