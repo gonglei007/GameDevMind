@@ -121,4 +121,28 @@ $results = Join-Path (Split-Path $PWD.Path -Parent) ("demo-results-" + [guid]::N
 
 ## 本次运行记录
 
-2026-12-20，在独立 Windows 副本上以固定提交执行。示例 Bundle 构建成功，EditMode 通过 215/215，失败、跳过和不确定项均为 0。此项只代表编辑器测试，不包含独立 Player 的运行结果。
+2026-12-20，Windows x64（系统版本 10.0.26300），Unity 6000.7.0f1，独立检出 d20207c。首轮完整脚本在第 6 阶段停止。前 5 个阶段通过，随后单独复跑启动并分阶段执行构建和 Player 检查。下表按实际运行批次列出结果，不能作为一次连续通过 11 个阶段的记录。
+
+| 阶段 | 结果 | 实际核对 |
+|---|---|---|
+| `sample-bundles` | 产物已核验 | 资源清单、共享依赖及故障样本的校验清单 |
+| `core-editmode` | 215/215 | 按该项目解析的包集合统计，不只覆盖 Core |
+| `optional-audio-playmode` | 15/15 | 音频播放与释放 |
+| `editor-smoke` | 119 项 | 状态守卫、资源引用、回环通信、UI 归属、特效与热更 |
+| `editor-lifecycle` | 每轮 42 项 | 关闭 Domain Reload 的两个播放退出周期，另核对 3 个旧 Prefab |
+| `editor-startup` | 首轮失败，复测 33 项 | 启动取消与重试、会话交接和恢复 |
+| `windows-player-build` | 产物已核验 | Windows x64 Mono Player 构建 |
+| `player-smoke` | 118 项 | 独立进程中的大厅冒烟 |
+| `player-ugui` | 14 项 | 独立 UGUI 场景 |
+| `player-lifecycle` | 42 项 | 退出、重开及资源释放 |
+| `player-startup` | 33 项 | 启动交接与运行期恢复 |
+
+**启动失败与复测**　首轮 [StartupShowcase.cs 第 370 行](https://github.com/gonglei007/GGFramework-Demo/blob/d20207c02c1436338ed3f36ba75e47ed475c0b20/unity_project/Assets/FrameworkShowcase/StartupShowcase.cs#L370) 的 `Startup activates and reads v2` 断言失败，进程退出码为 1。它同时检查启动状态与发布的数据版本。没有足够证据归因于网络、超时或损坏的资源。该故障与冒烟用例主动损坏 v3 是两件事。
+
+**复测方法**　保留失败日志，沿用同一项目副本、固定提交与已构建的 Bundle。临时执行器每次选择原契约中的一个完整阶段，使用独立的新输出目录。未更改 Demo 源码、默认时间预算、断言或最低通过数量。前五阶段和复测阶段分别用固定版验证器校验。若要复现启动，在编辑器单独执行 **Run Startup Smoke Tests**，记录启动状态、活动版本及 `Logs/startup-results.txt`，再与 Player 对照。
+
+**如何读退出报告**　cycle-1 和 cycle-2 是两轮实际播放。另有一份生命周期结果文件，不把它当成第三轮。两轮都核对专属缓存、事件退订、迟到结果、回环监听和 UI 根节点清理，保留其他拥有者的登记。同一会话重开后，金币订阅只有一份。
+
+**证据范围**　这是固定提交的本机批处理记录。表中菜单供人工复现，未逐项手点。没有在这轮重跑早期六仓的全部独立测试，也没有覆盖移动真机、IL2CPP、真实渠道、生产流量或 CDN 灰度。依赖导入时有旧插件和弃用提示，表中通过仅表示本次契约满足。
+
+[返回工程专题](../工程专题/README.md) · [对照历史运行记录](GGFrameworkUnity验证记录.md)
