@@ -978,5 +978,114 @@
         "stage": "archive"
       }
     }
+  },
+  {
+    "source": "docs/结算排障验证.md",
+    "record": "仓库回归记录",
+    "kind": "ci",
+    "run_id": 50617376920,
+    "environment": "GitHub Actions",
+    "version": "Format Check",
+    "revision": "1d18cfbed3429d32aabb04f0f4fe242e9f745fc3",
+    "topics": {
+      "1.1.1": {
+        "scope": "伤害边界回归",
+        "stage": "damage-ci",
+        "jobs": [
+          156187105332
+        ]
+      },
+      "1.1.2": {
+        "scope": "房间所有权回归",
+        "stage": "ownership-ci",
+        "jobs": [
+          156187105332
+        ]
+      },
+      "1.1.3": {
+        "scope": "面板复用回归",
+        "stage": "panel-ci",
+        "jobs": [
+          156187105332
+        ]
+      },
+      "1.1.4": {
+        "scope": "异步退场回归",
+        "stage": "promise-ci",
+        "jobs": [
+          156187105332
+        ]
+      },
+      "1.1.5": {
+        "scope": "队列停机回归",
+        "stage": "queue-ci",
+        "jobs": [
+          156187105332
+        ]
+      },
+      "1.1.7": {
+        "scope": "闭包取消回归",
+        "stage": "closure-ci",
+        "jobs": [
+          156187105332
+        ]
+      },
+      "1.3.3": {
+        "scope": "转账锁序回归",
+        "stage": "locks-ci",
+        "jobs": [
+          156187105332
+        ]
+      },
+      "1.3.4": {
+        "scope": "访问布局回归",
+        "stage": "layout-ci",
+        "jobs": [
+          156187105332
+        ]
+      },
+      "1.3.5": {
+        "scope": "消息分帧回归",
+        "stage": "stream-ci",
+        "jobs": [
+          156187105332
+        ]
+      },
+      "2.3.1": {
+        "scope": "复现清单回归",
+        "stage": "manifest-ci",
+        "jobs": [
+          156187105332
+        ]
+      },
+      "2.3.2": {
+        "scope": "采集开销回归",
+        "stage": "capture-ci",
+        "jobs": [
+          156187105332
+        ]
+      },
+      "2.3.3": {
+        "scope": "区间归因回归",
+        "stage": "spans-ci",
+        "jobs": [
+          156187105332
+        ]
+      },
+      "2.3.4": {
+        "scope": "原型出口回归",
+        "stage": "prototype-ci",
+        "jobs": [
+          156187105332
+        ]
+      },
+      "2.3.5": {
+        "scope": "归档冲突回归",
+        "stage": "archive-ci",
+        "jobs": [
+          156187105332
+        ]
+      }
+    }
   }
 ]
