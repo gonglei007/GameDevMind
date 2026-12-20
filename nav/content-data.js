@@ -226,7 +226,8 @@ const DOCS = [
     "c": 2,
     "l": 1,
     "r": "客户端",
-    "parent": "mds/2.技术能力/2.1.客户端技术.md"
+    "parent": "mds/2.技术能力/2.1.客户端技术.md",
+    "code": "code/gamedevmind/2.技术能力/2.1.6.游戏引擎概念与应用/"
   },
   {
     "t": "平台开发",
@@ -920,7 +921,7 @@ const CONTENT_STATS = {
   "documents": 124,
   "core": 112,
   "supplementary": 12,
-  "cases": 54,
+  "cases": 66,
   "aiCases": 5,
   "codeCollections": 2
 };

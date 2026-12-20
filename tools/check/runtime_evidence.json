@@ -765,5 +765,62 @@
         ]
       }
     }
+  },
+  {
+    "source": "docs/小地图验证.md",
+    "record": "本地回归记录",
+    "version": "Python 3.12.14",
+    "environment": "Windows 11 x64",
+    "revision": "65597b07502596b0461b9334b4bd3358de5c811f",
+    "topics": {
+      "1.2.2": {
+        "scope": "分格查询",
+        "stage": "grid"
+      },
+      "1.2.3": {
+        "scope": "代价寻路",
+        "stage": "path"
+      },
+      "1.3.1": {
+        "scope": "坐标往返",
+        "stage": "projection"
+      },
+      "1.3.2": {
+        "scope": "受阻识别",
+        "stage": "metrics"
+      },
+      "1.2.4": {
+        "scope": "路径等价",
+        "stage": "compact"
+      },
+      "2.1.6": {
+        "scope": "场景代次",
+        "stage": "scene"
+      },
+      "4.1.3": {
+        "scope": "逐帧交付",
+        "stage": "frame"
+      },
+      "4.1.4": {
+        "scope": "图标归还",
+        "stage": "lease"
+      },
+      "2.1.1": {
+        "scope": "透明合成",
+        "stage": "blend"
+      },
+      "2.1.3": {
+        "scope": "手势归属",
+        "stage": "pointer"
+      },
+      "2.1.4": {
+        "scope": "提示混音",
+        "stage": "mix"
+      },
+      "2.1.7": {
+        "scope": "恢复顺序",
+        "stage": "resume"
+      }
+    }
   }
 ]
