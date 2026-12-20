@@ -243,5 +243,51 @@
         "stage": "operations"
       }
     }
+  },
+  {
+    "source": "docs/服务器故障恢复验证.md",
+    "record": "仓库回归记录",
+    "kind": "ci",
+    "run_id": 50600117566,
+    "environment": "GitHub Actions",
+    "version": "Format Check",
+    "revision": "fd457d66cd716c07bfde13cb25eb99d71d230f33",
+    "topics": {
+      "2.2.3": {
+        "scope": "榜单投递回归",
+        "stage": "projection-ci",
+        "jobs": [
+          156132904599
+        ]
+      },
+      "3.2.1": {
+        "scope": "房间受理回归",
+        "stage": "rooms-ci",
+        "jobs": [
+          156132904599
+        ]
+      },
+      "3.2.4": {
+        "scope": "邮件领取回归",
+        "stage": "mail-ci",
+        "jobs": [
+          156132904599
+        ]
+      },
+      "6.1.1": {
+        "scope": "回环超时回归",
+        "stage": "network-ci",
+        "jobs": [
+          156132904599
+        ]
+      },
+      "6.1.5": {
+        "scope": "积压恢复回归",
+        "stage": "operations-ci",
+        "jobs": [
+          156132904599
+        ]
+      }
+    }
   }
 ]
