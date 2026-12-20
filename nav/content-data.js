@@ -423,7 +423,8 @@ const DOCS = [
     "c": 3,
     "l": 3,
     "r": "服务端",
-    "parent": "mds/3.研发能力/3.2.服务端产品研发.md"
+    "parent": "mds/3.研发能力/3.2.服务端产品研发.md",
+    "code": "code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/"
   },
   {
     "t": "网游网络同步",
@@ -915,7 +916,7 @@ const CONTENT_STATS = {
   "documents": 124,
   "core": 112,
   "supplementary": 12,
-  "cases": 13,
+  "cases": 18,
   "aiCases": 5,
   "codeCollections": 2
 };

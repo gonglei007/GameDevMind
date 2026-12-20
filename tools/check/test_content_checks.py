@@ -25,7 +25,7 @@ class EngineeringRouteTests(TestCase):
         index = folder / "README.md"
         entries = self.destinations(index)
         self.assertIn((index, ""), self.destinations(self.root / "README.md"))
-        for name in ("客户端框架", "可靠热更新", "登录与支付", "性能排查", "上线准备"):
+        for name in ("客户端框架", "可靠热更新", "登录与支付", "性能排查", "上线准备", "游戏服务器架构与故障恢复"):
             with self.subTest(name=name):
                 page = folder / f"{name}.md"
                 self.assertIn((page, ""), entries)
@@ -34,6 +34,11 @@ class EngineeringRouteTests(TestCase):
                 topics = {p for p, _ in steps if p.parent.parent == self.root / "mds"}
                 self.assertGreaterEqual(len({p.parent for p in topics}), 2)
                 self.assertTrue(any((page, "") in self.destinations(p) for p in topics))
+                if name == "游戏服务器架构与故障恢复":
+                    expected = {"2.2.3", "3.2.1", "3.2.4", "6.1.1", "6.1.5"}
+                    self.assertEqual(expected, {".".join(p.name.split(".")[:3]) for p in topics})
+                    for topic in topics:
+                        self.assertIn((page, ""), self.destinations(topic), topic.name)
 
     def test_each_demo_exercise_links_back_to_its_own_topic(self):
         guide = self.root / "docs" / "工程实践" / "GGFramework工程验证.md"
