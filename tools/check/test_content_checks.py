@@ -2,6 +2,7 @@
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 from unittest import TestCase, main
 from unittest.mock import patch
@@ -10,6 +11,48 @@ from check_images import collect_references
 from content_catalog import build_catalog, md_link, title_of
 from generate_catalog import article_navigation, main as generate_main, outputs, replace_block
 from lib_links import anchors_in, check_links, content_files, links_in, local_target
+
+
+class EngineeringRouteTests(TestCase):
+    root = Path(__file__).resolve().parents[2]
+
+    def destinations(self, page):
+        return {dest for link in links_in(page.read_text(encoding="utf-8-sig"))
+                if (dest := local_target(page, link.target, self.root))}
+
+    def test_each_route_crosses_domains_and_has_a_return_from_a_topic(self):
+        folder = self.root / "docs" / "工程专题"
+        index = folder / "README.md"
+        entries = self.destinations(index)
+        self.assertIn((index, ""), self.destinations(self.root / "README.md"))
+        for name in ("客户端框架", "可靠热更新", "登录与支付", "性能排查", "上线准备"):
+            with self.subTest(name=name):
+                page = folder / f"{name}.md"
+                self.assertIn((page, ""), entries)
+                steps = self.destinations(page)
+                self.assertIn((index, ""), steps)
+                topics = {p for p, _ in steps if p.parent.parent == self.root / "mds"}
+                self.assertGreaterEqual(len({p.parent for p in topics}), 2)
+                self.assertTrue(any((page, "") in self.destinations(p) for p in topics))
+
+    def test_each_demo_exercise_links_back_to_its_own_topic(self):
+        guide = self.root / "docs" / "工程实践" / "GGFramework工程验证.md"
+        targets = self.destinations(guide)
+        text = guide.read_text(encoding="utf-8-sig")
+        sections_by_heading = dict(re.findall(r"^### (.+?)\n(.*?)(?=^##+ |\Z)", text, re.M | re.S))
+        topics = {p for p, anchor in targets if anchor == "延伸实践"}
+        self.assertGreaterEqual(len(topics), 9)
+        exercises = set()
+        for topic in topics:
+            with self.subTest(topic=topic.name):
+                sections = {anchor for p, anchor in self.destinations(topic) if p == guide and anchor}
+                self.assertEqual(len(sections), 1)
+                self.assertTrue(exercises.isdisjoint(sections))
+                anchor = next(iter(sections))
+                section = sections_by_heading[anchor]
+                backlinks = [local_target(guide, link.target, self.root) for link in links_in(section)]
+                self.assertIn((topic, "延伸实践"), backlinks)
+                exercises.update(sections)
 
 
 class PracticeNavigationTests(TestCase):
