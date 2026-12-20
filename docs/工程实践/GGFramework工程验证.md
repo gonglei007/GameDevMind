@@ -8,11 +8,12 @@
 
 | 要复现什么 | 固定依据 |
 |---|---|
-| 本页九项验证任务 | [Demo d20207c](https://github.com/gonglei007/GGFramework-Demo/blob/d20207c02c1436338ed3f36ba75e47ed475c0b20/README.md)，Unity 6000.7.0f1，Core v0.4.0-preview.3，见[依赖锁](https://github.com/gonglei007/GGFramework-Demo/blob/d20207c02c1436338ed3f36ba75e47ed475c0b20/unity_project/Packages/packages-lock.json) |
+| 复核四类作用域和完整 CI | [完整回归](#完整回归)中的宿主提交，Unity 6000.7.0f1、Windows x64 Mono、Groups preview.2 |
+| 原版九项任务与分批复测 | [Demo d20207c](https://github.com/gonglei007/GGFramework-Demo/blob/d20207c02c1436338ed3f36ba75e47ed475c0b20/README.md)，Unity 6000.7.0f1，Core v0.4.0-preview.3，见[依赖锁](https://github.com/gonglei007/GGFramework-Demo/blob/d20207c02c1436338ed3f36ba75e47ed475c0b20/unity_project/Packages/packages-lock.json) |
 | 早期六篇专题的源码与手工操作 | [e2a7586、Core v0.3.0、Unity 6000.3.13f1](GGFramework.md#固定源码基线) |
 | 首次六仓自动化与历史门禁 | [6fba3a3 及各仓独立提交](GGFramework自动化回归与CI.md)，保留原始测试数量和适用范围 |
 
-直接打开 Demo 默认分支可能看到更新的菜单或依赖。重现本页请先固定完整提交。菜单操作和脚本断言分别列出，自动化通过不等于逐项手动点过。
+直接打开 Demo 默认分支可能看到更新的菜单或依赖。下面的运行入口默认复现完整回归。重现分批复测时改用表中 d20207c。菜单操作和脚本断言分别列出，自动化通过不等于逐项手动点过。
 
 ## 运行入口
 
@@ -21,10 +22,23 @@
 ```powershell
 git clone https://github.com/gonglei007/GGFramework-Demo.git
 Set-Location GGFramework-Demo
-git checkout --detach d20207c02c1436338ed3f36ba75e47ed475c0b20
+git checkout --detach 8de2f16411e299903c898bc01b2e49e4ec0aaa1a
 ```
 
+## 从持有到退出
+
+[Groups preview.2](https://github.com/gonglei007/GGFramework-GGResource/commit/0050ea65f884653c3aaff5157ebef7075a422f11) 在 [48d57f3](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/resource-groups-showcase.md) 接入，锁解析为 `0050ea6`。[Docs 版本矩阵](https://github.com/gonglei007/GGFramework-Docs/blob/main/architecture/dependency-graph.md#demo-独立包与兼容代码)跟踪最后一次锁变更。[f5d3a9b](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/documents/client-startup-showcase.md#四类资源作用域)增加四类资源作用域，沿用同一份锁。排查引用泄漏时，同时记录宿主提交、锁和场景。
+
+1. **区分借用与持有**　在资源管理页连续获取同一配置两次，再各释放一次，计数应为 1 → 2 → 1 → 0。`FindAsset` 只借用，重复读取不会延长生命周期。`AcquireAsset` 取得独立句柄，持有方负责归还。旧式按名释放不能替代句柄归还。两个并发特效可以共用一份 Prefab 持有，实例数不能当作资源引用数。
+2. **核对页面和窗口**　在“客户端运行期”看共享徽标，初始三份分别来自全局、当前账号和可见页面。进入背包、打开详情、返回主页，徽标仍为 3。旧页面卡片和所属窗口应清理，重复进入同页不能增加持有。
+3. **模拟切场失败与取消**　进入训练场后徽标为 4。准备另一个场景时原场景与候选会短暂共存，计数为 5。失败或取消后回到 4，训练场卡片仍可读。同名重试成功也回到 4，但这次应释放旧卡片。先检查引用归零，再跨帧检查 Unity 对象销毁。
+4. **换号并退出**　从背包退出账号并留在大厅，旧页面、窗口、场景和账号卡片清理，新会话共享同一枚徽标，计数回到 3。关闭大厅再检查最后一份持有。结合[作用域代码](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/unity_project/Assets/FrameworkShowcase/ResourceGroups/FrameworkShowcase.ResourceScopes.cs)区分全局、账号、页面和场景四种归属。
+
+**对照两次实跑**　[48d57f3 的作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50616415738/job/156184301566)与 [f5d3a9b 的作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50644853583/job/156277265093)均通过完整 11 阶段。Editor 和 Player 冒烟从 137、136 项增至 139、138 项，单轮退出从 43 项增至 44 项，启动各从 33 项增至 41 项。对比的是固定宿主的断言范围，无法据此判断性能改善或移动端兼容性。
+
 ## 按问题验证
+
+以下九项的“固定版操作与依据”保留 d20207c。新版用相同观察对象对照[完整回归](#完整回归)中的阶段，资源取得和交接细节见[从持有到退出](#从持有到退出)。
 
 - [状态与复用](#状态与复用) · [设计模式](../../mds/1.基础能力/1.2.1.设计模式.md)
 - [资源引用](#资源引用) · [内存管理](../../mds/1.基础能力/1.1.6.内存管理.md)
@@ -110,14 +124,40 @@ UI 导航进入背包并打开详情，返回主页。点击「启动加载并�
 
 ## 复现自动化
 
-关闭该副本的编辑器，在 Demo 仓库根执行。替换为本机编辑器与 Python 路径，输出目录每次新建。需要已激活的 Windows 编辑器和对应的 Windows Mono 构建支持。脚本会构建资源与 Player，使用单独的干净检出运行。
+使用 GitHub Actions 时按[一次性 runner 步骤](GGFramework自动化回归与CI.md#复核当前-demo)检查队列、运行编号和注销状态。本地独立执行时关闭该副本的编辑器，在 Demo 仓库根执行。替换为本机编辑器与 Python 路径，输出目录每次新建。需要已激活的 Windows 编辑器和对应的 Windows Mono 构建支持。脚本会构建资源与 Player，使用单独的干净检出运行。
 
 ```powershell
 $results = Join-Path (Split-Path $PWD.Path -Parent) ("demo-results-" + [guid]::NewGuid())
 ./tools/ci/Invoke-UnityRegression.ps1 -RepositoryRoot $PWD -OutputRoot $results -UnityEditor 'E:/UnityEditors/6000.7.0f1/Editor/Unity.exe' -PythonExecutable (Get-Command python).Source
 ```
 
-核对 [11 阶段契约](https://github.com/gonglei007/GGFramework-Demo/blob/d20207c02c1436338ed3f36ba75e47ed475c0b20/ci/unity-regression.json)、[执行器](https://github.com/gonglei007/GGFramework-Demo/blob/d20207c02c1436338ed3f36ba75e47ed475c0b20/tools/ci/Invoke-UnityRegression.ps1)和[报告校验](https://github.com/gonglei007/GGFramework-Demo/blob/d20207c02c1436338ed3f36ba75e47ed475c0b20/tools/ci/verify_results.py)。用本次输出的 public/results.json 检查提交与阶段，失败时先看 public/failure.json 与本地日志。私有日志可能含本机路径与许可证信息，不直接上传。
+验证时始终使用同一提交的契约、执行器和校验器。以下链接仅对应 d20207c 的分批复测。核对 [11 阶段契约](https://github.com/gonglei007/GGFramework-Demo/blob/d20207c02c1436338ed3f36ba75e47ed475c0b20/ci/unity-regression.json)、[执行器](https://github.com/gonglei007/GGFramework-Demo/blob/d20207c02c1436338ed3f36ba75e47ed475c0b20/tools/ci/Invoke-UnityRegression.ps1)和[报告校验](https://github.com/gonglei007/GGFramework-Demo/blob/d20207c02c1436338ed3f36ba75e47ed475c0b20/tools/ci/verify_results.py)。用本次输出的 public/results.json 检查提交与阶段，失败时先看 public/failure.json 与本地日志。私有日志可能含本机路径与许可证信息，不直接上传。
+
+## 完整回归
+
+2026-12-21（北京时间结束），Windows x64 Mono，Unity 6000.7.0f1，系统 Microsoft Windows 10.0.26300。以 [Demo 8de2f16](https://github.com/gonglei007/GGFramework-Demo/blob/8de2f16411e299903c898bc01b2e49e4ec0aaa1a/.github/workflows/unity-regression.yml) 运行[第 1 次尝试](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50650825824/attempts/1)。本机一次性 runner 连续通过 11 个阶段。[契约](https://github.com/gonglei007/GGFramework-Demo/blob/8de2f16411e299903c898bc01b2e49e4ec0aaa1a/ci/unity-regression.json) · [依赖锁](https://github.com/gonglei007/GGFramework-Demo/blob/8de2f16411e299903c898bc01b2e49e4ec0aaa1a/unity_project/Packages/packages-lock.json) · [脱敏结果](验证记录/Unity-Demo.json)
+
+| 阶段 | 结果 | 原作业 |
+|---|---|---|
+| `sample-bundles` | 产物已核验 | [作业 156291901711](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50650825824/job/156291901711) |
+| `core-editmode` | 250 项 | [作业 156291901711](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50650825824/job/156291901711) |
+| `optional-audio-playmode` | 15 项 | [作业 156291901711](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50650825824/job/156291901711) |
+| `editor-smoke` | 140 项 | [作业 156291901711](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50650825824/job/156291901711) |
+| `editor-lifecycle` | 两轮 44、44 项，另 3 项 | [作业 156291901711](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50650825824/job/156291901711) |
+| `editor-startup` | 42 项 | [作业 156291901711](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50650825824/job/156291901711) |
+| `windows-player-build` | 产物已核验 | [作业 156291901711](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50650825824/job/156291901711) |
+| `player-smoke` | 139 项 | [作业 156291901711](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50650825824/job/156291901711) |
+| `player-ugui` | 14 项 | [作业 156291901711](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50650825824/job/156291901711) |
+| `player-lifecycle` | 44 项 | [作业 156291901711](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50650825824/job/156291901711) |
+| `player-startup` | 42 项 | [作业 156291901711](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50650825824/job/156291901711) |
+
+Edit Mode 包含该宿主解析的测试集合。Editor 关闭 Domain Reload 连续播放两轮，报告另有末轮汇总和三项旧 Prefab 检查。Player 退出单独计数。九个主题按对应阶段的具体断言或产物登记，同一阶段的总数只统计一次。手工操作用于复现，没有逐一点击验收。未覆盖移动真机、IL2CPP、WebGL、生产渠道或 CDN。
+
+**本轮增量**　[I1-06 验收](https://github.com/gonglei007/GGFramework-Demo/blob/4416f0baf4b4e90646ffb2f69621fdee83a5c409/documents/showcase-verification.md#i1-06-资源生命周期验收)在四类作用域上补了两个问题。其一，同名背包重开时，旧请求的结果能否污染新页面。其二，场景切换提交后，被替换的旧对象能否活到最后一份持有归还，随后只销毁一次。前者由双端冒烟验证，后者用独立的 ClientFlow 和运行时对象计数，不能据此推断所有原生对象的销毁时刻。可与[补测提交的 Unity 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50647533782/job/156281596144)对照。
+
+**保留失败与复测**　Demo PR #4 合入 I1-06 之前，`d3d4056` 的[首次尝试](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50645962260/attempts/1)在构建示例包时缺少 `manifest.json`。项目的 UPM 日志记录了 GGAudio 拉取连接重置，包缓存也缺少该包。确认可访问后，[同一提交重新运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50645962260/job/156280618180)通过。没有复用旧 Bundle 或减少断言。这次复测与下方 d20207c 的启动失败分别记录。
+
+合入 I1-06 后，`8f409e0` 的[首次运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50647961469/attempts/1)也缺少清单，UPM 显示 GGClient 连接重置。[第二次运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50647961469/job/156287756049)完整通过。上表单列合并到 main 后的新作业，不把 PR 结果替代合并提交的结果。
 
 ## 本次运行记录
 

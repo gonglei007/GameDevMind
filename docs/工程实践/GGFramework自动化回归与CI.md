@@ -1,8 +1,26 @@
 # GGFramework 自动化回归与 CI 复现
 
-**版本提示**　本文保留原固定提交。使用新版启动大厅、UGUI、特效或热更切换时，请按[九项工程验证](GGFramework工程验证.md#先选版本)选择版本，测试数量与支持范围分开核对。
+**版本提示**　本文保留历史固定提交。Unity 6000.7.0f1 的 Demo 全流程见[完整回归](GGFramework工程验证.md#完整回归)，不能替代各模块独立测试。
 
 本页把[首次 Unity 实跑记录](GGFrameworkUnity验证记录.md)中的操作与退出检查组织为可重复执行的 CI。环境仍为 Windows / Unity **6000.3.13f1**；Demo Player 为 Windows x64 Mono Development。阅读入口：[GGFramework 实践导读](GGFramework.md)。
+
+## 复核当前 Demo
+
+以[完整回归](GGFramework工程验证.md#完整回归)中的工作流和宿主提交为准。只复核结果时，可比对[脱敏结果](验证记录/Unity-Demo.json)的 `commit`、`unityVersion`、11 个阶段和[登记文件](../../tools/check/runtime_evidence.json)中的 `witness`。过往六仓使用的计数见下文。
+
+**重跑**　先在可信检出中查看 `gh run list -w unity-regression.yml` 和 `gh api repos/gonglei007/GGFramework-Demo/actions/runners`，确认目标作业还未被接单。选择所有者发起的 push 或手动运行。核对完整提交、工作流、执行脚本和运行编号，再在装有 Unity 6000.7.0f1、Windows Mono 支持与 Python 3.10+ 的机器上使用 PowerShell 7.2+。以下命令在 Demo 根目录执行，示例编辑器路径按本机安装位置调整。
+
+```powershell
+$runId = [long](Read-Host '输入已核对的运行编号')
+$sha = git rev-parse HEAD
+./tools/ci/Start-OneShotRunner.ps1 -Repository gonglei007/GGFramework-Demo -Commit $sha -RunId $runId `
+  -RunnerRoot (Join-Path $HOME '.ggci') -UnityEditor 'E:/UnityEditors/6000.7.0f1/Editor/Unity.exe' `
+  -PythonExecutable (Get-Command python).Source
+gh run view $runId --json headSha,attempt,conclusion,jobs
+gh api repos/gonglei007/GGFramework-Demo/actions/runners --jq '.runners[] | [.name,.busy]'
+```
+
+**排障**　若第一个阶段缺少清单，先检查副本中 `unity_project/Logs/upm.log` 的拉取错误和 `Library/PackageCache` 的缺包情况。确认恢复访问，保留原失败记录，使用新的 attempt 和一次性注册从头执行。不能只复制已有的 Bundle 让检查通过。结束后确认对应名称的注册消失。重新执行产生的新作业和原始尝试分别核对。
 
 ## 六仓的执行契约
 

@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+from evidence import KB, WORKFLOWS, current
 from check_quality import Audit, REGISTRY, REPORT, audit_content, inspect_text, main, render
 
 
@@ -76,7 +77,7 @@ class InventoryTests(unittest.TestCase):
     record = """## 退出
 %s
 ## 记录
-2026-12-20，Windows x64，Unity 6.0，[abcdef0](https://example.com/blob/%s/run)
+2026-12-20，Windows x64，Unity 6.0，[abcdef0](https://github.com/gonglei007/GameDevMind/blob/%s/run)
 | 阶段 | 结果 |
 |---|---|
 | `smoke` | 首轮失败，复测通过 |
@@ -98,7 +99,7 @@ class InventoryTests(unittest.TestCase):
         self.write(self.case, "## 证据\n" + self.back.replace("../../", "../"))
         self.write(self.source, self.record)
         self.write(REGISTRY, json.dumps([dict(
-            source=self.source, record="记录", version="Unity 6.0", environment="Windows x64",
+            source=self.source, record="记录", date="2026-12-20", repository=KB, level="example", boundary="样例", version="Unity 6.0", environment="Windows x64",
             revision="abcdef01" * 5, topics={"4.1.3": {"scope": "退出", "stage": "smoke"}})]))
 
     def test_logical_domain_deduplication_and_evidence(self):
@@ -168,11 +169,15 @@ class InventoryTests(unittest.TestCase):
         ci = dict(local, kind="ci", run_id=42, source=source, version="Format Check",
                   environment="GitHub Actions",
                   topics={"4.1.3": dict(scope="审计", stage="audit", jobs=[11, 12])})
+        self.write("code/test.py", "assert True")
+        self.write(WORKFLOWS[KB], "jobs: {audit: {steps: [{run: python code/test.py}]}}")
+        ci.update(inputs=["code/test.py"], attempt=1)
+        ci["inputs_sha256"] = current(self.root, ci)
         self.write(REGISTRY, json.dumps([local, ci]))
         self.write(self.article, self.body + "[审计](../../docs/ci.md#审计)")
         url = f"{base}/actions/runs/42/job"
         page = (f"## 审计\n{self.back.replace('../../', '../')}\n## 记录\n2026-12-20 GitHub Actions Format Check "
-                f"[abcdef0]({base}/blob/{ci['revision']}/.github/workflows/check.yml)\n"
+                f"[abcdef0]({base}/blob/{ci['revision']}/.github/workflows/format-check.yml)\n"
                 f"| `audit` | 通过 | [Linux]({url}/11) [Windows]({url}/12) |\n")
         self.write(source, page)
         audit = audit_content(self.root)
@@ -188,6 +193,12 @@ class InventoryTests(unittest.TestCase):
                 audit = audit_content(self.root)
                 self.assertTrue({"run-proof", "run-metadata"} & rules(audit.errors))
                 self.assertEqual(["local"], [e["kind"] for e in audit.articles[0].evidence])
+
+    def test_ambiguous_record_is_not_credited(self):
+        self.write(self.source, self.record + "\n" + self.record)
+        audit = audit_content(self.root)
+        self.assertIn("run-metadata", rules(audit.errors))
+        self.assertFalse(audit.articles[0].evidence)
 
     def test_metadata_and_run_proof_are_required(self):
         for value in ("2026-12-20", "Unity 6.0", "Windows x64", "abcdef01" * 5, self.back,
