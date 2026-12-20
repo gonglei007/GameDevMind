@@ -148,6 +148,64 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.2'
+          cache: false
+      - name: Prepare room diagnostics
+        working-directory: 'code/gamedevmind/2.技术能力/2.3.1.通用工具/session_diagnostics'
+        run: |
+          c++ --version
+          dotnet --version
+          node --version
+          go version
+          c++ -std=c++17 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all settle.cpp -o /tmp/settle
+          python demo.py
+      - name: Verify damage limits
+        working-directory: 'code/gamedevmind/2.技术能力/2.3.1.通用工具/session_diagnostics'
+        run: /tmp/settle damage
+      - name: Verify room ownership
+        working-directory: 'code/gamedevmind/2.技术能力/2.3.1.通用工具/session_diagnostics'
+        run: /tmp/settle ownership
+      - name: Verify panel subscriptions
+        working-directory: 'code/gamedevmind/2.技术能力/2.3.1.通用工具/session_diagnostics'
+        run: dotnet run --configuration Release --project panel/Panel.csproj
+      - name: Verify async scene completion
+        working-directory: 'code/gamedevmind/2.技术能力/2.3.1.通用工具/session_diagnostics'
+        run: node --test scene.test.cjs
+      - name: Verify room queue cancellation
+        working-directory: 'code/gamedevmind/2.技术能力/2.3.1.通用工具/session_diagnostics'
+        run: go test -race -timeout=30s -v room_test.go
+      - name: Verify delayed skill capture
+        working-directory: 'code/gamedevmind/2.技术能力/2.3.1.通用工具/session_diagnostics'
+        run: python -m unittest -v test_closure
+      - name: Verify wallet lock order
+        working-directory: 'code/gamedevmind/2.技术能力/2.3.1.通用工具/session_diagnostics'
+        run: python -m unittest -v test_locks
+      - name: Verify score memory layout
+        working-directory: 'code/gamedevmind/2.技术能力/2.3.1.通用工具/session_diagnostics'
+        run: python -m unittest -v test_layout
+      - name: Verify receipt framing
+        working-directory: 'code/gamedevmind/2.技术能力/2.3.1.通用工具/session_diagnostics'
+        run: python -m unittest -v test_stream
+      - name: Verify reproduction manifest
+        working-directory: 'code/gamedevmind/2.技术能力/2.3.1.通用工具/session_diagnostics'
+        run: python -m unittest -v test_manifest
+      - name: Verify paired capture samples
+        working-directory: 'code/gamedevmind/2.技术能力/2.3.1.通用工具/session_diagnostics'
+        run: python -m unittest -v test_capture
+      - name: Verify request span accounting
+        working-directory: 'code/gamedevmind/2.技术能力/2.3.1.通用工具/session_diagnostics'
+        run: python -m unittest -v test_spans
+      - name: Verify prototype exits
+        working-directory: 'code/gamedevmind/2.技术能力/2.3.1.通用工具/session_diagnostics'
+        run: python -m unittest -v test_prototype
+      - name: Verify evidence copy safety
+        working-directory: 'code/gamedevmind/2.技术能力/2.3.1.通用工具/session_diagnostics'
+        run: python -m unittest -v test_archive
       - name: Verify navigation URLs, filters, keyboard and pointer interactions
         run: node --test tools/check/test_navigation_urls.cjs tools/check/test_navigation_interactions.cjs tools/check/test_navigation_controls.cjs
       - name: Run document quality check
