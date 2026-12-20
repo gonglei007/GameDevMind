@@ -175,5 +175,44 @@
         "stage": "acceptance"
       }
     }
+  },
+  {
+    "source": "docs/交易与验收验证.md",
+    "record": "仓库回归记录",
+    "kind": "ci",
+    "run_id": 50597946303,
+    "environment": "GitHub Actions",
+    "version": "Format Check",
+    "revision": "79b781137055a9aba677da1366c5f043bd1b9353",
+    "topics": {
+      "6.3.2": {
+        "scope": "支付回归",
+        "stage": "purchase-ci",
+        "jobs": [
+          156126165976
+        ]
+      },
+      "6.1.2": {
+        "scope": "恢复回归",
+        "stage": "restore-ci",
+        "jobs": [
+          156126165976
+        ]
+      },
+      "3.2.5": {
+        "scope": "跨服回归",
+        "stage": "rewards-ci",
+        "jobs": [
+          156126165976
+        ]
+      },
+      "5.2.2": {
+        "scope": "验收回归",
+        "stage": "acceptance-ci",
+        "jobs": [
+          156126165976
+        ]
+      }
+    }
   }
 ]
