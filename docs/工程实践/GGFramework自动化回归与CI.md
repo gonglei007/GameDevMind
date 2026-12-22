@@ -6,9 +6,9 @@
 
 ## 复核当前 Demo
 
-以[完整回归](GGFramework工程验证.md#完整回归)中的工作流和宿主提交为准。只复核结果时，可比对[脱敏结果](验证记录/Unity-Demo.json)的 `commit`、`unityVersion`、11 个阶段和[登记文件](../../tools/check/runtime_evidence.json)中的 `witness`。过往六仓使用的计数见下文。
+以[完整回归](GGFramework工程验证.md#完整回归)中的工作流和宿主提交为准。只复核结果时，可比对[脱敏结果](验证记录/Unity-Demo.json)的 `commit`、`unityVersion`、11 个阶段和[登记文件](../../tools/check/runtime_evidence.json)中的 `witness`。同一作业还需核对 [Android 开发包摘要](验证记录/Android-Demo.json)和[设备验证范围](GGFramework工程验证.md#android-构建与真机验证)。只有两个报告都对应同一提交、Android 构建步骤成功且整个作业通过，才登记这次 CI。过往六仓使用的计数见下文。
 
-**重跑**　先在可信检出中查看 `gh run list -w unity-regression.yml` 和 `gh api repos/gonglei007/GGFramework-Demo/actions/runners`，确认目标作业还未被接单。选择所有者发起的 push 或手动运行。核对完整提交、工作流、执行脚本和运行编号，再在装有 Unity 6000.7.0f1、Windows Mono 支持与 Python 3.10+ 的机器上使用 PowerShell 7.2+。以下命令在 Demo 根目录执行，示例编辑器路径按本机安装位置调整。
+**重跑**　先在可信检出中查看 `gh run list -w unity-regression.yml` 和 `gh api repos/gonglei007/GGFramework-Demo/actions/runners`，确认目标作业还未被接单。选择所有者发起的 push 或手动运行。核对完整提交、工作流、执行脚本和运行编号，再在装有 Unity 6000.7.0f1、Windows Mono 支持、Android Build Support（含 SDK、NDK、OpenJDK 和 Build Tools 36.0.0）与 Python 3.10+ 的机器上使用 PowerShell 7.2+。以下命令在 Demo 根目录执行，示例编辑器路径按本机安装位置调整。
 
 ```powershell
 $runId = [long](Read-Host '输入已核对的运行编号')
@@ -127,7 +127,9 @@ gh run download <run-id> -R gonglei007/GGFramework-Demo `
 
 ## 验证边界
 
-这套 CI 验证固定环境下的真实 API、播放与退出路径，不逐项点击鼠标/键盘，不验收视觉、全量 CPU/GPU 无泄漏、共享同名资产多拥有者、所有在途请求竞态、移动/IL2CPP/WebGL、真实渠道验单或生产热更新。
+下述边界对应早期六仓接入记录。当前 Demo 增加了 Android IL2CPP 构建，真机仍待执行。
+
+早期 CI 验证固定环境下的真实 API、播放与退出路径，不逐项点击鼠标/键盘，不验收视觉、全量 CPU/GPU 无泄漏、共享同名资产多拥有者、所有在途请求竞态、移动/IL2CPP/WebGL、真实渠道验单或生产热更新。
 
 资源 PlayMode 用例没有初始化 Loxodon。Demo 临时 VM、独立 GGUI 资源模型、独立 GGNetwork 单元测试分别保持原有范围；通过退出断言不等于底层后台计算被强制取消。更详细的实际失败与环境边界保留在[首次实跑记录](GGFrameworkUnity验证记录.md)。
 

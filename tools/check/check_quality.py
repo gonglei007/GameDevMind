@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import re
 
-from evidence import KB, DEMO, LEVELS, WORKFLOWS, verify_offline
+from evidence import ANDROID_REPORT, KB, DEMO, LEVELS, WORKFLOWS, verify_offline
 from content_catalog import build_catalog, doc_id, md_link, relative
 from lib_config import ROOT
 from lib_links import links_in, local_target, visible_text
@@ -214,7 +214,7 @@ def check_evidence(root, audit, targets):
             stages = re.findall(r"^\|\s*`([^`]+)`\s*\|([^|\n]+)\|", result, re.M)
             if len(dict(stages)) != len(stages):
                 raise ValueError("重复阶段")
-            verify_offline(root, run, date[0], {s: v.strip() for s, v in stages})
+            android = verify_offline(root, run, date[0], {s: v.strip() for s, v in stages})
         except (KeyError, ValueError, TypeError, OSError, AttributeError) as exc:
             audit.errors.append(Finding("run-validity", source, 1, f"「{record}」{exc}"))
             continue
@@ -235,6 +235,8 @@ def check_evidence(root, audit, targets):
                                          revision=revision, result=row[1].strip()))
             if kind == "ci":
                 article.evidence[-1].update(run_id=run["run_id"], jobs=item["jobs"], attempt=run["attempt"])
+                if android and ident == "4.3.3":
+                    article.evidence[-1]["android"] = android
                 if "witness" in item:
                     article.evidence[-1]["witness"] = item["witness"]
 
@@ -398,6 +400,18 @@ def render(audit: Audit, root: Path = ROOT) -> str:
               "Unity CI 按固定提交核对归档和阶段表。外部链接、主线变化与产物保留状态见"
               "[在线复核](https://github.com/gonglei007/GameDevMind/actions/workflows/evidence-health.yml)。"
               "静态报告不保证外部服务当前可用。", ""]
+    for article in audit.articles:
+        for item in article.evidence:
+            if "android" not in item:
+                continue
+            build = item["android"]
+            lines += ["### Android ARM64 IL2CPP 构建", "",
+                      f"{item['date']} · `{item['revision'][:7]}` · {link(article.title, article.path)}", "",
+                      f"开发 APK 已通过签名、原生库、元数据和 {build['fixtureCount']} 个样本文件检查，"
+                      f"共 {build['bytes']:,} 字节。真机两轮冷启动未执行（`NotRun`）。"
+                      "构建单独展示，不增加运行验证篇数或移动真机覆盖数。", "",
+                      link("构建与真机边界", item["source"], "android-构建与真机验证") + " · "
+                      + link("开发包摘要", ANDROID_REPORT.as_posix()), ""]
     runs = defaultdict(list)
     for a in audit.articles:
         for item in a.evidence:

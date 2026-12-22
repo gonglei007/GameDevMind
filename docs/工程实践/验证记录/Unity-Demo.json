@@ -1,37 +1,45 @@
 {
   "schemaVersion": 1,
   "repository": "gonglei007/GGFramework-Demo",
-  "commit": "8de2f16411e299903c898bc01b2e49e4ec0aaa1a",
+  "commit": "2e358e6d9c459e89c8763ac56dadbce2eab36f44",
   "unityVersion": "6000.7.0f1",
   "result": "Passed",
   "stages": [
     {
       "name": "sample-bundles",
-      "startedUtc": "2026-12-20T16:34:04.2344808+00:00",
-      "finishedUtc": "2026-12-20T16:37:07.8055599+00:00",
+      "startedUtc": "2026-12-22T16:19:30.1409165+00:00",
+      "finishedUtc": "2026-12-22T16:20:23.1520505+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
       "reports": [],
       "producedFiles": [
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/manifest.json",
-          "sha256": "a6bcddfdd41b3074645f5d4f1853e39f01b89928b95bb0cf3abe0db3db19a77c"
+          "sha256": "a6bcddfdd41b3074645f5d4f1853e39f01b89928b95bb0cf3abe0db3db19a77c",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/manifest.json"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency",
-          "sha256": "2599d268f4a996a85efadda25692ec2c913ad522549b0d52c9a30a80090ddd4d"
+          "sha256": "2599d268f4a996a85efadda25692ec2c913ad522549b0d52c9a30a80090ddd4d",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/HotUpdate/v3/checksums.json",
-          "sha256": "75a96303c8d4528f905a6abb9e22d1a6df69d243d85d03d76c6ad8855131d8ea"
+          "sha256": "75a96303c8d4528f905a6abb9e22d1a6df69d243d85d03d76c6ad8855131d8ea",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/HotUpdate/v3/checksums.json"
+        },
+        {
+          "sha256": "0602872c68a36f682d68f926e224b73aada5b07ed3f7411d456e223cb5decbbf",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/table/v1/achieve.zip"
+        },
+        {
+          "sha256": "5ae206204f71a3ee10596baba7a59019bb4aa56a2da73610f8934d96ea396767",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/asset/v2/delta.zip"
         }
       ]
     },
     {
       "name": "core-editmode",
-      "startedUtc": "2026-12-20T16:37:08.4960956+00:00",
-      "finishedUtc": "2026-12-20T16:39:14.7312711+00:00",
+      "startedUtc": "2026-12-22T16:20:23.4911951+00:00",
+      "finishedUtc": "2026-12-22T16:22:26.0191466+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": false,
@@ -39,8 +47,8 @@
       "reports": [
         {
           "kind": "nunit",
-          "total": 250,
-          "passed": 250,
+          "total": 278,
+          "passed": 278,
           "failed": 0,
           "skipped": 0,
           "inconclusive": 0,
@@ -574,6 +582,74 @@
               "result": "Passed"
             },
             {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.BadZipCannotEscape",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.BrokenLuaKeepsLiveVmAndSuccessfulSwitchClosesIt",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.Compatibility(\"1.2.5\",True)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.Compatibility(\"1.3.5\",False)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.Compatibility(\"1.2.\",False)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.Compatibility(\"1.2.5.1\",False)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.Compatibility(\"2.0.1\",True)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.LegacyListsRequireOptIn",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.PublishDiffRollbackAndCorruptRejection",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.RejectsDuplicatesAndFileDirectoryConflict",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.UnsafeNames(\"../outside\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.UnsafeNames(\"path//child\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.UnsafeNames(\"path/.. /bad\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.UnsafeNames(\"C:/windows\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.UnsafeNames(\"nul.txt\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.UnsafeNames(\"%2e%2e/a\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.UnsafeNames(\"file:ads\")",
+              "result": "Passed"
+            },
+            {
               "name": "GGFramework.Demo.Tests.LegacyZipTests.ExistingLuaBindingsDecodeLegacyGZipAndExposeGameDebugger",
               "result": "Passed"
             },
@@ -643,6 +719,50 @@
             },
             {
               "name": "GGFramework.Demo.Tests.ShowcaseConfigurationTests.StartupRejectsInvalidSettings(\"\\\"maxDownloadRetries\\\":0\",\"\\\"maxDownloadRetries\\\":6\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseRecoveryPolicyTests.SocketRecoveryHasAnExactAllowList(\"score.subscribe\",True)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseRecoveryPolicyTests.SocketRecoveryHasAnExactAllowList(\"score.changes\",True)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseRecoveryPolicyTests.SocketRecoveryHasAnExactAllowList(\"score.award\",False)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseRecoveryPolicyTests.SocketRecoveryHasAnExactAllowList(\"score.subscribe.more\",False)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseRecoveryPolicyTests.SocketRecoveryHasAnExactAllowList(\"payment\",False)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseRecoveryPolicyTests.UnlistedHttpRoutesAreRejectedBeforeUsingTheSession(\"/ggaccount/token\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseRecoveryPolicyTests.UnlistedHttpRoutesAreRejectedBeforeUsingTheSession(\"/ggaccount/mock-payment\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseRecoveryPolicyTests.UnlistedHttpRoutesAreRejectedBeforeUsingTheSession(\"/ggaccount/refresh\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseRecoveryPolicyTests.UnlistedHttpRoutesAreRejectedBeforeUsingTheSession(\"/ggaccount/logout\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseRecoveryPolicyTests.UnlistedHttpRoutesAreRejectedBeforeUsingTheSession(\"/ggaccount/profile?pay=true\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseRecoveryPolicyTests.UnlistedHttpRoutesAreRejectedBeforeUsingTheSession(\"/unknown\")",
               "result": "Passed"
             },
             {
@@ -1046,15 +1166,15 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "10de5188bea908753844e9693e73420c36ce34b3f51bc389780fc4dfee339ce8"
+          "rawReportSha256": "d37c72395f271cae03c248675308873f7c3c43d0d2c6e47f7797e4e1b8d4a351"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "optional-audio-playmode",
-      "startedUtc": "2026-12-20T16:39:15.2523339+00:00",
-      "finishedUtc": "2026-12-20T16:39:38.3655475+00:00",
+      "startedUtc": "2026-12-22T16:22:26.3210015+00:00",
+      "finishedUtc": "2026-12-22T16:22:50.7753535+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": true,
@@ -1129,22 +1249,22 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "c2fead18c5147489933f1d1e5a36e6047a75a2d223f753028784569446da8fa7"
+          "rawReportSha256": "f2d8c0d809bf666aa23cbd0c54dc83f366cc668dfbbd03b787b245a0dfe7ce80"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-smoke",
-      "startedUtc": "2026-12-20T16:39:38.9074146+00:00",
-      "finishedUtc": "2026-12-20T16:40:34.7356968+00:00",
+      "startedUtc": "2026-12-22T16:22:51.0669134+00:00",
+      "finishedUtc": "2026-12-22T16:23:44.9667988+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 140,
+          "passedAssertions": 151,
           "assertions": [
             "PASS: FSM guard rejects without coins",
             "PASS: Typed event delivers payload",
@@ -1239,6 +1359,17 @@
             "PASS: Hot update switches to v2 and keeps v1",
             "PASS: Hot update rejects corrupt v3 and still reads v2",
             "PASS: Hot update recovers the v1 Bundle after active v2 is lost",
+            "PASS: Release rejects incompatible client before install",
+            "PASS: Release POST installs verified table ZIP",
+            "PASS: Release falls back from corrupt ZIP to one changed table",
+            "PASS: Release executes the first Lua patch in ToLua",
+            "PASS: Release updates Lua from 7 to 14 and removes obsolete content",
+            "PASS: Release skips unchanged version",
+            "PASS: Release can decline then repair same-size corruption at the same version",
+            "PASS: Release rejects bad Lua digest and keeps active VM",
+            "PASS: Release rejects incompatible table schema before activation",
+            "PASS: Release cancellation before activation preserves tables",
+            "PASS: Release migrates legacy MD5 list to SHA-256 installation",
             "PASS: Budget cache protects active textures above budget",
             "PASS: Budget scope retains A and destroys idle B",
             "PASS: Zero budget still preserves protected textures",
@@ -1379,6 +1510,17 @@
             "Hot update switches to v2 and keeps v1",
             "Hot update rejects corrupt v3 and still reads v2",
             "Hot update recovers the v1 Bundle after active v2 is lost",
+            "Release rejects incompatible client before install",
+            "Release POST installs verified table ZIP",
+            "Release falls back from corrupt ZIP to one changed table",
+            "Release executes the first Lua patch in ToLua",
+            "Release updates Lua from 7 to 14 and removes obsolete content",
+            "Release skips unchanged version",
+            "Release rejects bad Lua digest and keeps active VM",
+            "Release cancellation before activation preserves tables",
+            "Release can decline then repair same-size corruption at the same version",
+            "Release rejects incompatible table schema before activation",
+            "Release migrates legacy MD5 list to SHA-256 installation",
             "Budget cache protects active textures above budget",
             "Budget scope retains A and destroys idle B",
             "Budget LRU touch keeps newest idle A",
@@ -1407,15 +1549,15 @@
             "Scope back destroys old page cards and preserves the shared badge",
             "Scope reopening Inventory rejects its own stale load and restores holds"
           ],
-          "rawReportSha256": "0532a940e4cc517f977e2e6d57b5a1db18cb221c7630943575be3d67d60f7977"
+          "rawReportSha256": "1166d8de2fa1b0dec2c662f7fc20926f887c49bad95f8a5f48819fd65b2a7004"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-lifecycle",
-      "startedUtc": "2026-12-20T16:40:35.2988073+00:00",
-      "finishedUtc": "2026-12-20T16:40:56.2259132+00:00",
+      "startedUtc": "2026-12-22T16:23:45.2688859+00:00",
+      "finishedUtc": "2026-12-22T16:24:05.8294471+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -1655,20 +1797,21 @@
     },
     {
       "name": "editor-startup",
-      "startedUtc": "2026-12-20T16:40:56.7755863+00:00",
-      "finishedUtc": "2026-12-20T16:41:20.7575529+00:00",
+      "startedUtc": "2026-12-22T16:24:06.0244291+00:00",
+      "finishedUtc": "2026-12-22T16:24:34.5534786+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 42,
+          "passedAssertions": 64,
           "assertions": [
             "PASS: Default entry opens ClientStartup alone before choosing a mode",
             "PASS: Startup activates and reads v2",
             "PASS: Normal startup enters the lobby",
             "PASS: Offline startup skips game-server authentication",
+            "PASS: Online recovery skips authentication and sockets on offline resume",
             "PASS: Lobby receives live startup data exactly once",
             "PASS: Lobby unload releases handed-off data",
             "PASS: Startup rejects corrupt v3 and reads retained v1",
@@ -1684,6 +1827,27 @@
             "PASS: Lobby still clears effects, cache, event listeners and pooled objects after a release failure",
             "PASS: Scope cleanup survives a throwing handoff and repeated shutdown",
             "PASS: Online lobby reads a protected profile with the handed-off session",
+            "PASS: Online recovery subscribes on the handed-off session before reading changes",
+            "PASS: Online recovery receives a live score push",
+            "PASS: Online recovery validates a healthy connection without resubscribing",
+            "PASS: Online recovery defers a background disconnect while the server advances",
+            "PASS: Online recovery coalesces foreground and disconnect into one validated refresh",
+            "PASS: Online recovery restores one subscription and replays two missed changes",
+            "PASS: Online recovery avoids duplicate credit and keeps the new subscription live",
+            "PASS: Online recovery routes a foreground disconnect through the same coordinator",
+            "PASS: Online recovery uses a snapshot when the cursor predates retained changes",
+            "PASS: Online recovery stops before reconnect when login is required",
+            "PASS: Online recovery reopens on a fresh subscription after signing in again",
+            "PASS: Recovery faults Two forced drops share one recovery and one retry budget",
+            "PASS: Recovery faults Concurrent profile 401s share one refresh and only the failed read retries on 503",
+            "PASS: Recovery faults Only the final connection has a subscription and both gaps are replayed once",
+            "PASS: Recovery faults One live push follows the interrupted catch-up without duplicate credit",
+            "PASS: Recovery faults Continuous 503 stops at the configured limit without reconnect or background retry",
+            "PASS: Recovery faults Manual recovery starts a fresh budget and restores one subscription",
+            "PASS: Recovery faults Payment 401 and 503 each reach the server once without refresh or replay",
+            "PASS: Recovery faults Concurrent 401s with a rejected refresh retire the connection and require login",
+            "PASS: Recovery faults Login 401 and 503 each reach the server once without automatic replay",
+            "PASS: Recovery faults Only explicit sign-in resumes recovery with one fresh subscription",
             "PASS: Leaving the online lobby releases the handed-off session",
             "PASS: Rejected authentication releases the attempt session",
             "PASS: Initialization failure after login releases the attempt session",
@@ -1750,39 +1914,61 @@
             "Scope account replacement clears old page window room and account",
             "Scope new account reuses the live global badge with fresh private cards",
             "Scope cleanup survives a throwing handoff and repeated shutdown",
-            "Scope scene commit destroys a replaced asset exactly once after the last hold"
+            "Scope scene commit destroys a replaced asset exactly once after the last hold",
+            "Online recovery skips authentication and sockets on offline resume",
+            "Online recovery subscribes on the handed-off session before reading changes",
+            "Online recovery receives a live score push",
+            "Online recovery validates a healthy connection without resubscribing",
+            "Online recovery defers a background disconnect while the server advances",
+            "Online recovery coalesces foreground and disconnect into one validated refresh",
+            "Online recovery restores one subscription and replays two missed changes",
+            "Online recovery avoids duplicate credit and keeps the new subscription live",
+            "Online recovery routes a foreground disconnect through the same coordinator",
+            "Online recovery uses a snapshot when the cursor predates retained changes",
+            "Online recovery stops before reconnect when login is required",
+            "Online recovery reopens on a fresh subscription after signing in again",
+            "Recovery faults Two forced drops share one recovery and one retry budget",
+            "Recovery faults Concurrent profile 401s share one refresh and only the failed read retries on 503",
+            "Recovery faults Only the final connection has a subscription and both gaps are replayed once",
+            "Recovery faults One live push follows the interrupted catch-up without duplicate credit",
+            "Recovery faults Continuous 503 stops at the configured limit without reconnect or background retry",
+            "Recovery faults Manual recovery starts a fresh budget and restores one subscription",
+            "Recovery faults Payment 401 and 503 each reach the server once without refresh or replay",
+            "Recovery faults Concurrent 401s with a rejected refresh retire the connection and require login",
+            "Recovery faults Login 401 and 503 each reach the server once without automatic replay",
+            "Recovery faults Only explicit sign-in resumes recovery with one fresh subscription"
           ],
-          "rawReportSha256": "3eb233fd9dc329842ebb0f0ef37f4e66a0d74ff8f5d0a71086a24482c997baa8"
+          "rawReportSha256": "ea1ac2e1f23cbf65c1bd1b7afb6e9a7488866ff1ff369fe8595c0af850b4cb56"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "windows-player-build",
-      "startedUtc": "2026-12-20T16:41:21.2967460+00:00",
-      "finishedUtc": "2026-12-20T16:42:25.2483617+00:00",
+      "startedUtc": "2026-12-22T16:24:34.8011080+00:00",
+      "finishedUtc": "2026-12-22T16:25:31.8281391+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
       "reports": [],
       "producedFiles": [
         {
-          "file": "output/showcase/GGFrameworkDemo.exe",
-          "sha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab"
+          "sha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab",
+          "file": "output/showcase/GGFrameworkDemo.exe"
         }
       ]
     },
     {
       "name": "player-smoke",
-      "startedUtc": "2026-12-20T16:42:26.0010993+00:00",
-      "finishedUtc": "2026-12-20T16:43:10.0878812+00:00",
+      "startedUtc": "2026-12-22T16:25:32.0590313+00:00",
+      "finishedUtc": "2026-12-22T16:26:12.9483911+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 139,
+          "passedAssertions": 150,
           "assertions": [
             "PASS: FSM guard rejects without coins",
             "PASS: Typed event delivers payload",
@@ -1876,6 +2062,17 @@
             "PASS: Hot update switches to v2 and keeps v1",
             "PASS: Hot update rejects corrupt v3 and still reads v2",
             "PASS: Hot update recovers the v1 Bundle after active v2 is lost",
+            "PASS: Release rejects incompatible client before install",
+            "PASS: Release POST installs verified table ZIP",
+            "PASS: Release falls back from corrupt ZIP to one changed table",
+            "PASS: Release executes the first Lua patch in ToLua",
+            "PASS: Release updates Lua from 7 to 14 and removes obsolete content",
+            "PASS: Release skips unchanged version",
+            "PASS: Release can decline then repair same-size corruption at the same version",
+            "PASS: Release rejects bad Lua digest and keeps active VM",
+            "PASS: Release rejects incompatible table schema before activation",
+            "PASS: Release cancellation before activation preserves tables",
+            "PASS: Release migrates legacy MD5 list to SHA-256 installation",
             "PASS: Budget cache protects active textures above budget",
             "PASS: Budget scope retains A and destroys idle B",
             "PASS: Zero budget still preserves protected textures",
@@ -2016,6 +2213,17 @@
             "Hot update switches to v2 and keeps v1",
             "Hot update rejects corrupt v3 and still reads v2",
             "Hot update recovers the v1 Bundle after active v2 is lost",
+            "Release rejects incompatible client before install",
+            "Release POST installs verified table ZIP",
+            "Release falls back from corrupt ZIP to one changed table",
+            "Release executes the first Lua patch in ToLua",
+            "Release updates Lua from 7 to 14 and removes obsolete content",
+            "Release skips unchanged version",
+            "Release rejects bad Lua digest and keeps active VM",
+            "Release cancellation before activation preserves tables",
+            "Release can decline then repair same-size corruption at the same version",
+            "Release rejects incompatible table schema before activation",
+            "Release migrates legacy MD5 list to SHA-256 installation",
             "Budget cache protects active textures above budget",
             "Budget scope retains A and destroys idle B",
             "Budget LRU touch keeps newest idle A",
@@ -2044,15 +2252,15 @@
             "Scope back destroys old page cards and preserves the shared badge",
             "Scope reopening Inventory rejects its own stale load and restores holds"
           ],
-          "rawReportSha256": "721e1defdb486eb8625738ef28d15fd5a95c5357a99372d18a6170ee5872873e"
+          "rawReportSha256": "f555f11bba21500e897a5fe70d50b106b67996651b669710ce5457872976d1aa"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "player-ugui",
-      "startedUtc": "2026-12-20T16:43:10.0933544+00:00",
-      "finishedUtc": "2026-12-20T16:43:14.9184274+00:00",
+      "startedUtc": "2026-12-22T16:26:12.9538773+00:00",
+      "finishedUtc": "2026-12-22T16:26:17.1282821+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": true,
@@ -2092,8 +2300,8 @@
     },
     {
       "name": "player-lifecycle",
-      "startedUtc": "2026-12-20T16:43:14.9233362+00:00",
-      "finishedUtc": "2026-12-20T16:43:19.5589070+00:00",
+      "startedUtc": "2026-12-22T16:26:17.1325907+00:00",
+      "finishedUtc": "2026-12-22T16:26:21.1616829+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -2175,20 +2383,21 @@
     },
     {
       "name": "player-startup",
-      "startedUtc": "2026-12-20T16:43:19.5651373+00:00",
-      "finishedUtc": "2026-12-20T16:43:23.0243868+00:00",
+      "startedUtc": "2026-12-22T16:26:21.1663979+00:00",
+      "finishedUtc": "2026-12-22T16:26:29.3712015+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 42,
+          "passedAssertions": 64,
           "assertions": [
             "PASS: Default entry opens ClientStartup alone before choosing a mode",
             "PASS: Startup activates and reads v2",
             "PASS: Normal startup enters the lobby",
             "PASS: Offline startup skips game-server authentication",
+            "PASS: Online recovery skips authentication and sockets on offline resume",
             "PASS: Lobby receives live startup data exactly once",
             "PASS: Lobby unload releases handed-off data",
             "PASS: Startup rejects corrupt v3 and reads retained v1",
@@ -2204,6 +2413,27 @@
             "PASS: Lobby still clears effects, cache, event listeners and pooled objects after a release failure",
             "PASS: Scope cleanup survives a throwing handoff and repeated shutdown",
             "PASS: Online lobby reads a protected profile with the handed-off session",
+            "PASS: Online recovery subscribes on the handed-off session before reading changes",
+            "PASS: Online recovery receives a live score push",
+            "PASS: Online recovery validates a healthy connection without resubscribing",
+            "PASS: Online recovery defers a background disconnect while the server advances",
+            "PASS: Online recovery coalesces foreground and disconnect into one validated refresh",
+            "PASS: Online recovery restores one subscription and replays two missed changes",
+            "PASS: Online recovery avoids duplicate credit and keeps the new subscription live",
+            "PASS: Online recovery routes a foreground disconnect through the same coordinator",
+            "PASS: Online recovery uses a snapshot when the cursor predates retained changes",
+            "PASS: Online recovery stops before reconnect when login is required",
+            "PASS: Online recovery reopens on a fresh subscription after signing in again",
+            "PASS: Recovery faults Two forced drops share one recovery and one retry budget",
+            "PASS: Recovery faults Concurrent profile 401s share one refresh and only the failed read retries on 503",
+            "PASS: Recovery faults Only the final connection has a subscription and both gaps are replayed once",
+            "PASS: Recovery faults One live push follows the interrupted catch-up without duplicate credit",
+            "PASS: Recovery faults Continuous 503 stops at the configured limit without reconnect or background retry",
+            "PASS: Recovery faults Manual recovery starts a fresh budget and restores one subscription",
+            "PASS: Recovery faults Payment 401 and 503 each reach the server once without refresh or replay",
+            "PASS: Recovery faults Concurrent 401s with a rejected refresh retire the connection and require login",
+            "PASS: Recovery faults Login 401 and 503 each reach the server once without automatic replay",
+            "PASS: Recovery faults Only explicit sign-in resumes recovery with one fresh subscription",
             "PASS: Leaving the online lobby releases the handed-off session",
             "PASS: Rejected authentication releases the attempt session",
             "PASS: Initialization failure after login releases the attempt session",
@@ -2270,18 +2500,40 @@
             "Scope account replacement clears old page window room and account",
             "Scope new account reuses the live global badge with fresh private cards",
             "Scope cleanup survives a throwing handoff and repeated shutdown",
-            "Scope scene commit destroys a replaced asset exactly once after the last hold"
+            "Scope scene commit destroys a replaced asset exactly once after the last hold",
+            "Online recovery skips authentication and sockets on offline resume",
+            "Online recovery subscribes on the handed-off session before reading changes",
+            "Online recovery receives a live score push",
+            "Online recovery validates a healthy connection without resubscribing",
+            "Online recovery defers a background disconnect while the server advances",
+            "Online recovery coalesces foreground and disconnect into one validated refresh",
+            "Online recovery restores one subscription and replays two missed changes",
+            "Online recovery avoids duplicate credit and keeps the new subscription live",
+            "Online recovery routes a foreground disconnect through the same coordinator",
+            "Online recovery uses a snapshot when the cursor predates retained changes",
+            "Online recovery stops before reconnect when login is required",
+            "Online recovery reopens on a fresh subscription after signing in again",
+            "Recovery faults Two forced drops share one recovery and one retry budget",
+            "Recovery faults Concurrent profile 401s share one refresh and only the failed read retries on 503",
+            "Recovery faults Only the final connection has a subscription and both gaps are replayed once",
+            "Recovery faults One live push follows the interrupted catch-up without duplicate credit",
+            "Recovery faults Continuous 503 stops at the configured limit without reconnect or background retry",
+            "Recovery faults Manual recovery starts a fresh budget and restores one subscription",
+            "Recovery faults Payment 401 and 503 each reach the server once without refresh or replay",
+            "Recovery faults Concurrent 401s with a rejected refresh retire the connection and require login",
+            "Recovery faults Login 401 and 503 each reach the server once without automatic replay",
+            "Recovery faults Only explicit sign-in resumes recovery with one fresh subscription"
           ],
-          "rawReportSha256": "3eb233fd9dc329842ebb0f0ef37f4e66a0d74ff8f5d0a71086a24482c997baa8"
+          "rawReportSha256": "ea1ac2e1f23cbf65c1bd1b7afb6e9a7488866ff1ff369fe8595c0af850b4cb56"
         }
       ],
       "producedFiles": []
     }
   ],
   "environment": {
-    "batchmode": true,
     "os": "Microsoft Windows 10.0.26300",
-    "architecture": "X64",
-    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf"
+    "batchmode": true,
+    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf",
+    "architecture": "X64"
   }
 }

@@ -5,7 +5,8 @@ import unittest
 from unittest.mock import patch
 
 import check_evidence_health as health
-from evidence import DEMO, KB, REGISTRY, WORKFLOWS, check_unity, digest, fingerprint, verify_offline
+from evidence import (ANDROID_REPORT, ANDROID_STEP, DEMO, KB, REGISTRY, WORKFLOWS,
+                      check_android, check_unity, digest, fingerprint, verify_offline)
 
 
 class ProvenanceTests(unittest.TestCase):
@@ -69,6 +70,37 @@ class ProvenanceTests(unittest.TestCase):
             with patch.object(health, "api", side_effect=[{"sha": "new"}, {"status": "ahead", "files": files}]):
                 with self.assertRaisesRegex(ValueError, "重跑"):
                     health.demo_health(self.run_info)
+
+    def test_android_build_is_not_device_evidence(self):
+        runs = json.loads((health.ROOT / REGISTRY).read_text(encoding="utf-8-sig"))
+        run, = [r for r in runs if r["repository"] == DEMO and r.get("kind") == "ci"]
+        raw = (health.ROOT / ANDROID_REPORT).read_bytes()
+        desktop = json.loads((health.ROOT / ANDROID_REPORT.with_name("Unity-Demo.json")).read_bytes())
+        done = desktop["stages"][-1]["finishedUtc"]
+        self.assertEqual(check_android(run, raw, done)["fixtureCount"], run["android_fixtures"])
+        with self.assertRaisesRegex(ValueError, "摘要"):
+            check_android(run, raw + b" ", done)
+        for change in (lambda d: d.update(commit="a" * 40), lambda d: d.update(finishedUtc=done),
+                       lambda d: d["deviceRun"].update(result="Passed"),
+                       lambda d: d["build"].update(signatureVerified=False),
+                       lambda d: d["build"].update(abi="x86"), lambda d: d["build"].update(backend="Mono"),
+                       lambda d: d["build"].update(fixtureCount=52), lambda d: d["build"].update(bytes=0),
+                       lambda d: d["build"].update(apkSha256="invalid")):
+            report = json.loads(raw)
+            change(report)
+            modified = json.dumps(report).encode()
+            with self.assertRaises(ValueError):
+                check_android({**run, "android_sha256": digest(modified)}, modified, done)
+
+    def test_android_step_must_run_on_the_same_job(self):
+        run = dict(self.run_info, repository=DEMO, topics={"4.3.3": {"jobs": [42]}})
+        meta = dict(self.meta, repository={"full_name": DEMO}, path=WORKFLOWS[DEMO])
+        job = dict(self.job, name="Unity Regression")
+        step = {"name": ANDROID_STEP, "conclusion": "success"}
+        health.validate_jobs(run, meta, {"jobs": [dict(job, steps=[step])]})
+        for steps in ([], [dict(step, conclusion="skipped")], [dict(step, conclusion="failure")], [step, step]):
+            with self.assertRaisesRegex(ValueError, "Android"):
+                health.validate_jobs(run, meta, {"jobs": [dict(job, steps=steps)]})
 
     def test_unity_archive(self):
         records = json.loads((health.ROOT / REGISTRY).read_text(encoding="utf-8-sig"))

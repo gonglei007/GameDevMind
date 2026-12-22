@@ -1,5 +1,5 @@
 """Reproducible evidence checks. Offline by default, no API access in pull requests."""
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256
 import io
 import json
@@ -146,6 +146,36 @@ def check_unity(run, raw):
     return counts
 
 
+ANDROID_REPORT = Path("docs/工程实践/验证记录/Android-Demo.json")
+ANDROID_STEP = "Build and inspect the Android ARM64 IL2CPP development APK"
+
+
+def check_android(run, raw, desktop_finished):
+    """Build-only evidence shares an artifact and commit with the Windows suite."""
+    if digest(raw.replace(b"\r\n", b"\n")) != run["android_sha256"]:
+        raise ValueError("Android 归档摘要不一致")
+    report = json.loads(raw)
+    if (report["schemaVersion"] != 1 or report["repository"] != DEMO
+            or report["commit"] != run["revision"] or "Unity " + report["unityVersion"] != run["version"]
+            or report["deviceRun"] != {"result": "NotRun"}):
+        raise ValueError("Android 构建来源不符或将开发包登记为真机结果")
+    end = datetime.fromisoformat(report["finishedUtc"])
+    if (end.utcoffset() != timedelta(0) or end <= datetime.fromisoformat(desktop_finished)
+            or end.astimezone(timezone(timedelta(hours=8))).date().isoformat() != run["date"]):
+        raise ValueError("Android 构建时间与本次回归不符")
+    build = report["build"]
+    if (build["abi"] != "arm64-v8a" or build["backend"] != "IL2CPP"
+            or build["package"] != "com.gonglei.ggframework.demo.regression"
+            or build["launcher"] != "com.unity3d.player.UnityPlayerActivity"
+            or build["metadata"] != "assets/bin/Data/Managed/Metadata/global-metadata.dat"
+            or type(build["fixtureCount"]) is not int or build["fixtureCount"] < 53
+            or build["fixtureCount"] != run["android_fixtures"] or build["signatureVerified"] is not True
+            or type(build["bytes"]) is not int or build["bytes"] <= 0
+            or not re.fullmatch(HEX, build["apkSha256"])):
+        raise ValueError("Android 开发包、签名、架构或样本不匹配")
+    return build
+
+
 def verify_offline(root, run, recorded_date, rows):
     repo = run["repository"]
     date.fromisoformat(recorded_date)
@@ -179,6 +209,9 @@ def verify_offline(root, run, recorded_date, rows):
         counts = check_unity(run, raw)
         if rows != counts:
             raise ValueError("Unity 阶段表与实际结果不符")
+        if run["topics"].get("4.3.3", {}).get("stage") != "windows-player-build":
+            raise ValueError("缺少构建与回归主题")
+        return check_android(run, (root / ANDROID_REPORT).read_bytes(), json.loads(raw)["stages"][-1]["finishedUtc"])
 
 
 if __name__ == "__main__":

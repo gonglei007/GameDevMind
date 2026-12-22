@@ -53,13 +53,13 @@
     "record": "完整回归",
     "version": "Unity 6000.7.0f1",
     "environment": "Windows x64 Mono",
-    "revision": "8de2f16411e299903c898bc01b2e49e4ec0aaa1a",
+    "revision": "2e358e6d9c459e89c8763ac56dadbce2eab36f44",
     "topics": {
       "1.1.6": {
         "scope": "资源引用",
         "stage": "editor-smoke",
         "jobs": [
-          156291901711
+          157812613142
         ],
         "witness": "PASS: Groups repeated config borrows add no holds"
       },
@@ -67,7 +67,7 @@
         "scope": "状态与复用",
         "stage": "editor-smoke",
         "jobs": [
-          156291901711
+          157812613142
         ],
         "witness": "PASS: Pool reuses same instance"
       },
@@ -75,7 +75,7 @@
         "scope": "启动与退出",
         "stage": "editor-startup",
         "jobs": [
-          156291901711
+          157812613142
         ],
         "witness": "PASS: Scope scene commit destroys a replaced asset exactly once after the last hold"
       },
@@ -83,7 +83,7 @@
         "scope": "取消与重连",
         "stage": "editor-smoke",
         "jobs": [
-          156291901711
+          157812613142
         ],
         "witness": "PASS: WebSocket peer close reconnects with a new session"
       },
@@ -91,7 +91,7 @@
         "scope": "特效租约",
         "stage": "editor-smoke",
         "jobs": [
-          156291901711
+          157812613142
         ],
         "witness": "PASS: Groups concurrent effects share one prefab handle"
       },
@@ -99,7 +99,7 @@
         "scope": "页面与窗口",
         "stage": "editor-smoke",
         "jobs": [
-          156291901711
+          157812613142
         ],
         "witness": "PASS: Scope reopening Inventory rejects its own stale load and restores holds"
       },
@@ -107,7 +107,7 @@
         "scope": "身份切换",
         "stage": "player-startup",
         "jobs": [
-          156291901711
+          157812613142
         ],
         "witness": "PASS: Scope account replacement clears old page window room and account"
       },
@@ -115,7 +115,7 @@
         "scope": "构建与回归",
         "stage": "windows-player-build",
         "jobs": [
-          156291901711
+          157812613142
         ],
         "witness": "output/showcase/GGFrameworkDemo.exe"
       },
@@ -123,26 +123,28 @@
         "scope": "本地版本回退",
         "stage": "editor-smoke",
         "jobs": [
-          156291901711
+          157812613142
         ],
         "witness": "PASS: Hot update rejects corrupt v3 and still reads v2"
       }
     },
     "repository": "gonglei007/GGFramework-Demo",
-    "date": "2026-12-21",
+    "date": "2026-12-23",
     "level": "unity",
-    "boundary": "一次性 runner 连续跑完 11 阶段。仅 Demo 集成环境，未测真机、IL2CPP 或线上渠道。",
+    "boundary": "Windows 的 11 个阶段连续通过。Android 另验 ARM64 IL2CPP 开发包，未执行真机或线上渠道测试。",
     "kind": "ci",
-    "run_id": 50650825824,
-    "results_sha256": "bbc7bd1944b9bfcb0b39e8831d30565651417309b9028f52d2ac08e02449293c",
-    "lock_sha256": "e181733389cb9ad000853901693244c61f3c6e0570cc6deb6d1fd6113f493fc4",
-    "contract_sha256": "0fd958884714808d12d1297fac4aea9270f85d728cc68b5a3265843f438ee8f9",
+    "run_id": 51102824866,
+    "results_sha256": "5a0323a690f6df748043de16f90e35f4699a1d6f10dd385e274dbe8bb8e0fd4c",
+    "lock_sha256": "410c80b0b8f443fe1b385bf349ddbcd5b4e45b54472cadaf5240dd9c7609d10b",
+    "contract_sha256": "4921be8935a7f0b378e65f58297d05b0012162c5cdcb6d2ba109a009365cee99",
     "attempt": 1,
     "artifact": {
-      "id": 17376107402,
-      "digest": "sha256:edb949d34b89c7f89ddd79aad63f182da9d4603ad633068d58b13e329ea74c27",
-      "expires_at": "2027-01-03T16:43:24Z"
-    }
+      "id": 17569198587,
+      "digest": "sha256:fb39cc484957f98fb5d2ef26ded8a20b2c87f325674f176cda2bf1a32d34e35d",
+      "expires_at": "2027-01-05T16:33:50Z"
+    },
+    "android_sha256": "e686001b0bd0d1d59b31b480aaccecfd682742e1e0ef2bf02f987af3a918ca74",
+    "android_fixtures": 53
   },
   {
     "source": "docs/仓库CI验证.md",

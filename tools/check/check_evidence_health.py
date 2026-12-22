@@ -9,7 +9,7 @@ from pathlib import Path
 import subprocess
 import time
 
-from evidence import DEMO, KB, REGISTRY, WORKFLOWS, digest, historical
+from evidence import ANDROID_STEP, DEMO, KB, REGISTRY, WORKFLOWS, digest, historical
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = "gonglei007/GGFramework-Docs"
@@ -46,6 +46,10 @@ def validate_jobs(run, attempt, jobs):
                     or job["status"] != "completed" or (run["repository"] == DEMO
                                                        and job["name"] != "Unity Regression")):
                 raise ValueError(f"{ident} 作业 {number} 缺失、失败或与提交不符")
+            if run["repository"] == DEMO:
+                matches = [s for s in job["steps"] if s["name"] == ANDROID_STEP]
+                if len(matches) != 1 or matches[0]["conclusion"] != "success":
+                    raise ValueError("缺少通过的 Android 构建检查")
             if "step" in topic and not any(s["name"] == topic["step"] and s["conclusion"] == "success"
                                            for s in job["steps"]):
                 raise ValueError(f"{ident} 缺少通过的测试步骤 {topic['step']}")
