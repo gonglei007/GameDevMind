@@ -103,7 +103,7 @@ def readme_at(api, sha: str) -> str:
     return base64.b64decode(data['content']).decode('utf-8')
 
 
-def ensure_ci(api, head: str) -> list[str]:
+def ensure_ci(api, head: str, branch: str = BRANCH) -> list[str]:
     dispatched = []
     for workflow in WORKFLOWS:
         endpoint = f'actions/workflows/{workflow}/runs'
@@ -112,7 +112,7 @@ def ensure_ci(api, head: str) -> list[str]:
         # be repaired next run without a second PR/commit or repeated CI runs.
         if any(r['head_sha'] == head for r in runs['workflow_runs']):
             continue
-        api.call('POST', f'actions/workflows/{workflow}/dispatches', {'ref': BRANCH})
+        api.call('POST', f'actions/workflows/{workflow}/dispatches', {'ref': branch})
         dispatched.append(workflow)
     return dispatched
 

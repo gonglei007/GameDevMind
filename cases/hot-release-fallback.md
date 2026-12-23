@@ -2,7 +2,7 @@
 
 [案例目录](README.md) · [跨模块综合案例](../docs/工程实践/GGFramework工程验证.md#跨模块综合案例)
 
-**复现**　Unity 6000.7.0f1，Windows。按 [Demo 步骤](https://github.com/gonglei007/GGFramework-Demo/blob/1f1cebaad8d26ae00b20ff2c9ea97376d111b9bf/documents/cross-module-regression.md#热更新中的旧版本可用性)构建示例包后，运行 **Run Smoke Tests**。对照[断言源码](https://github.com/gonglei007/GGFramework-Demo/blob/1f1cebaad8d26ae00b20ff2c9ea97376d111b9bf/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.cs)。
+**复现**　Unity 6000.7.0f1，Windows。按 [Demo 步骤](https://github.com/gonglei007/GGFramework-Demo/blob/d47d30d68687eadf517a2db3c2340d9d664a65ad/documents/cross-module-regression.md#热更新中的旧版本可用性)构建示例包后，运行 **Run Smoke Tests**。对照[断言源码](https://github.com/gonglei007/GGFramework-Demo/blob/d47d30d68687eadf517a2db3c2340d9d664a65ad/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.cs)。
 
 ## 背景
 
@@ -31,7 +31,7 @@
 
 回归在连续失败后同时读到 `1,20` 和返回值 14。14 条发布断言还包含不兼容版本拒绝与旧清单迁移。表值与脚本返回值是两个独立观测点，脚本没有用这行表数据计算奖励。
 
-[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51209012676/job/158171391432) · [归档](../docs/工程实践/验证记录/Unity-Demo.json)　检索 `PASS: Release`，在 `editor-smoke` 和 `player-smoke` 各核对 14 条。
+[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51245907960/job/158301906809) · [归档](../docs/工程实践/验证记录/Unity-Demo.json)　检索 `PASS: Release`，在 `editor-smoke` 和 `player-smoke` 各核对 14 条。
 
 ## 经验教训
 

@@ -53,13 +53,13 @@
     "record": "完整回归",
     "version": "Unity 6000.7.0f1",
     "environment": "Windows x64 Mono",
-    "revision": "1f1cebaad8d26ae00b20ff2c9ea97376d111b9bf",
+    "revision": "d47d30d68687eadf517a2db3c2340d9d664a65ad",
     "topics": {
       "1.1.6": {
         "scope": "资源引用",
         "stage": "editor-smoke",
         "jobs": [
-          158171391432
+          158301906809
         ],
         "witness": "PASS: Groups repeated config borrows add no holds"
       },
@@ -67,7 +67,7 @@
         "scope": "状态与复用",
         "stage": "editor-smoke",
         "jobs": [
-          158171391432
+          158301906809
         ],
         "witness": "PASS: Pool reuses same instance"
       },
@@ -75,7 +75,7 @@
         "scope": "启动与退出",
         "stage": "editor-startup",
         "jobs": [
-          158171391432
+          158301906809
         ],
         "witness": "PASS: Scope scene commit destroys a replaced asset exactly once after the last hold"
       },
@@ -83,7 +83,7 @@
         "scope": "取消与重连",
         "stage": "editor-smoke",
         "jobs": [
-          158171391432
+          158301906809
         ],
         "witness": "PASS: WebSocket peer close reconnects with a new session"
       },
@@ -91,7 +91,7 @@
         "scope": "特效租约",
         "stage": "editor-smoke",
         "jobs": [
-          158171391432
+          158301906809
         ],
         "witness": "PASS: Groups concurrent effects share one prefab handle"
       },
@@ -99,7 +99,7 @@
         "scope": "页面与窗口",
         "stage": "editor-smoke",
         "jobs": [
-          158171391432
+          158301906809
         ],
         "witness": "PASS: Scope reopening Inventory rejects its own stale load and restores holds"
       },
@@ -107,7 +107,7 @@
         "scope": "身份切换",
         "stage": "player-startup",
         "jobs": [
-          158171391432
+          158301906809
         ],
         "witness": "PASS: Scope account replacement clears old page window room and account"
       },
@@ -116,14 +116,14 @@
         "stage": "player-smoke",
         "witness": "PASS: Release failed candidates preserve the readable table and live Lua reward",
         "jobs": [
-          158171391432
+          158301906809
         ]
       },
       "4.3.3": {
         "scope": "构建与回归",
         "stage": "windows-player-build",
         "jobs": [
-          158171391432
+          158301906809
         ],
         "witness": "output/showcase/GGFrameworkDemo.exe"
       },
@@ -131,7 +131,7 @@
         "scope": "本地版本回退",
         "stage": "editor-smoke",
         "jobs": [
-          158171391432
+          158301906809
         ],
         "witness": "PASS: Hot update rejects corrupt v3 and still reads v2"
       },
@@ -140,7 +140,7 @@
         "stage": "player-startup",
         "witness": "PASS: Recovery faults Payment 401 and 503 each reach the server once without refresh or replay",
         "jobs": [
-          158171391432
+          158301906809
         ]
       }
     },
@@ -149,17 +149,17 @@
     "level": "unity",
     "boundary": "Windows 的 11 个阶段连续通过。Android 另验 ARM64 IL2CPP 开发包，未执行真机或线上渠道测试。",
     "kind": "ci",
-    "run_id": 51209012676,
-    "results_sha256": "a1754320cf0c0e7626287ce6b9648c6789486f5208775d88cd26c6eaeda1c6d7",
+    "run_id": 51245907960,
+    "results_sha256": "5d1c16df30d548144b877f346ad1a9eadbc54e8ff87d0b9b364ddac42ca244a0",
     "lock_sha256": "410c80b0b8f443fe1b385bf349ddbcd5b4e45b54472cadaf5240dd9c7609d10b",
     "contract_sha256": "34f5af2b87309c7e08078b9fdbe77bbe933b40a17961b019950dfc0b37c502ae",
     "attempt": 1,
     "artifact": {
-      "id": 17612692102,
-      "digest": "sha256:24ed61f386f48dec3310fe7ba385dd7ff4dacdd098aedb66bc2d189a2c3b5ec3",
-      "expires_at": "2027-01-06T00:48:43Z"
+      "id": 17628309136,
+      "digest": "sha256:6ec99b3e013a5a432adab1e6ae2312b2e02236814479fd7bba4f75d1393f8821",
+      "expires_at": "2027-01-06T04:56:04Z"
     },
-    "android_sha256": "ed41cd2e0b796aab6c9306ce8d08ff18f10741d3e25da0f4e446a98073a05ede",
+    "android_sha256": "5d200bff80077ad45a67a5eb72f34ba949bdee010b2971b82eef76327a438f97",
     "android_fixtures": 53,
     "cross_cases": [
       {
@@ -272,6 +272,9 @@
         "stage": "ownership",
         "jobs": [
           156110028442
+        ],
+        "job_names": [
+          "Check Guild Ownership Case"
         ]
       },
       "2.2.1": {
@@ -281,7 +284,11 @@
           156110028588,
           156110028751
         ],
-        "level": "component"
+        "level": "component",
+        "job_names": [
+          "Check Network Protocol and Sockets (ubuntu-latest)",
+          "Check Network Protocol and Sockets (windows-latest)"
+        ]
       },
       "2.2.2": {
         "scope": "数据库事务",
@@ -291,13 +298,21 @@
           156110028634,
           156110028728
         ],
-        "level": "component"
+        "level": "component",
+        "job_names": [
+          "Check SQLite Database Example (ubuntu-latest)",
+          "Check SQLite Database Example (windows-latest)",
+          "Check MySQL Transaction Contracts"
+        ]
       },
       "3.1.3": {
         "scope": "渲染引用审计",
         "stage": "render-audit",
         "jobs": [
           156110028679
+        ],
+        "job_names": [
+          "Check Client Render Audit"
         ]
       },
       "3.1.4": {
@@ -306,6 +321,10 @@
         "jobs": [
           156110028628,
           156110028599
+        ],
+        "job_names": [
+          "Check Client Network Lifecycle (ubuntu-latest)",
+          "Check Client Network Lifecycle (windows-latest)"
         ]
       },
       "3.2.2": {
@@ -313,6 +332,9 @@
         "stage": "sync",
         "jobs": [
           156110028607
+        ],
+        "job_names": [
+          "Check Network Synchronization Examples"
         ]
       },
       "3.2.3": {
@@ -322,7 +344,11 @@
           156110028562,
           156110028672
         ],
-        "level": "component"
+        "level": "component",
+        "job_names": [
+          "Check Server Leaderboard Snapshot",
+          "Check Server Lock Order"
+        ]
       }
     },
     "repository": "gonglei007/GameDevMind",
@@ -343,7 +369,8 @@
       "code/artile-sample-code/02-technical/06-database",
       "code/gamedevmind/2.技术能力/2.2.2.数据库/transaction_contract"
     ],
-    "inputs_sha256": "b4458683eb66334f2b65cc65dcb9495780831aa0efa9bf4b160cb32b0ac4fdd9"
+    "inputs_sha256": "b4458683eb66334f2b65cc65dcb9495780831aa0efa9bf4b160cb32b0ac4fdd9",
+    "environment_sha256": "97a9cfeb84d439c54914c579ee474b75653d149ed08ed3a6a25e58e9f4a8e491"
   },
   {
     "source": "docs/补发与导出验证.md",
@@ -405,7 +432,8 @@
       "code/artile-sample-code/06-operations/02-gm-backend",
       "code/gamedevmind/4.生产能力/4.2.3.游戏数据文件/excel_to_json"
     ],
-    "inputs_sha256": "227cebabf64ab0c3623d4803d7c1f390db89a9347249f361c19f004fe2c7c8a8"
+    "inputs_sha256": "227cebabf64ab0c3623d4803d7c1f390db89a9347249f361c19f004fe2c7c8a8",
+    "environment_sha256": "dcf3f829cafa5202fed3c4361ee45649cfe638714c555d9d129421947adfa8d5"
   },
   {
     "source": "docs/交易与验收验证.md",
@@ -495,7 +523,8 @@
       "code/gamedevmind/3.研发能力/3.2.5.服务端业务架构/settlement",
       "code/artile-sample-code/05-management/06-qa"
     ],
-    "inputs_sha256": "2bfafdca239dcd951bcb70a0fda0160994dd7d26dc4a6bdc44c08dc0c5d8287a"
+    "inputs_sha256": "2bfafdca239dcd951bcb70a0fda0160994dd7d26dc4a6bdc44c08dc0c5d8287a",
+    "environment_sha256": "dcf3f829cafa5202fed3c4361ee45649cfe638714c555d9d129421947adfa8d5"
   },
   {
     "source": "docs/服务器故障恢复验证.md",
@@ -598,7 +627,8 @@
     "inputs": [
       "code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery"
     ],
-    "inputs_sha256": "643292f45cedd515494c622fb301b0780714fdbcf7e3313693b2c2594f8af1d3"
+    "inputs_sha256": "643292f45cedd515494c622fb301b0780714fdbcf7e3313693b2c2594f8af1d3",
+    "environment_sha256": "dcf3f829cafa5202fed3c4361ee45649cfe638714c555d9d129421947adfa8d5"
   },
   {
     "source": "docs/战斗回放验证.md",
@@ -729,7 +759,8 @@
     "inputs": [
       "code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/gameplay_replay"
     ],
-    "inputs_sha256": "942a948116932193e8f4a4dc558859dce283e91361b49b856abe7d000b503dda"
+    "inputs_sha256": "942a948116932193e8f4a4dc558859dce283e91361b49b856abe7d000b503dda",
+    "environment_sha256": "dcf3f829cafa5202fed3c4361ee45649cfe638714c555d9d129421947adfa8d5"
   },
   {
     "source": "docs/技能资源交付验证.md",
@@ -872,7 +903,8 @@
     "inputs": [
       "code/gamedevmind/4.生产能力/4.2.2.工具开发与应用/asset_delivery"
     ],
-    "inputs_sha256": "21c959b2deba170381f6a76e92368385369e142ba114b0a71fe98d33134457c1"
+    "inputs_sha256": "21c959b2deba170381f6a76e92368385369e142ba114b0a71fe98d33134457c1",
+    "environment_sha256": "dcf3f829cafa5202fed3c4361ee45649cfe638714c555d9d129421947adfa8d5"
   },
   {
     "source": "docs/活动热修验证.md",
@@ -1017,7 +1049,8 @@
     "inputs": [
       "code/gamedevmind/5.管理能力/5.3.2.版本管理/release_rehearsal"
     ],
-    "inputs_sha256": "77f38334857c2a37f804d62b1440275929cd7803343f835f6c0e85d3c0342848"
+    "inputs_sha256": "77f38334857c2a37f804d62b1440275929cd7803343f835f6c0e85d3c0342848",
+    "environment_sha256": "dcf3f829cafa5202fed3c4361ee45649cfe638714c555d9d129421947adfa8d5"
   },
   {
     "source": "docs/跨区活动验证.md",
@@ -1174,7 +1207,8 @@
     "inputs": [
       "code/gamedevmind/6.运营能力/6.2.7.LiveOps/liveops_rollout"
     ],
-    "inputs_sha256": "b7080e226cb7c3ade1d5aca14914831db860e0674333ead9e3dd5b374af9b33d"
+    "inputs_sha256": "b7080e226cb7c3ade1d5aca14914831db860e0674333ead9e3dd5b374af9b33d",
+    "environment_sha256": "dcf3f829cafa5202fed3c4361ee45649cfe638714c555d9d129421947adfa8d5"
   },
   {
     "source": "docs/小地图验证.md",
@@ -1351,7 +1385,8 @@
     "inputs": [
       "code/gamedevmind/2.技术能力/2.1.6.游戏引擎概念与应用/minimap_replay"
     ],
-    "inputs_sha256": "b14738403bbdfc810b9c0006e353ca2dbcb9da971dc62656fa62cf727d6a6db6"
+    "inputs_sha256": "b14738403bbdfc810b9c0006e353ca2dbcb9da971dc62656fa62cf727d6a6db6",
+    "environment_sha256": "dcf3f829cafa5202fed3c4361ee45649cfe638714c555d9d129421947adfa8d5"
   },
   {
     "source": "docs/结算排障验证.md",
@@ -1552,7 +1587,8 @@
     "inputs": [
       "code/gamedevmind/2.技术能力/2.3.1.通用工具/session_diagnostics"
     ],
-    "inputs_sha256": "bc0c2df9a4379651fbd0c8ee4d9b754e66e9147b63cf34a6ceb7e5c07378cb7a"
+    "inputs_sha256": "bc0c2df9a4379651fbd0c8ee4d9b754e66e9147b63cf34a6ceb7e5c07378cb7a",
+    "environment_sha256": "134d9f1c06f08da090cd36810624170f9effac9bac88ff0917461d0779f45b04"
   },
   {
     "source": "docs/历史技术复核.md",
@@ -1661,6 +1697,7 @@
     "inputs": [
       "code/gamedevmind/2.技术能力/2.1.7.平台开发/version_probes"
     ],
-    "inputs_sha256": "463233990bd4182ba088f32e6083105bf20aaf93136687d54eda06e0f5686cef"
+    "inputs_sha256": "463233990bd4182ba088f32e6083105bf20aaf93136687d54eda06e0f5686cef",
+    "environment_sha256": "22fc4b5ca3276dd3bbf0f70ff380e0c8411f5efa5cb87a9820dc17687ad13493"
   }
 ]

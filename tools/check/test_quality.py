@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from evidence import DEMO, KB, WORKFLOWS, current
+from evidence import DEMO, KB, WORKFLOWS, current, environment
 from check_quality import (Audit, REGISTRY, REPORT, REVIEWS, REVIEW_RECORD, audit_content,
                            check_case_links, check_version_review, inspect_text, main, render)
 
@@ -224,11 +224,12 @@ class InventoryTests(unittest.TestCase):
         local, = json.loads((self.root / REGISTRY).read_text(encoding="utf-8"))
         ci = dict(local, kind="ci", run_id=42, source=source, version="Format Check",
                   environment="GitHub Actions",
-                  topics={"4.1.3": dict(scope="审计", stage="audit", jobs=[11, 12])})
+                  topics={"4.1.3": dict(scope="审计", stage="audit", jobs=[11, 12], job_names=["Linux", "Windows"])})
         self.write("code/test.py", "assert True")
         self.write(WORKFLOWS[KB], "jobs: {audit: {steps: [{run: python code/test.py}]}}")
         ci.update(inputs=["code/test.py"], attempt=1)
         ci["inputs_sha256"] = current(self.root, ci)
+        ci["environment_sha256"] = environment(self.root, ci)
         self.write(REGISTRY, json.dumps([local, ci]))
         self.write(self.article, self.body + "[审计](../../docs/ci.md#审计)")
         url = f"{base}/actions/runs/42/job"
