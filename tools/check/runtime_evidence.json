@@ -53,13 +53,13 @@
     "record": "完整回归",
     "version": "Unity 6000.7.0f1",
     "environment": "Windows x64 Mono",
-    "revision": "2e358e6d9c459e89c8763ac56dadbce2eab36f44",
+    "revision": "1f1cebaad8d26ae00b20ff2c9ea97376d111b9bf",
     "topics": {
       "1.1.6": {
         "scope": "资源引用",
         "stage": "editor-smoke",
         "jobs": [
-          157812613142
+          158171391432
         ],
         "witness": "PASS: Groups repeated config borrows add no holds"
       },
@@ -67,7 +67,7 @@
         "scope": "状态与复用",
         "stage": "editor-smoke",
         "jobs": [
-          157812613142
+          158171391432
         ],
         "witness": "PASS: Pool reuses same instance"
       },
@@ -75,7 +75,7 @@
         "scope": "启动与退出",
         "stage": "editor-startup",
         "jobs": [
-          157812613142
+          158171391432
         ],
         "witness": "PASS: Scope scene commit destroys a replaced asset exactly once after the last hold"
       },
@@ -83,7 +83,7 @@
         "scope": "取消与重连",
         "stage": "editor-smoke",
         "jobs": [
-          157812613142
+          158171391432
         ],
         "witness": "PASS: WebSocket peer close reconnects with a new session"
       },
@@ -91,7 +91,7 @@
         "scope": "特效租约",
         "stage": "editor-smoke",
         "jobs": [
-          157812613142
+          158171391432
         ],
         "witness": "PASS: Groups concurrent effects share one prefab handle"
       },
@@ -99,7 +99,7 @@
         "scope": "页面与窗口",
         "stage": "editor-smoke",
         "jobs": [
-          157812613142
+          158171391432
         ],
         "witness": "PASS: Scope reopening Inventory rejects its own stale load and restores holds"
       },
@@ -107,15 +107,23 @@
         "scope": "身份切换",
         "stage": "player-startup",
         "jobs": [
-          157812613142
+          158171391432
         ],
         "witness": "PASS: Scope account replacement clears old page window room and account"
+      },
+      "4.2.3": {
+        "scope": "配置与脚本激活",
+        "stage": "player-smoke",
+        "witness": "PASS: Release failed candidates preserve the readable table and live Lua reward",
+        "jobs": [
+          158171391432
+        ]
       },
       "4.3.3": {
         "scope": "构建与回归",
         "stage": "windows-player-build",
         "jobs": [
-          157812613142
+          158171391432
         ],
         "witness": "output/showcase/GGFrameworkDemo.exe"
       },
@@ -123,9 +131,17 @@
         "scope": "本地版本回退",
         "stage": "editor-smoke",
         "jobs": [
-          157812613142
+          158171391432
         ],
         "witness": "PASS: Hot update rejects corrupt v3 and still reads v2"
+      },
+      "6.3.2": {
+        "scope": "支付请求重放",
+        "stage": "player-startup",
+        "witness": "PASS: Recovery faults Payment 401 and 503 each reach the server once without refresh or replay",
+        "jobs": [
+          158171391432
+        ]
       }
     },
     "repository": "gonglei007/GGFramework-Demo",
@@ -133,18 +149,114 @@
     "level": "unity",
     "boundary": "Windows 的 11 个阶段连续通过。Android 另验 ARM64 IL2CPP 开发包，未执行真机或线上渠道测试。",
     "kind": "ci",
-    "run_id": 51102824866,
-    "results_sha256": "5a0323a690f6df748043de16f90e35f4699a1d6f10dd385e274dbe8bb8e0fd4c",
+    "run_id": 51209012676,
+    "results_sha256": "a1754320cf0c0e7626287ce6b9648c6789486f5208775d88cd26c6eaeda1c6d7",
     "lock_sha256": "410c80b0b8f443fe1b385bf349ddbcd5b4e45b54472cadaf5240dd9c7609d10b",
-    "contract_sha256": "4921be8935a7f0b378e65f58297d05b0012162c5cdcb6d2ba109a009365cee99",
+    "contract_sha256": "34f5af2b87309c7e08078b9fdbe77bbe933b40a17961b019950dfc0b37c502ae",
     "attempt": 1,
     "artifact": {
-      "id": 17569198587,
-      "digest": "sha256:fb39cc484957f98fb5d2ef26ded8a20b2c87f325674f176cda2bf1a32d34e35d",
-      "expires_at": "2027-01-05T16:33:50Z"
+      "id": 17612692102,
+      "digest": "sha256:24ed61f386f48dec3310fe7ba385dd7ff4dacdd098aedb66bc2d189a2c3b5ec3",
+      "expires_at": "2027-01-06T00:48:43Z"
     },
-    "android_sha256": "e686001b0bd0d1d59b31b480aaccecfd682742e1e0ef2bf02f987af3a918ca74",
-    "android_fixtures": 53
+    "android_sha256": "ed41cd2e0b796aab6c9306ce8d08ff18f10741d3e25da0f4e446a98073a05ede",
+    "android_fixtures": 53,
+    "cross_cases": [
+      {
+        "file": "reconnect-session-boundary",
+        "title": "重连补拉还没到，玩家已经换号",
+        "modules": [
+          "GGClient",
+          "GGNetwork",
+          "GGUser",
+          "GGResource"
+        ],
+        "topics": [
+          "1.1.6",
+          "3.1.1",
+          "3.1.4",
+          "3.1.6",
+          "3.3.5"
+        ],
+        "stage": "startup",
+        "prefix": "Recovery boundary ",
+        "entry": "i3-03-重连中结束会话",
+        "source": "WebSocket/FrameworkShowcase.RecoveryBoundaries.cs",
+        "required": [
+          "Recovery boundary Logout revokes auth and retires the subscription",
+          "Recovery boundary Logout cancels the waiter and discards the held catch-up",
+          "Recovery boundary New login ignores the previous connection and starts at zero",
+          "Recovery boundary New login accepts exactly one fresh push",
+          "Recovery boundary Shutdown cancels the waiter and discards the held catch-up",
+          "Recovery boundary Repeated shutdown releases startup data and the last shared badge",
+          "Recovery boundary Account switch cancels the waiter and discards the held catch-up",
+          "Recovery boundary Account switch leaves the local replacement offline"
+        ]
+      },
+      {
+        "file": "refresh-replay-boundary",
+        "title": "两次断线后，资料能重读，支付能重发吗",
+        "modules": [
+          "GGClient",
+          "GGUser",
+          "GGNetwork"
+        ],
+        "topics": [
+          "3.1.4",
+          "3.3.5",
+          "6.3.2"
+        ],
+        "stage": "startup",
+        "prefix": "Recovery faults ",
+        "entry": "两次断线与并发刷新",
+        "source": "WebSocket/FrameworkShowcase.RecoveryVerification.cs",
+        "required": [
+          "Recovery faults Two forced drops share one recovery and one retry budget",
+          "Recovery faults Concurrent profile 401s share one refresh and only the failed read retries on 503",
+          "Recovery faults Only the final connection has a subscription and both gaps are replayed once",
+          "Recovery faults One live push follows the interrupted catch-up without duplicate credit",
+          "Recovery faults Continuous 503 stops at the configured limit without reconnect or background retry",
+          "Recovery faults Manual recovery starts a fresh budget and restores one subscription",
+          "Recovery faults Payment 401 and 503 each reach the server once without refresh or replay",
+          "Recovery faults Concurrent 401s with a rejected refresh retire the connection and require login",
+          "Recovery faults Login 401 and 503 each reach the server once without automatic replay",
+          "Recovery faults Only explicit sign-in resumes recovery with one fresh subscription"
+        ]
+      },
+      {
+        "file": "hot-release-fallback",
+        "title": "热更候选失败后，旧表和 Lua 还能一起用吗",
+        "modules": [
+          "GGHotUpdate",
+          "GGLua",
+          "ToLua"
+        ],
+        "topics": [
+          "4.2.3",
+          "6.2.3"
+        ],
+        "stage": "smoke",
+        "prefix": "Release ",
+        "entry": "热更新中的旧版本可用性",
+        "source": "HotUpdate/ReleaseExercise.cs",
+        "required": [
+          "Release rejects incompatible client before install",
+          "Release POST installs verified table ZIP",
+          "Release falls back from corrupt ZIP to one changed table",
+          "Release executes the first Lua patch in ToLua",
+          "Release updates Lua from 7 to 14 and removes obsolete content",
+          "Release skips unchanged version",
+          "Release rejects bad Lua digest and keeps active VM",
+          "Release rejects Lua syntax errors without replacing the live VM",
+          "Release reloads installed Lua v2 in a fresh VM",
+          "Release cancellation before activation preserves tables",
+          "Release failed candidates preserve the readable table and live Lua reward",
+          "Release can decline then repair same-size corruption at the same version",
+          "Release rejects incompatible table schema before activation",
+          "Release migrates legacy MD5 list to SHA-256 installation"
+        ]
+      }
+    ]
   },
   {
     "source": "docs/仓库CI验证.md",

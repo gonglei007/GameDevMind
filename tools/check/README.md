@@ -47,13 +47,19 @@ python tools/check/check_quality.py --write
 2. 登记 `kind` 为 `ci`，`run_id` 为运行编号，`revision` 为完整提交，`version` 填固定提交上的工作流名，`environment` 填 GitHub Actions。记录章节链接到该提交下的工作流文件。每项 `topics` 的 `jobs` 列出该阶段所有作业编号，结果表同一行链接对应运行下的各作业。
 3. 本地记录默认 `kind` 为 `local`，沿用工具版本和源码提交。正文可同时关联两类证据，报告分组展示，运行验证总数按正文去重。`--json` 可查看每篇的来源与作业编号。
 
+### 登记跨模块案例
+
+在 Demo 运行记录的 `cross_cases` 中列出案例文件名（省略目录与扩展名）、标题、协作模块、正文编号、源码相对路径和阶段。用稳定的前缀 `prefix` 从固定提交的 `ci/unity-regression.json` 提取完整的 `required` 清单。案例需链接该提交下的验证代码和对应作业，与每篇正文双向互链。
+
+在线复核会读取对应提交的契约，确认两端仍要求全部登记断言。离线检查逐端对照 `requiredEvidence` 与实际 `PASS` 行。缺一端、重复占用同一条断言、替换文本或只改总数都会失败。新增案例时保留反例和验证范围。多个案例共享阶段时只列出各自的断言子集，覆盖篇数按正文去重。
+
 ### 核对证据有效性
 
 - 每组记录填写 `repository`、北京时间 `date`、`boundary` 和 `level`。规则与样例用 `example`，实际调用文件系统、数据库等组件用 `component`，Unity 编辑器与桌面 Player 用 `unity`。单项可覆盖组别。真机和生产列保留为空，接入前须补设备或部署身份及相应检查。
 - CI 还要登记 `attempt`。PR 的 `revision` 是 GitHub 运行的 head SHA，不能当作合成合并提交。知识库 CI 的 `inputs` 填相关代码、测试目录或文件，共用同一作业时用 `step` 指明测试步骤。保留完整 Git 历史，用 `python tools/check/evidence.py 运行编号` 从登记提交读取指纹填入 `inputs_sha256`。命令不会替换历史记录。
 - PR 的质量门禁比较当前工作区和登记指纹，包含指定路径的非 Markdown 源文件、测试、夹具与对应执行步骤，忽略常见构建目录和换行差异。其他作业变化不影响这组指纹。指纹变化时，先在分支复跑相关测试，核对新提交下的作业与日志，再更新记录与报告。保留旧的失败背景。环境镜像和外部工具更新仍需人工判断。
 - Demo 记录同时固定工作流、锁文件和契约。把对应作业的脱敏 `results.json` 原样保存为 `docs/工程实践/验证记录/Unity-Demo.json`，文本摘要统一按 LF 计算。用下载 ZIP 的 SHA-256 比对 Actions 返回的 `digest`，保存产物编号、摘要和到期时间到 `artifact`。只保存已经检查过的公开结果，不提交原始日志、临时路径或账号信息。用每个主题下的 `witness` 登记阶段原文中的一条断言或构建产物路径。校验器比对 11 个阶段、结果表和这些依据，两轮播放与汇总分开处理。
-- 同一个 Demo 作业的 `android.json` 保存为 `docs/工程实践/验证记录/Android-Demo.json`，按 LF 计算 `android_sha256`，复核样本增减后记录 `android_fixtures`（当前至少 53 个，含 14 个基础文件和热更新样本）。登记日期取 Android 检查结束时的北京时间。核对提交、Unity 版本、阶段先后、签名、包名、启动入口、ABI、IL2CPP 元数据与资源数量。在线复核还要求该作业的 Android 检查步骤成功。报告只在构建与回归主题下展示开发包，不能折算成真机篇数。
+- 同一个 Demo 作业的 `android.json` 保存为 `docs/工程实践/验证记录/Android-Demo.json`，按 LF 计算 `android_sha256`，复核样本增减后记录 `android_fixtures`（当前至少 53 个，含 14 个基础文件和热更新样本）。登记日期取 Android 检查结束时的北京时间。核对提交、Unity 版本、阶段先后、签名、包名、启动入口、ABI、IL2CPP 元数据、ToLua 库摘要（`toluaSha256`）与资源数量。在线复核还要求该作业的 Android 检查步骤成功。报告只在构建与回归主题下展示开发包，不能折算成真机篇数。
 - 现有归档只接受 `deviceRun.result = NotRun`。有真机后另行审查设备型号与 API、APK 摘要、两轮不同的运行标识、完整断言、失败重试和清理记录，补充设备证据规则后再登记。不要直接修改构建报告或放宽校验器。
 - [在线检查](../../.github/workflows/evidence-health.yml)在 main 每周一和手动触发，使用只读权限。本地在完整克隆中登录 GitHub CLI 后执行 `python tools/check/check_evidence_health.py --history`。它核对历史输入、指定尝试与作业、共享步骤、Demo 主线变更和 Docs 快照。失败或不可访问需要调查，网络波动不阻塞 PR。超过 90 天提示复测，产物过期提示查仓内归档。两者都不改写历史结论。
 

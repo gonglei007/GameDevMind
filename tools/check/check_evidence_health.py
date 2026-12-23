@@ -70,6 +70,18 @@ def contents(repo, path, ref):
     return base64.b64decode(data["content"]).replace(b"\r\n", b"\n")
 
 
+def compare_case_contract(cases, contract):
+    """Ensure both remote suites require the checks registered in the knowledge base."""
+    stages = {stage["name"]: stage for stage in contract["stages"]}
+    for case in cases:
+        for target in ("editor-", "player-"):
+            name = target + case["stage"]
+            report, = stages[name]["reports"]
+            required = [value for value in report["required"] if value.startswith(case["prefix"])]
+            if sorted(required) != sorted(case["required"]):
+                raise ValueError(f"远端契约与案例断言不一致 {case['file']} {name}")
+
+
 def demo_health(run):
     revision = run["revision"]
     main = api(f"{DEMO}/commits/main")["sha"]
@@ -82,8 +94,11 @@ def demo_health(run):
             raise ValueError("Demo 主线运行输入有变或无法完整比较，需要重跑")
     for key, path in (("lock_sha256", "unity_project/Packages/packages-lock.json"),
                       ("contract_sha256", "ci/unity-regression.json")):
-        if digest(contents(DEMO, path, revision)) != run[key]:
+        raw = contents(DEMO, path, revision)
+        if digest(raw) != run[key]:
             raise ValueError("固定提交与登记摘要不一致 " + path)
+        if key == "contract_sha256":
+            compare_case_contract(run["cross_cases"], json.loads(raw))
     snapshot = json.loads(contents(DOCS, "architecture/demo-dependencies.json", "main"))
     if snapshot["lockSha256"] != run["lock_sha256"]:
         raise ValueError("Docs 锁快照与回归输入不一致")
