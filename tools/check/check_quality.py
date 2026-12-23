@@ -10,7 +10,8 @@ import json
 from pathlib import Path
 import re
 
-from evidence import ANDROID_REPORT, KB, DEMO, LEVELS, WORKFLOWS, verify_offline
+from evidence import (ANDROID_REPORT, ARTIFACT_WARNING_DAYS, KB, DEMO, LEVELS, RETEST_DAYS,
+                      WARNING_DAYS, WORKFLOWS, review_dates, verify_offline)
 from content_catalog import build_catalog, doc_id, md_link, relative
 from lib_config import ROOT
 from lib_links import links_in, local_target, visible_text
@@ -427,6 +428,34 @@ def audit_content(root: Path = ROOT) -> Audit:
     return audit
 
 
+def review_schedule(articles, link):
+    records = {}
+    for article in articles:
+        for item in article.evidence:
+            records[item["source"], item["record"]] = item
+    ci = [e for e in records.values() if e["kind"] == "ci"]
+    if not ci:
+        return []
+    local = len(records) - len(ci)
+    lines = ["### 运行证据复测计划", "",
+             f"按记录章节统计 {len(ci)} 条 CI 证据和 {local} 条本地历史记录。"
+             f"CI 按北京时间从运行日算起，第 {RETEST_DAYS} 天到期，提前 {WARNING_DAYS} 天预警。"
+             "同一篇关联多个实验时逐项复测。本地记录不抵扣 CI 到期项。", "",
+             "[每日巡检与实时状态](https://github.com/gonglei007/GameDevMind/actions/workflows/evidence-health.yml)"
+             " · [预警处理与复测步骤](../tools/check/README.md#处理运行证据预警)", "",
+             f"下表只列计划日期。在线巡检另查作业、输入和归档。Unity 产物按实际保留期限提前 "
+             f"{ARTIFACT_WARNING_DAYS} 天预警，下载过期后可查仓内归档。到期未复测或核对异常时巡检失败，"
+             "历史记录仍保留在上方覆盖统计中。", "",
+             "| 运行记录 | 作业尝试 | 预警日 | 复测到期日 |", "|---|---|---|---|"]
+    for item in sorted(ci, key=lambda e: (e["date"], e["source"], e["record"])):
+        warn, due = review_dates(item["date"])
+        source = item["source"]
+        url = f"https://github.com/{item['repository']}/actions/runs/{item['run_id']}/attempts/{item['attempt']}"
+        lines.append(f"| {link(Path(source).stem, source, item['record'])} | "
+                     f"[{item['run_id']} / {item['attempt']}]({url}) | {warn} | {due} |")
+    return lines + [""]
+
+
 def render(audit: Audit, root: Path = ROOT) -> str:
     def link(label, path, anchor=""):
         value = md_link(label, relative(path, root / REPORT, root))
@@ -477,6 +506,7 @@ def render(audit: Audit, root: Path = ROOT) -> str:
               "Unity CI 按固定提交核对归档和阶段表。外部链接、主线变化与产物保留状态见"
               "[在线复核](https://github.com/gonglei007/GameDevMind/actions/workflows/evidence-health.yml)。"
               "静态报告不保证外部服务当前可用。", ""]
+    lines += review_schedule(audit.articles, link)
     if audit.reviews:
         exercises = [item["exercise"] for item in audit.reviews if item["exercise"]]
         lines += ["### 历史技术复核", "",
