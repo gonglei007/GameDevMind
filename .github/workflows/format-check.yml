@@ -182,6 +182,8 @@ jobs:
       - name: Verify room ownership
         working-directory: 'code/gamedevmind/2.技术能力/2.3.1.通用工具/session_diagnostics'
         run: /tmp/settle ownership
+      - name: Verify managed cycle reachability
+        run: dotnet run --configuration Release --project 'code/gamedevmind/2.技术能力/2.1.7.平台开发/version_probes/reachability/Reachability.csproj'
       - name: Verify panel subscriptions
         working-directory: 'code/gamedevmind/2.技术能力/2.3.1.通用工具/session_diagnostics'
         run: dotnet run --configuration Release --project panel/Panel.csproj
