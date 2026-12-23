@@ -1553,5 +1553,114 @@
       "code/gamedevmind/2.技术能力/2.3.1.通用工具/session_diagnostics"
     ],
     "inputs_sha256": "bc0c2df9a4379651fbd0c8ee4d9b754e66e9147b63cf34a6ceb7e5c07378cb7a"
+  },
+  {
+    "source": "docs/历史技术复核.md",
+    "record": "本地回归记录",
+    "environment": "Windows x64",
+    "version": "MSVC 19.44.35226、R8 8.10.9-dev、.NET 10.0.12",
+    "revision": "292edc3c88805a148bb171c35ec42bb56cdf98ad",
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-23",
+    "level": "component",
+    "boundary": "C++ 语言模式、.NET 对象存活和 R8 类加载对照，未运行 Linux。",
+    "topics": {
+      "1.1.2": {
+        "scope": "标准库与语言模式",
+        "stage": "span-local"
+      },
+      "1.1.3": {
+        "scope": "托管对象可达性",
+        "stage": "cycle-local"
+      },
+      "1.1.6": {
+        "scope": "托管对象可达性",
+        "stage": "cycle-local"
+      },
+      "2.1.7": {
+        "scope": "反射回调与保留规则",
+        "stage": "r8-local"
+      },
+      "2.3.2": {
+        "scope": "反射回调与保留规则",
+        "stage": "r8-local"
+      }
+    }
+  },
+  {
+    "source": "docs/历史技术复核.md",
+    "record": "仓库回归记录",
+    "environment": "GitHub Actions",
+    "version": "Format Check",
+    "revision": "292edc3c88805a148bb171c35ec42bb56cdf98ad",
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-23",
+    "level": "component",
+    "boundary": "C++ 编译运行、.NET 对象存活、R8 类文件与 Linux 本机监听。未测试产品发行包、发行版迁移或真机。",
+    "topics": {
+      "1.1.2": {
+        "scope": "标准库与语言模式",
+        "stage": "span-ci",
+        "jobs": [
+          158223063397
+        ],
+        "step": "Verify C++ span feature boundary"
+      },
+      "1.1.3": {
+        "scope": "托管对象可达性",
+        "stage": "cycle-ci",
+        "jobs": [
+          158223063397
+        ],
+        "step": "Verify managed cycle reachability"
+      },
+      "1.1.6": {
+        "scope": "托管对象可达性",
+        "stage": "cycle-ci",
+        "jobs": [
+          158223063397
+        ],
+        "step": "Verify managed cycle reachability"
+      },
+      "1.3.3": {
+        "scope": "回环监听状态",
+        "stage": "listen-ci",
+        "jobs": [
+          158223063397
+        ],
+        "step": "Verify Linux loopback listener states"
+      },
+      "2.1.7": {
+        "scope": "反射回调与保留规则",
+        "stage": "r8-ci",
+        "jobs": [
+          158223063397
+        ],
+        "step": "Verify Android R8 callback retention"
+      },
+      "2.3.2": {
+        "scope": "反射回调与保留规则",
+        "stage": "r8-ci",
+        "jobs": [
+          158223063397
+        ],
+        "step": "Verify Android R8 callback retention"
+      },
+      "6.1.4": {
+        "scope": "回环监听状态",
+        "stage": "listen-ci",
+        "jobs": [
+          158223063397
+        ],
+        "step": "Verify Linux loopback listener states"
+      }
+    },
+    "kind": "ci",
+    "run_id": 51224716972,
+    "attempt": 1,
+    "inputs": [
+      "code/gamedevmind/2.技术能力/2.1.7.平台开发/version_probes"
+    ],
+    "inputs_sha256": "463233990bd4182ba088f32e6083105bf20aaf93136687d54eda06e0f5686cef"
   }
 ]

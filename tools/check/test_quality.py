@@ -10,7 +10,8 @@ import unittest
 from unittest.mock import patch
 
 from evidence import DEMO, KB, WORKFLOWS, current
-from check_quality import check_case_links, Audit, REGISTRY, REPORT, audit_content, inspect_text, main, render
+from check_quality import (Audit, REGISTRY, REPORT, REVIEWS, REVIEW_RECORD, audit_content,
+                           check_case_links, check_version_review, inspect_text, main, render)
 
 
 def rules(items):
@@ -116,6 +117,16 @@ class InventoryTests(unittest.TestCase):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
+        self.body += """
+## 版本复核
+
+**适用版本**　工具 2.1
+**替代方案**　保留旧版导出器
+**验证边界**　仅检查本地导出
+[发行说明](https://example.org/v2)
+"""
+        self.spec = dict(version="工具 2.1", source="https://example.org/v2", reject=["必定更快"])
+        self.write(REVIEWS, json.dumps({"4.1.3": self.spec}))
         self.write("mds/topics/推荐阅读路径.md", "".join(f"## 路径 {c}：说明\n" for c in "ABC"))
         self.write("mds/2.技术/2.技术.md", "## 技术")
         self.write("mds/2.技术/2.1.工具.md", "## 工具")
@@ -125,6 +136,27 @@ class InventoryTests(unittest.TestCase):
         self.write(REGISTRY, json.dumps([dict(
             source=self.source, record="记录", date="2026-12-20", repository=KB, level="example", boundary="样例", version="Unity 6.0", environment="Windows x64",
             revision="abcdef01" * 5, topics={"4.1.3": {"scope": "退出", "stage": "smoke"}})]))
+
+    def test_version_review_rejects_drift_placeholders_and_old_claims(self):
+        for invalid in (self.body.replace("2.1", "3.0"), self.body.replace("org/v2", "org/v1"),
+                        self.body.replace("仅检查本地导出", "待补"), self.body.replace("替代方案", "建议"),
+                        self.body + "必定 更快", self.body + "\n## 版本复核\n"):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                check_version_review(invalid, self.spec, [])
+        self.write(self.article, self.body + "必定更快")
+        self.assertIn("version-review", rules(audit_content(self.root).errors))
+
+    def test_review_credit_is_scoped_to_verified_exercise(self):
+        spec = dict(self.spec, exercise="工具兼容")
+        proof = dict(kind="ci", source=REVIEW_RECORD, scope="工具兼容")
+        for records in ([], [dict(proof, kind="local")], [dict(proof, scope="其他")],
+                        [dict(proof, source="其他.md")]):
+            with self.assertRaisesRegex(ValueError, "缺少对应"):
+                check_version_review(self.body, spec, records)
+        check_version_review(self.body, spec, [proof])
+        audit = audit_content(self.root)
+        self.assertIn("仅核对资料", render(audit, self.root))
+        self.assertEqual(len(audit.articles[0].evidence), 1)
 
     def test_logical_domain_deduplication_and_evidence(self):
         audit = audit_content(self.root)
