@@ -46,10 +46,25 @@ def dispatch(base):
     raise TimeoutError("Format Check 未在限定时间内完成")
 
 
+def read_job_log(job_id):
+    """Keep terminal escapes out of stdout, annotations and generated Markdown."""
+    cmd = ["gh", "api", "--hostname", "github.com", f"repos/{KB}/actions/jobs/{job_id}/logs"]
+    result = subprocess.run(cmd, capture_output=True, timeout=90)
+    # Newer gh rejects ANSI bytes even through a pipe. Older versions lack this option.
+    if result.returncode and b"--allow-escape-sequences" in result.stderr:
+        result = subprocess.run([*cmd, "--allow-escape-sequences"], capture_output=True, timeout=90)
+    result.check_returncode()
+    lines = []
+    for line in result.stdout.decode("utf-8-sig", errors="replace").splitlines():
+        if MARKER in line or "cycle collected" in line:
+            lines.append(re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", line))
+    return "\n".join(lines)
+
+
 def versions(log):
     text, = [line.split(MARKER, 1)[1] for line in log.splitlines() if MARKER in line]
     values = json.loads(text)
-    if (set(values) != KEYS or any(not isinstance(v, str) or not v.strip() or len(v) > 240
+    if (set(values) != KEYS or any(not isinstance(v, str) or not v.isprintable() or not v.strip() or len(v) > 240
                                    or any(c in v for c in "\r\n`<>|") for v in values.values())):
         raise ValueError("工具链快照不完整或格式错误")
     runtime, = re.findall(r"\.NET (10\.0\.\d+): cycle collected, rooted cycle retained, unsubscribed cycle collected", log)
@@ -215,8 +230,7 @@ def main():
     meta = dispatch(base)
     page = api(f"{KB}/actions/runs/{meta['id']}/attempts/1/jobs?per_page=100")
     job = index_jobs(meta, page, base)["Check Markdown Format"]
-    log = subprocess.check_output(["gh", "api", "--hostname", "github.com",
-                                   f"repos/{KB}/actions/jobs/{job['id']}/logs"], timeout=90).decode("utf-8-sig")
+    log = read_job_log(job["id"])
     files = candidate(runs, selected, meta, page, log, base, datetime.now(CHINA).date())
     note = f"复测 {len(selected)} 组 · [Format Check](https://github.com/{KB}/actions/runs/{meta['id']})"
     if not args.apply:

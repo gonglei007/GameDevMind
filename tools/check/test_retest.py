@@ -2,6 +2,7 @@
 from copy import deepcopy
 from datetime import date
 import json
+import subprocess
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
@@ -111,11 +112,29 @@ class CandidateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             retest.bind(self.run, self.meta, self.page, jobs, self.today)
 
+    def test_job_log_with_terminal_controls_stays_captured(self):
+        error = subprocess.CompletedProcess([], 1, b"", b"pass --allow-escape-sequences to output")
+        raw = b"unrelated\x1b[0m\n\x1b[32mEVIDENCE_ENVIRONMENT_V1={}\x1b[0m\ncycle collected\n"
+        ok = subprocess.CompletedProcess([], 0, raw, b"")
+        for replies in ([ok], [error, ok]):
+            with patch.object(retest.subprocess, "run", side_effect=replies) as run:
+                self.assertEqual(retest.read_job_log(42), "EVIDENCE_ENVIRONMENT_V1={}\ncycle collected")
+                self.assertEqual(run.call_count, len(replies))
+                self.assertTrue(all(c.kwargs["capture_output"] for c in run.call_args_list))
+                if len(replies) == 2:
+                    self.assertIn("--allow-escape-sequences", run.call_args.args[0])
+        denied = subprocess.CompletedProcess([], 1, b"", b"HTTP 403")
+        with patch.object(retest.subprocess, "run", return_value=denied) as run:
+            with self.assertRaises(subprocess.CalledProcessError):
+                retest.read_job_log(42)
+            self.assertEqual(run.call_count, 1)
+
     def test_tool_versions_must_match_allowlist_and_runtime(self):
         msg = retest.MARKER + json.dumps(dict.fromkeys(retest.KEYS, "11.0.1"))
         runtime = "\n.NET 10.0.16: cycle collected, rooted cycle retained, unsubscribed cycle collected"
         self.assertEqual("10.0.16", retest.versions(msg + runtime)[".NET 回收实验运行时"])
-        for bad in (msg, msg + runtime + "\n" + msg, msg.replace("11.0.1", "<img>") + runtime):
+        for bad in (msg, msg + runtime + "\n" + msg, msg.replace("11.0.1", "<img>") + runtime,
+                    msg.replace("11.0.1", r"\u001b") + runtime):
             with self.assertRaises(ValueError):
                 retest.versions(bad)
 
