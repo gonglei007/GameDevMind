@@ -5,11 +5,12 @@ import json
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from evidence import KB, WORKFLOWS, current
-from check_quality import Audit, REGISTRY, REPORT, audit_content, inspect_text, main, render
+from evidence import DEMO, KB, WORKFLOWS, current
+from check_quality import check_case_links, Audit, REGISTRY, REPORT, audit_content, inspect_text, main, render
 
 
 def rules(items):
@@ -20,6 +21,29 @@ class StructureTests(unittest.TestCase):
     def inspect(self, body):
         audit = Audit()
         return inspect_text("example.md", body, audit), audit
+
+    def test_case_links_pin_the_run_and_require_both_directions(self):
+        case = dict(file="retry", title="重试", source="Check.cs", entry="retry", topics=["1", "2"])
+        run = dict(revision="abcdef0", run_id=12, topics={"4.3.3": {"jobs": [34]}}, cross_cases=[case])
+        base = f"https://github.com/{DEMO}"
+        text = (f"# 重试\n[操作]({base}/blob/abcdef0/documents/cross-module-regression.md#retry)\n"
+                f"[代码]({base}/blob/abcdef0/unity_project/Assets/FrameworkShowcase/Check.cs)\n"
+                f"[作业]({base}/actions/runs/12/job/34)")
+        page = "cases/retry.md"
+        articles = {i: SimpleNamespace(path=i) for i in case["topics"]}
+        targets = {"1": {(page, "")}, "2": {(page, "")}, page: {("1", ""), ("2", "")}}
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "cases").mkdir()
+            for old, new in (("job/34", "job/35"), ("#retry", "#other"), ("abcdef0", "main")):
+                (root / page).write_text(text.replace(old, new), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "登记不符"):
+                    check_case_links(root, run, articles, targets)
+            (root / page).write_text(text, encoding="utf-8")
+            check_case_links(root, run, articles, targets)
+            targets["1"].clear()
+            with self.assertRaisesRegex(ValueError, "双向链接"):
+                check_case_links(root, run, articles, targets)
 
     def test_fields_accept_multiple_structures_and_exclude_examples(self):
         body = """**适用条件**　多端同时写入

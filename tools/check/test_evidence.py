@@ -63,6 +63,15 @@ class ProvenanceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             fingerprint(paths, files, yml.replace("code/sample", "code/other"))
 
+    def test_pinned_contract_cannot_drop_only_player_requirement(self):
+        case = dict(file="session", stage="startup", prefix="Recovery ", required=["Recovery logout"])
+        stages = [{"name": target + "-startup", "reports": [{"required": ["other", "Recovery logout"]}]}
+                  for target in ("editor", "player")]
+        health.compare_case_contract([case], {"stages": stages})
+        stages[1]["reports"][0]["required"].pop()
+        with self.assertRaisesRegex(ValueError, "player-startup"):
+            health.compare_case_contract([case], {"stages": stages})
+
     def test_demo_changes(self):
         for files in ([{"filename": "ci/unity-regression.json"}],
                       [{"filename": "doc", "previous_filename": "unity_project/Assets/Player.cs"}],
@@ -85,6 +94,7 @@ class ProvenanceTests(unittest.TestCase):
                        lambda d: d["build"].update(signatureVerified=False),
                        lambda d: d["build"].update(abi="x86"), lambda d: d["build"].update(backend="Mono"),
                        lambda d: d["build"].update(fixtureCount=52), lambda d: d["build"].update(bytes=0),
+                       lambda d: d["build"].pop("toluaSha256"),
                        lambda d: d["build"].update(apkSha256="invalid")):
             report = json.loads(raw)
             change(report)
@@ -101,6 +111,39 @@ class ProvenanceTests(unittest.TestCase):
         for steps in ([], [dict(step, conclusion="skipped")], [dict(step, conclusion="failure")], [step, step]):
             with self.assertRaisesRegex(ValueError, "Android"):
                 health.validate_jobs(run, meta, {"jobs": [dict(job, steps=steps)]})
+
+    def test_cross_cases_require_both_reports_and_exact_contract(self):
+        runs = json.loads((health.ROOT / REGISTRY).read_text(encoding="utf-8-sig"))
+        run, = [r for r in runs if r["repository"] == DEMO and r.get("kind") == "ci"]
+        raw = (health.ROOT / ANDROID_REPORT.with_name("Unity-Demo.json")).read_bytes()
+        cases = run["cross_cases"]
+        self.assertEqual({c["file"]: (c["stage"], len(c["required"])) for c in cases}, {
+            "reconnect-session-boundary": ("startup", 8),
+            "refresh-replay-boundary": ("startup", 10),
+            "hot-release-fallback": ("smoke", 14),
+        })
+        for invalid in ([], cases + [cases[0]], [{**cases[0], "topics": ["missing"]}],
+                        [{**cases[0], "modules": ["one"]}], [{**cases[0], "stage": "unknown"}]):
+            with self.assertRaisesRegex(ValueError, "跨模块案例"):
+                check_unity({**run, "cross_cases": invalid}, raw)
+        for case in cases:
+            for target in ("editor-", "player-"):
+                for field in ("requiredEvidence", "assertions"):
+                    data = json.loads(raw)
+                    name = target + case["stage"]
+                    report = next(s for s in data["stages"] if s["name"] == name)["reports"][0]
+                    values = report[field]
+                    label = case["required"][0]
+                    index = values.index(("PASS: " if field == "assertions" else "") + label)
+                    # Preserve the total and recompute the archive digest, as in a faulty re-export.
+                    if field == "requiredEvidence":
+                        values[index] += " skipped"
+                    else:
+                        values[index] = "PASS: " + case["required"][1]
+                    bad = json.dumps(data).encode()
+                    with self.subTest(case=case["file"], name=name, field=field):
+                        with self.assertRaisesRegex(ValueError, "跨模块案例|断言或文件"):
+                            check_unity({**run, "results_sha256": digest(bad)}, bad)
 
     def test_unity_archive(self):
         records = json.loads((health.ROOT / REGISTRY).read_text(encoding="utf-8-sig"))

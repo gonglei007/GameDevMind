@@ -48,6 +48,7 @@ class Article:
 
 @dataclass
 class Audit:
+    cross_cases: list[dict] = field(default_factory=list)
     articles: list[Article] = field(default_factory=list)
     errors: list[Finding] = field(default_factory=list)
     warnings: list[Finding] = field(default_factory=list)
@@ -163,6 +164,28 @@ def ci_jobs_match(run, item, row):
     return sorted(urls) == sorted(f"{base}{job}" for job in jobs)
 
 
+def check_case_links(root, run, articles, targets):
+    """Each case must lead to its exact host, job, and participating articles."""
+    job, = run["topics"]["4.3.3"]["jobs"]
+    base = f"https://github.com/{DEMO}"
+    blob = f"{base}/blob/{run['revision']}"
+    job_url = f"{base}/actions/runs/{run['run_id']}/job/{job}"
+    for case in run["cross_cases"]:
+        page = f"cases/{case['file']}.md"
+        text = visible_text((root / page).read_text(encoding="utf-8-sig"))
+        urls = {link.target for link in links_in(text)}
+        code = f"{blob}/unity_project/Assets/FrameworkShowcase/{case['source']}"
+        guide = f"{blob}/documents/cross-module-regression.md#{case['entry']}"
+        if (not {code, guide, job_url} <= urls
+                or not re.search(r"^# " + re.escape(case["title"]) + r"$", text, re.M)):
+            raise ValueError(f"案例标题、复现步骤、源码或作业与登记不符 {page}")
+        for ident in case["topics"]:
+            article = articles.get(ident)
+            if (not article or (page, "") not in targets[article.path]
+                    or (article.path, "") not in targets[page]):
+                raise ValueError(f"案例缺少双向链接 {page} {ident}")
+
+
 def check_evidence(root, audit, targets):
     """Only credit a registered, versioned run linked to this specific exercise."""
     articles = {doc_id(Path(a.path)): a for a in audit.articles}
@@ -215,6 +238,9 @@ def check_evidence(root, audit, targets):
             if len(dict(stages)) != len(stages):
                 raise ValueError("重复阶段")
             android = verify_offline(root, run, date[0], {s: v.strip() for s, v in stages})
+            if repo == DEMO and kind == "ci":
+                check_case_links(root, run, articles, targets)
+                audit.cross_cases.extend(run["cross_cases"])
         except (KeyError, ValueError, TypeError, OSError, AttributeError) as exc:
             audit.errors.append(Finding("run-validity", source, 1, f"「{record}」{exc}"))
             continue
@@ -400,6 +426,18 @@ def render(audit: Audit, root: Path = ROOT) -> str:
               "Unity CI 按固定提交核对归档和阶段表。外部链接、主线变化与产物保留状态见"
               "[在线复核](https://github.com/gonglei007/GameDevMind/actions/workflows/evidence-health.yml)。"
               "静态报告不保证外部服务当前可用。", ""]
+    if audit.cross_cases:
+        topics = {i for case in audit.cross_cases for i in case["topics"]}
+        total = sum(len(case["required"]) for case in audit.cross_cases)
+        lines += ["### 跨模块综合案例", "",
+                  f"{len(audit.cross_cases)} 个案例关联 {len(topics)} 篇正文，Editor 与 Windows Player 各核对 "
+                  f"{total} 条不同断言。它们来自同一次[完整回归](工程实践/GGFramework工程验证.md#完整回归)，"
+                  "已计入下方阶段结果，不重复累计。", "",
+                  "| 案例 | 协作模块 | 阶段 | 每端断言 |", "|---|---|---|---:|"]
+        for case in audit.cross_cases:
+            name = link(case["title"], f"cases/{case['file']}.md")
+            lines.append(f"| {name} | {'、'.join(case['modules'])} | `{case['stage']}` | {len(case['required'])} |")
+        lines.append("")
     for article in audit.articles:
         for item in article.evidence:
             if "android" not in item:
@@ -407,7 +445,7 @@ def render(audit: Audit, root: Path = ROOT) -> str:
             build = item["android"]
             lines += ["### Android ARM64 IL2CPP 构建", "",
                       f"{item['date']} · `{item['revision'][:7]}` · {link(article.title, article.path)}", "",
-                      f"开发 APK 已通过签名、原生库、元数据和 {build['fixtureCount']} 个样本文件检查，"
+                      f"开发 APK 已通过签名、原生库（含 ToLua）、元数据和 {build['fixtureCount']} 个样本文件检查，"
                       f"共 {build['bytes']:,} 字节。真机两轮冷启动未执行（`NotRun`）。"
                       "构建单独展示，不增加运行验证篇数或移动真机覆盖数。", "",
                       link("构建与真机边界", item["source"], "android-构建与真机验证") + " · "

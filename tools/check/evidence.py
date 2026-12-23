@@ -87,6 +87,36 @@ def current(root, run):
     return fingerprint(paths, files, (root / WORKFLOWS[KB]).read_text(encoding="utf-8-sig"))
 
 
+def check_cross_cases(run, stages):
+    """Bind each scenario to distinct named checks in both desktop reports."""
+    cases = run.get("cross_cases")
+    if not isinstance(cases, list) or not cases:
+        raise ValueError("缺少跨模块案例")
+    reports = {s["name"]: s["reports"] for s in stages}
+    paths, claimed = set(), set()
+    for case in cases:
+        file, topics, modules = case["file"], case["topics"], case["modules"]
+        stage, prefix, required = case["stage"], case["prefix"], case["required"]
+        if (not re.fullmatch(r"[a-z0-9-]+", file) or file in paths or not case["title"].strip()
+                or not isinstance(modules, list) or len(set(modules)) < 2
+                or any(not m.strip() for m in modules) or not isinstance(topics, list)
+                or len(set(topics)) < 2 or not set(topics) <= run["topics"].keys()
+                or stage not in {"startup", "smoke"} or not prefix.strip()
+                or not isinstance(required, list) or not required or len(set(required)) != len(required)
+                or any(not a.startswith(prefix) for a in required) or claimed.intersection(required)):
+            raise ValueError(f"跨模块案例重复或登记不完整 {file}")
+        paths.add(file)
+        claimed.update(required)
+        for target in ("editor-", "player-"):
+            name = target + stage
+            report, = reports[name]
+            contract = [a for a in report["requiredEvidence"] if a.startswith(prefix)]
+            passed = [a.removeprefix("PASS: ") for a in report["assertions"]
+                      if a.startswith("PASS: " + prefix)]
+            if sorted(contract) != sorted(required) or sorted(passed) != sorted(required):
+                raise ValueError(f"跨模块案例断言与契约不一致 {file} {name}")
+
+
 def check_unity(run, raw):
     artifact = run["artifact"]
     if (type(artifact["id"]) is not int or artifact["id"] <= 0
@@ -143,6 +173,7 @@ def check_unity(run, raw):
     for ident, item in run["topics"].items():
         if not item.get("witness") or item["witness"] not in witnesses[item["stage"]]:
             raise ValueError(f"{ident} 的断言或文件不在登记阶段")
+    check_cross_cases(run, data["stages"])
     return counts
 
 
@@ -171,6 +202,7 @@ def check_android(run, raw, desktop_finished):
             or type(build["fixtureCount"]) is not int or build["fixtureCount"] < 53
             or build["fixtureCount"] != run["android_fixtures"] or build["signatureVerified"] is not True
             or type(build["bytes"]) is not int or build["bytes"] <= 0
+            or not re.fullmatch(HEX, build.get("toluaSha256", ""))
             or not re.fullmatch(HEX, build["apkSha256"])):
         raise ValueError("Android 开发包、签名、架构或样本不匹配")
     return build

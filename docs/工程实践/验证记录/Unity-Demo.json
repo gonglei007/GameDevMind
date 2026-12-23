@@ -1,45 +1,45 @@
 {
   "schemaVersion": 1,
   "repository": "gonglei007/GGFramework-Demo",
-  "commit": "2e358e6d9c459e89c8763ac56dadbce2eab36f44",
+  "commit": "1f1cebaad8d26ae00b20ff2c9ea97376d111b9bf",
   "unityVersion": "6000.7.0f1",
   "result": "Passed",
   "stages": [
     {
       "name": "sample-bundles",
-      "startedUtc": "2026-12-22T16:19:30.1409165+00:00",
-      "finishedUtc": "2026-12-22T16:20:23.1520505+00:00",
+      "startedUtc": "2026-12-23T00:35:33.9584164+00:00",
+      "finishedUtc": "2026-12-23T00:36:07.8585850+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
       "reports": [],
       "producedFiles": [
         {
-          "sha256": "a6bcddfdd41b3074645f5d4f1853e39f01b89928b95bb0cf3abe0db3db19a77c",
-          "file": "Assets/StreamingAssets/ShowcaseBundles/manifest.json"
+          "file": "Assets/StreamingAssets/ShowcaseBundles/manifest.json",
+          "sha256": "a6bcddfdd41b3074645f5d4f1853e39f01b89928b95bb0cf3abe0db3db19a77c"
         },
         {
-          "sha256": "2599d268f4a996a85efadda25692ec2c913ad522549b0d52c9a30a80090ddd4d",
-          "file": "Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency"
+          "file": "Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency",
+          "sha256": "2599d268f4a996a85efadda25692ec2c913ad522549b0d52c9a30a80090ddd4d"
         },
         {
-          "sha256": "75a96303c8d4528f905a6abb9e22d1a6df69d243d85d03d76c6ad8855131d8ea",
-          "file": "Assets/StreamingAssets/ShowcaseBundles/HotUpdate/v3/checksums.json"
+          "file": "Assets/StreamingAssets/ShowcaseBundles/HotUpdate/v3/checksums.json",
+          "sha256": "75a96303c8d4528f905a6abb9e22d1a6df69d243d85d03d76c6ad8855131d8ea"
         },
         {
-          "sha256": "0602872c68a36f682d68f926e224b73aada5b07ed3f7411d456e223cb5decbbf",
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/table/v1/achieve.zip"
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/table/v1/achieve.zip",
+          "sha256": "0602872c68a36f682d68f926e224b73aada5b07ed3f7411d456e223cb5decbbf"
         },
         {
-          "sha256": "5ae206204f71a3ee10596baba7a59019bb4aa56a2da73610f8934d96ea396767",
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/asset/v2/delta.zip"
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/asset/v2/delta.zip",
+          "sha256": "5ae206204f71a3ee10596baba7a59019bb4aa56a2da73610f8934d96ea396767"
         }
       ]
     },
     {
       "name": "core-editmode",
-      "startedUtc": "2026-12-22T16:20:23.4911951+00:00",
-      "finishedUtc": "2026-12-22T16:22:26.0191466+00:00",
+      "startedUtc": "2026-12-23T00:36:08.1266526+00:00",
+      "finishedUtc": "2026-12-23T00:37:59.6224655+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": false,
@@ -1166,15 +1166,15 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "d37c72395f271cae03c248675308873f7c3c43d0d2c6e47f7797e4e1b8d4a351"
+          "rawReportSha256": "3727450a906c1c8e7d4137dfe59e0cc401a57d8b86355cca995a6289ca0e7263"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "optional-audio-playmode",
-      "startedUtc": "2026-12-22T16:22:26.3210015+00:00",
-      "finishedUtc": "2026-12-22T16:22:50.7753535+00:00",
+      "startedUtc": "2026-12-23T00:37:59.8697353+00:00",
+      "finishedUtc": "2026-12-23T00:38:20.9045330+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": true,
@@ -1249,22 +1249,22 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "f2d8c0d809bf666aa23cbd0c54dc83f366cc668dfbbd03b787b245a0dfe7ce80"
+          "rawReportSha256": "cce65aa121872703c01db622b907787d2086984faaf434ec2de1530723edced8"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-smoke",
-      "startedUtc": "2026-12-22T16:22:51.0669134+00:00",
-      "finishedUtc": "2026-12-22T16:23:44.9667988+00:00",
+      "startedUtc": "2026-12-23T00:38:21.0301750+00:00",
+      "finishedUtc": "2026-12-23T00:39:13.6597172+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 151,
+          "passedAssertions": 154,
           "assertions": [
             "PASS: FSM guard rejects without coins",
             "PASS: Typed event delivers payload",
@@ -1367,8 +1367,11 @@
             "PASS: Release skips unchanged version",
             "PASS: Release can decline then repair same-size corruption at the same version",
             "PASS: Release rejects bad Lua digest and keeps active VM",
+            "PASS: Release rejects Lua syntax errors without replacing the live VM",
+            "PASS: Release reloads installed Lua v2 in a fresh VM",
             "PASS: Release rejects incompatible table schema before activation",
             "PASS: Release cancellation before activation preserves tables",
+            "PASS: Release failed candidates preserve the readable table and live Lua reward",
             "PASS: Release migrates legacy MD5 list to SHA-256 installation",
             "PASS: Budget cache protects active textures above budget",
             "PASS: Budget scope retains A and destroys idle B",
@@ -1517,7 +1520,10 @@
             "Release updates Lua from 7 to 14 and removes obsolete content",
             "Release skips unchanged version",
             "Release rejects bad Lua digest and keeps active VM",
+            "Release rejects Lua syntax errors without replacing the live VM",
+            "Release reloads installed Lua v2 in a fresh VM",
             "Release cancellation before activation preserves tables",
+            "Release failed candidates preserve the readable table and live Lua reward",
             "Release can decline then repair same-size corruption at the same version",
             "Release rejects incompatible table schema before activation",
             "Release migrates legacy MD5 list to SHA-256 installation",
@@ -1549,15 +1555,15 @@
             "Scope back destroys old page cards and preserves the shared badge",
             "Scope reopening Inventory rejects its own stale load and restores holds"
           ],
-          "rawReportSha256": "1166d8de2fa1b0dec2c662f7fc20926f887c49bad95f8a5f48819fd65b2a7004"
+          "rawReportSha256": "3c43ad8fce93fae457c2f0ccbd086f39879aea4b987862b99223f2398b90df36"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-lifecycle",
-      "startedUtc": "2026-12-22T16:23:45.2688859+00:00",
-      "finishedUtc": "2026-12-22T16:24:05.8294471+00:00",
+      "startedUtc": "2026-12-23T00:39:13.8538270+00:00",
+      "finishedUtc": "2026-12-23T00:39:33.0758980+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -1797,15 +1803,15 @@
     },
     {
       "name": "editor-startup",
-      "startedUtc": "2026-12-22T16:24:06.0244291+00:00",
-      "finishedUtc": "2026-12-22T16:24:34.5534786+00:00",
+      "startedUtc": "2026-12-23T00:39:33.2949310+00:00",
+      "finishedUtc": "2026-12-23T00:40:05.1391653+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 64,
+          "passedAssertions": 82,
           "assertions": [
             "PASS: Default entry opens ClientStartup alone before choosing a mode",
             "PASS: Startup activates and reads v2",
@@ -1848,12 +1854,28 @@
             "PASS: Recovery faults Concurrent 401s with a rejected refresh retire the connection and require login",
             "PASS: Recovery faults Login 401 and 503 each reach the server once without automatic replay",
             "PASS: Recovery faults Only explicit sign-in resumes recovery with one fresh subscription",
+            "PASS: Reconnect isolation Logout starts during the first retry delay after a real disconnect and profile 503",
+            "PASS: Reconnect isolation Logout revokes the session and cancels every pending retry",
+            "PASS: Reconnect isolation A new login ignores late connection states and the previous score push",
+            "PASS: Reconnect isolation Explicit login retains one live subscription with a clean score",
+            "PASS: Recovery boundary Logout revokes auth and retires the subscription",
+            "PASS: Recovery boundary Logout cancels the waiter and discards the held catch-up",
+            "PASS: Recovery boundary New login ignores the previous connection and starts at zero",
+            "PASS: Recovery boundary New login accepts exactly one fresh push",
+            "PASS: Reconnect isolation Lobby exit starts during the first retry delay after a real disconnect and profile 503",
+            "PASS: Reconnect isolation Unloading the lobby cancels recovery and late callbacks cannot reopen the socket",
             "PASS: Leaving the online lobby releases the handed-off session",
             "PASS: Rejected authentication releases the attempt session",
             "PASS: Initialization failure after login releases the attempt session",
             "PASS: Cancel releases the online session before the login response arrives",
             "PASS: Late online login cannot restore the old session or alter the retry",
             "PASS: Retry hands off only the new online session",
+            "PASS: Reconnect isolation Account replacement starts during the first retry delay after a real disconnect and profile 503",
+            "PASS: Reconnect isolation Account replacement retires the original session but keeps client services",
+            "PASS: Reconnect isolation The new account ignores the old connection callbacks and score push",
+            "PASS: Reconnect isolation Only the new account receives its first live score update",
+            "PASS: Recovery boundary Shutdown cancels the waiter and discards the held catch-up",
+            "PASS: Recovery boundary Repeated shutdown releases startup data and the last shared badge",
             "PASS: Runtime initialization failure rolls back the partial module",
             "PASS: Runtime restart ignores the previous session callback",
             "PASS: Repeated runtime shutdown releases each lease once",
@@ -1867,6 +1889,8 @@
             "PASS: Scene switch commits the new room and unloads the previous one",
             "PASS: Scope successful retry replaces only the previous scene",
             "PASS: ClientRecovery retries a transient 503 using the handed-off session",
+            "PASS: Recovery boundary Account switch cancels the waiter and discards the held catch-up",
+            "PASS: Recovery boundary Account switch leaves the local replacement offline",
             "PASS: Account switch releases the session and room while retaining client services",
             "PASS: Scope account replacement clears old page window room and account",
             "PASS: Scope new account reuses the live global badge with fresh private cards",
@@ -1936,39 +1960,57 @@
             "Recovery faults Payment 401 and 503 each reach the server once without refresh or replay",
             "Recovery faults Concurrent 401s with a rejected refresh retire the connection and require login",
             "Recovery faults Login 401 and 503 each reach the server once without automatic replay",
-            "Recovery faults Only explicit sign-in resumes recovery with one fresh subscription"
+            "Recovery faults Only explicit sign-in resumes recovery with one fresh subscription",
+            "Reconnect isolation Logout starts during the first retry delay after a real disconnect and profile 503",
+            "Reconnect isolation Logout revokes the session and cancels every pending retry",
+            "Reconnect isolation A new login ignores late connection states and the previous score push",
+            "Reconnect isolation Explicit login retains one live subscription with a clean score",
+            "Reconnect isolation Lobby exit starts during the first retry delay after a real disconnect and profile 503",
+            "Reconnect isolation Unloading the lobby cancels recovery and late callbacks cannot reopen the socket",
+            "Reconnect isolation Account replacement starts during the first retry delay after a real disconnect and profile 503",
+            "Reconnect isolation Account replacement retires the original session but keeps client services",
+            "Reconnect isolation The new account ignores the old connection callbacks and score push",
+            "Reconnect isolation Only the new account receives its first live score update",
+            "Recovery boundary Logout revokes auth and retires the subscription",
+            "Recovery boundary Logout cancels the waiter and discards the held catch-up",
+            "Recovery boundary New login ignores the previous connection and starts at zero",
+            "Recovery boundary New login accepts exactly one fresh push",
+            "Recovery boundary Shutdown cancels the waiter and discards the held catch-up",
+            "Recovery boundary Repeated shutdown releases startup data and the last shared badge",
+            "Recovery boundary Account switch cancels the waiter and discards the held catch-up",
+            "Recovery boundary Account switch leaves the local replacement offline"
           ],
-          "rawReportSha256": "ea1ac2e1f23cbf65c1bd1b7afb6e9a7488866ff1ff369fe8595c0af850b4cb56"
+          "rawReportSha256": "6bd1022c88c529762bd6faf7d8ab190c839466da0cdc5e0c3a762395605aaa77"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "windows-player-build",
-      "startedUtc": "2026-12-22T16:24:34.8011080+00:00",
-      "finishedUtc": "2026-12-22T16:25:31.8281391+00:00",
+      "startedUtc": "2026-12-23T00:40:05.3918861+00:00",
+      "finishedUtc": "2026-12-23T00:40:55.3836771+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
       "reports": [],
       "producedFiles": [
         {
-          "sha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab",
-          "file": "output/showcase/GGFrameworkDemo.exe"
+          "file": "output/showcase/GGFrameworkDemo.exe",
+          "sha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab"
         }
       ]
     },
     {
       "name": "player-smoke",
-      "startedUtc": "2026-12-22T16:25:32.0590313+00:00",
-      "finishedUtc": "2026-12-22T16:26:12.9483911+00:00",
+      "startedUtc": "2026-12-23T00:40:55.6537620+00:00",
+      "finishedUtc": "2026-12-23T00:41:37.6136599+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 150,
+          "passedAssertions": 153,
           "assertions": [
             "PASS: FSM guard rejects without coins",
             "PASS: Typed event delivers payload",
@@ -2070,8 +2112,11 @@
             "PASS: Release skips unchanged version",
             "PASS: Release can decline then repair same-size corruption at the same version",
             "PASS: Release rejects bad Lua digest and keeps active VM",
+            "PASS: Release rejects Lua syntax errors without replacing the live VM",
+            "PASS: Release reloads installed Lua v2 in a fresh VM",
             "PASS: Release rejects incompatible table schema before activation",
             "PASS: Release cancellation before activation preserves tables",
+            "PASS: Release failed candidates preserve the readable table and live Lua reward",
             "PASS: Release migrates legacy MD5 list to SHA-256 installation",
             "PASS: Budget cache protects active textures above budget",
             "PASS: Budget scope retains A and destroys idle B",
@@ -2220,7 +2265,10 @@
             "Release updates Lua from 7 to 14 and removes obsolete content",
             "Release skips unchanged version",
             "Release rejects bad Lua digest and keeps active VM",
+            "Release rejects Lua syntax errors without replacing the live VM",
+            "Release reloads installed Lua v2 in a fresh VM",
             "Release cancellation before activation preserves tables",
+            "Release failed candidates preserve the readable table and live Lua reward",
             "Release can decline then repair same-size corruption at the same version",
             "Release rejects incompatible table schema before activation",
             "Release migrates legacy MD5 list to SHA-256 installation",
@@ -2252,15 +2300,15 @@
             "Scope back destroys old page cards and preserves the shared badge",
             "Scope reopening Inventory rejects its own stale load and restores holds"
           ],
-          "rawReportSha256": "f555f11bba21500e897a5fe70d50b106b67996651b669710ce5457872976d1aa"
+          "rawReportSha256": "3b042f815113f41727f3c625598c3b93b2fe2eb5821551cb34c14d8f58600650"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "player-ugui",
-      "startedUtc": "2026-12-22T16:26:12.9538773+00:00",
-      "finishedUtc": "2026-12-22T16:26:17.1282821+00:00",
+      "startedUtc": "2026-12-23T00:41:37.6183602+00:00",
+      "finishedUtc": "2026-12-23T00:41:41.9986123+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": true,
@@ -2300,8 +2348,8 @@
     },
     {
       "name": "player-lifecycle",
-      "startedUtc": "2026-12-22T16:26:17.1325907+00:00",
-      "finishedUtc": "2026-12-22T16:26:21.1616829+00:00",
+      "startedUtc": "2026-12-23T00:41:42.0032796+00:00",
+      "finishedUtc": "2026-12-23T00:41:46.2379650+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -2383,15 +2431,15 @@
     },
     {
       "name": "player-startup",
-      "startedUtc": "2026-12-22T16:26:21.1663979+00:00",
-      "finishedUtc": "2026-12-22T16:26:29.3712015+00:00",
+      "startedUtc": "2026-12-23T00:41:46.2423897+00:00",
+      "finishedUtc": "2026-12-23T00:41:57.2383263+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 64,
+          "passedAssertions": 82,
           "assertions": [
             "PASS: Default entry opens ClientStartup alone before choosing a mode",
             "PASS: Startup activates and reads v2",
@@ -2434,12 +2482,28 @@
             "PASS: Recovery faults Concurrent 401s with a rejected refresh retire the connection and require login",
             "PASS: Recovery faults Login 401 and 503 each reach the server once without automatic replay",
             "PASS: Recovery faults Only explicit sign-in resumes recovery with one fresh subscription",
+            "PASS: Reconnect isolation Logout starts during the first retry delay after a real disconnect and profile 503",
+            "PASS: Reconnect isolation Logout revokes the session and cancels every pending retry",
+            "PASS: Reconnect isolation A new login ignores late connection states and the previous score push",
+            "PASS: Reconnect isolation Explicit login retains one live subscription with a clean score",
+            "PASS: Recovery boundary Logout revokes auth and retires the subscription",
+            "PASS: Recovery boundary Logout cancels the waiter and discards the held catch-up",
+            "PASS: Recovery boundary New login ignores the previous connection and starts at zero",
+            "PASS: Recovery boundary New login accepts exactly one fresh push",
+            "PASS: Reconnect isolation Lobby exit starts during the first retry delay after a real disconnect and profile 503",
+            "PASS: Reconnect isolation Unloading the lobby cancels recovery and late callbacks cannot reopen the socket",
             "PASS: Leaving the online lobby releases the handed-off session",
             "PASS: Rejected authentication releases the attempt session",
             "PASS: Initialization failure after login releases the attempt session",
             "PASS: Cancel releases the online session before the login response arrives",
             "PASS: Late online login cannot restore the old session or alter the retry",
             "PASS: Retry hands off only the new online session",
+            "PASS: Reconnect isolation Account replacement starts during the first retry delay after a real disconnect and profile 503",
+            "PASS: Reconnect isolation Account replacement retires the original session but keeps client services",
+            "PASS: Reconnect isolation The new account ignores the old connection callbacks and score push",
+            "PASS: Reconnect isolation Only the new account receives its first live score update",
+            "PASS: Recovery boundary Shutdown cancels the waiter and discards the held catch-up",
+            "PASS: Recovery boundary Repeated shutdown releases startup data and the last shared badge",
             "PASS: Runtime initialization failure rolls back the partial module",
             "PASS: Runtime restart ignores the previous session callback",
             "PASS: Repeated runtime shutdown releases each lease once",
@@ -2453,6 +2517,8 @@
             "PASS: Scene switch commits the new room and unloads the previous one",
             "PASS: Scope successful retry replaces only the previous scene",
             "PASS: ClientRecovery retries a transient 503 using the handed-off session",
+            "PASS: Recovery boundary Account switch cancels the waiter and discards the held catch-up",
+            "PASS: Recovery boundary Account switch leaves the local replacement offline",
             "PASS: Account switch releases the session and room while retaining client services",
             "PASS: Scope account replacement clears old page window room and account",
             "PASS: Scope new account reuses the live global badge with fresh private cards",
@@ -2522,18 +2588,36 @@
             "Recovery faults Payment 401 and 503 each reach the server once without refresh or replay",
             "Recovery faults Concurrent 401s with a rejected refresh retire the connection and require login",
             "Recovery faults Login 401 and 503 each reach the server once without automatic replay",
-            "Recovery faults Only explicit sign-in resumes recovery with one fresh subscription"
+            "Recovery faults Only explicit sign-in resumes recovery with one fresh subscription",
+            "Reconnect isolation Logout starts during the first retry delay after a real disconnect and profile 503",
+            "Reconnect isolation Logout revokes the session and cancels every pending retry",
+            "Reconnect isolation A new login ignores late connection states and the previous score push",
+            "Reconnect isolation Explicit login retains one live subscription with a clean score",
+            "Reconnect isolation Lobby exit starts during the first retry delay after a real disconnect and profile 503",
+            "Reconnect isolation Unloading the lobby cancels recovery and late callbacks cannot reopen the socket",
+            "Reconnect isolation Account replacement starts during the first retry delay after a real disconnect and profile 503",
+            "Reconnect isolation Account replacement retires the original session but keeps client services",
+            "Reconnect isolation The new account ignores the old connection callbacks and score push",
+            "Reconnect isolation Only the new account receives its first live score update",
+            "Recovery boundary Logout revokes auth and retires the subscription",
+            "Recovery boundary Logout cancels the waiter and discards the held catch-up",
+            "Recovery boundary New login ignores the previous connection and starts at zero",
+            "Recovery boundary New login accepts exactly one fresh push",
+            "Recovery boundary Shutdown cancels the waiter and discards the held catch-up",
+            "Recovery boundary Repeated shutdown releases startup data and the last shared badge",
+            "Recovery boundary Account switch cancels the waiter and discards the held catch-up",
+            "Recovery boundary Account switch leaves the local replacement offline"
           ],
-          "rawReportSha256": "ea1ac2e1f23cbf65c1bd1b7afb6e9a7488866ff1ff369fe8595c0af850b4cb56"
+          "rawReportSha256": "6bd1022c88c529762bd6faf7d8ab190c839466da0cdc5e0c3a762395605aaa77"
         }
       ],
       "producedFiles": []
     }
   ],
   "environment": {
-    "os": "Microsoft Windows 10.0.26300",
-    "batchmode": true,
     "editorProductVersion": "6000.7.0f1_ea2b73bb28cf",
-    "architecture": "X64"
+    "batchmode": true,
+    "architecture": "X64",
+    "os": "Microsoft Windows 10.0.26300"
   }
 }

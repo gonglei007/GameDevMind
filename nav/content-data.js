@@ -922,7 +922,7 @@ const CONTENT_STATS = {
   "documents": 124,
   "core": 112,
   "supplementary": 12,
-  "cases": 80,
+  "cases": 83,
   "aiCases": 5,
   "codeCollections": 2
 };
