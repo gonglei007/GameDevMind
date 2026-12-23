@@ -44,7 +44,7 @@ class ProvenanceTests(unittest.TestCase):
                            ("path", "other"), ("updated_at", "2026-12-19T15:50:00Z")):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 check(self.run_info, {**self.meta, field: bad}, {"jobs": [self.job]})
-        for field, bad in (("run_id", 14), ("id", 99), ("head_sha", "b" * 40), ("run_attempt", 2),
+        for field, bad in (("name", "wrong test"), ("run_id", 14), ("id", 99), ("head_sha", "b" * 40), ("run_attempt", 2),
                            ("conclusion", "failure"), ("steps", []),
                            ("steps", [dict(name="exercise", conclusion="skipped")])):
             with self.subTest(field=field), self.assertRaises(ValueError):
@@ -54,6 +54,16 @@ class ProvenanceTests(unittest.TestCase):
         with patch.object(health, "current", return_value="bound"), \
                 patch.object(health, "api", side_effect=[self.meta, {"jobs": [self.job]}]):
             return health.inspect(self.run_info, now, False)
+
+    def test_history_cannot_hide_environment_drift(self):
+        for values in (["bad"], ["env", "bad"]):
+            self.env.side_effect = values
+            with patch.object(health, "historical", return_value="bound"), \
+                    patch.object(health, "current", return_value="bound"), patch.object(health, "api") as api:
+                row = health.inspect(self.run_info, datetime(2026, 12, 21, tzinfo=timezone.utc), True)
+                self.assertEqual(row["status"], "error")
+                self.assertIn("工具链", row["note"])
+                api.assert_not_called()
 
     def test_warning_due_and_timezone(self):
         # Dec 20 + 90 calendar days = Mar 20 at midnight in UTC+8.

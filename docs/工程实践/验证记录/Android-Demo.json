@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "gonglei007/GGFramework-Demo",
-  "commit": "1f1cebaad8d26ae00b20ff2c9ea97376d111b9bf",
+  "commit": "d47d30d68687eadf517a2db3c2340d9d664a65ad",
   "unityVersion": "6000.7.0f1",
   "build": {
     "abi": "arm64-v8a",
@@ -11,12 +11,12 @@
     "package": "com.gonglei.ggframework.demo.regression",
     "launcher": "com.unity3d.player.UnityPlayerActivity",
     "toluaSha256": "1006b49397102183294ca0cb07f3f30c2ca9f1357062e707897e656e88861537",
-    "apkSha256": "9096310833ccab0b850ca36f30ed69f5b80c002868f8eb2b67aa7e01ccf2c8ae",
-    "bytes": 43471770,
+    "apkSha256": "2bef5fa1dac6d19663f569145d04815e3f0fe2383c29ecda7cf0b0866e50c6af",
+    "bytes": 43471782,
     "signatureVerified": true
   },
   "deviceRun": {
     "result": "NotRun"
   },
-  "finishedUtc": "2026-12-23T00:48:37.506159+00:00"
+  "finishedUtc": "2026-12-23T04:55:57.783584+00:00"
 }

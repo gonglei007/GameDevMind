@@ -483,7 +483,8 @@ def review_schedule(articles, link):
              f"CI 按北京时间从运行日算起，第 {RETEST_DAYS} 天到期，提前 {WARNING_DAYS} 天预警。"
              "同一篇关联多个实验时逐项复测。本地记录不抵扣 CI 到期项。", "",
              "[每日巡检与实时状态](https://github.com/gonglei007/GameDevMind/actions/workflows/evidence-health.yml)"
-             " · [预警处理与复测步骤](../tools/check/README.md#处理运行证据预警)", "",
+             " · [预警处理与复测步骤](../tools/check/README.md#处理运行证据预警)"
+             " · [自动复测与候选 PR](../tools/check/README.md#自动复测与候选-pr)", "",
              f"下表只列计划日期。在线巡检另查作业、输入和归档。Unity 产物按实际保留期限提前 "
              f"{ARTIFACT_WARNING_DAYS} 天预警，下载过期后可查仓内归档。到期未复测或核对异常时巡检失败，"
              "历史记录仍保留在上方覆盖统计中。", "",

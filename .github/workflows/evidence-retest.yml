@@ -1,0 +1,48 @@
+name: Evidence retest
+on:
+  schedule:
+    - cron: '41 1 * * *'
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: Test all knowledge-base groups without publishing a PR
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evidence-retest-main
+  cancel-in-progress: false
+
+jobs:
+  retest:
+    if: github.repository == 'gonglei007/GameDevMind' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r tools/check/requirements.txt
+      - name: Verify current registry and report
+        run: python tools/check/check_quality.py --check
+      - name: Run Format Check and validate candidates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.preview }}
+        run: |
+          if [ "$PREVIEW" = true ]; then
+            python tools/check/renew_evidence.py
+          else
+            python tools/check/renew_evidence.py --apply
+          fi

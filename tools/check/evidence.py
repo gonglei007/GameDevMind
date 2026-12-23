@@ -63,7 +63,6 @@ def environment_fingerprint(paths, workflow):
             selected = steps
         if not selected:
             continue
-        commands = "\n".join(s.get("run", "") for s in selected)
         setup = []
         for step in steps:
             action = step.get("uses", "").split("@")[0]
@@ -71,7 +70,9 @@ def environment_fingerprint(paths, workflow):
                 setup.append(step)
             elif action.startswith("actions/setup-"):
                 tool = action.removeprefix("actions/setup-")
-                if key != "check-format" or re.search(r"\b" + re.escape(tool) + r"\b", commands, re.I):
+                consumers = [s for s in selected if re.search(
+                    r"\b" + re.escape(tool) + r"\b", s.get("run", ""), re.I)]
+                if key != "check-format" or (consumers and steps.index(step) < steps.index(consumers[0])):
                     setup.append(step)
             elif step in selected and ("env" in step or "shell" in step):
                 setup.append({k: step[k] for k in ("env", "shell") if k in step})
