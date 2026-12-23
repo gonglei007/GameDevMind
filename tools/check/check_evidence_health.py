@@ -10,7 +10,7 @@ import subprocess
 import time
 
 from evidence import (ANDROID_STEP, ARTIFACT_WARNING_DAYS, DEMO, KB, REGISTRY, RETEST_DAYS,
-                      WORKFLOWS, current, digest, historical, review_dates)
+                      WORKFLOWS, current, digest, environment, historical, job_names, review_dates)
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = "gonglei007/GGFramework-Docs"
@@ -42,19 +42,19 @@ def validate_jobs(run, attempt, jobs):
     if len(lookup) != jobs.get("total_count", len(jobs["jobs"])):
         raise ValueError("作业列表不完整或重复")
     for ident, topic in run["topics"].items():
-        for number in topic["jobs"]:
+        expected = ["Unity Regression"] if run["repository"] == DEMO else job_names(topic)
+        for number, name in zip(topic["jobs"], expected, strict=True):
             job = lookup.get(number)
             if (not job or job["run_id"] != run["run_id"] or job["run_attempt"] != run["attempt"]
                     or job["head_sha"] != run["revision"] or job["conclusion"] != "success"
-                    or job["status"] != "completed" or (run["repository"] == DEMO
-                                                       and job["name"] != "Unity Regression")):
+                    or job["status"] != "completed" or job["name"] != name):
                 raise ValueError(f"{ident} 作业 {number} 缺失、失败或与提交不符")
             if run["repository"] == DEMO:
                 matches = [s for s in job["steps"] if s["name"] == ANDROID_STEP]
                 if len(matches) != 1 or matches[0]["conclusion"] != "success":
                     raise ValueError("缺少通过的 Android 构建检查")
-            if "step" in topic and not any(s["name"] == topic["step"] and s["conclusion"] == "success"
-                                           for s in job["steps"]):
+            if "step" in topic and [s["conclusion"] for s in job["steps"]
+                                    if s["name"] == topic["step"]] != ["success"]:
                 raise ValueError(f"{ident} 缺少通过的测试步骤 {topic['step']}")
 
 
@@ -154,6 +154,9 @@ def inspect(run, now, history):
                 raise ValueError("指纹与记录提交不一致")
             if current(ROOT, run) != run["inputs_sha256"]:
                 raise ValueError("当前输入已变化，请重新运行")
+            if (environment(ROOT, run) != run["environment_sha256"]
+                    or (history and environment(ROOT, run, recorded=True) != run["environment_sha256"])):
+                raise ValueError("当前环境或历史工具链指纹与登记不一致")
         base = f"{run['repository']}/actions/runs/{run['run_id']}/attempts/{run['attempt']}"
         validate_jobs(run, api(base), api(base + "/jobs?per_page=100"))
         row.update(status="ok", note="已核对作业")

@@ -19,15 +19,18 @@ from evidence import (ANDROID_REPORT, ANDROID_STEP, DEMO, KB, REGISTRY, WORKFLOW
 
 class ProvenanceTests(unittest.TestCase):
     def setUp(self):
-        self.run_info = dict(source="docs/test.md", record="audit", inputs_sha256="bound",
+        self.run_info = dict(source="docs/test.md", record="audit", inputs_sha256="bound", environment_sha256="env",
                              repository=KB, revision="a" * 40, run_id=13, kind="ci",
                              date="2026-12-20", attempt=1,
                              topics={"1": {"jobs": [42], "step": "exercise"}})
+        mock_env = patch.object(health, "environment", return_value="env")
+        self.env = mock_env.start()
+        self.addCleanup(mock_env.stop)
         self.meta = dict(id=13, head_sha="a" * 40, run_attempt=1, path=WORKFLOWS[KB],
                          repository={"full_name": KB}, status="completed", conclusion="success",
                          run_started_at="2026-12-19T16:01:00Z", updated_at="2026-12-19T16:05:00Z")
         self.job = dict(id=42, run_id=13, run_attempt=1, head_sha="a" * 40,
-                        status="completed", conclusion="success", name="validate",
+                        status="completed", conclusion="success", name="Check Markdown Format",
                         steps=[dict(name="exercise", conclusion="success")])
 
     def test_attempt_and_job_identity(self):

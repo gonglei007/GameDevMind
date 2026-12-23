@@ -167,6 +167,8 @@ jobs:
         with:
           go-version: '1.27.2'
           cache: false
+      - name: Record shared toolchain for evidence renewal
+        run: python tools/check/capture_environment.py
       - name: Prepare room diagnostics
         working-directory: 'code/gamedevmind/2.技术能力/2.3.1.通用工具/session_diagnostics'
         run: |

@@ -428,6 +428,47 @@ def audit_content(root: Path = ROOT) -> Audit:
     return audit
 
 
+def depth(article):
+    levels = {item["level"] for item in article.evidence}
+    return next((key for key in reversed(LEVELS) if key in levels), None)
+
+
+def ci_runs(article):
+    # Attempts, jobs and named steps of the same workflow run are not independent runs.
+    return {(item["repository"], item["run_id"]) for item in article.evidence if item["kind"] == "ci"}
+
+
+def independence(articles):
+    by_run = defaultdict(set)
+    counts = defaultdict(int)
+    top = defaultdict(int)
+    for a in articles:
+        top[depth(a)] += 1
+        keys = ci_runs(a)
+        counts[len(keys)] += 1
+        for key in keys:
+            by_run[key].add(a.path)
+    lines = ["### 验证深度与证据独立性", "",
+             "每篇按已登记的最高层级只计一次。层级只适用于被测场景，不能推广到整篇。"
+             "例如渲染引用审计验证了快照规则，尚未测量真机帧时间。", "",
+             "| 最高验证层级 | 正文 | 仅有一轮 CI |", "|---|---:|---:|"]
+    for key, title in [*LEVELS.items(), (None, "未登记")]:
+        single = sum(depth(a) == key and len(ci_runs(a)) == 1 for a in articles)
+        lines.append(f"| {title} | {top[key]} | {single} |")
+    multi = sum(v for k, v in counts.items() if k >= 2)
+    lines += ["", f"共有 {len(by_run)} 轮 CI。{counts[1]} 篇仅关联一轮，{multi} 篇关联多轮，"
+              f"{counts[0]} 篇没有 CI 记录。按仓库和运行编号去重，同轮的重试、多个作业或步骤只计一次。"
+              "多轮也可能共用工具链，不能据此推断测试相互独立。", "",
+              "下表模拟单轮记录不可用时的影响。失去唯一记录的正文优先补充其他验证路径，"
+              "其余正文仍需检查具体失效的实验。", "",
+              "| CI 运行 | 关联正文 | 失去唯一 CI 记录 |", "|---|---:|---:|"]
+    for (repo, number), paths in sorted(by_run.items(), key=lambda r: (-len(r[1]), r[0])):
+        single = sum(a.path in paths and len(ci_runs(a)) == 1 for a in articles)
+        lines.append(f"| [{repo.split('/')[-1]} {number}](https://github.com/{repo}/actions/runs/{number})"
+                     f" | {len(paths)} | {single} |")
+    return lines + [""]
+
+
 def review_schedule(articles, link):
     records = {}
     for article in articles:
@@ -506,6 +547,7 @@ def render(audit: Audit, root: Path = ROOT) -> str:
               "Unity CI 按固定提交核对归档和阶段表。外部链接、主线变化与产物保留状态见"
               "[在线复核](https://github.com/gonglei007/GameDevMind/actions/workflows/evidence-health.yml)。"
               "静态报告不保证外部服务当前可用。", ""]
+    lines += independence(audit.articles)
     lines += review_schedule(audit.articles, link)
     if audit.reviews:
         exercises = [item["exercise"] for item in audit.reviews if item["exercise"]]
@@ -572,13 +614,14 @@ def render(audit: Audit, root: Path = ROOT) -> str:
     if not runs:
         lines += ["暂无已登记的运行证据。", ""]
     for domain, rows in groups.items():
-        lines += [f"## {domain}", "", "| 正文 | 指南 | 配套 | 运行范围 |", "|---|---|---|---|"]
+        lines += [f"## {domain}", "", "| 正文 | 指南 | 配套 | 最高层级 / CI 轮数 | 运行范围 |", "|---|---|---|---|---|"]
         for a in rows:
             practice = link(str(len(a.practice)) + " 项", a.path, "延伸实践") if a.practice else "—"
             proof = " · ".join(link(("CI " if e["kind"] == "ci" else "本地 ") + e["scope"],
                                     e["source"], e["record"] if e["repository"] == DEMO and e["kind"] == "ci"
                                     else e["scope"]) for e in a.evidence)
-            lines.append(f"| {link(a.title, a.path)} | {'有' if a.guide else '—'} | {practice} | {proof or '—'} |")
+            lines.append(f"| {link(a.title, a.path)} | {'有' if a.guide else '—'} | {practice} | "
+                         f"{LEVELS.get(depth(a), '—')} / {len(ci_runs(a))} | {proof or '—'} |")
         lines += ["", "[回到概览](#覆盖概览)", ""]
     return "\n".join(lines)
 

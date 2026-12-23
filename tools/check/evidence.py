@@ -50,6 +50,59 @@ def include(name):
     } and not name.endswith((".pyc", ".exe", ".o", ".pdb", ".class"))
 
 
+def environment_fingerprint(paths, workflow):
+    """Pin shared setup dependencies separately from the experiment commands."""
+    config = yaml.safe_load(workflow)
+    result = {k: config[k] for k in ("env", "defaults") if k in config}
+    jobs = {}
+    for key, job in config["jobs"].items():
+        steps = job.get("steps", [])
+        selected = [s for s in steps if any(p in s.get("run", "") or p in s.get("working-directory", "")
+                                            for p in paths)]
+        if any(p in job.get("defaults", {}).get("run", {}).get("working-directory", "") for p in paths):
+            selected = steps
+        if not selected:
+            continue
+        commands = "\n".join(s.get("run", "") for s in selected)
+        setup = []
+        for step in steps:
+            action = step.get("uses", "").split("@")[0]
+            if action == "actions/checkout":
+                setup.append(step)
+            elif action.startswith("actions/setup-"):
+                tool = action.removeprefix("actions/setup-")
+                if key != "check-format" or re.search(r"\b" + re.escape(tool) + r"\b", commands, re.I):
+                    setup.append(step)
+            elif step in selected and ("env" in step or "shell" in step):
+                setup.append({k: step[k] for k in ("env", "shell") if k in step})
+        jobs[key] = {k: job[k] for k in ("runs-on", "env", "strategy", "services", "container", "defaults")
+                     if k in job}
+        jobs[key]["setup"] = setup
+    if not jobs:
+        raise ValueError("没有匹配的运行环境")
+    result["jobs"] = jobs
+    return digest(json.dumps(result, sort_keys=True).encode())
+
+
+def environment(root, run, *, recorded=False):
+    if recorded:
+        if not re.fullmatch("[a-f0-9]{40}", run["revision"]):
+            raise ValueError("提交必须完整")
+        raw = subprocess.check_output(["git", "show", run["revision"] + ":" + WORKFLOWS[KB]], cwd=root)
+        workflow = raw.decode("utf-8-sig")
+    else:
+        workflow = (root / WORKFLOWS[KB]).read_text(encoding="utf-8-sig")
+    return environment_fingerprint(paths_for(run), workflow)
+
+
+def job_names(topic):
+    names = ["Check Markdown Format"] if topic.get("step") else topic["job_names"]
+    if (not isinstance(names, list) or not names or len(names) != len(set(names))
+            or len(names) != len(topic["jobs"]) or not all(isinstance(n, str) and n.strip() for n in names)):
+        raise ValueError("作业名称与编号未一一对应")
+    return names
+
+
 def fingerprint(paths, files, workflow):
     """Bind the relevant workflow steps, not unrelated jobs added later."""
     commands = {}
@@ -240,6 +293,10 @@ def verify_offline(root, run, recorded_date, rows):
         if any(("step" in topic and topic["step"] not in steps)
                or (topic["stage"].endswith("-ci") and not topic.get("step")) for topic in run["topics"].values()):
             raise ValueError("缺少共享作业中的命名测试步骤")
+        for topic in run["topics"].values():
+            job_names(topic)
+        if environment(root, run) != run["environment_sha256"]:
+            raise ValueError("工具链或运行环境变化，请复跑并核对环境指纹")
         if current(root, run) != run["inputs_sha256"]:
             raise ValueError("代码、测试或命令已变化，请复跑并登记新证据")
     else:
@@ -266,3 +323,4 @@ if __name__ == "__main__":
     runs = json.loads((root / REGISTRY).read_text(encoding="utf-8-sig"))
     run, = [r for r in runs if r.get("run_id") == number and r["repository"] == KB]
     print(historical(root, run))
+    print("environment_sha256", environment(root, run, recorded=True))
