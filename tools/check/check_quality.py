@@ -48,6 +48,7 @@ class Article:
 
 @dataclass
 class Audit:
+    reviews: list[dict] = field(default_factory=list)
     cross_cases: list[dict] = field(default_factory=list)
     articles: list[Article] = field(default_factory=list)
     errors: list[Finding] = field(default_factory=list)
@@ -297,6 +298,55 @@ def practice_targets(paths):
                   or not any(other.startswith(p + "/") for other in canonical))
 
 
+REVIEWS = Path("tools/check/version_reviews.json")
+REVIEW_RECORD = "docs/历史技术复核.md"
+
+
+def check_version_review(text, spec, evidence):
+    """Check explicit version boundaries without granting runtime credit for reading a source."""
+    blocks = [body for title, _, body in sections(visible_text(text)) if title == "版本复核"]
+    if len(blocks) != 1 or not re.search(r"^## 版本复核$", visible_text(text), re.M):
+        raise ValueError("需要唯一的版本复核章节")
+    body = blocks[0]
+    fields = {}
+    for key in ("适用版本", "替代方案", "验证边界"):
+        values = re.findall(r"^\*\*" + key + r"\*\*[^\S\n]*(.*)$", body, re.M)
+        if len(values) != 1 or empty(values[0]):
+            raise ValueError(f"缺少或重复填写{key}")
+        fields[key] = values[0]
+    if not spec["version"].strip() or spec["version"] not in fields["适用版本"]:
+        raise ValueError("适用版本与登记不一致")
+    if not spec["source"].startswith("https://") or spec["source"] not in {link.target for link in links_in(body)}:
+        raise ValueError("缺少登记的版本依据")
+    prose = re.sub(r"\s+", "", visible_text(text)).casefold()
+    for claim in spec["reject"]:
+        if re.sub(r"\s+", "", claim).casefold() in prose:
+            raise ValueError(f"旧建议重新出现「{claim}」")
+    scope = spec.get("exercise")
+    if scope and not any(e["source"] == REVIEW_RECORD and e["scope"] == scope and e["kind"] == "ci"
+                         for e in evidence):
+        raise ValueError("版本实验缺少对应的 CI 作业或正文回链")
+
+
+def check_review_inventory(root, audit, texts):
+    specs = json.loads((root / REVIEWS).read_text(encoding="utf-8-sig"))
+    if not isinstance(specs, dict) or not specs:
+        raise ValueError("版本复核登记不能为空")
+    articles = {doc_id(Path(a.path)): a for a in audit.articles}
+    for ident, spec in specs.items():
+        article = articles.get(ident)
+        if not article:
+            audit.errors.append(Finding("version-review", REVIEWS.as_posix(), 1, f"找不到正文 {ident}"))
+            continue
+        try:
+            check_version_review(texts[article.path], spec, article.evidence)
+        except (ValueError, KeyError, TypeError, AttributeError) as exc:
+            audit.errors.append(Finding("version-review", article.path, 1, str(exc)))
+            continue
+        audit.reviews.append(dict(path=article.path, title=article.title, version=spec["version"],
+                                  source=spec["source"], exercise=spec.get("exercise")))
+
+
 def audit_content(root: Path = ROOT) -> Audit:
     root = root.resolve()
     docs = build_catalog(root)["docs"]
@@ -368,6 +418,7 @@ def audit_content(root: Path = ROOT) -> Audit:
             practice.append(q)
         audit.articles.append(Article(name, doc["t"], domains[doc["c"]], guide, practice_targets(practice)))
     check_evidence(root, audit, targets)
+    check_review_inventory(root, audit, texts)
     for article in audit.articles:
         if not article.evidence:
             for n, line in enumerate(visible_text(texts[article.path]).splitlines(), 1):
@@ -426,6 +477,20 @@ def render(audit: Audit, root: Path = ROOT) -> str:
               "Unity CI 按固定提交核对归档和阶段表。外部链接、主线变化与产物保留状态见"
               "[在线复核](https://github.com/gonglei007/GameDevMind/actions/workflows/evidence-health.yml)。"
               "静态报告不保证外部服务当前可用。", ""]
+    if audit.reviews:
+        exercises = [item["exercise"] for item in audit.reviews if item["exercise"]]
+        lines += ["### 历史技术复核", "",
+                  f"复核 {len(audit.reviews)} 篇，{len(exercises)} 篇关联 {len(set(exercises))} 个"
+                  f"{link('版本实验', REVIEW_RECORD)}，"
+                  f"另 {len(audit.reviews) - len(exercises)} 篇仅核对资料。"
+                  "这里仅说明本次复核的范围。查阅资料不增加运行验证篇数，共用实验按名称去重。", "",
+                  "| 正文 | 版本与依据 | 本轮验证 |", "|---|---|---|"]
+        for item in audit.reviews:
+            page = link(item["title"], item["path"], "版本复核")
+            scope = item["exercise"]
+            proof = link(scope, REVIEW_RECORD, scope) if scope else "资料核对"
+            lines.append(f"| {page} | [{item['version']}]({item['source']}) | {proof} |")
+        lines.append("")
     if audit.cross_cases:
         topics = {i for case in audit.cross_cases for i in case["topics"]}
         total = sum(len(case["required"]) for case in audit.cross_cases)
