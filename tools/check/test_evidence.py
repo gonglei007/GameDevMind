@@ -220,7 +220,7 @@ class ProvenanceTests(unittest.TestCase):
                        lambda d: d["deviceRun"].update(result="Passed"),
                        lambda d: d["build"].update(signatureVerified=False),
                        lambda d: d["build"].update(abi="x86"), lambda d: d["build"].update(backend="Mono"),
-                       lambda d: d["build"].update(fixtureCount=52), lambda d: d["build"].update(bytes=0),
+                       lambda d: d["build"].update(fixtureCount=83), lambda d: d["build"].update(bytes=0),
                        lambda d: d["build"].pop("toluaSha256"),
                        lambda d: d["build"].update(apkSha256="invalid")):
             report = json.loads(raw)
@@ -228,6 +228,22 @@ class ProvenanceTests(unittest.TestCase):
             modified = json.dumps(report).encode()
             with self.assertRaises(ValueError):
                 check_android({**run, "android_sha256": digest(modified)}, modified, done)
+
+    def test_performance_step_requires_one_success_on_android_job(self):
+        from player_performance import STEP
+        run = dict(self.run_info, repository=DEMO, topics={"3.1.3": {"jobs": [42], "step": STEP}})
+        meta = dict(self.meta, repository={"full_name": DEMO}, path=WORKFLOWS[DEMO])
+        android = {"name": ANDROID_STEP, "conclusion": "success"}
+        success = {"name": STEP, "conclusion": "success"}
+
+        def validate(*extra):
+            job = dict(self.job, name="Unity Regression", steps=[android, *extra])
+            health.validate_jobs(run, meta, {"jobs": [job]})
+
+        validate(success)
+        for extra in [[], [dict(success, conclusion="skipped")], [success, success]]:
+            with self.assertRaisesRegex(ValueError, "测试步骤"):
+                validate(*extra)
 
     def test_android_step_must_run_on_the_same_job(self):
         run = dict(self.run_info, repository=DEMO, topics={"4.3.3": {"jobs": [42]}})
@@ -247,7 +263,7 @@ class ProvenanceTests(unittest.TestCase):
         self.assertEqual({c["file"]: (c["stage"], len(c["required"])) for c in cases}, {
             "reconnect-session-boundary": ("startup", 8),
             "refresh-replay-boundary": ("startup", 10),
-            "hot-release-fallback": ("smoke", 14),
+            "hot-release-fallback": ("smoke", 25),
         })
         for invalid in ([], cases + [cases[0]], [{**cases[0], "topics": ["missing"]}],
                         [{**cases[0], "modules": ["one"]}], [{**cases[0], "stage": "unknown"}]):

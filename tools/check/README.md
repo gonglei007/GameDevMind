@@ -67,9 +67,15 @@ python tools/check/check_quality.py --write
 - CI 还要登记 `attempt`。PR 的 `revision` 是 GitHub 运行的 head SHA，不能当作合成合并提交。知识库 CI 的 `inputs` 填相关代码、测试目录或文件，共用同一作业时用 `step` 指明测试步骤。保留完整 Git 历史，用 `python tools/check/evidence.py 运行编号` 从登记提交读取代码与命令指纹 `inputs_sha256` 和运行环境指纹 `environment_sha256`。独立作业按编号顺序填写 `job_names`，共享作业填写唯一的 `step`，同一步骤不能重复出现。命令不会替换历史记录。
 - PR 的质量门禁比较当前工作区和登记指纹，包含指定路径的非 Markdown 源文件、测试、夹具与对应执行步骤，忽略常见构建目录和换行差异。其他作业变化不影响这组指纹。指纹变化时，先在分支复跑相关测试，核对新提交下的作业与日志，再更新记录与报告。保留旧的失败背景。环境指纹另外比较工作流级默认值、作业镜像声明、矩阵、容器、服务和相关 setup 步骤。共享作业按实际命令筛选所用工具，新增无关工具不要求其他组重跑。固定标签下的镜像更新和外部依赖漂移仍需对照实测版本人工判断。
 - Demo 记录同时固定工作流、锁文件和契约。把对应作业的脱敏 `results.json` 原样保存为 `docs/工程实践/验证记录/Unity-Demo.json`，文本摘要统一按 LF 计算。用下载 ZIP 的 SHA-256 比对 Actions 返回的 `digest`，保存产物编号、摘要和到期时间到 `artifact`。只保存已经检查过的公开结果，不提交原始日志、临时路径或账号信息。用每个主题下的 `witness` 登记阶段原文中的一条断言或构建产物路径。校验器比对 11 个阶段、结果表和这些依据，两轮播放与汇总分开处理。
-- 同一个 Demo 作业的 `android.json` 保存为 `docs/工程实践/验证记录/Android-Demo.json`，按 LF 计算 `android_sha256`，复核样本增减后记录 `android_fixtures`（当前至少 53 个，含 14 个基础文件和热更新样本）。登记日期取 Android 检查结束时的北京时间。核对提交、Unity 版本、阶段先后、签名、包名、启动入口、ABI、IL2CPP 元数据、ToLua 库摘要（`toluaSha256`）与资源数量。在线复核还要求该作业的 Android 检查步骤成功。报告只在构建与回归主题下展示开发包，不能折算成真机篇数。
+- 同一个 Demo 作业的 `android.json` 保存为 `docs/工程实践/验证记录/Android-Demo.json`，按 LF 计算 `android_sha256`，复核样本增减后记录 `android_fixtures`（当前至少 84 个，含基础文件、热更新样本及跨组发布清单）。登记日期取 Android 检查结束时的北京时间。核对提交、Unity 版本、阶段先后、签名、包名、启动入口、ABI、IL2CPP 元数据、ToLua 库摘要（`toluaSha256`）与资源数量。在线复核还要求该作业的 Android 检查步骤成功。报告只在构建与回归主题下展示开发包，不能折算成真机篇数。
 - 现有归档只接受 `deviceRun.result = NotRun`。有真机后另行审查设备型号与 API、APK 摘要、两轮不同的运行标识、完整断言、失败重试和清理记录，补充设备证据规则后再登记。不要直接修改构建报告或放宽校验器。
 - [在线巡检](../../.github/workflows/evidence-health.yml)使用只读权限，合并到 main 后、每天北京时间 10:23（计划时间）以及手动触发时执行。PR 只运行离线断言和报告一致性检查。远端波动或到期不会阻止修复 PR 合并。
+
+### 更新 Windows Player 对照样本
+
+[实测专题](../../docs/工程专题/Unity客户端性能与渲染实测.md)和[成熟度摘要](../../docs/内容成熟度.md#windows-player-性能实测)共用 Demo 的同一次主线运行。更新时下载该次作业的归档，先比对 ZIP 标识和摘要，再取同一包的 `results.json`、`performance.json` 和 `android.json`。性能文件原样存入 `docs/工程实践/验证记录/Windows-Performance.json`。保留每帧数据、测量顺序和工作负载，不用手抄均值替代。
+
+将性能文件的 SHA-256 登记为 `performance_sha256`，同批更新提交、作业、记录表和案例回链。下载 GitHub 原始 ZIP 并保留原始压缩字节，重新打包会改变摘要。执行 `python tools/check/player_performance.py --archive output/unity.zip --write` 核验原包及三份文件，再刷新 SVG 和专题中两处标记之间的结果，再执行 `python tools/check/check_quality.py --write` 和全量检查。文字解读须人工对照当次结果，特别关注反向变化。自动门禁校验步骤、顺序、原始数据、工作量和像素，避免拿开发机的绝对耗时作跨机器门槛。
 
 ### 处理运行证据预警
 
