@@ -53,13 +53,13 @@
     "record": "完整回归",
     "version": "Unity 6000.7.0f1",
     "environment": "Windows x64 Mono",
-    "revision": "d47d30d68687eadf517a2db3c2340d9d664a65ad",
+    "revision": "89cd789cccd39d8947a01cff05118ebb8f8f76c0",
     "topics": {
       "1.1.6": {
         "scope": "资源引用",
         "stage": "editor-smoke",
         "jobs": [
-          158301906809
+          158392691842
         ],
         "witness": "PASS: Groups repeated config borrows add no holds"
       },
@@ -67,7 +67,7 @@
         "scope": "状态与复用",
         "stage": "editor-smoke",
         "jobs": [
-          158301906809
+          158392691842
         ],
         "witness": "PASS: Pool reuses same instance"
       },
@@ -75,7 +75,7 @@
         "scope": "启动与退出",
         "stage": "editor-startup",
         "jobs": [
-          158301906809
+          158392691842
         ],
         "witness": "PASS: Scope scene commit destroys a replaced asset exactly once after the last hold"
       },
@@ -83,7 +83,7 @@
         "scope": "取消与重连",
         "stage": "editor-smoke",
         "jobs": [
-          158301906809
+          158392691842
         ],
         "witness": "PASS: WebSocket peer close reconnects with a new session"
       },
@@ -91,7 +91,7 @@
         "scope": "特效租约",
         "stage": "editor-smoke",
         "jobs": [
-          158301906809
+          158392691842
         ],
         "witness": "PASS: Groups concurrent effects share one prefab handle"
       },
@@ -99,7 +99,7 @@
         "scope": "页面与窗口",
         "stage": "editor-smoke",
         "jobs": [
-          158301906809
+          158392691842
         ],
         "witness": "PASS: Scope reopening Inventory rejects its own stale load and restores holds"
       },
@@ -107,7 +107,7 @@
         "scope": "身份切换",
         "stage": "player-startup",
         "jobs": [
-          158301906809
+          158392691842
         ],
         "witness": "PASS: Scope account replacement clears old page window room and account"
       },
@@ -116,14 +116,14 @@
         "stage": "player-smoke",
         "witness": "PASS: Release failed candidates preserve the readable table and live Lua reward",
         "jobs": [
-          158301906809
+          158392691842
         ]
       },
       "4.3.3": {
         "scope": "构建与回归",
         "stage": "windows-player-build",
         "jobs": [
-          158301906809
+          158392691842
         ],
         "witness": "output/showcase/GGFrameworkDemo.exe"
       },
@@ -131,7 +131,7 @@
         "scope": "本地版本回退",
         "stage": "editor-smoke",
         "jobs": [
-          158301906809
+          158392691842
         ],
         "witness": "PASS: Hot update rejects corrupt v3 and still reads v2"
       },
@@ -140,27 +140,59 @@
         "stage": "player-startup",
         "witness": "PASS: Recovery faults Payment 401 and 503 each reach the server once without refresh or replay",
         "jobs": [
-          158301906809
+          158392691842
         ]
+      },
+      "3.1.3": {
+        "scope": "性能与渲染对照",
+        "stage": "performance-pool",
+        "jobs": [
+          158392691842
+        ],
+        "step": "Measure Windows Player before and after in D3D11"
+      },
+      "2.1.3": {
+        "scope": "性能与渲染对照",
+        "stage": "performance-ui",
+        "jobs": [
+          158392691842
+        ],
+        "step": "Measure Windows Player before and after in D3D11"
+      },
+      "2.1.1": {
+        "scope": "性能与渲染对照",
+        "stage": "performance-grid",
+        "jobs": [
+          158392691842
+        ],
+        "step": "Measure Windows Player before and after in D3D11"
+      },
+      "2.1.5": {
+        "scope": "性能与渲染对照",
+        "stage": "performance-effects",
+        "jobs": [
+          158392691842
+        ],
+        "step": "Measure Windows Player before and after in D3D11"
       }
     },
     "repository": "gonglei007/GGFramework-Demo",
     "date": "2026-12-23",
     "level": "unity",
-    "boundary": "Windows 的 11 个阶段连续通过。Android 另验 ARM64 IL2CPP 开发包，未执行真机或线上渠道测试。",
+    "boundary": "Windows 11 个阶段连续通过，另采集 D3D11 开发版 Player 四组对照共 3,200 帧。Android 仅构建 ARM64 IL2CPP 开发包，未测移动真机、GPU 耗时或生产负载。",
     "kind": "ci",
-    "run_id": 51245907960,
-    "results_sha256": "5d1c16df30d548144b877f346ad1a9eadbc54e8ff87d0b9b364ddac42ca244a0",
-    "lock_sha256": "410c80b0b8f443fe1b385bf349ddbcd5b4e45b54472cadaf5240dd9c7609d10b",
-    "contract_sha256": "34f5af2b87309c7e08078b9fdbe77bbe933b40a17961b019950dfc0b37c502ae",
+    "run_id": 51272673775,
+    "results_sha256": "aeb9e3d682a43baba7096c1c92ba7d082f3c3d96256f68981940e50045a8bedb",
+    "lock_sha256": "dbf60aadcdbebbe340c961c4a03cbf89fbe192f6e772f8c32b1a03ebb74d7845",
+    "contract_sha256": "fe262fe7e9d67a94cb42fd59ab92dcf42ecbe14da22adeae5b424731bd452d02",
     "attempt": 1,
     "artifact": {
-      "id": 17628309136,
-      "digest": "sha256:6ec99b3e013a5a432adab1e6ae2312b2e02236814479fd7bba4f75d1393f8821",
-      "expires_at": "2027-01-06T04:56:04Z"
+      "id": 17640067474,
+      "digest": "sha256:ed2703995c776c6556bed1f471606194552ada3693b4e4cc44125fbce2a352c0",
+      "expires_at": "2027-01-06T07:48:16Z"
     },
-    "android_sha256": "5d200bff80077ad45a67a5eb72f34ba949bdee010b2971b82eef76327a438f97",
-    "android_fixtures": 53,
+    "android_sha256": "558d6a8698dbc6cbf03c130c35020a9c4f7cd3a3f633fbfb1ff7166382acc7f9",
+    "android_fixtures": 84,
     "cross_cases": [
       {
         "file": "reconnect-session-boundary",
@@ -253,10 +285,22 @@
           "Release failed candidates preserve the readable table and live Lua reward",
           "Release can decline then repair same-size corruption at the same version",
           "Release rejects incompatible table schema before activation",
-          "Release migrates legacy MD5 list to SHA-256 installation"
+          "Release migrates legacy MD5 list to SHA-256 installation",
+          "Release set activates table Bundle and Lua together at v1",
+          "Release set switches all groups to v2 after incremental transfer",
+          "Release set skips an unchanged verified runtime",
+          "Release set rejects a bad table before changing live content",
+          "Release set rejects a corrupt Bundle after preparing tables",
+          "Release set rejects a corrupt script after preparing both other groups",
+          "Release set rejects a verified but invalid Lua candidate",
+          "Release set cancellation disposes the candidate and preserves v2",
+          "Release set reopens all v2 groups offline after rejected updates",
+          "Release set rolls back table Bundle and Lua together offline",
+          "Release set recovers all v1 groups after same-size v2 corruption"
         ]
       }
-    ]
+    ],
+    "performance_sha256": "fd8beced0749ccd74e4e6ee6ef03566c38b07417ca2ff4a30ed38faac56e5883"
   },
   {
     "source": "docs/仓库CI验证.md",

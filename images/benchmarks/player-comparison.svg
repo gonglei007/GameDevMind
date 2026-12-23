@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="510" viewBox="0 0 600 510"
+ role="img" aria-labelledby="title desc">
+<title id="title">四组实验的工作段中位数和帧间隔 P95</title>
+<desc id="desc">分别从零起算，两张图量程不同。下表包含具体毫秒值。</desc>
+<rect width="600" height="510" fill="#f6f8fa" rx="12"/>
+<g font-family="Segoe UI,Microsoft YaHei,sans-serif" fill="#182c41" font-size="18">
+<text x="18" y="34" font-size="22" font-weight="bold">工作段 P50 · ms</text>
+<text x="18" y="76">对象复用</text>
+<text x="104" y="66" fill="#626f88">A</text>
+<rect x="125" y="52" width="365.00" height="15" rx="2" fill="#626f88"/>
+<text x="500.00" y="66">0.3357</text>
+<text x="104" y="86" fill="#007767">B</text>
+<rect x="125" y="72" width="78.95" height="15" rx="2" fill="#007767"/>
+<text x="213.95" y="86">0.0726</text>
+<text x="18" y="125">局部刷新</text>
+<text x="104" y="115" fill="#626f88">A</text>
+<rect x="125" y="101" width="358.96" height="15" rx="2" fill="#626f88"/>
+<text x="493.96" y="115">0.3301</text>
+<text x="104" y="135" fill="#007767">B</text>
+<rect x="125" y="121" width="69.65" height="15" rx="2" fill="#007767"/>
+<text x="204.65" y="135">0.0640</text>
+<text x="18" y="174">图标引用</text>
+<text x="104" y="164" fill="#626f88">A</text>
+<rect x="125" y="150" width="60.68" height="15" rx="2" fill="#626f88"/>
+<text x="195.68" y="164">0.0558</text>
+<text x="104" y="184" fill="#007767">B</text>
+<rect x="125" y="170" width="13.05" height="15" rx="2" fill="#007767"/>
+<text x="148.05" y="184">0.0120</text>
+<text x="18" y="223">网格合并</text>
+<text x="104" y="213" fill="#626f88">A</text>
+<rect x="125" y="199" width="273.27" height="15" rx="2" fill="#626f88"/>
+<text x="408.27" y="213">0.2513</text>
+<text x="104" y="233" fill="#007767">B</text>
+<rect x="125" y="219" width="119.13" height="15" rx="2" fill="#007767"/>
+<text x="254.13" y="233">0.1096</text>
+<text x="18" y="280" font-size="22" font-weight="bold">帧间隔 P95 · ms</text>
+<text x="18" y="322">对象复用</text>
+<text x="104" y="312" fill="#626f88">A</text>
+<rect x="125" y="298" width="363.80" height="15" rx="2" fill="#626f88"/>
+<text x="498.80" y="312">5.6538</text>
+<text x="104" y="332" fill="#007767">B</text>
+<rect x="125" y="318" width="363.32" height="15" rx="2" fill="#007767"/>
+<text x="498.32" y="332">5.6463</text>
+<text x="18" y="371">局部刷新</text>
+<text x="104" y="361" fill="#626f88">A</text>
+<rect x="125" y="347" width="365.00" height="15" rx="2" fill="#626f88"/>
+<text x="500.00" y="361">5.6724</text>
+<text x="104" y="381" fill="#007767">B</text>
+<rect x="125" y="367" width="362.10" height="15" rx="2" fill="#007767"/>
+<text x="497.10" y="381">5.6273</text>
+<text x="18" y="420">图标引用</text>
+<text x="104" y="410" fill="#626f88">A</text>
+<rect x="125" y="396" width="362.14" height="15" rx="2" fill="#626f88"/>
+<text x="497.14" y="410">5.6280</text>
+<text x="104" y="430" fill="#007767">B</text>
+<rect x="125" y="416" width="362.66" height="15" rx="2" fill="#007767"/>
+<text x="497.66" y="430">5.6361</text>
+<text x="18" y="469">网格合并</text>
+<text x="104" y="459" fill="#626f88">A</text>
+<rect x="125" y="445" width="362.95" height="15" rx="2" fill="#626f88"/>
+<text x="497.95" y="459">5.6406</text>
+<text x="104" y="479" fill="#007767">B</text>
+<rect x="125" y="465" width="362.93" height="15" rx="2" fill="#007767"/>
+<text x="497.93" y="479">5.6402</text>
+</g></svg>

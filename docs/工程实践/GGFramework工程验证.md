@@ -23,7 +23,7 @@
 ```powershell
 git clone https://github.com/gonglei007/GGFramework-Demo.git
 Set-Location GGFramework-Demo
-git checkout --detach d47d30d68687eadf517a2db3c2340d9d664a65ad
+git checkout --detach 89cd789cccd39d8947a01cff05118ebb8f8f76c0
 ```
 
 ## 从持有到退出
@@ -125,13 +125,13 @@ UI 导航进入背包并打开详情，返回主页。点击「启动加载并�
 
 ## 跨模块综合案例
 
-从[固定版复现步骤](https://github.com/gonglei007/GGFramework-Demo/blob/d47d30d68687eadf517a2db3c2340d9d664a65ad/documents/cross-module-regression.md)进入。先根据故障点选案例，再从[完整回归](#完整回归)取同一次运行的 Editor 与 Windows Player 记录。每端的 32 条都已包含在启动和冒烟结果中。
+从[固定版复现步骤](https://github.com/gonglei007/GGFramework-Demo/blob/89cd789cccd39d8947a01cff05118ebb8f8f76c0/documents/cross-module-regression.md)进入。先根据故障点选案例，再从[完整回归](#完整回归)取同一次运行的 Editor 与 Windows Player 记录。每端的 43 条都已包含在启动和冒烟结果中。
 
 | 案例 | 最后一个要检查的状态 | 每端证据 |
 |---|---|---|
 | [重连补拉还没到，玩家已经换号](../../cases/reconnect-session-boundary.md) | 换号后本地会话离线，旧订阅归零，重复退出释放最后一份徽标 | startup · `Recovery boundary` 8 条 |
 | [两次断线后，资料能重读，支付能重发吗](../../cases/refresh-replay-boundary.md) | 资料可重试，模拟支付各投递一次，恢复轮次不变 | startup · `Recovery faults` 10 条 |
-| [热更候选失败后，旧表和 Lua 还能一起用吗](../../cases/hot-release-fallback.md) | 候选被拒绝后表仍可读，旧虚拟机仍能调用 | smoke · `Release` 14 条 |
+| [热更候选失败后，旧表和 Lua 还能一起用吗](../../cases/hot-release-fallback.md) | 候选被拒绝后表仍可读，旧虚拟机仍能调用 | smoke · `Release` 25 条 |
 
 **本地反例与复测**　独立副本首次启动遇到 100 秒看门狗超时，首次冒烟在 `Hit particles emit` 超时。未调整超时和断言，重跑后 Editor 启动 72 项、冒烟 152 项全部通过。另在临时副本将延迟回复错误地标为新连接，触发 `Late reply escaped: Logout`，恢复后启动 72 项再次通过。同步主线的 10 条重试等待断言与 2 条 Lua 检查后，换号释放了启动数据，紧接着验证关闭时发生空引用。改为单独加载大厅，先确认资源存活再关闭，本地复测通过启动 82 项和冒烟 154 项。以上为调试过程，未计入下表。
 
@@ -141,7 +141,7 @@ UI 导航进入背包并打开详情，返回主页。点击「启动加载并�
 
 ### 配置与脚本激活
 
-对照 [4.2.3 游戏数据文件](../../mds/4.生产能力/4.2.3.游戏数据文件.md)。拒绝表结构和取消激活后，从当前表目录读取 `1,20`，再验证现有 ToLua 会话中 `Grant(7)` 返回 14。两组分别核对，未验证断电恢复与跨组原子提交。
+对照 [4.2.3 游戏数据文件](../../mds/4.生产能力/4.2.3.游戏数据文件.md)。拒绝表结构和取消激活后，从当前表目录读取 `1,20`，再验证现有 ToLua 会话中 `Grant(7)` 返回 14。另测表、Bundle 和 Lua 跨组升级、离线重开与整组回滚，未注入断电或并发读写。
 
 ## 复现自动化
 
@@ -156,37 +156,52 @@ $results = Join-Path (Split-Path $PWD.Path -Parent) ("demo-results-" + [guid]::N
 
 ## 完整回归
 
-2026-12-23（北京时间结束），Windows x64 Mono，Unity 6000.7.0f1，系统 Microsoft Windows 10.0.26300。以 [Demo d47d30d](https://github.com/gonglei007/GGFramework-Demo/blob/d47d30d68687eadf517a2db3c2340d9d664a65ad/.github/workflows/unity-regression.yml) 运行[第 1 次尝试](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51245907960/attempts/1)。本机一次性 runner 连续通过 Windows 端的 11 个阶段，随后通过 [Android 构建检查](#android-构建与真机验证)。[契约](https://github.com/gonglei007/GGFramework-Demo/blob/d47d30d68687eadf517a2db3c2340d9d664a65ad/ci/unity-regression.json) · [依赖锁](https://github.com/gonglei007/GGFramework-Demo/blob/d47d30d68687eadf517a2db3c2340d9d664a65ad/unity_project/Packages/packages-lock.json) · [脱敏结果](验证记录/Unity-Demo.json)
+2026-12-23（北京时间结束），Windows x64 Mono，Unity 6000.7.0f1，系统 Microsoft Windows 10.0.26300。以 [Demo 89cd789](https://github.com/gonglei007/GGFramework-Demo/blob/89cd789cccd39d8947a01cff05118ebb8f8f76c0/.github/workflows/unity-regression.yml) 运行[第 1 次尝试](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51272673775/attempts/1)。本机一次性 runner 连续通过 Windows 端的 11 个阶段，再完成[性能与渲染对照](#性能与渲染对照)，随后通过 [Android 构建检查](#android-构建与真机验证)。[契约](https://github.com/gonglei007/GGFramework-Demo/blob/89cd789cccd39d8947a01cff05118ebb8f8f76c0/ci/unity-regression.json) · [依赖锁](https://github.com/gonglei007/GGFramework-Demo/blob/89cd789cccd39d8947a01cff05118ebb8f8f76c0/unity_project/Packages/packages-lock.json) · [脱敏结果](验证记录/Unity-Demo.json)
 
 | 阶段 | 结果 | 原作业 |
 |---|---|---|
-| `sample-bundles` | 产物已核验 | [作业 158301906809](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51245907960/job/158301906809) |
-| `core-editmode` | 278 项 | [作业 158301906809](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51245907960/job/158301906809) |
-| `optional-audio-playmode` | 15 项 | [作业 158301906809](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51245907960/job/158301906809) |
-| `editor-smoke` | 154 项 | [作业 158301906809](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51245907960/job/158301906809) |
-| `editor-lifecycle` | 两轮 44、44 项，另 3 项 | [作业 158301906809](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51245907960/job/158301906809) |
-| `editor-startup` | 82 项 | [作业 158301906809](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51245907960/job/158301906809) |
-| `windows-player-build` | 产物已核验 | [作业 158301906809](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51245907960/job/158301906809) |
-| `player-smoke` | 153 项 | [作业 158301906809](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51245907960/job/158301906809) |
-| `player-ugui` | 14 项 | [作业 158301906809](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51245907960/job/158301906809) |
-| `player-lifecycle` | 44 项 | [作业 158301906809](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51245907960/job/158301906809) |
-| `player-startup` | 82 项 | [作业 158301906809](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51245907960/job/158301906809) |
+| `sample-bundles` | 产物已核验 | [作业 158392691842](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51272673775/job/158392691842) |
+| `core-editmode` | 280 项 | [作业 158392691842](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51272673775/job/158392691842) |
+| `optional-audio-playmode` | 15 项 | [作业 158392691842](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51272673775/job/158392691842) |
+| `editor-smoke` | 165 项 | [作业 158392691842](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51272673775/job/158392691842) |
+| `editor-lifecycle` | 两轮 44、44 项，另 3 项 | [作业 158392691842](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51272673775/job/158392691842) |
+| `editor-startup` | 82 项 | [作业 158392691842](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51272673775/job/158392691842) |
+| `windows-player-build` | 产物已核验 | [作业 158392691842](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51272673775/job/158392691842) |
+| `player-smoke` | 164 项 | [作业 158392691842](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51272673775/job/158392691842) |
+| `player-ugui` | 14 项 | [作业 158392691842](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51272673775/job/158392691842) |
+| `player-lifecycle` | 44 项 | [作业 158392691842](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51272673775/job/158392691842) |
+| `player-startup` | 82 项 | [作业 158392691842](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51272673775/job/158392691842) |
 
 Edit Mode 包含该宿主解析的测试集合。Editor 关闭 Domain Reload 连续播放两轮，报告另有末轮汇总和三项旧 Prefab 检查。Player 退出单独计数。十一个主题按对应阶段的具体断言或产物登记，同一阶段的总数只统计一次。手工操作用于复现，没有逐一点击验收。这 11 个阶段不含 Android 运行、WebGL、生产渠道或 CDN。
 
-**历史基线**　[1f1ceba 的完整回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51209012676/job/158171391432)保留作对照。Windows 工作目录的盘符映射和 Android 构建入口调整后，使用 d47d30d 的实际结果重新核对两个平台。[8de2f16 的 Windows 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50650825824/job/156291901711)用于对照。[I1-06 验收](https://github.com/gonglei007/GGFramework-Demo/blob/4416f0baf4b4e90646ffb2f69621fdee83a5c409/documents/showcase-verification.md#i1-06-资源生命周期验收)在四类作用域上补了两个问题。其一，同名背包重开时，旧请求的结果能否污染新页面。其二，场景切换提交后，被替换的旧对象能否活到最后一份持有归还，随后只销毁一次。前者由双端冒烟验证，后者用独立的 ClientFlow 和运行时对象计数，不能据此推断所有原生对象的销毁时刻。可与[补测提交的 Unity 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50647533782/job/156281596144)对照。
+**历史基线**　[1f1ceba 的完整回归](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51209012676/job/158171391432)保留作对照。Windows 工作目录的盘符映射和 Android 构建入口调整后，使用 [d47d30d](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51245907960/job/158301906809) 的实际结果重新核对两个平台。[8de2f16 的 Windows 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50650825824/job/156291901711)用于对照。[I1-06 验收](https://github.com/gonglei007/GGFramework-Demo/blob/4416f0baf4b4e90646ffb2f69621fdee83a5c409/documents/showcase-verification.md#i1-06-资源生命周期验收)在四类作用域上补了两个问题。其一，同名背包重开时，旧请求的结果能否污染新页面。其二，场景切换提交后，被替换的旧对象能否活到最后一份持有归还，随后只销毁一次。前者由双端冒烟验证，后者用独立的 ClientFlow 和运行时对象计数，不能据此推断所有原生对象的销毁时刻。可与[补测提交的 Unity 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50647533782/job/156281596144)对照。
 
 **保留失败与复测**　Demo PR #4 合入 I1-06 之前，`d3d4056` 的[首次尝试](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50645962260/attempts/1)在构建示例包时缺少 `manifest.json`。项目的 UPM 日志记录了 GGAudio 拉取连接重置，包缓存也缺少该包。确认可访问后，[同一提交重新运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50645962260/job/156280618180)通过。没有复用旧 Bundle 或减少断言。这次复测与下方 d20207c 的启动失败分别记录。
 
 合入 I1-06 后，`8f409e0` 的[首次运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50647961469/attempts/1)也缺少清单，UPM 显示 GGClient 连接重置。[第二次运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/50647961469/job/156287756049)完整通过。本页保留当时的失败原因和复测链接。
 
+### 性能与渲染对照
+
+[实测专题](../工程专题/Unity客户端性能与渲染实测.md) · [原始逐帧数据](验证记录/Windows-Performance.json)
+
+同一作业另启带图形设备的 Windows Player。四组共用同一进程，每组交替比较四轮。下面按实验登记，不能把它们计作四次独立运行。
+
+| 阶段 | 结果 | 原作业 |
+|---|---|---|
+| `performance-pool` | 4 对，800 帧 | [作业 158392691842](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51272673775/job/158392691842) |
+| `performance-ui` | 4 对，800 帧 | [作业 158392691842](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51272673775/job/158392691842) |
+| `performance-effects` | 4 对，800 帧 | [作业 158392691842](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51272673775/job/158392691842) |
+| `performance-grid` | 4 对，800 帧 | [作业 158392691842](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51272673775/job/158392691842) |
+
+对应正文见[客户端优化](../../mds/3.研发能力/3.1.3.客户端优化.md)、[UI](../../mds/2.技术能力/2.1.3.UI.md)、[图形与渲染](../../mds/2.技术能力/2.1.1.图形与渲染.md)、[动画与特效](../../mds/2.技术能力/2.1.5.动画与特效.md)。
+
 ## Android 构建与真机验证
 
-**已验证到打包，尚无真机结果。** [同一作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51245907960/job/158301906809)在 Windows 阶段之后用 Unity 6000.7.0f1 独立检出 `d47d30d`，生成 ARM64 IL2CPP 开发 APK。[构建记录](验证记录/Android-Demo.json)中 `deviceRun.result` 为 `NotRun`。没有可用测试手机，未安装、启动或测量移动端资源释放。真机还需运行回环资源包、热更与 Lua 补丁用例，核验拒绝候选、保留旧实例和重新加载。
+**已验证到打包，尚无真机结果。** [同一作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51272673775/job/158392691842)在 Windows 阶段之后用 Unity 6000.7.0f1 独立检出 `89cd789`，生成 ARM64 IL2CPP 开发 APK。[构建记录](验证记录/Android-Demo.json)中 `deviceRun.result` 为 `NotRun`。没有可用测试手机，未安装、启动或测量移动端资源释放。真机还需运行回环资源包、热更与 Lua 补丁用例，核验拒绝候选、保留旧实例和重新加载。
 
-- **构建检查**　[打包入口](https://github.com/gonglei007/GGFramework-Demo/blob/d47d30d68687eadf517a2db3c2340d9d664a65ad/unity_project/Assets/FrameworkShowcase/Editor/AndroidRegressionBuild.cs)重建 Android 资源并写入提交号。[检查脚本](https://github.com/gonglei007/GGFramework-Demo/blob/d47d30d68687eadf517a2db3c2340d9d664a65ad/tools/ci/android_regression.py)验证开发签名、独立包名、启动 Activity、唯一 ABI、三份 AArch64 原生库（含 ToLua 的 11 个动态导出）、IL2CPP 元数据与 53 个资源样本（包含 14 个基础文件及热更新表格、Lua 与迁移样本）。包大小和 SHA-256 以本次归档为准，本地重签或重建后要重新计算。
-- **为什么还要上机**　[启动适配](https://github.com/gonglei007/GGFramework-Demo/blob/d47d30d68687eadf517a2db3c2340d9d664a65ad/unity_project/Assets/FrameworkShowcase/ShowcaseFiles.cs)先把包内资源提取到缓存目录，再交给回环服务和文件加载接口。构建成功无法说明设备上解包、版本回退、网络访问和场景切换都能工作。
-- **补测方法**　用上方宿主提交，按 [开发包与 USB 复现步骤](https://github.com/gonglei007/GGFramework-Demo/blob/d47d30d68687eadf517a2db3c2340d9d664a65ad/documents/android-regression.md)另跑 `Invoke-AndroidRegression.ps1`。准备一台单用户 ARM64 实体手机，确认已授权 USB 调试并且没有同名测试包。仅在本地显式使用 `--physical-usb`，核对安装包摘要，两轮之间强制停止并保留数据，结束卸载。
+- **构建检查**　[打包入口](https://github.com/gonglei007/GGFramework-Demo/blob/89cd789cccd39d8947a01cff05118ebb8f8f76c0/unity_project/Assets/FrameworkShowcase/Editor/AndroidRegressionBuild.cs)重建 Android 资源并写入提交号。[检查脚本](https://github.com/gonglei007/GGFramework-Demo/blob/89cd789cccd39d8947a01cff05118ebb8f8f76c0/tools/ci/android_regression.py)验证开发签名、独立包名、启动 Activity、唯一 ABI、三份 AArch64 原生库（含 ToLua 的 11 个动态导出）、IL2CPP 元数据与 84 个资源样本（含表、Bundle、Lua、迁移和发布集合清单）。包大小和 SHA-256 以本次归档为准，本地重签或重建后要重新计算。
+- **为什么还要上机**　[启动适配](https://github.com/gonglei007/GGFramework-Demo/blob/89cd789cccd39d8947a01cff05118ebb8f8f76c0/unity_project/Assets/FrameworkShowcase/ShowcaseFiles.cs)先把包内资源提取到缓存目录，再交给回环服务和文件加载接口。构建成功无法说明设备上解包、版本回退、网络访问和场景切换都能工作。
+- **补测方法**　用上方宿主提交，按 [开发包与 USB 复现步骤](https://github.com/gonglei007/GGFramework-Demo/blob/89cd789cccd39d8947a01cff05118ebb8f8f76c0/documents/android-regression.md)另跑 `Invoke-AndroidRegression.ps1`。准备一台单用户 ARM64 实体手机，确认已授权 USB 调试并且没有同名测试包。仅在本地显式使用 `--physical-usb`，核对安装包摘要，两轮之间强制停止并保留数据，结束卸载。
 - **通过条件**　每轮独立标识、Unity 版本、成功标记与 82 条启动断言都要匹配。另查回环 Bundle、热更新和发布断言，不能只看启动结果。重点观察前台恢复和断线重连是否共用一次刷新、离线积分能否去重补拉，以及取消后的旧回调、换号时的会话交接、场景切换及最后一份持有释放。拒绝或超时场景还要检查并发刷新能否合并，登录和支付请求会不会被自动重放。登记设备型号、系统 API、提交、实装 APK 摘要、两轮结果和清理情况。离线模拟不计入真机。回环服务模拟的登录与支付只用于验证请求行为。强制停止也不能证明自然退出、系统杀进程、前后台恢复、ToLua、支付渠道或发布包正常。
 
 <details>
@@ -206,16 +221,16 @@ Edit Mode 包含该宿主解析的测试集合。Editor 关闭 Domain Reload 连
 | 阶段 | 结果 | 实际核对 |
 |---|---|---|
 | `sample-bundles` | 产物已核验 | 资源清单、共享依赖及故障样本的校验清单 |
-| `core-editmode` | 215/215 | 按该项目解析的包集合统计，不只覆盖 Core |
-| `optional-audio-playmode` | 15/15 | 音频播放与释放 |
-| `editor-smoke` | 119 项 | 状态守卫、资源引用、回环通信、UI 归属、特效与热更 |
-| `editor-lifecycle` | 每轮 42 项 | 关闭 Domain Reload 的两个播放退出周期，另核对 3 个旧 Prefab |
-| `editor-startup` | 首轮失败，复测 33 项 | 启动取消与重试、会话交接和恢复 |
+| `core-editmode` | 280 项 | 按该项目解析的包集合统计，不只覆盖 Core |
+| `optional-audio-playmode` | 15 项 | 音频播放与释放 |
+| `editor-smoke` | 165 项 | 状态守卫、资源引用、回环通信、UI 归属、特效与热更 |
+| `editor-lifecycle` | 两轮 44、44 项，另 3 项 | 关闭 Domain Reload 的两个播放退出周期，另核对 3 个旧 Prefab |
+| `editor-startup` | 82 项 | 启动取消与重试、会话交接和恢复 |
 | `windows-player-build` | 产物已核验 | Windows x64 Mono Player 构建 |
-| `player-smoke` | 118 项 | 独立进程中的大厅冒烟 |
+| `player-smoke` | 164 项 | 独立进程中的大厅冒烟 |
 | `player-ugui` | 14 项 | 独立 UGUI 场景 |
-| `player-lifecycle` | 42 项 | 退出、重开及资源释放 |
-| `player-startup` | 33 项 | 启动交接与运行期恢复 |
+| `player-lifecycle` | 44 项 | 退出、重开及资源释放 |
+| `player-startup` | 82 项 | 启动交接与运行期恢复 |
 
 **启动失败与复测**　首轮 [StartupShowcase.cs 第 370 行](https://github.com/gonglei007/GGFramework-Demo/blob/d20207c02c1436338ed3f36ba75e47ed475c0b20/unity_project/Assets/FrameworkShowcase/StartupShowcase.cs#L370) 的 `Startup activates and reads v2` 断言失败，进程退出码为 1。它同时检查启动状态与发布的数据版本。没有足够证据归因于网络、超时或损坏的资源。该故障与冒烟用例主动损坏 v3 是两件事。
 

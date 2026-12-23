@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import re
 
+import player_performance as perf
 from evidence import (ANDROID_REPORT, ARTIFACT_WARNING_DAYS, KB, DEMO, LEVELS, RETEST_DAYS,
                       WARNING_DAYS, WORKFLOWS, review_dates, verify_offline)
 from content_catalog import build_catalog, doc_id, md_link, relative
@@ -267,6 +268,8 @@ def check_evidence(root, audit, targets):
                     article.evidence[-1]["android"] = android
                 if "witness" in item:
                     article.evidence[-1]["witness"] = item["witness"]
+                elif repo == DEMO and ident in perf.TOPICS:
+                    article.evidence[-1]["witness"] = "Windows-Performance.json · " + perf.TOPICS[ident]
 
 
 def populated(dest):
@@ -581,6 +584,24 @@ def render(audit: Audit, root: Path = ROOT) -> str:
             if "android" not in item:
                 continue
             build = item["android"]
+            if (root / perf.RAW).is_file():
+                sample = json.loads((root / perf.RAW).read_bytes())
+                stats = perf.summarize(sample)
+                lines += ["### Windows Player 性能实测", "",
+                          f"{item['date']} · `{item['revision'][:7]}` · {sample['gpu']} · "
+                          "D3D11 · 1280 × 720 · 32 段共 3,200 个采样帧。"
+                          "与桌面回归共用一次 CI，单独启动开发版 Player。", "",
+                          "| 实验 | 工作段 P50 ms，A → B | 帧间隔 P95 ms，A → B |",
+                          "|---|---:|---:|"]
+                for case, label in perf.CASES.items():
+                    a, b = stats[case, "A"], stats[case, "B"]
+                    lines.append(f"| {label} | {a['p50']:.4f} → {b['p50']:.4f} | "
+                                 f"{a['interval']:.4f} → {b['interval']:.4f} |")
+                lines += ["", link("实测、取舍与复现", perf.GUIDE.as_posix()) + " · "
+                          + link("逐帧原始数据", perf.RAW.as_posix()) + " · "
+                          + link("归档与作业", item["source"], "性能与渲染对照"), "",
+                          "工作段为主线程调用的墙钟时间，包含等待。帧间隔不能当作 GPU 耗时，"
+                          "开发版结果不外推到移动设备。", ""]
             lines += ["### Android ARM64 IL2CPP 构建", "",
                       f"{item['date']} · `{item['revision'][:7]}` · {link(article.title, article.path)}", "",
                       f"开发 APK 已通过签名、原生库（含 ToLua）、元数据和 {build['fixtureCount']} 个样本文件检查，"
@@ -608,7 +629,7 @@ def render(audit: Audit, root: Path = ROOT) -> str:
                          f"`{item['stage']}` · {item['result']} |")
         if first["kind"] == "ci" and first["repository"] == DEMO:
             lines += ["", "<details>", "<summary>核对 Unity 断言和产物</summary>", "",
-                      "[脱敏归档](工程实践/验证记录/Unity-Demo.json)", ""]
+                      "[桌面回归](工程实践/验证记录/Unity-Demo.json) · [性能实测](工程实践/验证记录/Windows-Performance.json)", ""]
             lines += [f"- {item['scope']}　`{item['witness']}`" for _, item in rows]
             lines += ["", "</details>"]
         lines.append("")

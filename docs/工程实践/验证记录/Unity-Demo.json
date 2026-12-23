@@ -1,45 +1,53 @@
 {
   "schemaVersion": 1,
   "repository": "gonglei007/GGFramework-Demo",
-  "commit": "d47d30d68687eadf517a2db3c2340d9d664a65ad",
+  "commit": "89cd789cccd39d8947a01cff05118ebb8f8f76c0",
   "unityVersion": "6000.7.0f1",
   "result": "Passed",
   "stages": [
     {
       "name": "sample-bundles",
-      "startedUtc": "2026-12-23T04:39:56.7929254+00:00",
-      "finishedUtc": "2026-12-23T04:40:31.9767332+00:00",
+      "startedUtc": "2026-12-23T07:32:31.5917437+00:00",
+      "finishedUtc": "2026-12-23T07:33:03.3122330+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
       "reports": [],
       "producedFiles": [
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/manifest.json",
-          "sha256": "a6bcddfdd41b3074645f5d4f1853e39f01b89928b95bb0cf3abe0db3db19a77c"
+          "sha256": "a6bcddfdd41b3074645f5d4f1853e39f01b89928b95bb0cf3abe0db3db19a77c",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/manifest.json"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency",
-          "sha256": "2599d268f4a996a85efadda25692ec2c913ad522549b0d52c9a30a80090ddd4d"
+          "sha256": "2599d268f4a996a85efadda25692ec2c913ad522549b0d52c9a30a80090ddd4d",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/HotUpdate/v3/checksums.json",
-          "sha256": "75a96303c8d4528f905a6abb9e22d1a6df69d243d85d03d76c6ad8855131d8ea"
+          "sha256": "75a96303c8d4528f905a6abb9e22d1a6df69d243d85d03d76c6ad8855131d8ea",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/HotUpdate/v3/checksums.json"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/table/v1/achieve.zip",
-          "sha256": "0602872c68a36f682d68f926e224b73aada5b07ed3f7411d456e223cb5decbbf"
+          "sha256": "0602872c68a36f682d68f926e224b73aada5b07ed3f7411d456e223cb5decbbf",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/table/v1/achieve.zip"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/asset/v2/delta.zip",
-          "sha256": "5ae206204f71a3ee10596baba7a59019bb4aa56a2da73610f8934d96ea396767"
+          "sha256": "5ae206204f71a3ee10596baba7a59019bb4aa56a2da73610f8934d96ea396767",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/asset/v2/delta.zip"
+        },
+        {
+          "sha256": "5fcb3e065cd5854fe3753757ef15080f7befe5c1a2a0aa82d80d3f4f58fcc1ed",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/release-sets/v2.json"
+        },
+        {
+          "sha256": "fb7273070b8f35fb39baabf407bb5ad07dd2e4a988467ae1d26a788a7b4086ba",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/bundle/v2/showcasehotfix-v2"
         }
       ]
     },
     {
       "name": "core-editmode",
-      "startedUtc": "2026-12-23T04:40:32.2587938+00:00",
-      "finishedUtc": "2026-12-23T04:42:23.9900679+00:00",
+      "startedUtc": "2026-12-23T07:33:03.6753683+00:00",
+      "finishedUtc": "2026-12-23T07:34:44.6648790+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": false,
@@ -47,8 +55,8 @@
       "reports": [
         {
           "kind": "nunit",
-          "total": 278,
-          "passed": 278,
+          "total": 280,
+          "passed": 280,
           "failed": 0,
           "skipped": 0,
           "inconclusive": 0,
@@ -622,6 +630,14 @@
               "result": "Passed"
             },
             {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.SetPublisherPinsIndependentVersionsAndRefusesBrokenRollback",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.SetRejectsDuplicateAndEscapingNamesAndConcurrentOwners",
+              "result": "Passed"
+            },
+            {
               "name": "GGFramework.Demo.Tests.HotReleaseTests.UnsafeNames(\"../outside\")",
               "result": "Passed"
             },
@@ -1166,15 +1182,15 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "96d09a1edcfaeac37a9f84d92b8976d0a658e4297eefdd7d214825eec484206a"
+          "rawReportSha256": "b6da07f1648d8eb973607f8f27f05b7ce8f224d027a22a12fe8798e4463f983f"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "optional-audio-playmode",
-      "startedUtc": "2026-12-23T04:42:24.2472740+00:00",
-      "finishedUtc": "2026-12-23T04:42:48.2379896+00:00",
+      "startedUtc": "2026-12-23T07:34:44.8632501+00:00",
+      "finishedUtc": "2026-12-23T07:35:07.2274922+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": true,
@@ -1249,22 +1265,22 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "f7b22483b0444f845a3330c04c38d9ad116f3586c10d40c48cb2f4806fa8ddab"
+          "rawReportSha256": "0753c44f6e96f438f57054bf5d5609f22693d2a87bcf3cc03f3fddc156dd79ee"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-smoke",
-      "startedUtc": "2026-12-23T04:42:48.4897852+00:00",
-      "finishedUtc": "2026-12-23T04:43:45.2584061+00:00",
+      "startedUtc": "2026-12-23T07:35:07.4312661+00:00",
+      "finishedUtc": "2026-12-23T07:36:00.9110147+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 154,
+          "passedAssertions": 165,
           "assertions": [
             "PASS: FSM guard rejects without coins",
             "PASS: Typed event delivers payload",
@@ -1373,6 +1389,17 @@
             "PASS: Release cancellation before activation preserves tables",
             "PASS: Release failed candidates preserve the readable table and live Lua reward",
             "PASS: Release migrates legacy MD5 list to SHA-256 installation",
+            "PASS: Release set activates table Bundle and Lua together at v1",
+            "PASS: Release set switches all groups to v2 after incremental transfer",
+            "PASS: Release set skips an unchanged verified runtime",
+            "PASS: Release set rejects a bad table before changing live content",
+            "PASS: Release set rejects a corrupt Bundle after preparing tables",
+            "PASS: Release set rejects a corrupt script after preparing both other groups",
+            "PASS: Release set rejects a verified but invalid Lua candidate",
+            "PASS: Release set cancellation disposes the candidate and preserves v2",
+            "PASS: Release set reopens all v2 groups offline after rejected updates",
+            "PASS: Release set rolls back table Bundle and Lua together offline",
+            "PASS: Release set recovers all v1 groups after same-size v2 corruption",
             "PASS: Budget cache protects active textures above budget",
             "PASS: Budget scope retains A and destroys idle B",
             "PASS: Zero budget still preserves protected textures",
@@ -1527,6 +1554,17 @@
             "Release can decline then repair same-size corruption at the same version",
             "Release rejects incompatible table schema before activation",
             "Release migrates legacy MD5 list to SHA-256 installation",
+            "Release set activates table Bundle and Lua together at v1",
+            "Release set switches all groups to v2 after incremental transfer",
+            "Release set skips an unchanged verified runtime",
+            "Release set rejects a bad table before changing live content",
+            "Release set rejects a corrupt Bundle after preparing tables",
+            "Release set rejects a corrupt script after preparing both other groups",
+            "Release set rejects a verified but invalid Lua candidate",
+            "Release set cancellation disposes the candidate and preserves v2",
+            "Release set reopens all v2 groups offline after rejected updates",
+            "Release set rolls back table Bundle and Lua together offline",
+            "Release set recovers all v1 groups after same-size v2 corruption",
             "Budget cache protects active textures above budget",
             "Budget scope retains A and destroys idle B",
             "Budget LRU touch keeps newest idle A",
@@ -1555,15 +1593,15 @@
             "Scope back destroys old page cards and preserves the shared badge",
             "Scope reopening Inventory rejects its own stale load and restores holds"
           ],
-          "rawReportSha256": "3c43ad8fce93fae457c2f0ccbd086f39879aea4b987862b99223f2398b90df36"
+          "rawReportSha256": "03db44b9b27413a8652a05e23283f76c954426c63ed4511b4a42f9d848365e0a"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-lifecycle",
-      "startedUtc": "2026-12-23T04:43:45.4942924+00:00",
-      "finishedUtc": "2026-12-23T04:44:06.3548990+00:00",
+      "startedUtc": "2026-12-23T07:36:01.1400458+00:00",
+      "finishedUtc": "2026-12-23T07:36:21.0748381+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -1803,8 +1841,8 @@
     },
     {
       "name": "editor-startup",
-      "startedUtc": "2026-12-23T04:44:06.6238118+00:00",
-      "finishedUtc": "2026-12-23T04:44:40.6842440+00:00",
+      "startedUtc": "2026-12-23T07:36:21.2950748+00:00",
+      "finishedUtc": "2026-12-23T07:36:57.1003171+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -1987,30 +2025,30 @@
     },
     {
       "name": "windows-player-build",
-      "startedUtc": "2026-12-23T04:44:40.9401940+00:00",
-      "finishedUtc": "2026-12-23T04:45:32.9119840+00:00",
+      "startedUtc": "2026-12-23T07:36:57.3366818+00:00",
+      "finishedUtc": "2026-12-23T07:37:44.4946412+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
       "reports": [],
       "producedFiles": [
         {
-          "file": "output/showcase/GGFrameworkDemo.exe",
-          "sha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab"
+          "sha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab",
+          "file": "output/showcase/GGFrameworkDemo.exe"
         }
       ]
     },
     {
       "name": "player-smoke",
-      "startedUtc": "2026-12-23T04:45:33.1663280+00:00",
-      "finishedUtc": "2026-12-23T04:46:15.1650218+00:00",
+      "startedUtc": "2026-12-23T07:37:44.7632512+00:00",
+      "finishedUtc": "2026-12-23T07:38:25.3094119+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 153,
+          "passedAssertions": 164,
           "assertions": [
             "PASS: FSM guard rejects without coins",
             "PASS: Typed event delivers payload",
@@ -2118,6 +2156,17 @@
             "PASS: Release cancellation before activation preserves tables",
             "PASS: Release failed candidates preserve the readable table and live Lua reward",
             "PASS: Release migrates legacy MD5 list to SHA-256 installation",
+            "PASS: Release set activates table Bundle and Lua together at v1",
+            "PASS: Release set switches all groups to v2 after incremental transfer",
+            "PASS: Release set skips an unchanged verified runtime",
+            "PASS: Release set rejects a bad table before changing live content",
+            "PASS: Release set rejects a corrupt Bundle after preparing tables",
+            "PASS: Release set rejects a corrupt script after preparing both other groups",
+            "PASS: Release set rejects a verified but invalid Lua candidate",
+            "PASS: Release set cancellation disposes the candidate and preserves v2",
+            "PASS: Release set reopens all v2 groups offline after rejected updates",
+            "PASS: Release set rolls back table Bundle and Lua together offline",
+            "PASS: Release set recovers all v1 groups after same-size v2 corruption",
             "PASS: Budget cache protects active textures above budget",
             "PASS: Budget scope retains A and destroys idle B",
             "PASS: Zero budget still preserves protected textures",
@@ -2272,6 +2321,17 @@
             "Release can decline then repair same-size corruption at the same version",
             "Release rejects incompatible table schema before activation",
             "Release migrates legacy MD5 list to SHA-256 installation",
+            "Release set activates table Bundle and Lua together at v1",
+            "Release set switches all groups to v2 after incremental transfer",
+            "Release set skips an unchanged verified runtime",
+            "Release set rejects a bad table before changing live content",
+            "Release set rejects a corrupt Bundle after preparing tables",
+            "Release set rejects a corrupt script after preparing both other groups",
+            "Release set rejects a verified but invalid Lua candidate",
+            "Release set cancellation disposes the candidate and preserves v2",
+            "Release set reopens all v2 groups offline after rejected updates",
+            "Release set rolls back table Bundle and Lua together offline",
+            "Release set recovers all v1 groups after same-size v2 corruption",
             "Budget cache protects active textures above budget",
             "Budget scope retains A and destroys idle B",
             "Budget LRU touch keeps newest idle A",
@@ -2300,15 +2360,15 @@
             "Scope back destroys old page cards and preserves the shared badge",
             "Scope reopening Inventory rejects its own stale load and restores holds"
           ],
-          "rawReportSha256": "3b042f815113f41727f3c625598c3b93b2fe2eb5821551cb34c14d8f58600650"
+          "rawReportSha256": "153829412d7569e827b5e5d8ab88680516aa9e258e48324fd2096e6ebd9ade8d"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "player-ugui",
-      "startedUtc": "2026-12-23T04:46:15.1697278+00:00",
-      "finishedUtc": "2026-12-23T04:46:19.8285044+00:00",
+      "startedUtc": "2026-12-23T07:38:25.3139489+00:00",
+      "finishedUtc": "2026-12-23T07:38:29.7540576+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": true,
@@ -2348,8 +2408,8 @@
     },
     {
       "name": "player-lifecycle",
-      "startedUtc": "2026-12-23T04:46:19.8335483+00:00",
-      "finishedUtc": "2026-12-23T04:46:24.3984957+00:00",
+      "startedUtc": "2026-12-23T07:38:29.7579140+00:00",
+      "finishedUtc": "2026-12-23T07:38:33.9158357+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -2431,8 +2491,8 @@
     },
     {
       "name": "player-startup",
-      "startedUtc": "2026-12-23T04:46:24.4032933+00:00",
-      "finishedUtc": "2026-12-23T04:46:35.9000361+00:00",
+      "startedUtc": "2026-12-23T07:38:33.9196344+00:00",
+      "finishedUtc": "2026-12-23T07:38:47.6414571+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -2615,9 +2675,9 @@
     }
   ],
   "environment": {
+    "batchmode": true,
     "os": "Microsoft Windows 10.0.26300",
-    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf",
     "architecture": "X64",
-    "batchmode": true
+    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf"
   }
 }

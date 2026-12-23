@@ -10,6 +10,8 @@ import tarfile
 
 import yaml
 
+import player_performance as perf
+
 KB = "gonglei007/GameDevMind"
 DEMO = "gonglei007/GGFramework-Demo"
 WORKFLOWS = {KB: ".github/workflows/format-check.yml", DEMO: ".github/workflows/unity-regression.yml"}
@@ -236,6 +238,8 @@ def check_unity(run, raw):
         else:
             counts[name] = f"{totals[0]} 项" if totals else "产物已核验"
     for ident, item in run["topics"].items():
+        if ident in perf.TOPICS and item["stage"] == "performance-" + perf.TOPICS[ident]:
+            continue  # Checked independently against the raw performance artifact.
         if not item.get("witness") or item["witness"] not in witnesses[item["stage"]]:
             raise ValueError(f"{ident} 的断言或文件不在登记阶段")
     check_cross_cases(run, data["stages"])
@@ -264,7 +268,7 @@ def check_android(run, raw, desktop_finished):
             or build["package"] != "com.gonglei.ggframework.demo.regression"
             or build["launcher"] != "com.unity3d.player.UnityPlayerActivity"
             or build["metadata"] != "assets/bin/Data/Managed/Metadata/global-metadata.dat"
-            or type(build["fixtureCount"]) is not int or build["fixtureCount"] < 53
+            or type(build["fixtureCount"]) is not int or build["fixtureCount"] < 84
             or build["fixtureCount"] != run["android_fixtures"] or build["signatureVerified"] is not True
             or type(build["bytes"]) is not int or build["bytes"] <= 0
             or not re.fullmatch(HEX, build.get("toluaSha256", ""))
@@ -304,15 +308,22 @@ def verify_offline(root, run, recorded_date, rows):
         if not re.fullmatch(HEX, run["lock_sha256"]) or not re.fullmatch(HEX, run["contract_sha256"]):
             raise ValueError("缺少锁或契约摘要")
         if (type(run["run_id"]) is not int or run["run_id"] <= 0
-                or any(t["stage"] not in STAGES for t in run["topics"].values())):
+                or any(t["stage"] not in STAGES and
+                       (ident not in perf.TOPICS or t["stage"] != "performance-" + perf.TOPICS[ident])
+                       for ident, t in run["topics"].items())):
             raise ValueError("Unity 运行编号或登记阶段错误")
         raw = (root / "docs/工程实践/验证记录/Unity-Demo.json").read_bytes()
         counts = check_unity(run, raw)
+        counts.update({"performance-" + key: "4 对，800 帧" for key in perf.CASES})
         if rows != counts:
             raise ValueError("Unity 阶段表与实际结果不符")
         if run["topics"].get("4.3.3", {}).get("stage") != "windows-player-build":
             raise ValueError("缺少构建与回归主题")
-        return check_android(run, (root / ANDROID_REPORT).read_bytes(), json.loads(raw)["stages"][-1]["finishedUtc"])
+        finished = json.loads(raw)["stages"][-1]["finishedUtc"]
+        mobile = (root / ANDROID_REPORT).read_bytes()
+        build = check_android(run, mobile, finished)
+        perf.verify(root, run, finished, json.loads(mobile)["finishedUtc"])
+        return build
 
 
 if __name__ == "__main__":
