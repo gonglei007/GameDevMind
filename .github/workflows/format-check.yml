@@ -21,6 +21,16 @@ jobs:
           python-version: '3.11'
       - name: Install check dependencies
         run: pip install -r tools/check/requirements.txt
+      - name: Verify C++ span feature boundary
+        run: python 'code/gamedevmind/2.技术能力/2.1.7.平台开发/version_probes/probe.py' cpp
+      - name: Verify Android R8 callback retention
+        run: |
+          if [ ! -f "$ANDROID_HOME/build-tools/36.0.0/lib/d8.jar" ]; then
+            sdkmanager 'build-tools;36.0.0'
+          fi
+          python 'code/gamedevmind/2.技术能力/2.1.7.平台开发/version_probes/probe.py' r8
+      - name: Verify Linux loopback listener states
+        run: python 'code/gamedevmind/2.技术能力/2.1.7.平台开发/version_probes/probe.py' linux
       - name: Install workbook dependency
         run: python -m pip install -r 'code/gamedevmind/4.生产能力/4.2.3.游戏数据文件/excel_to_json/requirements.txt'
       - name: Verify GM approvals and idempotent grants
