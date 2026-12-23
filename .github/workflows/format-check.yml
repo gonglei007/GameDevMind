@@ -25,6 +25,8 @@ jobs:
         run: python 'code/gamedevmind/2.技术能力/2.1.7.平台开发/version_probes/probe.py' cpp
       - name: Verify Android R8 callback retention
         run: |
+          export JAVA_HOME="${JAVA_HOME_17_X64:?JDK 17 required}"
+          export PATH="$JAVA_HOME/bin:$PATH"
           if [ ! -f "$ANDROID_HOME/build-tools/36.0.0/lib/d8.jar" ]; then
             sdkmanager 'build-tools;36.0.0'
           fi
