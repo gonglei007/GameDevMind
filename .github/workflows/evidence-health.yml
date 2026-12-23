@@ -1,8 +1,10 @@
 name: Evidence health
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
   schedule:
-    - cron: '23 2 * * 1'
+    - cron: '23 2 * * *'
 
 permissions:
   contents: read
@@ -27,4 +29,12 @@ jobs:
       - name: Compare the recorded Git trees and Actions jobs
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python tools/check/check_evidence_health.py --history
+        run: python tools/check/check_evidence_health.py --history --json-out evidence-health.json
+      - name: Save diagnostics even when the audit fails
+        if: ${{ !cancelled() && hashFiles('evidence-health.json') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-health-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence-health.json
+          if-no-files-found: error
+          retention-days: 14

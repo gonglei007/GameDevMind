@@ -22,6 +22,17 @@ STAGES = ("sample-bundles", "core-editmode", "optional-audio-playmode", "editor-
 HEX = r"[a-f0-9]{64}"
 
 
+# Calendar days in the registry use UTC+8. A static report must not depend on today's date.
+RETEST_DAYS = 90
+WARNING_DAYS = 14
+ARTIFACT_WARNING_DAYS = 7
+
+
+def review_dates(recorded):
+    due = date.fromisoformat(recorded) + timedelta(days=RETEST_DAYS)
+    return due - timedelta(days=WARNING_DAYS), due
+
+
 def digest(data):
     return sha256(data).hexdigest()
 

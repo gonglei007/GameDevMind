@@ -1,8 +1,16 @@
 """Offline regression tests for provenance, freshness and fail-closed evidence."""
-from datetime import date
+from contextlib import redirect_stdout
+from datetime import datetime, timedelta, timezone
+from io import StringIO
+import os
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
 import json
 import unittest
 from unittest.mock import patch
+
+import yaml
 
 import check_evidence_health as health
 from evidence import (ANDROID_REPORT, ANDROID_STEP, DEMO, KB, REGISTRY, WORKFLOWS,
@@ -11,7 +19,8 @@ from evidence import (ANDROID_REPORT, ANDROID_STEP, DEMO, KB, REGISTRY, WORKFLOW
 
 class ProvenanceTests(unittest.TestCase):
     def setUp(self):
-        self.run_info = dict(repository=KB, revision="a" * 40, run_id=13, kind="ci",
+        self.run_info = dict(source="docs/test.md", record="audit", inputs_sha256="bound",
+                             repository=KB, revision="a" * 40, run_id=13, kind="ci",
                              date="2026-12-20", attempt=1,
                              topics={"1": {"jobs": [42], "step": "exercise"}})
         self.meta = dict(id=13, head_sha="a" * 40, run_attempt=1, path=WORKFLOWS[KB],
@@ -24,6 +33,9 @@ class ProvenanceTests(unittest.TestCase):
     def test_attempt_and_job_identity(self):
         check = health.validate_jobs
         check(self.run_info, self.meta, {"jobs": [self.job]})
+        for jobs in ({"total_count": 2, "jobs": [self.job]}, {"jobs": [self.job, self.job]}):
+            with self.assertRaisesRegex(ValueError, "作业列表"):
+                check(self.run_info, self.meta, jobs)
         for field, bad in (("repository", {"full_name": DEMO}), ("run_attempt", 2),
                            ("head_sha", "b" * 40), ("id", 14), ("conclusion", "cancelled"),
                            ("path", "other"), ("updated_at", "2026-12-19T15:50:00Z")):
@@ -35,21 +47,123 @@ class ProvenanceTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 check(self.run_info, self.meta, {"jobs": [{**self.job, field: bad}]})
 
-    def test_expired_is_not_a_failed_test(self):
-        a = {"name": "unity-regression-" + self.run_info["revision"], "expired": True}
-        for items in ([], [a]):
-            self.assertIn("归档", health.artifact_note(self.run_info, {"artifacts": items}))
-        a.update(expired=False, id=3, digest="sha256:" + "a" * 64)
-        self.run_info["artifact"] = dict(a)
-        with self.assertRaisesRegex(ValueError, "ZIP"):
-            health.artifact_note(self.run_info, {"artifacts": [{**a, "digest": "different"}]})
-        self.assertIn("保留期内", health.artifact_note(self.run_info, {"artifacts": [a]}))
+    def inspect_at(self, now):
+        with patch.object(health, "current", return_value="bound"), \
+                patch.object(health, "api", side_effect=[self.meta, {"jobs": [self.job]}]):
+            return health.inspect(self.run_info, now, False)
 
-    def test_future_and_old_records(self):
+    def test_warning_due_and_timezone(self):
+        # Dec 20 + 90 calendar days = Mar 20 at midnight in UTC+8.
+        due = datetime(2027, 3, 19, 16, tzinfo=timezone.utc)
+        for left, status in ((15, "ok"), (14, "warning"), (1, "warning"),
+                             (0, "overdue"), (-1, "overdue")):
+            with self.subTest(left=left):
+                row = self.inspect_at(due - timedelta(days=left))
+                self.assertEqual((status, left, "2027-03-06", "2027-03-20"),
+                                 (row["status"], row["days_left"], row["warn_on"], row["due_on"]))
+                self.assertEqual(left <= 0, health.summarize([row], due, False)["failed"])
+                self.assertEqual(left <= 14, bool(health.annotation(row)))
+        self.assertEqual("warning", self.inspect_at(due - timedelta(seconds=1))["status"])
+        self.assertEqual("error", self.inspect_at(datetime(2026, 12, 19, tzinfo=timezone.utc))["status"])
+
+    def test_local_history_never_renews_expired_ci(self):
+        now = datetime(2027, 4, 1, tzinfo=timezone.utc)
+        local = health.inspect(dict(self.run_info, kind="local"), now, True)
+        self.assertEqual("reminder", local["status"])
+        self.assertNotIn("due_on", local)
         with self.assertRaises(ValueError):
-            health.review(self.run_info, date(2026, 12, 19))
-        with patch.object(health, "api", side_effect=[self.meta, {"jobs": [self.job]}]):
-            self.assertIn("建议复测", health.review(self.run_info, date(2027, 4, 1)))
+            health.summarize([local], now, True)
+        report = health.summarize([self.inspect_at(now), local], now, False)
+        self.assertEqual(["1"], report["uncovered_topics"])
+        self.assertTrue(report["failed"])
+
+    def test_failed_attempt_is_not_hidden_by_fresh_coverage(self):
+        now = datetime(2026, 12, 30, tzinfo=timezone.utc)
+        good = self.inspect_at(now)
+        for changed in ("history", "current", "api"):
+            with patch.object(health, "historical", return_value="bad" if changed == "history" else "bound"), \
+                    patch.object(health, "current", return_value="bad" if changed == "current" else "bound"), \
+                    patch.object(health, "api", side_effect=ValueError("unavailable%\n::error::oops")):
+                failed = health.inspect(self.run_info, now, True)
+                self.assertEqual("error", failed["status"])
+                self.assertIn({"history": "指纹", "current": "当前输入", "api": "unavailable"}[changed],
+                              failed["note"])
+                self.assertNotIn("\n", health.annotation(failed))
+                self.assertEqual("2027-03-20", failed["due_on"])
+                report = health.summarize([good, dict(failed, topics=["1", "2"])], now, True)
+                self.assertEqual(["1"], report["covered_topics"])
+                self.assertEqual(["1", "2"], report["affected_topics"])
+                self.assertEqual(["2"], report["uncovered_topics"])
+                self.assertTrue(report["failed"])
+
+    def test_download_window_independent_of_retest(self):
+        now = datetime(2026, 12, 21, tzinfo=timezone.utc)
+        artifact = {"name": "unity-regression-" + self.run_info["revision"], "expired": False,
+                    "id": 3, "digest": "sha256:" + "a" * 64, "expires_at": "2026-12-28T00:00:00Z"}
+        self.run_info["artifact"] = dict(artifact)
+
+        def check(*items):
+            return health.artifact_state(self.run_info, {"artifacts": items}, now)
+
+        for result, state in ((check(), "missing"), (check(artifact), "warning"),
+                              (check(dict(artifact, expired=True)), "expired"),
+                              (check(dict(artifact, expires_at=now.isoformat())), "expired"),
+                              (check(dict(artifact, expires_at="2026-12-28T08:00:01+08:00")), "available")):
+            row = dict(self.inspect_at(now), artifact=result)
+            self.assertEqual(state, result["state"])
+            self.assertEqual(state != "available", bool(health.annotation(row)))
+            self.assertFalse(health.summarize([row], now, False)["failed"])
+        with self.assertRaisesRegex(ValueError, "产物列表"):
+            health.artifact_state(self.run_info, {"total_count": 1, "artifacts": []}, now)
+        for items in ([dict(artifact, digest="different")], [dict(artifact, expired=True, id=4)],
+                      [artifact, artifact], [dict(artifact, expires_at="2026-12-28")]):
+            with self.assertRaises(ValueError):
+                check(*items)
+
+    def test_failed_cli_writes_summary_annotations_and_json(self):
+        now = datetime(2027, 3, 20, tzinfo=timezone.utc)
+        row = self.inspect_at(now)
+        output = StringIO()
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / REGISTRY).parent.mkdir(parents=True)
+            (root / REGISTRY).write_text("[{}]", encoding="utf-8")
+            dest = root / "checks" / "health.json"
+            step = root / "summary.md"
+            with patch.object(health, "ROOT", root), patch.object(health, "inspect", return_value=row), \
+                    patch.dict(os.environ, GITHUB_STEP_SUMMARY=str(step)), redirect_stdout(output), \
+                    patch.object(sys, "argv", ["health", "--history", "--json-out", str(dest)]):
+                self.assertEqual(1, health.main())
+            data = json.loads(dest.read_text(encoding="utf-8"))
+            self.assertTrue(data["failed"])
+            self.assertEqual(1, data["counts"]["overdue"])
+            self.assertIn("::error::", output.getvalue())
+            self.assertIn("到期未复测", step.read_text(encoding="utf-8"))
+
+    def test_health_workflow_is_read_only_and_runs_on_main(self):
+        raw = (health.ROOT / ".github/workflows/evidence-health.yml").read_text(encoding="utf-8")
+        workflow = yaml.load(raw, Loader=yaml.BaseLoader)
+        events = workflow["on"]
+        self.assertEqual({"schedule", "workflow_dispatch", "push"}, set(events))
+        self.assertEqual(["main"], events["push"]["branches"])
+        self.assertEqual("23 2 * * *", events["schedule"][0]["cron"])
+        self.assertEqual({"actions": "read", "contents": "read"}, workflow["permissions"])
+        job = workflow["jobs"]["audit"]
+        self.assertEqual("github.ref == 'refs/heads/main'", job["if"])
+        self.assertEqual("0", job["steps"][0]["with"]["fetch-depth"])
+        online, = [step for step in job["steps"] if "GH_TOKEN" in step.get("env", {})]
+        self.assertIn("check_evidence_health.py --history --json-out evidence-health.json", online["run"])
+        upload, = [step for step in job["steps"] if step.get("uses", "").startswith("actions/upload-artifact@")]
+        self.assertEqual("evidence-health.json", upload["with"]["path"])
+        self.assertIn("!cancelled()", upload["if"])
+
+    def test_only_local_retest_does_not_fail_check(self):
+        now = datetime(2026, 12, 30, tzinfo=timezone.utc)
+        local = health.inspect(dict(self.run_info, kind="local", date="2026-10-01"), now, True)
+        report = health.summarize([self.inspect_at(now), local], now, False)
+        self.assertFalse(report["failed"])
+        self.assertEqual(1, report["counts"]["reminder"])
+        self.assertTrue(health.annotation(local).startswith("::warning::"))
 
     def test_inputs_are_bound_to_tests_and_commands(self):
         paths = ["code/sample"]
@@ -78,7 +192,7 @@ class ProvenanceTests(unittest.TestCase):
                       [{"filename": "doc"}] * 300):
             with patch.object(health, "api", side_effect=[{"sha": "new"}, {"status": "ahead", "files": files}]):
                 with self.assertRaisesRegex(ValueError, "重跑"):
-                    health.demo_health(self.run_info)
+                    health.demo_health(self.run_info, datetime.now(timezone.utc))
 
     def test_android_build_is_not_device_evidence(self):
         runs = json.loads((health.ROOT / REGISTRY).read_text(encoding="utf-8-sig"))

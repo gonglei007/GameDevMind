@@ -9,7 +9,8 @@ from pathlib import Path
 import subprocess
 import time
 
-from evidence import ANDROID_STEP, DEMO, KB, REGISTRY, WORKFLOWS, digest, historical
+from evidence import (ANDROID_STEP, ARTIFACT_WARNING_DAYS, DEMO, KB, REGISTRY, RETEST_DAYS,
+                      WORKFLOWS, current, digest, historical, review_dates)
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = "gonglei007/GGFramework-Docs"
@@ -38,6 +39,8 @@ def validate_jobs(run, attempt, jobs):
     if not start.astimezone(CHINA).date() <= date.fromisoformat(run["date"]) <= end.astimezone(CHINA).date():
         raise ValueError("登记日期不在作业区间内")
     lookup = {job["id"]: job for job in jobs["jobs"]}
+    if len(lookup) != jobs.get("total_count", len(jobs["jobs"])):
+        raise ValueError("作业列表不完整或重复")
     for ident, topic in run["topics"].items():
         for number in topic["jobs"]:
             job = lookup.get(number)
@@ -55,14 +58,31 @@ def validate_jobs(run, attempt, jobs):
                 raise ValueError(f"{ident} 缺少通过的测试步骤 {topic['step']}")
 
 
-def artifact_note(run, response):
+def artifact_state(run, response, now):
+    """The download window and the validity of the test result are independent."""
     name = "unity-regression-" + run["revision"]
     matches = [item for item in response["artifacts"] if item["name"] == name]
-    if not matches or all(item["expired"] for item in matches):
-        return "Actions 产物已过期或不可用，请使用仓内脱敏归档"
-    if len(matches) != 1 or any(matches[0][field] != run["artifact"][field] for field in ("id", "digest")):
+    if response.get("total_count", len(response["artifacts"])) != len(response["artifacts"]):
+        raise ValueError("产物列表不完整")
+    if len(matches) > 1:
+        raise ValueError("Actions 同名产物不唯一")
+    if not matches:
+        return {"state": "missing", "note": "产物不可用，请使用仓内脱敏归档"}
+    item = matches[0]
+    if any(item[field] != run["artifact"][field] for field in ("id", "digest")):
         raise ValueError("Actions 产物标识或 ZIP 摘要有误")
-    return "Actions 产物摘要与登记一致，仍在保留期内"
+    expires = datetime.fromisoformat(item["expires_at"].replace("Z", "+00:00"))
+    if expires.tzinfo is None or type(item["expired"]) is not bool:
+        raise ValueError("Actions 产物缺少明确时区或过期状态")
+    remaining = expires - now
+    if item["expired"] or remaining <= timedelta(0):
+        state, note = "expired", "产物过期，请使用仓内脱敏归档"
+    elif remaining <= timedelta(days=ARTIFACT_WARNING_DAYS):
+        state, note = "warning", "下载即将过期，请核对仓内归档"
+    else:
+        state, note = "available", "产物摘要一致，仍在保留期内"
+    return {"state": state, "expires_at": expires.isoformat(),
+            "note": f"{note}（截止 {expires.astimezone(CHINA):%Y-%m-%d %H:%M:%S}）"}
 
 
 def contents(repo, path, ref):
@@ -82,7 +102,7 @@ def compare_case_contract(cases, contract):
                 raise ValueError(f"远端契约与案例断言不一致 {case['file']} {name}")
 
 
-def demo_health(run):
+def demo_health(run, now):
     revision = run["revision"]
     main = api(f"{DEMO}/commits/main")["sha"]
     if main != revision:
@@ -102,49 +122,132 @@ def demo_health(run):
     snapshot = json.loads(contents(DOCS, "architecture/demo-dependencies.json", "main"))
     if snapshot["lockSha256"] != run["lock_sha256"]:
         raise ValueError("Docs 锁快照与回归输入不一致")
-    return artifact_note(run, api(f"{DEMO}/actions/runs/{run['run_id']}/artifacts"))
+    response = api(f"{DEMO}/actions/runs/{run['run_id']}/artifacts?per_page=100")
+    return artifact_state(run, response, now)
 
 
-def review(run, today):
-    age = (today - date.fromisoformat(run["date"])).days
-    if age < 0:
-        raise ValueError("运行日期晚于今天")
-    if run.get("kind") != "ci":
-        return f"本地历史记录，{age} 天" + ("，建议复测" if age >= 90 else "")
-    base = f"{run['repository']}/actions/runs/{run['run_id']}/attempts/{run['attempt']}"
-    validate_jobs(run, api(base), api(base + "/jobs?per_page=100"))
-    note = "已核对作业" if run["repository"] == KB else demo_health(run)
-    return f"{note}，{age} 天" + ("，建议复测" if age >= 90 else "")
+def inspect(run, now, history):
+    """Keep the due date visible even when a remote dependency is unavailable."""
+    today = now.astimezone(CHINA).date()
+    kind = run.get("kind", "local")
+    if kind not in ("ci", "local") or run["repository"] not in WORKFLOWS:
+        raise ValueError("未知记录类型或仓库")
+    ci = kind == "ci"
+    row = {"source": run["source"], "record": run["record"], "repository": run["repository"],
+           "revision": run["revision"], "date": run["date"], "topics": list(run["topics"]),
+           "kind": "ci" if ci else "local", "status": "local", "note": "本地历史记录"}
+    if ci:
+        row.update(run_id=run["run_id"], attempt=run["attempt"])
+    try:
+        age = (today - date.fromisoformat(run["date"])).days
+        if age < 0:
+            raise ValueError("运行日期晚于今天")
+        row["age_days"] = age
+        if not ci:
+            if age >= RETEST_DAYS:
+                row.update(status="reminder", note="本地历史记录，建议复测")
+            return row
+        warn, due = review_dates(run["date"])
+        row.update(warn_on=warn.isoformat(), due_on=due.isoformat(), days_left=(due - today).days)
+        if run["repository"] == KB:
+            if history and historical(ROOT, run) != run["inputs_sha256"]:
+                raise ValueError("指纹与记录提交不一致")
+            if current(ROOT, run) != run["inputs_sha256"]:
+                raise ValueError("当前输入已变化，请重新运行")
+        base = f"{run['repository']}/actions/runs/{run['run_id']}/attempts/{run['attempt']}"
+        validate_jobs(run, api(base), api(base + "/jobs?per_page=100"))
+        row.update(status="ok", note="已核对作业")
+        if run["repository"] == DEMO:
+            row["artifact"] = artifact = demo_health(run, now)
+            row["note"] = artifact["note"]
+        if today >= due:
+            row.update(status="overdue", note="到期未复测，请更新作业与登记。" + row["note"])
+        elif today >= warn:
+            row.update(status="warning", note=f"距复测还有 {row['days_left']} 天。" + row["note"])
+    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as exc:
+        row.update(status="error", note=f"无法确认，请排查。{exc}")
+    return row
+
+
+LABELS = {"ok": "已核对", "warning": "临期", "overdue": "已到期", "error": "异常",
+          "local": "本地", "reminder": "建议复测"}
+
+
+def summarize(rows, now, history):
+    if not any(r["kind"] == "ci" for r in rows):
+        raise ValueError("缺少 CI 运行记录")
+    counts = {key: sum(r["status"] == key for r in rows) for key in LABELS}
+    # Several experiments can support one article. Surface partial losses separately.
+    covered, affected = set(), set()
+    for row in rows:
+        if row["kind"] == "ci":
+            target = covered if row["status"] in ("ok", "warning") else affected
+            target.update(row["topics"])
+    return {"checked_at": now.astimezone(CHINA).isoformat(timespec="seconds"), "history": history,
+            "counts": counts, "failed": bool(counts["error"] or counts["overdue"]),
+            "covered_topics": sorted(covered), "affected_topics": sorted(affected),
+            "uncovered_topics": sorted(affected - covered), "records": rows}
+
+
+def annotation(row):
+    if row["status"] in ("error", "overdue"):
+        severity = "error"
+    elif (row["status"] in ("warning", "reminder")
+          or row.get("artifact", {}).get("state", "available") != "available"):
+        severity = "warning"
+    else:
+        return ""
+    text = f"{row['source']} · {row.get('run_id', row['revision'][:7])} · {row['note']}"
+    return f"::{severity}::" + text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
+def summary(report):
+    counts = report["counts"]
+    lines = ["## 运行证据巡检", "",
+             f"北京时间 {report['checked_at']} · 历史指纹{'已启用' if report['history'] else '未启用'}", "",
+             " · ".join(f"{label} {counts[key]}" for key, label in LABELS.items()), "",
+             f"至少一条未到期且已核对的 CI 证据关联 {len(report['covered_topics'])} 篇。"
+             f"受异常或到期影响 {len(report['affected_topics'])} 篇，"
+             f"其中缺少其他可用 CI 证据 {len(report['uncovered_topics'])} 篇。", ""]
+    for key, label in (("affected_topics", "受影响正文"), ("uncovered_topics", "无其他 CI 证据")):
+        if report[key]:
+            lines.extend([label + " · " + "、".join(report[key]), ""])
+    lines += ["[处理预警](https://github.com/" + KB + "/blob/main/tools/check/README.md#处理运行证据预警)"
+              " · 下载期限独立于复测日期。本地记录只供追溯。", "",
+              "| 状态 | 记录 | 运行 / 尝试 | 天数 | 复测到期日 | 核对结果 |", "|---|---|---|---|---|---|"]
+    for row in report["records"]:
+        ref = row["revision"][:7]
+        if row["kind"] == "ci":
+            base = f"https://github.com/{row['repository']}/actions/runs/{row['run_id']}/attempts/{row['attempt']}"
+            ref = f"[{row['run_id']} / {row['attempt']}]({base})"
+        note = " ".join(row["note"].splitlines()).replace("|", "｜")
+        lines.append(f"| {LABELS[row['status']]} | {Path(row['source']).stem} | {ref} | "
+                     f"{row.get('age_days', '—')} | {row.get('due_on', '—')} | {note} |")
+    return "\n".join(lines) + "\n"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--history", action="store_true", help="Verify digests against full local Git history")
+    parser.add_argument("--json-out", type=Path, help="Write the diagnostic report, including failures")
     args = parser.parse_args()
-    today = datetime.now(CHINA).date()
+    now = datetime.now(CHINA)
     runs = json.loads((ROOT / REGISTRY).read_text(encoding="utf-8-sig"))
-    lines = ["## 运行证据复核", ""]
-    errors = 0
-
-    def inspect(run):
-        try:
-            if args.history and run.get("kind") == "ci" and run["repository"] == KB:
-                if historical(ROOT, run) != run["inputs_sha256"]:
-                    raise ValueError("指纹与记录提交不一致")
-            return True, review(run, today)
-        except (ValueError, KeyError, OSError, subprocess.SubprocessError) as exc:
-            return False, str(exc)
-
     with ThreadPoolExecutor(max_workers=3) as pool:
-        for run, (ok, message) in zip(runs, pool.map(inspect, runs)):
-            errors += int(not ok)
-            label = "核对" if ok else "异常"
-            lines.append(f"- {label} · {run['source']} · {run.get('run_id', run['revision'][:7])} · {message}")
-    print("\n".join(lines))
+        rows = list(pool.map(lambda run: inspect(run, now, args.history), runs))
+    report = summarize(rows, now, args.history)
+    if args.json_out:
+        args.json_out.parent.mkdir(parents=True, exist_ok=True)
+        args.json_out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    message = summary(report)
+    print(message)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
-            out.write("\n".join(lines) + "\n")
-    return int(bool(errors))
+            out.write(message)
+        for row in rows:
+            if alert := annotation(row):
+                print(alert)
+    return int(report["failed"])
 
 
 if __name__ == "__main__":

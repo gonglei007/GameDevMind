@@ -69,7 +69,34 @@ python tools/check/check_quality.py --write
 - Demo 记录同时固定工作流、锁文件和契约。把对应作业的脱敏 `results.json` 原样保存为 `docs/工程实践/验证记录/Unity-Demo.json`，文本摘要统一按 LF 计算。用下载 ZIP 的 SHA-256 比对 Actions 返回的 `digest`，保存产物编号、摘要和到期时间到 `artifact`。只保存已经检查过的公开结果，不提交原始日志、临时路径或账号信息。用每个主题下的 `witness` 登记阶段原文中的一条断言或构建产物路径。校验器比对 11 个阶段、结果表和这些依据，两轮播放与汇总分开处理。
 - 同一个 Demo 作业的 `android.json` 保存为 `docs/工程实践/验证记录/Android-Demo.json`，按 LF 计算 `android_sha256`，复核样本增减后记录 `android_fixtures`（当前至少 53 个，含 14 个基础文件和热更新样本）。登记日期取 Android 检查结束时的北京时间。核对提交、Unity 版本、阶段先后、签名、包名、启动入口、ABI、IL2CPP 元数据、ToLua 库摘要（`toluaSha256`）与资源数量。在线复核还要求该作业的 Android 检查步骤成功。报告只在构建与回归主题下展示开发包，不能折算成真机篇数。
 - 现有归档只接受 `deviceRun.result = NotRun`。有真机后另行审查设备型号与 API、APK 摘要、两轮不同的运行标识、完整断言、失败重试和清理记录，补充设备证据规则后再登记。不要直接修改构建报告或放宽校验器。
-- [在线检查](../../.github/workflows/evidence-health.yml)在 main 每周一和手动触发，使用只读权限。本地在完整克隆中登录 GitHub CLI 后执行 `python tools/check/check_evidence_health.py --history`。它核对历史输入、指定尝试与作业、共享步骤、Demo 主线变更和 Docs 快照。失败或不可访问需要调查，网络波动不阻塞 PR。超过 90 天提示复测，产物过期提示查仓内归档。两者都不改写历史结论。
+- [在线巡检](../../.github/workflows/evidence-health.yml)使用只读权限，合并到 main 后、每天北京时间 10:23（计划时间）以及手动触发时执行。PR 只运行离线断言和报告一致性检查。远端波动或到期不会阻止修复 PR 合并。
+
+### 处理运行证据预警
+
+先看[复测计划](../../docs/内容成熟度.md#运行证据复测计划)，再看 [Evidence health](https://github.com/gonglei007/GameDevMind/actions/workflows/evidence-health.yml) 最近一次运行的时间、摘要和注释。若今天应执行的巡检一直没有出现，检查定时工作流是否启用，在 main 手动触发。静态报告按登记日期生成，不随本机日期变化。
+
+| 信号 | 处置 | 对巡检的影响 |
+|---|---|---|
+| CI 临期 | 从记录日加 90 个自然日得到到期日，北京时间到期前 14 天起安排复测 | 预警，仍计入有效范围 |
+| 到期未复测 | 到期日零时起，重新运行对应环境中的实验，核对命名步骤和反例 | 巡检失败，排除这条 CI 证据 |
+| 本地记录达到 90 天 | 仍保留当时的环境和限制，按需重做本地实验 | 提醒，不抵扣 CI 到期项 |
+| Unity 下载剩余不超过 7 天、已过期或不可下载 | 核对仓内脱敏归档和构建记录，保留期限取自实际产物 | 仅预警。标识或摘要冲突仍失败 |
+| 远端不可确认或输入改变 | 先排查访问、限流及运行是否被清理，再核对提交、作业、Demo 主线及 Docs 锁快照 | 巡检失败。网络错误不代表历史测试失败 |
+
+例如 2026-12-20 的运行在 2027-03-06 开始预警，2027-03-20 到期。再次巡检只读旧记录，不延长有效期。按以下步骤更新。
+
+1. 按作业链接找到原测试，在新提交或对应主线上复跑。保留旧结果和失败背景，核实新尝试、作业、步骤和输入。Unity 还要重新核对真实归档。不能用一次成功的检查器运行代替被验证的实验。
+2. 在 [登记表](runtime_evidence.json) 更新对应章节的在用记录和正文表格，替换日期、提交、尝试、作业及相关指纹。过往记录可保留在文档历史章节，不要将同一实验的过期作业继续登记为在用证据。
+3. 执行下列命令。最后一条需要完整 Git 历史及已登录的 GitHub CLI。提交报告和证据变更，通过 PR 合并后核对主线巡检。
+
+```bash
+python tools/check/check_quality.py --write
+python tools/check/check_quality.py --check
+python -m unittest discover -s tools/check -p "test_*.py"
+python tools/check/check_evidence_health.py --history --json-out output/evidence-health.json
+```
+
+在线巡检写出 `evidence-health.json`，即使发现到期或远端异常也保存诊断结果，工作流保留 14 天。先查 `checked_at` 和 `history`，再按 `records` 查看每条记录的状态、主题和期限。按正文编号去重，`covered_topics` 有至少一条未到期且已核对的 CI 证据，`affected_topics` 关联到期或异常项，二者可能重叠。`uncovered_topics` 是受影响且没有其他可用 CI 证据的正文。其他实验通过不能抵消某项异常。
 
 ### 如何处理检查结果
 
