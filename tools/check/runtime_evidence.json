@@ -1838,5 +1838,112 @@
     },
     "inputs_sha256": "847c42377210a74b24c68825ae099854fa5248f2d40047afb53914f01adfdacb",
     "environment_sha256": "87469ef190a260771ddba38f1218b62fb24d6a66769888990bfebadb87e36db2"
+  },
+  {
+    "source": "docs/工程专题/服务端多进程与故障恢复实测.md",
+    "record": "本机进程实测",
+    "version": "Python 3.12.3",
+    "environment": "Windows 11 · WSL Ubuntu 24.04",
+    "revision": "3fa907e2fdea4b7f19de8b173bbd857e2dc4970d",
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-24",
+    "level": "component",
+    "boundary": "单机 PostgreSQL、Redis 消息流与独立榜单缓存。短进程、单角色、两场奖励。未测跨机容灾、支付或容量。",
+    "kind": "local",
+    "topics": {
+      "3.2.1": {
+        "scope": "房间重启",
+        "stage": "settle-room"
+      },
+      "2.2.2": {
+        "scope": "事务中断",
+        "stage": "settle-commit"
+      },
+      "2.2.3": {
+        "scope": "消息接管",
+        "stage": "settle-stream"
+      },
+      "3.2.4": {
+        "scope": "结算对账",
+        "stage": "settle-ledger"
+      },
+      "6.1.5": {
+        "scope": "缓存恢复",
+        "stage": "settle-cache"
+      }
+    }
+  },
+  {
+    "source": "docs/工程专题/服务端多进程与故障恢复实测.md",
+    "record": "容器仓库回归",
+    "version": "Format Check",
+    "environment": "GitHub Actions · Ubuntu 24.04 容器",
+    "revision": "3fa907e2fdea4b7f19de8b173bbd857e2dc4970d",
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-24",
+    "level": "component",
+    "boundary": "单机 PostgreSQL、Redis 消息流与独立榜单缓存。短进程、单角色、两场奖励。未测跨机容灾、支付或容量。",
+    "kind": "ci",
+    "topics": {
+      "3.2.1": {
+        "scope": "房间重启",
+        "stage": "settle-room-ci",
+        "step": "Exercise PostgreSQL settlement and Redis recovery",
+        "jobs": [
+          159137442190
+        ]
+      },
+      "2.2.2": {
+        "scope": "事务中断",
+        "stage": "settle-commit-ci",
+        "step": "Exercise PostgreSQL settlement and Redis recovery",
+        "jobs": [
+          159137442190
+        ]
+      },
+      "2.2.3": {
+        "scope": "消息接管",
+        "stage": "settle-stream-ci",
+        "step": "Exercise PostgreSQL settlement and Redis recovery",
+        "jobs": [
+          159137442190
+        ]
+      },
+      "3.2.4": {
+        "scope": "结算对账",
+        "stage": "settle-ledger-ci",
+        "step": "Exercise PostgreSQL settlement and Redis recovery",
+        "jobs": [
+          159137442190
+        ]
+      },
+      "6.1.5": {
+        "scope": "缓存恢复",
+        "stage": "settle-cache-ci",
+        "step": "Exercise PostgreSQL settlement and Redis recovery",
+        "jobs": [
+          159137442190
+        ]
+      }
+    },
+    "run_id": 51494314400,
+    "attempt": 1,
+    "inputs": [
+      "code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/settlement_recovery"
+    ],
+    "measurement": {
+      "date": "2026-12-24",
+      "revision": "3fa907e2fdea4b7f19de8b173bbd857e2dc4970d",
+      "run_id": 51494314400,
+      "job": 159137442190,
+      "attempt": 1,
+      "sha256": {
+        "WSL": "bf3a53428febb30cd05987e9419696a41b9d9f475efb817d90174aad4ea71398",
+        "CI": "64351889e9cf4c07476ea02cb9258361a199231c8cf19678ed38e2e1347bc547"
+      },
+      "zip": "sha256:ddf3ac2e99fcece7e51de28e897a2a13c2c0f8679c29c0e423492fdf03654a46"
+    },
+    "inputs_sha256": "eaff8f426c6f49d0b20c0fb4485c5fcc30f373d0af3a454557102acd147b4c10",
+    "environment_sha256": "a0ec5e3e2669e558603baf226662ffb1288510780b3dea08e12643a904ca5228"
   }
 ]
