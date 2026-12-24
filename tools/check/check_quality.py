@@ -11,11 +11,12 @@ from pathlib import Path
 import re
 
 import player_performance as perf
+import weak_evidence
 from evidence import (ANDROID_REPORT, ARTIFACT_WARNING_DAYS, KB, DEMO, LEVELS, RETEST_DAYS,
                       WARNING_DAYS, WORKFLOWS, review_dates, verify_offline)
 from content_catalog import build_catalog, doc_id, md_link, relative
 from lib_config import ROOT
-from lib_links import links_in, local_target, visible_text
+from lib_links import heading_slug, links_in, local_target, visible_text
 
 REPORT = Path("docs/内容成熟度.md")
 REGISTRY = Path("tools/check/runtime_evidence.json")
@@ -52,6 +53,7 @@ class Article:
 class Audit:
     reviews: list[dict] = field(default_factory=list)
     cross_cases: list[dict] = field(default_factory=list)
+    udp_summary: list[str] = field(default_factory=list)
     articles: list[Article] = field(default_factory=list)
     errors: list[Finding] = field(default_factory=list)
     warnings: list[Finding] = field(default_factory=list)
@@ -195,6 +197,10 @@ def check_evidence(root, audit, targets):
     runs = json.loads((root / REGISTRY).read_text(encoding="utf-8-sig"))
     if not isinstance(runs, list) or not all(isinstance(r, dict) for r in runs):
         raise ValueError(f"{REGISTRY} must be an array of run records")
+    try:
+        audit.udp_summary = weak_evidence.check(root, runs)
+    except (KeyError, IndexError, OSError, TypeError, ValueError, StopIteration) as exc:
+        audit.errors.append(Finding("udp-measurements", weak_evidence.GUIDE.as_posix(), 1, str(exc)))
     seen = set()
     for run in runs:
         source, record, version, env = (run.get(k, "").strip() for k in
@@ -504,7 +510,7 @@ def review_schedule(articles, link):
 def render(audit: Audit, root: Path = ROOT) -> str:
     def link(label, path, anchor=""):
         value = md_link(label, relative(path, root / REPORT, root))
-        return value[:-1] + "#" + anchor + ")" if anchor else value
+        return value[:-1] + "#" + heading_slug(anchor) + ")" if anchor else value
 
     def counts(rows):
         return [len(rows), sum(a.guide for a in rows),
@@ -567,6 +573,7 @@ def render(audit: Audit, root: Path = ROOT) -> str:
             proof = link(scope, REVIEW_RECORD, scope) if scope else "资料核对"
             lines.append(f"| {page} | [{item['version']}]({item['source']}) | {proof} |")
         lines.append("")
+    lines += audit.udp_summary
     if audit.cross_cases:
         topics = {i for case in audit.cross_cases for i in case["topics"]}
         total = sum(len(case["required"]) for case in audit.cross_cases)

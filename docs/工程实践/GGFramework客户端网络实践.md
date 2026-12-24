@@ -2,6 +2,8 @@
 
 **版本提示**　本文保留历史固定提交。新版回环通信与重连见[完整回归](GGFramework工程验证.md#完整回归)，不代表真实网络质量。
 
+**诊断分流**　移动回弹先查[弱网下的预测与校正](../工程专题/多人游戏弱网、预测与状态恢复.md#预测与校正)。积分丢失或重复则按[会话恢复步骤](https://github.com/gonglei007/GGFramework-Demo/blob/main/documents/client-startup-showcase.md#联机恢复)核对订阅、已应用游标与快照保留窗口。UDP 代理和 Demo 的 WebSocket 回环各自运行，不能互相代替。
+
 本篇从“请求失败后，玩家看到什么、是否重发、还能否继续操作”出发，使用 GGFramework 的现有 Demo 观察 HTTP 异常反馈，再对照独立 GGNetwork 的接口与实现。先读[客户端网络系统](../../mds/3.研发能力/3.1.4.客户端网络系统.md)中的生命周期与重试契约，可帮助区分界面交互、传输结果和业务结果。
 
 **项目关系与复核：** GGFramework 由本知识库作者维护；本文是工程参考。2026-11-20 完成固定源码核对与 Unity 实跑，实际结果及未覆盖项见[本轮运行记录](GGFrameworkUnity验证记录.md)。共用的[适用环境](GGFramework.md#适用条件)、[源码基线](GGFramework.md#固定源码基线)和[证据分层](GGFramework.md#验证方法与证据边界)由导读统一维护。
