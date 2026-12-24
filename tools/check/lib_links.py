@@ -128,6 +128,15 @@ def local_target(source: Path, target: str, root: Path = ROOT) -> tuple[Path, st
     return dest.resolve(), unquote(parts.fragment)
 
 
+def heading_slug(title: str) -> str:
+    """GitHub heading before duplicate suffixes."""
+    title = re.sub(r"<[^>]+>", "", title)
+    title = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", title)
+    title = unescape(title).lower().replace("`", "")
+    slug = "".join(ch for ch in title if ch in "-_ " or not unicodedata.category(ch).startswith(("P", "S", "C")))
+    return slug.replace(" ", "-")
+
+
 def anchors_in(text: str) -> set[str]:
     visible = visible_text(text)
     html = Attributes()
@@ -135,11 +144,7 @@ def anchors_in(text: str) -> set[str]:
     anchors = set(html.ids)
     counts: dict[str, int] = {}
     for m in re.finditer(r"^ {0,3}#{1,6}\s+(.+?)(?:\s+#+)?\s*$", visible, re.M):
-        title = re.sub(r"<[^>]+>", "", m.group(1))
-        title = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", title)
-        title = unescape(title).lower().replace("`", "")
-        slug = "".join(ch for ch in title if ch in "-_ " or not unicodedata.category(ch).startswith(("P", "S", "C")))
-        slug = slug.replace(" ", "-")
+        slug = heading_slug(m.group(1))
         count = counts.get(slug, 0)
         anchor = f"{slug}-{count}" if count else slug
         while anchor in anchors:

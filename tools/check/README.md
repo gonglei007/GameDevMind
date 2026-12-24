@@ -71,6 +71,14 @@ python tools/check/check_quality.py --write
 - 现有归档只接受 `deviceRun.result = NotRun`。有真机后另行审查设备型号与 API、APK 摘要、两轮不同的运行标识、完整断言、失败重试和清理记录，补充设备证据规则后再登记。不要直接修改构建报告或放宽校验器。
 - [在线巡检](../../.github/workflows/evidence-health.yml)使用只读权限，合并到 main 后、每天北京时间 10:23（计划时间）以及手动触发时执行。PR 只运行离线断言和报告一致性检查。远端波动或到期不会阻止修复 PR 合并。
 
+### 更新弱网实测
+
+[弱网专题](../../docs/工程专题/多人游戏弱网、预测与状态恢复.md)同时保留固定时点双平台样本与最新回归记录。CI 在 Check Markdown Format 的 `Exercise multiplayer prediction over impaired UDP loopback` 步骤启动三个独立进程，上传 `weak-network`。例行复测只更新作业、指纹校验和复测日期，不覆盖原始表格。按组件集成登记，不计为公网、Unity 或移动真机。
+
+1. 在 Windows 使用与 Linux Actions 一致的实验提交，设置 `$env:LAB_REVISION = git rev-parse HEAD`，按[实验说明](../../code/gamedevmind/3.研发能力/3.2.2.网游网络同步/weak_network/README.md)运行。选择当次 Actions 原始 ZIP，复核提交、作业、尝试次数、摘要、实际命令和两端时间。样本的日期按北京时间登记。
+2. 两份原始 JSON 按 LF 保存为 `docs/工程实践/验证记录/UDP-Windows.json` 和 `UDP-Linux.json`。更新登记中的本机记录、CI 记录与固定样本字段 `measurement`，保留原包 SHA-256。新实验版本先单独提交代码并取得通过的作业，再登记本次输入与环境指纹。
+3. 运行 `python tools/check/weak_evidence.py --archive output/weak.zip --write`，核对原包和 Linux 数据并重算两端表格及中断时间线。人工复核结论、反例和链接，再运行 `python tools/check/check_quality.py --write`。ZIP 过期后，已入库数据仍可离线重算。
+
 ### 更新 Windows Player 对照样本
 
 [实测专题](../../docs/工程专题/Unity客户端性能与渲染实测.md)和[成熟度摘要](../../docs/内容成熟度.md#windows-player-性能实测)共用 Demo 的同一次主线运行。更新时下载该次作业的归档，先比对 ZIP 标识和摘要，再取同一包的 `results.json`、`performance.json` 和 `android.json`。性能文件原样存入 `docs/工程实践/验证记录/Windows-Performance.json`。保留每帧数据、测量顺序和工作负载，不用手抄均值替代。

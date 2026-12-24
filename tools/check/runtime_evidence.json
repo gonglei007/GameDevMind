@@ -1743,5 +1743,100 @@
     ],
     "inputs_sha256": "463233990bd4182ba088f32e6083105bf20aaf93136687d54eda06e0f5686cef",
     "environment_sha256": "22fc4b5ca3276dd3bbf0f70ff380e0c8411f5efa5cb87a9820dc17687ad13493"
+  },
+  {
+    "source": "docs/工程专题/多人游戏弱网、预测与状态恢复.md",
+    "record": "Windows 本机运行",
+    "version": "Python 3.12.14",
+    "environment": "Windows 11 x64",
+    "revision": "00c27a3b581b588570a89d8e3b311198a34faecc",
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-24",
+    "level": "component",
+    "boundary": "三个独立进程通过 UDP 回环交换数据。九组受控注入与呈现采样，未验证公网、无线设备或生产服。",
+    "kind": "local",
+    "topics": {
+      "2.2.1": {
+        "scope": "双向传输",
+        "stage": "udp-proxy"
+      },
+      "3.2.2": {
+        "scope": "预测与校正",
+        "stage": "udp-prediction"
+      },
+      "3.1.4": {
+        "scope": "断线后追赶",
+        "stage": "udp-resume"
+      },
+      "3.2.1": {
+        "scope": "权威输入队列",
+        "stage": "udp-authority"
+      }
+    }
+  },
+  {
+    "source": "docs/工程专题/多人游戏弱网、预测与状态恢复.md",
+    "record": "Linux 仓库回归",
+    "version": "Python 3.11.18",
+    "environment": "GitHub Actions · ubuntu-latest",
+    "revision": "00c27a3b581b588570a89d8e3b311198a34faecc",
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-24",
+    "level": "component",
+    "boundary": "三个独立进程通过 UDP 回环交换数据。九组受控注入与呈现采样，未验证公网、无线设备或生产服。",
+    "kind": "ci",
+    "topics": {
+      "2.2.1": {
+        "scope": "双向传输",
+        "stage": "udp-proxy-ci",
+        "step": "Exercise multiplayer prediction over impaired UDP loopback",
+        "jobs": [
+          159097693359
+        ]
+      },
+      "3.2.2": {
+        "scope": "预测与校正",
+        "stage": "udp-prediction-ci",
+        "step": "Exercise multiplayer prediction over impaired UDP loopback",
+        "jobs": [
+          159097693359
+        ]
+      },
+      "3.1.4": {
+        "scope": "断线后追赶",
+        "stage": "udp-resume-ci",
+        "step": "Exercise multiplayer prediction over impaired UDP loopback",
+        "jobs": [
+          159097693359
+        ]
+      },
+      "3.2.1": {
+        "scope": "权威输入队列",
+        "stage": "udp-authority-ci",
+        "step": "Exercise multiplayer prediction over impaired UDP loopback",
+        "jobs": [
+          159097693359
+        ]
+      }
+    },
+    "run_id": 51482324420,
+    "attempt": 1,
+    "inputs": [
+      "code/gamedevmind/3.研发能力/3.2.2.网游网络同步/weak_network"
+    ],
+    "measurement": {
+      "date": "2026-12-24",
+      "revision": "00c27a3b581b588570a89d8e3b311198a34faecc",
+      "run_id": 51482324420,
+      "job": 159097693359,
+      "attempt": 1,
+      "sha256": {
+        "Windows": "054b3ba4cc6ac873759a91303b8a8a6f1a3be92c56017ed36ed14304e6b05aa8",
+        "Linux": "7ed81b36743df85d0ac907b438c7d5719a3441707011ad44c10451a71fb32fe1"
+      },
+      "zip": "sha256:a815cdc6180e053fbe37eda2fb73f4e601e8c41a18830c2914d695bf34b57088"
+    },
+    "inputs_sha256": "847c42377210a74b24c68825ae099854fa5248f2d40047afb53914f01adfdacb",
+    "environment_sha256": "87469ef190a260771ddba38f1218b62fb24d6a66769888990bfebadb87e36db2"
   }
 ]

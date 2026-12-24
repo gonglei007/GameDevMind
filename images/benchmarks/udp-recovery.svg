@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 294" width="600" height="294">
+<title>Linux 中断组累计输入和确认进度</title>
+<rect width="600" height="294" rx="10" fill="#f6f8fa"/>
+<g font-family="Segoe UI,Microsoft YaHei,sans-serif" fill="#172d45" font-size="18">
+<text x="18" y="32" font-weight="bold">Linux · 输入序号</text>
+<text x="245" y="32" fill="#2c5aab">虚线　已生成</text>
+<text x="413" y="32" fill="#007161">实线　已确认</text>
+<rect x="242.50" y="54" width="125.00" height="189" fill="#ffe5c7"/>
+<text x="305.00" y="83" text-anchor="middle" fill="#883b08">中断 400 ms</text>
+<path d="M55 243.0H555" stroke="#c9d2df"/>
+<text text-anchor="end" x="46" y="249.0">0</text>
+<path d="M55 198.0H555" stroke="#c9d2df"/>
+<text text-anchor="end" x="46" y="204.0">10</text>
+<path d="M55 153.0H555" stroke="#c9d2df"/>
+<text text-anchor="end" x="46" y="159.0">20</text>
+<path d="M55 108.0H555" stroke="#c9d2df"/>
+<text text-anchor="end" x="46" y="114.0">30</text>
+<path d="M55 63.0H555" stroke="#c9d2df"/>
+<text text-anchor="end" x="46" y="69.0">40</text>
+<text text-anchor="middle" x="55.00" y="273">0</text>
+<text text-anchor="middle" x="180.00" y="273">400</text>
+<text text-anchor="middle" x="305.00" y="273">800</text>
+<text text-anchor="middle" x="430.00" y="273">1200</text>
+<text text-anchor="middle" x="555.00" y="273">1600</text>
+<text x="575" y="273" font-size="14">ms</text>
+<path fill="none" stroke="#2c5aab" stroke-width="3" stroke-dasharray="6 4" d="M55 243H55.14V238.50H67.72V234.00H80.22V229.50H92.56V225.00H105.13V220.50H117.63V216.00H130.06V211.50H142.56V207.00H155.09V202.50H167.56V198.00H180.13V193.50H192.63V189.00H205.13V184.50H217.57V180.00H230.13V175.50H242.72V171.00H255.14V166.50H267.64V162.00H280.13V157.50H292.64V153.00H305.14V148.50H317.64V144.00H330.13V139.50H342.64V135.00H355.06V130.50H367.56V126.00H380.14V121.50H392.72V117.00H405.14V112.50H417.72V108.00H430.14V103.50H442.64V99.00H455.14V94.50H467.64V90.00H480.14V85.50H492.64V81.00H505.06V76.50H517.56V72.00H530.06V67.50H542.72V63.00H555"/>
+<path fill="none" stroke="#007161" stroke-width="3" stroke-dasharray="none" d="M55 243H62.25V238.50H74.75V234.00H87.33V229.50H99.72V225.00H112.25V220.50H124.67V216.00H137.17V211.50H149.44V207.00H162.18V202.50H174.73V198.00H187.25V193.50H199.75V189.00H212.17V184.50H224.68V180.00H237.25V175.50H374.68V126.00H387.25V121.50H399.75V117.00H412.25V112.50H424.75V108.00H437.25V103.50H449.75V99.00H462.25V94.50H474.75V90.00H487.01V85.50H499.68V81.00H511.94V76.50H524.67V72.00H537.10V67.50H549.75V63.00H555"/>
+</g></svg>
