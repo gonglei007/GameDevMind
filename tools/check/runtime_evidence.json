@@ -53,13 +53,13 @@
     "record": "完整回归",
     "version": "Unity 6000.7.0f1",
     "environment": "Windows x64 Mono",
-    "revision": "4f48c94e1d17610c3361a08a4670d0f09ecc40a7",
+    "revision": "7214e18f528f0a67b2e411aa07ff39d76cefc0d5",
     "topics": {
       "1.1.6": {
         "scope": "资源引用",
         "stage": "editor-smoke",
         "jobs": [
-          159473391246
+          159770461962
         ],
         "witness": "PASS: Groups repeated config borrows add no holds"
       },
@@ -67,7 +67,7 @@
         "scope": "状态与复用",
         "stage": "editor-smoke",
         "jobs": [
-          159473391246
+          159770461962
         ],
         "witness": "PASS: Pool reuses same instance"
       },
@@ -75,7 +75,7 @@
         "scope": "启动与退出",
         "stage": "editor-startup",
         "jobs": [
-          159473391246
+          159770461962
         ],
         "witness": "PASS: Scope scene commit destroys a replaced asset exactly once after the last hold"
       },
@@ -83,7 +83,7 @@
         "scope": "取消与重连",
         "stage": "editor-smoke",
         "jobs": [
-          159473391246
+          159770461962
         ],
         "witness": "PASS: WebSocket peer close reconnects with a new session"
       },
@@ -91,7 +91,7 @@
         "scope": "特效租约",
         "stage": "editor-smoke",
         "jobs": [
-          159473391246
+          159770461962
         ],
         "witness": "PASS: Groups concurrent effects share one prefab handle"
       },
@@ -99,7 +99,7 @@
         "scope": "页面与窗口",
         "stage": "editor-smoke",
         "jobs": [
-          159473391246
+          159770461962
         ],
         "witness": "PASS: Scope reopening Inventory rejects its own stale load and restores holds"
       },
@@ -107,7 +107,7 @@
         "scope": "身份切换",
         "stage": "player-startup",
         "jobs": [
-          159473391246
+          159770461962
         ],
         "witness": "PASS: Scope account replacement clears old page window room and account"
       },
@@ -116,14 +116,14 @@
         "stage": "player-smoke",
         "witness": "PASS: Release failed candidates preserve the readable table and live Lua reward",
         "jobs": [
-          159473391246
+          159770461962
         ]
       },
       "4.3.3": {
         "scope": "构建与回归",
         "stage": "windows-player-build",
         "jobs": [
-          159473391246
+          159770461962
         ],
         "witness": "output/showcase/GGFrameworkDemo.exe"
       },
@@ -131,7 +131,7 @@
         "scope": "本地版本回退",
         "stage": "editor-smoke",
         "jobs": [
-          159473391246
+          159770461962
         ],
         "witness": "PASS: Hot update rejects corrupt v3 and still reads v2"
       },
@@ -140,14 +140,14 @@
         "stage": "player-startup",
         "witness": "PASS: Recovery faults Payment 401 and 503 each reach the server once without refresh or replay",
         "jobs": [
-          159473391246
+          159770461962
         ]
       },
       "3.1.3": {
         "scope": "性能与渲染对照",
         "stage": "performance-pool",
         "jobs": [
-          159473391246
+          159770461962
         ],
         "step": "Measure Windows Player before and after in D3D11"
       },
@@ -155,7 +155,7 @@
         "scope": "性能与渲染对照",
         "stage": "performance-ui",
         "jobs": [
-          159473391246
+          159770461962
         ],
         "step": "Measure Windows Player before and after in D3D11"
       },
@@ -163,7 +163,7 @@
         "scope": "性能与渲染对照",
         "stage": "performance-grid",
         "jobs": [
-          159473391246
+          159770461962
         ],
         "step": "Measure Windows Player before and after in D3D11"
       },
@@ -171,27 +171,27 @@
         "scope": "性能与渲染对照",
         "stage": "performance-effects",
         "jobs": [
-          159473391246
+          159770461962
         ],
         "step": "Measure Windows Player before and after in D3D11"
       }
     },
     "repository": "gonglei007/GGFramework-Demo",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "level": "unity",
     "boundary": "Windows 11 个阶段连续通过，另采集 D3D11 开发版 Player 四组对照共 3,200 帧。Android 仅构建 ARM64 IL2CPP 开发包，未测移动真机、GPU 耗时或生产负载。",
     "kind": "ci",
-    "run_id": 51596115909,
-    "results_sha256": "ae11d587fb57873001dc80691352b9bf929b036c9e36d9e6efb786d67e55d7cf",
+    "run_id": 51685274411,
+    "results_sha256": "a21f834f4b8fd2f5f89604fa789f80c8563e476289739dfff04a241effeb70cf",
     "lock_sha256": "86c95f892de0d0e5f6dbb62dd8a0ecfcf1857e86b0371cd6013626fc51082923",
-    "contract_sha256": "2a13f7727a6539f3f53fea4730342e19cc6f27641e24a81da26ec8976159d236",
+    "contract_sha256": "f0c763b54077bd6ce9527d405218fcdfdea339a78bb18aedf1e8647fb8168b90",
     "attempt": 1,
     "artifact": {
-      "id": 17774355505,
-      "digest": "sha256:e6270bc4775ee999f76ea611e1c6c50a80d34415202bd69c8b8e11726b1b91dc",
-      "expires_at": "2027-01-07T13:56:10Z"
+      "id": 17809741638,
+      "digest": "sha256:9e953f96df8ea2bd8d5726af88c7ca4034f4b62805289578cd67e7ad6f2e6878",
+      "expires_at": "2027-01-07T23:39:38Z"
     },
-    "android_sha256": "c80825981fc2e0e6bfb32bdc094da3414f3f2915b2e19e87b8895135629dc2a6",
+    "android_sha256": "4e5047c1c00ff98346656a935d464bb656cc4266094220fd48ea688e4bac7932",
     "android_fixtures": 96,
     "cross_cases": [
       {
@@ -330,7 +330,7 @@
         ]
       }
     ],
-    "performance_sha256": "510136070f9030c10ffc0d427005b2679976cd1638c33c0da9966c237ea5694c"
+    "performance_sha256": "b3c4b0269c9f4d31d76bf171857e79573dd805b37516106e05ed80f354921adf"
   },
   {
     "source": "docs/仓库CI验证.md",
@@ -1975,5 +1975,78 @@
     },
     "inputs_sha256": "eaff8f426c6f49d0b20c0fb4485c5fcc30f373d0af3a454557102acd147b4c10",
     "environment_sha256": "a0ec5e3e2669e558603baf226662ffb1288510780b3dea08e12643a904ca5228"
+  },
+  {
+    "source": "docs/工程专题/失败案例与反向验证.md",
+    "record": "服务端本地记录",
+    "version": "Python 3.12.14",
+    "environment": "Windows · SQLite 3.53.1",
+    "revision": "7600fae30f4f6f3b9075905ec6e35617e870e36e",
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-25",
+    "level": "component",
+    "boundary": "TCP 回环重连与独立 SQLite 结果库和角色库，未测真实跨机投递。",
+    "kind": "local",
+    "topics": {
+      "6.1.1": {
+        "scope": "重连发奖",
+        "stage": "reconnect-control"
+      },
+      "3.2.5": {
+        "scope": "跨服重试",
+        "stage": "region-control"
+      }
+    }
+  },
+  {
+    "source": "docs/工程专题/失败案例与反向验证.md",
+    "record": "服务端仓库回归",
+    "version": "Format Check",
+    "environment": "GitHub Actions · Ubuntu",
+    "revision": "7600fae30f4f6f3b9075905ec6e35617e870e36e",
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-25",
+    "level": "component",
+    "boundary": "TCP 回环重连与独立 SQLite 结果库和角色库，未测真实跨机投递。",
+    "kind": "ci",
+    "topics": {
+      "6.1.1": {
+        "scope": "重连发奖",
+        "stage": "reconnect-control-ci",
+        "jobs": [
+          159758754934
+        ],
+        "step": "Verify failure controls for reconnect and settlement"
+      },
+      "3.2.5": {
+        "scope": "跨服重试",
+        "stage": "region-control-ci",
+        "jobs": [
+          159758754934
+        ],
+        "step": "Verify failure controls for reconnect and settlement"
+      }
+    },
+    "run_id": 51681790186,
+    "attempt": 1,
+    "measurement": {
+      "revision": "7600fae30f4f6f3b9075905ec6e35617e870e36e",
+      "date": "2026-12-25",
+      "job": 159758754934,
+      "run_id": 51681790186,
+      "zip": "sha256:7340a9da064d41d892becd3eaa521df0e2be2e230df0525b5dd50130394dfbb5",
+      "sha256": {
+        "Windows": "e756c9fde52a9c60810bafb3d2928b6d9e3eac2160a9cbe87a95107ec9832b12",
+        "CI": "1f0b2af175b80e23a052a51625b832e706c11b12ba46e6673ca1c5f274fa7136"
+      },
+      "attempt": 1
+    },
+    "inputs": [
+      "code/gamedevmind/3.研发能力/3.2.5.服务端业务架构/failure_controls",
+      "code/gamedevmind/3.研发能力/3.2.5.服务端业务架构/settlement",
+      "code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery"
+    ],
+    "inputs_sha256": "ccb2c78ad68fdab097e2255817c1983758fca6fa1a138cd522833f1e97f26f35",
+    "environment_sha256": "87469ef190a260771ddba38f1218b62fb24d6a66769888990bfebadb87e36db2"
   }
 ]
