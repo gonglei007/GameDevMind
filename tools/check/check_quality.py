@@ -13,6 +13,7 @@ import re
 import player_performance as perf
 import weak_evidence
 import settlement_evidence
+import journey_evidence as journey
 from evidence import (ANDROID_REPORT, ARTIFACT_WARNING_DAYS, KB, DEMO, LEVELS, RETEST_DAYS,
                       WARNING_DAYS, WORKFLOWS, review_dates, verify_offline)
 from content_catalog import build_catalog, doc_id, md_link, relative
@@ -252,8 +253,10 @@ def check_evidence(root, audit, targets):
             stages = re.findall(r"^\|\s*`([^`]+)`\s*\|([^|\n]+)\|", result, re.M)
             if len(dict(stages)) != len(stages):
                 raise ValueError("重复阶段")
+            phone = None
             android = verify_offline(root, run, date[0], {s: v.strip() for s, v in stages})
             if repo == DEMO and kind == "ci":
+                phone = journey.check(root, run)
                 check_case_links(root, run, articles, targets)
                 audit.cross_cases.extend(run["cross_cases"])
         except (KeyError, ValueError, TypeError, OSError, AttributeError) as exc:
@@ -277,11 +280,18 @@ def check_evidence(root, audit, targets):
             if kind == "ci":
                 article.evidence[-1].update(run_id=run["run_id"], jobs=item["jobs"], attempt=run["attempt"])
                 if android and ident == "4.3.3":
-                    article.evidence[-1]["android"] = android
+                    article.evidence[-1].update(android=android, phone=phone)
                 if "witness" in item:
                     article.evidence[-1]["witness"] = item["witness"]
                 elif repo == DEMO and ident in perf.TOPICS:
                     article.evidence[-1]["witness"] = "Windows-Performance.json · " + perf.TOPICS[ident]
+                if android and ident == "4.3.3" and phone:
+                    article.evidence.append(dict(
+                        kind="local", source=journey.GUIDE.as_posix(), scope="真机复测", stage="usb-cold",
+                        record="真机复测", version=version, repository=repo, date=phone["date"],
+                        environment=f"Android API {phone['sdk']} · {phone['model']}", level="device",
+                        boundary="单台 ARM64 真机冷启动，未覆盖系统切网与耐久", revision=revision,
+                        result=f"两次独立进程，每次 {journey.STARTUP_COUNT} + {journey.HOT_COUNT} 项"))
 
 
 def populated(dest):
@@ -616,13 +626,23 @@ def render(audit: Audit, root: Path = ROOT) -> str:
                           + link("归档与作业", item["source"], "性能与渲染对照"), "",
                           "工作段为主线程调用的墙钟时间，包含等待。帧间隔不能当作 GPU 耗时，"
                           "开发版结果不外推到移动设备。", ""]
-            lines += ["### Android ARM64 IL2CPP 构建", "",
+            guide = journey.GUIDE.as_posix()
+            phone = item.get("phone")
+            status = ("真机两轮冷启动未执行（`NotRun`）。" if not phone else
+                      link("两次冷启动通过", journey.PHONE.as_posix()) + " · "
+                      + link("对应本地构建", journey.LOCAL.as_posix()) + "。")
+            lines += ["### GGFramework 完整业务流程", "",
+                      link("从登录到连续重玩", guide) + " · " + link("逐条断言", journey.DESKTOP.as_posix()), "",
+                      f"Editor 与 Windows Player 各 {journey.STARTUP_COUNT} 条启动断言"
+                      f"（含 {len(journey.ORDER)} 条顺序检查）和 {journey.HOT_COUNT} 条热更相关断言。"
+                      "五条路径共用同一轮 CI，后台事件由测试触发，三局训练使用回环积分。", "",
+                      " · ".join(link(t, guide, t) for t in journey.PATHS), "",
+                      "### Android ARM64 IL2CPP 构建", "",
                       f"{item['date']} · `{item['revision'][:7]}` · {link(article.title, article.path)}", "",
                       f"开发 APK 已通过签名、原生库（含 ToLua）、元数据和 {build['fixtureCount']} 个样本文件检查，"
-                      f"共 {build['bytes']:,} 字节。真机两轮冷启动未执行（`NotRun`）。"
-                      "构建单独展示，不增加运行验证篇数或移动真机覆盖数。", "",
+                      f"共 {build['bytes']:,} 字节。{status}构建本身不增加移动真机覆盖数。", "",
                       link("构建与真机边界", item["source"], "android-构建与真机验证") + " · "
-                      + link("开发包摘要", ANDROID_REPORT.as_posix()), ""]
+                      + link("开发包摘要", ANDROID_REPORT.as_posix()) + " · " + link("真机复测", guide, "真机复测"), ""]
     runs = defaultdict(list)
     for a in audit.articles:
         for item in a.evidence:

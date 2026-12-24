@@ -9,6 +9,7 @@ from pathlib import Path
 import subprocess
 import time
 
+import journey_evidence as journey
 from evidence import (ANDROID_STEP, ARTIFACT_WARNING_DAYS, DEMO, KB, REGISTRY, RETEST_DAYS,
                       WORKFLOWS, current, digest, environment, historical, job_names, review_dates)
 
@@ -118,7 +119,9 @@ def demo_health(run, now):
         if digest(raw) != run[key]:
             raise ValueError("固定提交与登记摘要不一致 " + path)
         if key == "contract_sha256":
-            compare_case_contract(run["cross_cases"], json.loads(raw))
+            contract = json.loads(raw)
+            compare_case_contract(run["cross_cases"], contract)
+            journey.compare_contract(json.loads((ROOT / journey.DESKTOP).read_bytes()), contract)
     snapshot = json.loads(contents(DOCS, "architecture/demo-dependencies.json", "main"))
     if snapshot["lockSha256"] != run["lock_sha256"]:
         raise ValueError("Docs 锁快照与回归输入不一致")

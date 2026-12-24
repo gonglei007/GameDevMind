@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "repository": "gonglei007/GGFramework-Demo",
-  "commit": "40d8ef0a3a8e936cd23ceb8ae27a4e9ea041192f",
+  "commit": "4f48c94e1d17610c3361a08a4670d0f09ecc40a7",
   "unityVersion": "6000.7.0f1",
   "result": "Passed",
   "stages": [
     {
       "name": "sample-bundles",
-      "startedUtc": "2026-12-24T05:05:58.8216930+00:00",
-      "finishedUtc": "2026-12-24T05:06:52.1510677+00:00",
+      "startedUtc": "2026-12-24T13:40:20.3276690+00:00",
+      "finishedUtc": "2026-12-24T13:40:52.0872307+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
@@ -35,8 +35,12 @@
           "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/asset/v2/delta.zip"
         },
         {
-          "sha256": "5fcb3e065cd5854fe3753757ef15080f7befe5c1a2a0aa82d80d3f4f58fcc1ed",
+          "sha256": "94523b79b949e531fc01da6be80de6a2ae295d771ef5b0e5ee761358708f12b6",
           "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/release-sets/v2.json"
+        },
+        {
+          "sha256": "ee6221a54a83015dfc4c005bc25bb6d1dc73c8988e660e9c6a8ee0da4662a58d",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/release-sets/baseline.json"
         },
         {
           "sha256": "fb7273070b8f35fb39baabf407bb5ad07dd2e4a988467ae1d26a788a7b4086ba",
@@ -46,8 +50,8 @@
     },
     {
       "name": "core-editmode",
-      "startedUtc": "2026-12-24T05:06:52.5765315+00:00",
-      "finishedUtc": "2026-12-24T05:09:07.8646459+00:00",
+      "startedUtc": "2026-12-24T13:41:02.4954612+00:00",
+      "finishedUtc": "2026-12-24T13:42:44.4407778+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": false,
@@ -1190,15 +1194,15 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "ed31d8d505f66d72912ab2d4ce7930f99d0c24f3e078a2a7eda0022331a64ab4"
+          "rawReportSha256": "620dacd7ef042be4601601b0e9cba0a9152ba404e6d6028dfa74bae9a02fc47c"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "optional-audio-playmode",
-      "startedUtc": "2026-12-24T05:09:08.1412699+00:00",
-      "finishedUtc": "2026-12-24T05:09:32.1825251+00:00",
+      "startedUtc": "2026-12-24T13:42:54.6783659+00:00",
+      "finishedUtc": "2026-12-24T13:43:17.1594219+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": true,
@@ -1273,22 +1277,22 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "14fdb712d0b5b4a84a582896d79dbdc91df0234838a5cd9870d4080a78979b2a"
+          "rawReportSha256": "5ea98d1ea5af70650512061b65bfba9217fe2ceeae7e1e7fade0a4d022619b52"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-smoke",
-      "startedUtc": "2026-12-24T05:09:32.4321195+00:00",
-      "finishedUtc": "2026-12-24T05:10:28.8516362+00:00",
+      "startedUtc": "2026-12-24T13:43:27.4187204+00:00",
+      "finishedUtc": "2026-12-24T13:44:28.1422499+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 165,
+          "passedAssertions": 195,
           "assertions": [
             "PASS: FSM guard rejects without coins",
             "PASS: Typed event delivers payload",
@@ -1407,7 +1411,37 @@
             "PASS: Release set cancellation disposes the candidate and preserves v2",
             "PASS: Release set reopens all v2 groups offline after rejected updates",
             "PASS: Release set rolls back table Bundle and Lua together offline",
+            "PASS: Release set repairs a damaged sole installation online",
+            "PASS: Release set repairs two damaged installations without retaining a broken rollback",
+            "PASS: Release set upgrades the client with two incompatible cached sets",
+            "PASS: Release set reopens the compatible replacement offline",
+            "PASS: Release set restores both committed pointers from a backup after truncation",
+            "PASS: Release set redownloads after both selectors break without guessing from directories",
+            "PASS: Release set bootstraps a backup for a preview 2 selector offline",
+            "PASS: Release set recreates a missing primary from its committed mirror",
+            "PASS: Release set requires a durable commit for explicit rollback",
+            "PASS: Release set preserves the durable choice during a transient read failure",
+            "PASS: Release set retries the original choice after IO resumes",
+            "PASS: Release set serves a verified offline fallback when selector repair cannot be written",
+            "PASS: Release set persists the healthy fallback once storage is writable",
+            "PASS: Release set checks authorization before restoring or rolling back Lua",
+            "PASS: Release set applies update authorization before any cached or remote factory",
             "PASS: Release set recovers all v1 groups after same-size v2 corruption",
+            "PASS: Release download resumes a partial file across owners with exact byte progress",
+            "PASS: Release download restarts safely when the origin ignores Range",
+            "PASS: Release download discards a mismatched Content-Range before a fresh request",
+            "PASS: Release download asks once for the full set and never activates a failed group",
+            "PASS: Release download reuses verified objects after another group fails",
+            "PASS: Release download checks disk space before requesting payloads",
+            "PASS: Release download bounds concurrent transfers and deduplicates identical digests",
+            "PASS: Release download trims its cache without removing live content",
+            "PASS: Release download shares the retry budget between status and digest errors",
+            "PASS: Release download changes mirrors immediately on 404",
+            "PASS: Release download rejects an oversized response and uses a healthy mirror",
+            "PASS: Release download stops on authorization failure without trying another mirror",
+            "PASS: Release download selects a smaller delta only for the matching base",
+            "PASS: Release download fetches a small changed file instead of the full archive",
+            "PASS: Release download prunes old installations and retains a working rollback",
             "PASS: Budget cache protects active textures above budget",
             "PASS: Budget scope retains A and destroys idle B",
             "PASS: Zero budget still preserves protected textures",
@@ -1573,6 +1607,36 @@
             "Release set reopens all v2 groups offline after rejected updates",
             "Release set rolls back table Bundle and Lua together offline",
             "Release set recovers all v1 groups after same-size v2 corruption",
+            "Release download resumes a partial file across owners with exact byte progress",
+            "Release download restarts safely when the origin ignores Range",
+            "Release download discards a mismatched Content-Range before a fresh request",
+            "Release download asks once for the full set and never activates a failed group",
+            "Release download reuses verified objects after another group fails",
+            "Release download checks disk space before requesting payloads",
+            "Release download bounds concurrent transfers and deduplicates identical digests",
+            "Release download trims its cache without removing live content",
+            "Release download shares the retry budget between status and digest errors",
+            "Release download stops on authorization failure without trying another mirror",
+            "Release download rejects an oversized response and uses a healthy mirror",
+            "Release download changes mirrors immediately on 404",
+            "Release download selects a smaller delta only for the matching base",
+            "Release download fetches a small changed file instead of the full archive",
+            "Release download prunes old installations and retains a working rollback",
+            "Release set repairs a damaged sole installation online",
+            "Release set repairs two damaged installations without retaining a broken rollback",
+            "Release set upgrades the client with two incompatible cached sets",
+            "Release set reopens the compatible replacement offline",
+            "Release set restores both committed pointers from a backup after truncation",
+            "Release set redownloads after both selectors break without guessing from directories",
+            "Release set bootstraps a backup for a preview 2 selector offline",
+            "Release set recreates a missing primary from its committed mirror",
+            "Release set requires a durable commit for explicit rollback",
+            "Release set preserves the durable choice during a transient read failure",
+            "Release set retries the original choice after IO resumes",
+            "Release set serves a verified offline fallback when selector repair cannot be written",
+            "Release set persists the healthy fallback once storage is writable",
+            "Release set checks authorization before restoring or rolling back Lua",
+            "Release set applies update authorization before any cached or remote factory",
             "Budget cache protects active textures above budget",
             "Budget scope retains A and destroys idle B",
             "Budget LRU touch keeps newest idle A",
@@ -1601,15 +1665,15 @@
             "Scope back destroys old page cards and preserves the shared badge",
             "Scope reopening Inventory rejects its own stale load and restores holds"
           ],
-          "rawReportSha256": "03db44b9b27413a8652a05e23283f76c954426c63ed4511b4a42f9d848365e0a"
+          "rawReportSha256": "679f6dab91b484e267072a9bfe993e483431467ab7b4494a3b060d31294b9811"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-lifecycle",
-      "startedUtc": "2026-12-24T05:10:29.1534621+00:00",
-      "finishedUtc": "2026-12-24T05:10:48.5547010+00:00",
+      "startedUtc": "2026-12-24T13:44:38.4394909+00:00",
+      "finishedUtc": "2026-12-24T13:44:58.0766819+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -1849,15 +1913,15 @@
     },
     {
       "name": "editor-startup",
-      "startedUtc": "2026-12-24T05:10:48.8213038+00:00",
-      "finishedUtc": "2026-12-24T05:11:24.0750944+00:00",
+      "startedUtc": "2026-12-24T13:45:08.3163012+00:00",
+      "finishedUtc": "2026-12-24T13:45:42.3073325+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 82,
+          "passedAssertions": 90,
           "assertions": [
             "PASS: Default entry opens ClientStartup alone before choosing a mode",
             "PASS: Startup activates and reads v2",
@@ -1867,6 +1931,7 @@
             "PASS: Lobby receives live startup data exactly once",
             "PASS: Lobby unload releases handed-off data",
             "PASS: Startup rejects corrupt v3 and reads retained v1",
+            "PASS: Journey Fallback v1 remains readable in the lobby and releases on exit",
             "PASS: Fallback startup enters the lobby",
             "PASS: Initialization failure releases prepared data and skips the lobby",
             "PASS: Cancel immediately invalidates startup",
@@ -1879,6 +1944,7 @@
             "PASS: Lobby still clears effects, cache, event listeners and pooled objects after a release failure",
             "PASS: Scope cleanup survives a throwing handoff and repeated shutdown",
             "PASS: Online lobby reads a protected profile with the handed-off session",
+            "PASS: Journey Online handoff owns v2 data account and home",
             "PASS: Online recovery subscribes on the handed-off session before reading changes",
             "PASS: Online recovery receives a live score push",
             "PASS: Online recovery validates a healthy connection without resubscribing",
@@ -1886,6 +1952,7 @@
             "PASS: Online recovery coalesces foreground and disconnect into one validated refresh",
             "PASS: Online recovery restores one subscription and replays two missed changes",
             "PASS: Online recovery avoids duplicate credit and keeps the new subscription live",
+            "PASS: Journey Resume keeps the same lobby and session at cursor four",
             "PASS: Online recovery routes a foreground disconnect through the same coordinator",
             "PASS: Online recovery uses a snapshot when the cursor predates retained changes",
             "PASS: Online recovery stops before reconnect when login is required",
@@ -1920,6 +1987,11 @@
             "PASS: Reconnect isolation Account replacement retires the original session but keeps client services",
             "PASS: Reconnect isolation The new account ignores the old connection callbacks and score push",
             "PASS: Reconnect isolation Only the new account receives its first live score update",
+            "PASS: Journey Account B enters home without the retired room or window",
+            "PASS: Journey Battle 1 ends once and returns all round resources",
+            "PASS: Journey Battle 2 ends once and returns all round resources",
+            "PASS: Journey Battle 3 ends once and returns all round resources",
+            "PASS: Journey Three rounds keep one live subscription and the lobby baseline",
             "PASS: Recovery boundary Shutdown cancels the waiter and discards the held catch-up",
             "PASS: Recovery boundary Repeated shutdown releases startup data and the last shared badge",
             "PASS: Runtime initialization failure rolls back the partial module",
@@ -2024,17 +2096,25 @@
             "Recovery boundary Shutdown cancels the waiter and discards the held catch-up",
             "Recovery boundary Repeated shutdown releases startup data and the last shared badge",
             "Recovery boundary Account switch cancels the waiter and discards the held catch-up",
-            "Recovery boundary Account switch leaves the local replacement offline"
+            "Recovery boundary Account switch leaves the local replacement offline",
+            "Journey Fallback v1 remains readable in the lobby and releases on exit",
+            "Journey Online handoff owns v2 data account and home",
+            "Journey Resume keeps the same lobby and session at cursor four",
+            "Journey Account B enters home without the retired room or window",
+            "Journey Battle 1 ends once and returns all round resources",
+            "Journey Battle 2 ends once and returns all round resources",
+            "Journey Battle 3 ends once and returns all round resources",
+            "Journey Three rounds keep one live subscription and the lobby baseline"
           ],
-          "rawReportSha256": "6bd1022c88c529762bd6faf7d8ab190c839466da0cdc5e0c3a762395605aaa77"
+          "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "windows-player-build",
-      "startedUtc": "2026-12-24T05:11:24.3259566+00:00",
-      "finishedUtc": "2026-12-24T05:12:35.6224306+00:00",
+      "startedUtc": "2026-12-24T13:45:52.5997029+00:00",
+      "finishedUtc": "2026-12-24T13:46:39.4603701+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
@@ -2048,15 +2128,15 @@
     },
     {
       "name": "player-smoke",
-      "startedUtc": "2026-12-24T05:12:35.8911040+00:00",
-      "finishedUtc": "2026-12-24T05:13:17.1005323+00:00",
+      "startedUtc": "2026-12-24T13:46:49.7943656+00:00",
+      "finishedUtc": "2026-12-24T13:47:34.1170409+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 164,
+          "passedAssertions": 194,
           "assertions": [
             "PASS: FSM guard rejects without coins",
             "PASS: Typed event delivers payload",
@@ -2174,7 +2254,37 @@
             "PASS: Release set cancellation disposes the candidate and preserves v2",
             "PASS: Release set reopens all v2 groups offline after rejected updates",
             "PASS: Release set rolls back table Bundle and Lua together offline",
+            "PASS: Release set repairs a damaged sole installation online",
+            "PASS: Release set repairs two damaged installations without retaining a broken rollback",
+            "PASS: Release set upgrades the client with two incompatible cached sets",
+            "PASS: Release set reopens the compatible replacement offline",
+            "PASS: Release set restores both committed pointers from a backup after truncation",
+            "PASS: Release set redownloads after both selectors break without guessing from directories",
+            "PASS: Release set bootstraps a backup for a preview 2 selector offline",
+            "PASS: Release set recreates a missing primary from its committed mirror",
+            "PASS: Release set requires a durable commit for explicit rollback",
+            "PASS: Release set preserves the durable choice during a transient read failure",
+            "PASS: Release set retries the original choice after IO resumes",
+            "PASS: Release set serves a verified offline fallback when selector repair cannot be written",
+            "PASS: Release set persists the healthy fallback once storage is writable",
+            "PASS: Release set checks authorization before restoring or rolling back Lua",
+            "PASS: Release set applies update authorization before any cached or remote factory",
             "PASS: Release set recovers all v1 groups after same-size v2 corruption",
+            "PASS: Release download resumes a partial file across owners with exact byte progress",
+            "PASS: Release download restarts safely when the origin ignores Range",
+            "PASS: Release download discards a mismatched Content-Range before a fresh request",
+            "PASS: Release download asks once for the full set and never activates a failed group",
+            "PASS: Release download reuses verified objects after another group fails",
+            "PASS: Release download checks disk space before requesting payloads",
+            "PASS: Release download bounds concurrent transfers and deduplicates identical digests",
+            "PASS: Release download trims its cache without removing live content",
+            "PASS: Release download shares the retry budget between status and digest errors",
+            "PASS: Release download changes mirrors immediately on 404",
+            "PASS: Release download rejects an oversized response and uses a healthy mirror",
+            "PASS: Release download stops on authorization failure without trying another mirror",
+            "PASS: Release download selects a smaller delta only for the matching base",
+            "PASS: Release download fetches a small changed file instead of the full archive",
+            "PASS: Release download prunes old installations and retains a working rollback",
             "PASS: Budget cache protects active textures above budget",
             "PASS: Budget scope retains A and destroys idle B",
             "PASS: Zero budget still preserves protected textures",
@@ -2340,6 +2450,36 @@
             "Release set reopens all v2 groups offline after rejected updates",
             "Release set rolls back table Bundle and Lua together offline",
             "Release set recovers all v1 groups after same-size v2 corruption",
+            "Release download resumes a partial file across owners with exact byte progress",
+            "Release download restarts safely when the origin ignores Range",
+            "Release download discards a mismatched Content-Range before a fresh request",
+            "Release download asks once for the full set and never activates a failed group",
+            "Release download reuses verified objects after another group fails",
+            "Release download checks disk space before requesting payloads",
+            "Release download bounds concurrent transfers and deduplicates identical digests",
+            "Release download trims its cache without removing live content",
+            "Release download shares the retry budget between status and digest errors",
+            "Release download stops on authorization failure without trying another mirror",
+            "Release download rejects an oversized response and uses a healthy mirror",
+            "Release download changes mirrors immediately on 404",
+            "Release download selects a smaller delta only for the matching base",
+            "Release download fetches a small changed file instead of the full archive",
+            "Release download prunes old installations and retains a working rollback",
+            "Release set repairs a damaged sole installation online",
+            "Release set repairs two damaged installations without retaining a broken rollback",
+            "Release set upgrades the client with two incompatible cached sets",
+            "Release set reopens the compatible replacement offline",
+            "Release set restores both committed pointers from a backup after truncation",
+            "Release set redownloads after both selectors break without guessing from directories",
+            "Release set bootstraps a backup for a preview 2 selector offline",
+            "Release set recreates a missing primary from its committed mirror",
+            "Release set requires a durable commit for explicit rollback",
+            "Release set preserves the durable choice during a transient read failure",
+            "Release set retries the original choice after IO resumes",
+            "Release set serves a verified offline fallback when selector repair cannot be written",
+            "Release set persists the healthy fallback once storage is writable",
+            "Release set checks authorization before restoring or rolling back Lua",
+            "Release set applies update authorization before any cached or remote factory",
             "Budget cache protects active textures above budget",
             "Budget scope retains A and destroys idle B",
             "Budget LRU touch keeps newest idle A",
@@ -2368,15 +2508,15 @@
             "Scope back destroys old page cards and preserves the shared badge",
             "Scope reopening Inventory rejects its own stale load and restores holds"
           ],
-          "rawReportSha256": "153829412d7569e827b5e5d8ab88680516aa9e258e48324fd2096e6ebd9ade8d"
+          "rawReportSha256": "f331963097f2dca20c6a4fe8c762db48335feb810a92f3ed357ff5ed495fb5a8"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "player-ugui",
-      "startedUtc": "2026-12-24T05:13:17.1085414+00:00",
-      "finishedUtc": "2026-12-24T05:13:21.2497819+00:00",
+      "startedUtc": "2026-12-24T13:47:34.1214458+00:00",
+      "finishedUtc": "2026-12-24T13:47:38.8363135+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": true,
@@ -2416,8 +2556,8 @@
     },
     {
       "name": "player-lifecycle",
-      "startedUtc": "2026-12-24T05:13:21.2569322+00:00",
-      "finishedUtc": "2026-12-24T05:13:25.3796380+00:00",
+      "startedUtc": "2026-12-24T13:47:38.8404705+00:00",
+      "finishedUtc": "2026-12-24T13:47:42.7785090+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -2499,15 +2639,15 @@
     },
     {
       "name": "player-startup",
-      "startedUtc": "2026-12-24T05:13:25.3873939+00:00",
-      "finishedUtc": "2026-12-24T05:13:38.9154699+00:00",
+      "startedUtc": "2026-12-24T13:47:42.7822396+00:00",
+      "finishedUtc": "2026-12-24T13:47:54.9363448+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 82,
+          "passedAssertions": 90,
           "assertions": [
             "PASS: Default entry opens ClientStartup alone before choosing a mode",
             "PASS: Startup activates and reads v2",
@@ -2517,6 +2657,7 @@
             "PASS: Lobby receives live startup data exactly once",
             "PASS: Lobby unload releases handed-off data",
             "PASS: Startup rejects corrupt v3 and reads retained v1",
+            "PASS: Journey Fallback v1 remains readable in the lobby and releases on exit",
             "PASS: Fallback startup enters the lobby",
             "PASS: Initialization failure releases prepared data and skips the lobby",
             "PASS: Cancel immediately invalidates startup",
@@ -2529,6 +2670,7 @@
             "PASS: Lobby still clears effects, cache, event listeners and pooled objects after a release failure",
             "PASS: Scope cleanup survives a throwing handoff and repeated shutdown",
             "PASS: Online lobby reads a protected profile with the handed-off session",
+            "PASS: Journey Online handoff owns v2 data account and home",
             "PASS: Online recovery subscribes on the handed-off session before reading changes",
             "PASS: Online recovery receives a live score push",
             "PASS: Online recovery validates a healthy connection without resubscribing",
@@ -2536,6 +2678,7 @@
             "PASS: Online recovery coalesces foreground and disconnect into one validated refresh",
             "PASS: Online recovery restores one subscription and replays two missed changes",
             "PASS: Online recovery avoids duplicate credit and keeps the new subscription live",
+            "PASS: Journey Resume keeps the same lobby and session at cursor four",
             "PASS: Online recovery routes a foreground disconnect through the same coordinator",
             "PASS: Online recovery uses a snapshot when the cursor predates retained changes",
             "PASS: Online recovery stops before reconnect when login is required",
@@ -2570,6 +2713,11 @@
             "PASS: Reconnect isolation Account replacement retires the original session but keeps client services",
             "PASS: Reconnect isolation The new account ignores the old connection callbacks and score push",
             "PASS: Reconnect isolation Only the new account receives its first live score update",
+            "PASS: Journey Account B enters home without the retired room or window",
+            "PASS: Journey Battle 1 ends once and returns all round resources",
+            "PASS: Journey Battle 2 ends once and returns all round resources",
+            "PASS: Journey Battle 3 ends once and returns all round resources",
+            "PASS: Journey Three rounds keep one live subscription and the lobby baseline",
             "PASS: Recovery boundary Shutdown cancels the waiter and discards the held catch-up",
             "PASS: Recovery boundary Repeated shutdown releases startup data and the last shared badge",
             "PASS: Runtime initialization failure rolls back the partial module",
@@ -2674,18 +2822,26 @@
             "Recovery boundary Shutdown cancels the waiter and discards the held catch-up",
             "Recovery boundary Repeated shutdown releases startup data and the last shared badge",
             "Recovery boundary Account switch cancels the waiter and discards the held catch-up",
-            "Recovery boundary Account switch leaves the local replacement offline"
+            "Recovery boundary Account switch leaves the local replacement offline",
+            "Journey Fallback v1 remains readable in the lobby and releases on exit",
+            "Journey Online handoff owns v2 data account and home",
+            "Journey Resume keeps the same lobby and session at cursor four",
+            "Journey Account B enters home without the retired room or window",
+            "Journey Battle 1 ends once and returns all round resources",
+            "Journey Battle 2 ends once and returns all round resources",
+            "Journey Battle 3 ends once and returns all round resources",
+            "Journey Three rounds keep one live subscription and the lobby baseline"
           ],
-          "rawReportSha256": "6bd1022c88c529762bd6faf7d8ab190c839466da0cdc5e0c3a762395605aaa77"
+          "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
         }
       ],
       "producedFiles": []
     }
   ],
   "environment": {
-    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf",
-    "batchmode": true,
+    "architecture": "X64",
     "os": "Microsoft Windows 10.0.26300",
-    "architecture": "X64"
+    "batchmode": true,
+    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf"
   }
 }
