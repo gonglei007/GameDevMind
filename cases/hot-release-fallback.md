@@ -2,7 +2,7 @@
 
 [案例目录](README.md) · [跨模块综合案例](../docs/工程实践/GGFramework工程验证.md#跨模块综合案例)
 
-**复现**　Unity 6000.7.0f1，Windows。按 [Demo 步骤](https://github.com/gonglei007/GGFramework-Demo/blob/89cd789cccd39d8947a01cff05118ebb8f8f76c0/documents/cross-module-regression.md#热更新中的旧版本可用性)构建示例包后，运行 **Run Smoke Tests**。对照[断言源码](https://github.com/gonglei007/GGFramework-Demo/blob/89cd789cccd39d8947a01cff05118ebb8f8f76c0/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.cs)。
+**复现**　Unity 6000.7.0f1，Windows。按 [Demo 步骤](https://github.com/gonglei007/GGFramework-Demo/blob/40d8ef0a3a8e936cd23ceb8ae27a4e9ea041192f/documents/cross-module-regression.md#热更新中的旧版本可用性)构建示例包后，运行 **Run Smoke Tests**。对照[断言源码](https://github.com/gonglei007/GGFramework-Demo/blob/40d8ef0a3a8e936cd23ceb8ae27a4e9ea041192f/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.cs)。
 
 ## 背景
 
@@ -31,11 +31,11 @@
 
 回归在连续失败后同时读到 `1,20` 和返回值 14。14 条发布断言还包含不兼容版本拒绝与旧清单迁移。表值与脚本返回值是两个独立观测点，脚本没有用这行表数据计算奖励。
 
-[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51272673775/job/158392691842) · [归档](../docs/工程实践/验证记录/Unity-Demo.json)　检索 `PASS: Release`，在 `editor-smoke` 和 `player-smoke` 各核对 25 条，其中原有 14 条，另有 11 条以 `Release set` 开头。
+[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51513997657/job/159202054542) · [归档](../docs/工程实践/验证记录/Unity-Demo.json)　检索 `PASS: Release`，在 `editor-smoke` 和 `player-smoke` 各核对 25 条，其中原有 14 条，另有 11 条以 `Release set` 开头。
 
 ### 表、Bundle 和 Lua 一起切换时
 
-[发布集合实验](https://github.com/gonglei007/GGFramework-Demo/blob/89cd789cccd39d8947a01cff05118ebb8f8f76c0/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.Sets.cs)把三组放在同一版本下。切到 v2 时同时核对表值 20、Bundle 文本末尾的版本 v2 和奖励 14。逐个拒绝损坏的表、Bundle、脚本、语法错误的 Lua，再取消一次候选，确认原版本仍可用。离线重开后整体回退，核对三项都回到 v1 的 10、v1 和 7。独立检查等长损坏时也能恢复上一组。
+[发布集合实验](https://github.com/gonglei007/GGFramework-Demo/blob/40d8ef0a3a8e936cd23ceb8ae27a4e9ea041192f/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.Sets.cs)把三组放在同一版本下。切到 v2 时同时核对表值 20、Bundle 文本末尾的版本 v2 和奖励 14。逐个拒绝损坏的表、Bundle、脚本、语法错误的 Lua，再取消一次候选，确认原版本仍可用。离线重开后整体回退，核对三项都回到 v1 的 10、v1 和 7。独立检查等长损坏时也能恢复上一组。
 
 ## 经验教训
 
