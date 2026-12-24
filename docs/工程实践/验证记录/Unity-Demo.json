@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "repository": "gonglei007/GGFramework-Demo",
-  "commit": "89cd789cccd39d8947a01cff05118ebb8f8f76c0",
+  "commit": "40d8ef0a3a8e936cd23ceb8ae27a4e9ea041192f",
   "unityVersion": "6000.7.0f1",
   "result": "Passed",
   "stages": [
     {
       "name": "sample-bundles",
-      "startedUtc": "2026-12-23T07:32:31.5917437+00:00",
-      "finishedUtc": "2026-12-23T07:33:03.3122330+00:00",
+      "startedUtc": "2026-12-24T05:05:58.8216930+00:00",
+      "finishedUtc": "2026-12-24T05:06:52.1510677+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
@@ -46,8 +46,8 @@
     },
     {
       "name": "core-editmode",
-      "startedUtc": "2026-12-23T07:33:03.6753683+00:00",
-      "finishedUtc": "2026-12-23T07:34:44.6648790+00:00",
+      "startedUtc": "2026-12-24T05:06:52.5765315+00:00",
+      "finishedUtc": "2026-12-24T05:09:07.8646459+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": false,
@@ -55,8 +55,8 @@
       "reports": [
         {
           "kind": "nunit",
-          "total": 280,
-          "passed": 280,
+          "total": 282,
+          "passed": 282,
           "failed": 0,
           "skipped": 0,
           "inconclusive": 0,
@@ -615,6 +615,14 @@
             },
             {
               "name": "GGFramework.Demo.Tests.HotReleaseTests.Compatibility(\"2.0.1\",True)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.FixtureRejectsMismatchedSelectionAndPermanentIOFailure",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.FixtureResumesSelectionWithoutPublishingCommittedVersionAgain",
               "result": "Passed"
             },
             {
@@ -1182,15 +1190,15 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "b6da07f1648d8eb973607f8f27f05b7ce8f224d027a22a12fe8798e4463f983f"
+          "rawReportSha256": "ed31d8d505f66d72912ab2d4ce7930f99d0c24f3e078a2a7eda0022331a64ab4"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "optional-audio-playmode",
-      "startedUtc": "2026-12-23T07:34:44.8632501+00:00",
-      "finishedUtc": "2026-12-23T07:35:07.2274922+00:00",
+      "startedUtc": "2026-12-24T05:09:08.1412699+00:00",
+      "finishedUtc": "2026-12-24T05:09:32.1825251+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": true,
@@ -1265,15 +1273,15 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "0753c44f6e96f438f57054bf5d5609f22693d2a87bcf3cc03f3fddc156dd79ee"
+          "rawReportSha256": "14fdb712d0b5b4a84a582896d79dbdc91df0234838a5cd9870d4080a78979b2a"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-smoke",
-      "startedUtc": "2026-12-23T07:35:07.4312661+00:00",
-      "finishedUtc": "2026-12-23T07:36:00.9110147+00:00",
+      "startedUtc": "2026-12-24T05:09:32.4321195+00:00",
+      "finishedUtc": "2026-12-24T05:10:28.8516362+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -1600,8 +1608,8 @@
     },
     {
       "name": "editor-lifecycle",
-      "startedUtc": "2026-12-23T07:36:01.1400458+00:00",
-      "finishedUtc": "2026-12-23T07:36:21.0748381+00:00",
+      "startedUtc": "2026-12-24T05:10:29.1534621+00:00",
+      "finishedUtc": "2026-12-24T05:10:48.5547010+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -1841,8 +1849,8 @@
     },
     {
       "name": "editor-startup",
-      "startedUtc": "2026-12-23T07:36:21.2950748+00:00",
-      "finishedUtc": "2026-12-23T07:36:57.1003171+00:00",
+      "startedUtc": "2026-12-24T05:10:48.8213038+00:00",
+      "finishedUtc": "2026-12-24T05:11:24.0750944+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2025,8 +2033,8 @@
     },
     {
       "name": "windows-player-build",
-      "startedUtc": "2026-12-23T07:36:57.3366818+00:00",
-      "finishedUtc": "2026-12-23T07:37:44.4946412+00:00",
+      "startedUtc": "2026-12-24T05:11:24.3259566+00:00",
+      "finishedUtc": "2026-12-24T05:12:35.6224306+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
@@ -2040,8 +2048,8 @@
     },
     {
       "name": "player-smoke",
-      "startedUtc": "2026-12-23T07:37:44.7632512+00:00",
-      "finishedUtc": "2026-12-23T07:38:25.3094119+00:00",
+      "startedUtc": "2026-12-24T05:12:35.8911040+00:00",
+      "finishedUtc": "2026-12-24T05:13:17.1005323+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -2367,8 +2375,8 @@
     },
     {
       "name": "player-ugui",
-      "startedUtc": "2026-12-23T07:38:25.3139489+00:00",
-      "finishedUtc": "2026-12-23T07:38:29.7540576+00:00",
+      "startedUtc": "2026-12-24T05:13:17.1085414+00:00",
+      "finishedUtc": "2026-12-24T05:13:21.2497819+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": true,
@@ -2408,8 +2416,8 @@
     },
     {
       "name": "player-lifecycle",
-      "startedUtc": "2026-12-23T07:38:29.7579140+00:00",
-      "finishedUtc": "2026-12-23T07:38:33.9158357+00:00",
+      "startedUtc": "2026-12-24T05:13:21.2569322+00:00",
+      "finishedUtc": "2026-12-24T05:13:25.3796380+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -2491,8 +2499,8 @@
     },
     {
       "name": "player-startup",
-      "startedUtc": "2026-12-23T07:38:33.9196344+00:00",
-      "finishedUtc": "2026-12-23T07:38:47.6414571+00:00",
+      "startedUtc": "2026-12-24T05:13:25.3873939+00:00",
+      "finishedUtc": "2026-12-24T05:13:38.9154699+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -2675,9 +2683,9 @@
     }
   ],
   "environment": {
+    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf",
     "batchmode": true,
     "os": "Microsoft Windows 10.0.26300",
-    "architecture": "X64",
-    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf"
+    "architecture": "X64"
   }
 }
