@@ -71,6 +71,14 @@ python tools/check/check_quality.py --write
 - 现有归档只接受 `deviceRun.result = NotRun`。有真机后另行审查设备型号与 API、APK 摘要、两轮不同的运行标识、完整断言、失败重试和清理记录，补充设备证据规则后再登记。不要直接修改构建报告或放宽校验器。
 - [在线巡检](../../.github/workflows/evidence-health.yml)使用只读权限，合并到 main 后、每天北京时间 10:23（计划时间）以及手动触发时执行。PR 只运行离线断言和报告一致性检查。远端波动或到期不会阻止修复 PR 合并。
 
+### 更新结算恢复实测
+
+[服务端多进程与故障恢复实测](../../docs/工程专题/服务端多进程与故障恢复实测.md)的 [Linux 命令](../../code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/settlement_recovery/README.md)使用新建的私有数据库和两个 Redis 实例。必需作业 Check Markdown Format 的 `Exercise PostgreSQL settlement and Redis recovery` 步骤构建镜像，断网运行并上传 `settlement-recovery`，保留 14 天。步骤失败时不要把空文件作为证据。
+
+1. 固定已通过作业的提交，用干净检出在 WSL 独立复跑。保留两次 JSON 的原始字节，分别归档为 `docs/工程实践/验证记录/Settlement-WSL.json`、`Settlement-CI.json`。CI 原包摘要取自 GitHub，校验解包内容。不得复用一份记录。
+2. 同步专题中的环境、日期、阶段和链接，更新 `runtime_evidence.json` 的两条记录、`measurement`、原包及文件 SHA-256、输入和运行环境指纹。若只做周期复测，保留原样本，使用下方自动复测流程追加记录。共享检查作业的工具版本与容器内部版本分开读。
+3. 运行 `python tools/check/settlement_evidence.py --archive settlement-recovery.zip` 核对原包，再运行 `python tools/check/check_quality.py --write`。日常离线回归从归档重验投递号、交付次数、事务状态、冲突处理与回源版本。五篇文章共享一次组件作业，独立性按实际作业统计。
+
 ### 更新弱网实测
 
 [弱网专题](../../docs/工程专题/多人游戏弱网、预测与状态恢复.md)同时保留固定时点双平台样本与最新回归记录。CI 在 Check Markdown Format 的 `Exercise multiplayer prediction over impaired UDP loopback` 步骤启动三个独立进程，上传 `weak-network`。例行复测只更新作业、指纹校验和复测日期，不覆盖原始表格。按组件集成登记，不计为公网、Unity 或移动真机。

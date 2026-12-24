@@ -46,6 +46,20 @@ jobs:
           path: ${{ runner.temp }}/weak-network.json
           if-no-files-found: error
           retention-days: 14
+      - name: Exercise PostgreSQL settlement and Redis recovery
+        timeout-minutes: 6
+        env:
+          LAB_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          docker build -t settlement-lab 'code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/settlement_recovery'
+          docker run --rm --network none -e LAB_REVISION settlement-lab > "$RUNNER_TEMP/settlement.json"
+      - name: Publish settlement measurements
+        uses: actions/upload-artifact@v6
+        with:
+          name: settlement-recovery
+          path: ${{ runner.temp }}/settlement.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Install workbook dependency
         run: python -m pip install -r 'code/gamedevmind/4.生产能力/4.2.3.游戏数据文件/excel_to_json/requirements.txt'
       - name: Verify GM approvals and idempotent grants

@@ -12,6 +12,7 @@ import re
 
 import player_performance as perf
 import weak_evidence
+import settlement_evidence
 from evidence import (ANDROID_REPORT, ARTIFACT_WARNING_DAYS, KB, DEMO, LEVELS, RETEST_DAYS,
                       WARNING_DAYS, WORKFLOWS, review_dates, verify_offline)
 from content_catalog import build_catalog, doc_id, md_link, relative
@@ -53,6 +54,7 @@ class Article:
 class Audit:
     reviews: list[dict] = field(default_factory=list)
     cross_cases: list[dict] = field(default_factory=list)
+    settlement_summary: list[str] = field(default_factory=list)
     udp_summary: list[str] = field(default_factory=list)
     articles: list[Article] = field(default_factory=list)
     errors: list[Finding] = field(default_factory=list)
@@ -197,6 +199,10 @@ def check_evidence(root, audit, targets):
     runs = json.loads((root / REGISTRY).read_text(encoding="utf-8-sig"))
     if not isinstance(runs, list) or not all(isinstance(r, dict) for r in runs):
         raise ValueError(f"{REGISTRY} must be an array of run records")
+    try:
+        audit.settlement_summary = settlement_evidence.check(root, runs)
+    except (KeyError, IndexError, OSError, TypeError, ValueError, StopIteration) as exc:
+        audit.errors.append(Finding("settlement-measurements", settlement_evidence.GUIDE.as_posix(), 1, str(exc)))
     try:
         audit.udp_summary = weak_evidence.check(root, runs)
     except (KeyError, IndexError, OSError, TypeError, ValueError, StopIteration) as exc:
@@ -574,6 +580,7 @@ def render(audit: Audit, root: Path = ROOT) -> str:
             lines.append(f"| {page} | [{item['version']}]({item['source']}) | {proof} |")
         lines.append("")
     lines += audit.udp_summary
+    lines += audit.settlement_summary
     if audit.cross_cases:
         topics = {i for case in audit.cross_cases for i in case["topics"]}
         total = sum(len(case["required"]) for case in audit.cross_cases)
