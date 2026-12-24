@@ -10,6 +10,7 @@ import tarfile
 
 import yaml
 
+import failure_evidence as failures
 import player_performance as perf
 
 KB = "gonglei007/GameDevMind"
@@ -202,11 +203,12 @@ def check_unity(run, raw):
         raise ValueError("Unity 运行环境不一致")
     counts = {}
     witnesses = {}
+    report_counts = {"core-editmode": 1 + len(failures.PAIRS), "editor-lifecycle": 4}
     for s in data["stages"]:
         name = s["name"]
         reports = s["reports"]
         built = name in {"sample-bundles", "windows-player-build"}
-        if (s["exitCode"] != 0 or len(reports) != (0 if built else 4 if name == "editor-lifecycle" else 1)
+        if (s["exitCode"] != 0 or len(reports) != (0 if built else report_counts.get(name, 1))
                 or (built and not s["producedFiles"])):
             raise ValueError("阶段异常或证据不完整 " + name)
         totals = []
@@ -231,6 +233,8 @@ def check_unity(run, raw):
             witnesses[name] = {f["file"] for f in s["producedFiles"]}
         else:
             witnesses[name] = {a for r in reports for a in r.get("assertions", [])}
+        if name == "core-editmode":
+            failures.editmode(reports)
         if name == "editor-lifecycle":
             if totals[1] != totals[2]:
                 raise ValueError("末轮汇总不匹配")

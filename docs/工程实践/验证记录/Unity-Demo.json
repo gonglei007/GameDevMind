@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "repository": "gonglei007/GGFramework-Demo",
-  "commit": "4f48c94e1d17610c3361a08a4670d0f09ecc40a7",
+  "commit": "7214e18f528f0a67b2e411aa07ff39d76cefc0d5",
   "unityVersion": "6000.7.0f1",
   "result": "Passed",
   "stages": [
     {
       "name": "sample-bundles",
-      "startedUtc": "2026-12-24T13:40:20.3276690+00:00",
-      "finishedUtc": "2026-12-24T13:40:52.0872307+00:00",
+      "startedUtc": "2026-12-24T23:23:24.8395443+00:00",
+      "finishedUtc": "2026-12-24T23:23:57.9434866+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
@@ -50,8 +50,8 @@
     },
     {
       "name": "core-editmode",
-      "startedUtc": "2026-12-24T13:41:02.4954612+00:00",
-      "finishedUtc": "2026-12-24T13:42:44.4407778+00:00",
+      "startedUtc": "2026-12-24T23:24:08.4306354+00:00",
+      "finishedUtc": "2026-12-24T23:25:56.7764586+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": false,
@@ -59,8 +59,8 @@
       "reports": [
         {
           "kind": "nunit",
-          "total": 282,
-          "passed": 282,
+          "total": 287,
+          "passed": 287,
           "failed": 0,
           "skipped": 0,
           "inconclusive": 0,
@@ -591,6 +591,26 @@
             },
             {
               "name": "TaskSystemTests.TimedOutJob_DoesNotBlockFollowingJob_AndInitIsIdempotent",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.FailureControlTests.ClosedPage",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.FailureControlTests.EventAfterExit",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.FailureControlTests.MixedRelease",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.FailureControlTests.PoolReuse",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.FailureControlTests.UiBatch",
               "result": "Passed"
             },
             {
@@ -1194,15 +1214,103 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "620dacd7ef042be4601601b0e9cba0a9152ba404e6d6028dfa74bae9a02fc47c"
+          "rawReportSha256": "f74a72a0554e6f01fd6b9ccd50c8f22c69c4646270973de0f652bf101ff06ba3"
+        },
+        {
+          "kind": "text",
+          "passedAssertions": 2,
+          "assertions": [
+            "PASS: EventAfterExit rejected lateCalls=1",
+            "PASS: EventAfterExit accepted lateCalls=0"
+          ],
+          "requiredEvidence": [
+            "EventAfterExit rejected lateCalls=1",
+            "EventAfterExit accepted lateCalls=0"
+          ],
+          "rawReportSha256": "214542cd97e01f6d8711fcd63e2843e830c0e65e36eb2d01cca4fa1f1a6a85c8"
+        },
+        {
+          "kind": "text",
+          "passedAssertions": 2,
+          "assertions": [
+            "PASS: PoolReuse rejected scale=3",
+            "PASS: PoolReuse accepted scale=1"
+          ],
+          "requiredEvidence": [
+            "PoolReuse rejected scale=3",
+            "PoolReuse accepted scale=1"
+          ],
+          "rawReportSha256": "909680f8221ddac8894b600fce2fc05dd529483b45c9eade8e95bc32a5af0152"
+        },
+        {
+          "kind": "text",
+          "passedAssertions": 2,
+          "assertions": [
+            "PASS: ClosedPage rejected writes=1 holds=1",
+            "PASS: ClosedPage accepted writes=0 holds=0"
+          ],
+          "requiredEvidence": [
+            "ClosedPage rejected writes=1 holds=1",
+            "ClosedPage accepted writes=0 holds=0"
+          ],
+          "rawReportSha256": "f4e6dd0aa3595ee93df96bbcbb7193253f1aad03ae84a0c621626177229b0fa3"
+        },
+        {
+          "kind": "text",
+          "passedAssertions": 2,
+          "assertions": [
+            "PASS: MixedRelease rejected table=2 script=1",
+            "PASS: MixedRelease accepted table=1 script=1"
+          ],
+          "requiredEvidence": [
+            "MixedRelease rejected table=2 script=1",
+            "MixedRelease accepted table=1 script=1"
+          ],
+          "rawReportSha256": "603f33f5791b0d74bd47388791179344621d1fdb3de1514551c231b1e3292176"
+        },
+        {
+          "kind": "text",
+          "passedAssertions": 2,
+          "assertions": [
+            "PASS: UiBatch rejected writes=4096",
+            "PASS: UiBatch accepted writes=64"
+          ],
+          "requiredEvidence": [
+            "UiBatch rejected writes=4096",
+            "UiBatch accepted writes=64"
+          ],
+          "rawReportSha256": "8163876c59f926e6403a2b71a72844d6c2d5d0ba9b559d81b315aae27f51dcf7",
+          "timing": {
+            "Hz": 10000000,
+            "before": [
+              985,
+              1061,
+              982,
+              897,
+              902,
+              1003,
+              983,
+              881
+            ],
+            "after": [
+              210,
+              212,
+              209,
+              195,
+              203,
+              210,
+              210,
+              211
+            ]
+          }
         }
       ],
       "producedFiles": []
     },
     {
       "name": "optional-audio-playmode",
-      "startedUtc": "2026-12-24T13:42:54.6783659+00:00",
-      "finishedUtc": "2026-12-24T13:43:17.1594219+00:00",
+      "startedUtc": "2026-12-24T23:26:07.0622955+00:00",
+      "finishedUtc": "2026-12-24T23:26:30.9165487+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": true,
@@ -1277,15 +1385,15 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "5ea98d1ea5af70650512061b65bfba9217fe2ceeae7e1e7fade0a4d022619b52"
+          "rawReportSha256": "4434e2555fa1517bf4b93e22b6a622a9d69ec664fc067cb51a727d21d5b77c9b"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-smoke",
-      "startedUtc": "2026-12-24T13:43:27.4187204+00:00",
-      "finishedUtc": "2026-12-24T13:44:28.1422499+00:00",
+      "startedUtc": "2026-12-24T23:26:41.2263649+00:00",
+      "finishedUtc": "2026-12-24T23:27:45.2875497+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -1672,8 +1780,8 @@
     },
     {
       "name": "editor-lifecycle",
-      "startedUtc": "2026-12-24T13:44:38.4394909+00:00",
-      "finishedUtc": "2026-12-24T13:44:58.0766819+00:00",
+      "startedUtc": "2026-12-24T23:27:55.6615135+00:00",
+      "finishedUtc": "2026-12-24T23:28:15.8868874+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -1913,8 +2021,8 @@
     },
     {
       "name": "editor-startup",
-      "startedUtc": "2026-12-24T13:45:08.3163012+00:00",
-      "finishedUtc": "2026-12-24T13:45:42.3073325+00:00",
+      "startedUtc": "2026-12-24T23:28:26.1588142+00:00",
+      "finishedUtc": "2026-12-24T23:29:03.1637624+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2113,8 +2221,8 @@
     },
     {
       "name": "windows-player-build",
-      "startedUtc": "2026-12-24T13:45:52.5997029+00:00",
-      "finishedUtc": "2026-12-24T13:46:39.4603701+00:00",
+      "startedUtc": "2026-12-24T23:29:13.4446183+00:00",
+      "finishedUtc": "2026-12-24T23:30:38.8252157+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
@@ -2128,8 +2236,8 @@
     },
     {
       "name": "player-smoke",
-      "startedUtc": "2026-12-24T13:46:49.7943656+00:00",
-      "finishedUtc": "2026-12-24T13:47:34.1170409+00:00",
+      "startedUtc": "2026-12-24T23:30:49.1192423+00:00",
+      "finishedUtc": "2026-12-24T23:31:33.4767271+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -2515,8 +2623,8 @@
     },
     {
       "name": "player-ugui",
-      "startedUtc": "2026-12-24T13:47:34.1214458+00:00",
-      "finishedUtc": "2026-12-24T13:47:38.8363135+00:00",
+      "startedUtc": "2026-12-24T23:31:33.4816088+00:00",
+      "finishedUtc": "2026-12-24T23:31:37.9299581+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": true,
@@ -2556,8 +2664,8 @@
     },
     {
       "name": "player-lifecycle",
-      "startedUtc": "2026-12-24T13:47:38.8404705+00:00",
-      "finishedUtc": "2026-12-24T13:47:42.7785090+00:00",
+      "startedUtc": "2026-12-24T23:31:37.9344104+00:00",
+      "finishedUtc": "2026-12-24T23:31:41.8475425+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -2639,8 +2747,8 @@
     },
     {
       "name": "player-startup",
-      "startedUtc": "2026-12-24T13:47:42.7822396+00:00",
-      "finishedUtc": "2026-12-24T13:47:54.9363448+00:00",
+      "startedUtc": "2026-12-24T23:31:41.8516353+00:00",
+      "finishedUtc": "2026-12-24T23:31:53.7321735+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -2839,9 +2947,9 @@
     }
   ],
   "environment": {
-    "architecture": "X64",
-    "os": "Microsoft Windows 10.0.26300",
     "batchmode": true,
-    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf"
+    "os": "Microsoft Windows 10.0.26300",
+    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf",
+    "architecture": "X64"
   }
 }
