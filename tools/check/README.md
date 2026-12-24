@@ -143,6 +143,19 @@ python tools/check/check_evidence_health.py --history --json-out output/evidence
 
 前四类会阻断合并。最后一类是启发式提示，不能据此判定技术过时。GitHub Actions 的任务摘要展示问题位置，完整列表见该步骤日志。新增规则先用 [正反例](test_quality.py) 验证。
 
+### 登记真机复测
+
+在 [完整业务流程与真机验证](../../docs/工程专题/GGFramework完整业务流程与真机验证.md#真机复测)所固定的 Demo 上复测。以下命令只读报告，不连接手机。第二条沿用本机 Android 构建时的 `$out`。
+
+```powershell
+python tools/check/journey_evidence.py
+python tools/check/journey_evidence.py --build "$out/public/android.json" --phone "$out/phone.json"
+```
+
+1. 第一条随内容门禁核对主线证据，第二条预检一对本地报告。人工确认实体 USB 设备、单次安装和两个进程，确认来源可追溯且不含设备序列号。报告字段和摘要无法证明物理来源。
+2. 仅在复核通过后，将两份 UTF-8 报告原样存入 `docs/工程实践/验证记录/`，依次命名为 `Android-LocalBuild.json`、`Android-Phone.json`。在 `runtime_evidence.json` 对应的 Demo CI 记录下添加 `device_pair`，填入预检输出的 `build_sha256`、`phone_sha256`、北京时间日期 `date` 和人工确认的 `physical_usb` 布尔值。更新专题与工程验证中的待测说明，重新生成成熟度报告。只为 DevOps 增加一份本地设备证据。
+3. 主线换版后必须重新核对提交和断言。没有新设备实跑时，保留旧版的 Git 历史，在同一 PR 撤下过期配对与两个本地文件，恢复待测说明。始终保留 CI 的 `Android-Demo.json` 原件和 `NotRun`。不得上传 APK 或私有日志。
+
 ## 提交前验证
 
 ```bash

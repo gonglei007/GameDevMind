@@ -263,7 +263,10 @@ def check_android(run, raw, desktop_finished):
     if (end.utcoffset() != timedelta(0) or end <= datetime.fromisoformat(desktop_finished)
             or end.astimezone(timezone(timedelta(hours=8))).date().isoformat() != run["date"]):
         raise ValueError("Android 构建时间与本次回归不符")
-    build = report["build"]
+    return validate_build(run, report["build"])
+
+
+def validate_build(run, build):
     if (build["abi"] != "arm64-v8a" or build["backend"] != "IL2CPP"
             or build["package"] != "com.gonglei.ggframework.demo.regression"
             or build["launcher"] != "com.unity3d.player.UnityPlayerActivity"
