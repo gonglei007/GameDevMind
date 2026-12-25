@@ -7,59 +7,59 @@
 <text x="18" y="34" font-size="22" font-weight="bold">工作段 P50 · ms</text>
 <text x="18" y="76">对象复用</text>
 <text x="104" y="66" fill="#626f88">A</text>
-<rect x="125" y="52" width="365.00" height="15" rx="2" fill="#626f88"/>
-<text x="500.00" y="66">0.3523</text>
+<rect x="125" y="52" width="357.58" height="15" rx="2" fill="#626f88"/>
+<text x="492.58" y="66">0.3376</text>
 <text x="104" y="86" fill="#007767">B</text>
-<rect x="125" y="72" width="76.67" height="15" rx="2" fill="#007767"/>
-<text x="211.67" y="86">0.0740</text>
+<rect x="125" y="72" width="78.97" height="15" rx="2" fill="#007767"/>
+<text x="213.97" y="86">0.0746</text>
 <text x="18" y="125">局部刷新</text>
 <text x="104" y="115" fill="#626f88">A</text>
-<rect x="125" y="101" width="354.54" height="15" rx="2" fill="#626f88"/>
-<text x="489.54" y="115">0.3422</text>
+<rect x="125" y="101" width="365.00" height="15" rx="2" fill="#626f88"/>
+<text x="500.00" y="115">0.3446</text>
 <text x="104" y="135" fill="#007767">B</text>
-<rect x="125" y="121" width="70.30" height="15" rx="2" fill="#007767"/>
-<text x="205.30" y="135">0.0678</text>
+<rect x="125" y="121" width="76.59" height="15" rx="2" fill="#007767"/>
+<text x="211.59" y="135">0.0723</text>
 <text x="18" y="174">图标引用</text>
 <text x="104" y="164" fill="#626f88">A</text>
-<rect x="125" y="150" width="57.50" height="15" rx="2" fill="#626f88"/>
-<text x="192.50" y="164">0.0555</text>
+<rect x="125" y="150" width="63.98" height="15" rx="2" fill="#626f88"/>
+<text x="198.98" y="164">0.0604</text>
 <text x="104" y="184" fill="#007767">B</text>
-<rect x="125" y="170" width="11.91" height="15" rx="2" fill="#007767"/>
-<text x="146.91" y="184">0.0115</text>
+<rect x="125" y="170" width="13.35" height="15" rx="2" fill="#007767"/>
+<text x="148.35" y="184">0.0126</text>
 <text x="18" y="223">网格合并</text>
 <text x="104" y="213" fill="#626f88">A</text>
-<rect x="125" y="199" width="318.95" height="15" rx="2" fill="#626f88"/>
-<text x="453.95" y="213">0.3079</text>
+<rect x="125" y="199" width="292.22" height="15" rx="2" fill="#626f88"/>
+<text x="427.22" y="213">0.2759</text>
 <text x="104" y="233" fill="#007767">B</text>
-<rect x="125" y="219" width="144.22" height="15" rx="2" fill="#007767"/>
-<text x="279.22" y="233">0.1392</text>
+<rect x="125" y="219" width="109.43" height="15" rx="2" fill="#007767"/>
+<text x="244.43" y="233">0.1033</text>
 <text x="18" y="280" font-size="22" font-weight="bold">帧间隔 P95 · ms</text>
 <text x="18" y="322">对象复用</text>
 <text x="104" y="312" fill="#626f88">A</text>
-<rect x="125" y="298" width="362.63" height="15" rx="2" fill="#626f88"/>
-<text x="497.63" y="312">5.6367</text>
+<rect x="125" y="298" width="363.44" height="15" rx="2" fill="#626f88"/>
+<text x="498.44" y="312">5.6275</text>
 <text x="104" y="332" fill="#007767">B</text>
-<rect x="125" y="318" width="362.31" height="15" rx="2" fill="#007767"/>
-<text x="497.31" y="332">5.6318</text>
+<rect x="125" y="318" width="363.56" height="15" rx="2" fill="#007767"/>
+<text x="498.56" y="332">5.6294</text>
 <text x="18" y="371">局部刷新</text>
 <text x="104" y="361" fill="#626f88">A</text>
-<rect x="125" y="347" width="362.68" height="15" rx="2" fill="#626f88"/>
-<text x="497.68" y="361">5.6376</text>
+<rect x="125" y="347" width="364.33" height="15" rx="2" fill="#626f88"/>
+<text x="499.33" y="361">5.6414</text>
 <text x="104" y="381" fill="#007767">B</text>
-<rect x="125" y="367" width="365.00" height="15" rx="2" fill="#007767"/>
-<text x="500.00" y="381">5.6736</text>
+<rect x="125" y="367" width="363.19" height="15" rx="2" fill="#007767"/>
+<text x="498.19" y="381">5.6236</text>
 <text x="18" y="420">图标引用</text>
 <text x="104" y="410" fill="#626f88">A</text>
-<rect x="125" y="396" width="363.95" height="15" rx="2" fill="#626f88"/>
-<text x="498.95" y="410">5.6573</text>
+<rect x="125" y="396" width="365.00" height="15" rx="2" fill="#626f88"/>
+<text x="500.00" y="410">5.6517</text>
 <text x="104" y="430" fill="#007767">B</text>
-<rect x="125" y="416" width="361.94" height="15" rx="2" fill="#007767"/>
-<text x="496.94" y="430">5.6261</text>
+<rect x="125" y="416" width="363.37" height="15" rx="2" fill="#007767"/>
+<text x="498.37" y="430">5.6264</text>
 <text x="18" y="469">网格合并</text>
 <text x="104" y="459" fill="#626f88">A</text>
-<rect x="125" y="445" width="362.65" height="15" rx="2" fill="#626f88"/>
-<text x="497.65" y="459">5.6370</text>
+<rect x="125" y="445" width="363.62" height="15" rx="2" fill="#626f88"/>
+<text x="498.62" y="459">5.6304</text>
 <text x="104" y="479" fill="#007767">B</text>
-<rect x="125" y="465" width="363.89" height="15" rx="2" fill="#007767"/>
-<text x="498.89" y="479">5.6564</text>
+<rect x="125" y="465" width="363.77" height="15" rx="2" fill="#007767"/>
+<text x="498.77" y="479">5.6326</text>
 </g></svg>

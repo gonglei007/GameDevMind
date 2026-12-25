@@ -1,6 +1,6 @@
 # 脚本被拒绝后大厅却读到新版表
 
-[失败案例与反向验证](../docs/工程专题/失败案例与反向验证.md) · [Unity 测试](https://github.com/gonglei007/GGFramework-Demo/blob/7214e18f528f0a67b2e411aa07ff39d76cefc0d5/unity_project/Assets/FrameworkShowcase/Tests/Editor/FailureControlTests.cs) · `MixedRelease`
+[失败案例与反向验证](../docs/工程专题/失败案例与反向验证.md) · [Unity 测试](https://github.com/gonglei007/GGFramework-Demo/blob/0bb1825a8d1ba0c82c3640e1e9f337f88bf84945/unity_project/Assets/FrameworkShowcase/Tests/Editor/FailureControlTests.cs) · `MixedRelease`
 
 ## 故障现象
 

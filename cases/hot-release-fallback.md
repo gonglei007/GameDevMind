@@ -2,7 +2,7 @@
 
 [案例目录](README.md) · [跨模块综合案例](../docs/工程实践/GGFramework工程验证.md#跨模块综合案例)
 
-**复现**　Unity 6000.7.0f1，Windows。按 [Demo 步骤](https://github.com/gonglei007/GGFramework-Demo/blob/7214e18f528f0a67b2e411aa07ff39d76cefc0d5/documents/cross-module-regression.md#热更新中的旧版本可用性)构建示例包后，运行 **Run Smoke Tests**。对照[断言源码](https://github.com/gonglei007/GGFramework-Demo/blob/7214e18f528f0a67b2e411aa07ff39d76cefc0d5/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.cs)。
+**复现**　Unity 6000.7.0f1，Windows。按 [Demo 步骤](https://github.com/gonglei007/GGFramework-Demo/blob/0bb1825a8d1ba0c82c3640e1e9f337f88bf84945/documents/cross-module-regression.md#热更新中的旧版本可用性)构建示例包后，运行 **Run Smoke Tests**。对照[断言源码](https://github.com/gonglei007/GGFramework-Demo/blob/0bb1825a8d1ba0c82c3640e1e9f337f88bf84945/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.cs)。
 
 ## 背景
 
@@ -31,15 +31,19 @@
 
 回归在连续失败后同时读到 `1,20` 和返回值 14。14 条发布断言还包含不兼容版本拒绝与旧清单迁移。表值与脚本返回值是两个独立观测点，脚本没有用这行表数据计算奖励。
 
-[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51685274411/job/159770461962) · [归档](../docs/工程实践/验证记录/Unity-Demo.json)　检索 `PASS: Release`，在 `editor-smoke` 和 `player-smoke` 各核对 55 条。包括单组 14 条、`Release download` 15 条和 `Release set` 26 条。
+[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51723867742/job/159896942442) · [归档](../docs/工程实践/验证记录/Unity-Demo.json)　检索 `PASS: Release`，在 `editor-smoke` 和 `player-smoke` 各核对 65 条。包括单组 14 条、`Release download` 21 条和 `Release set` 30 条。
 
 ### 表、Bundle 和 Lua 一起切换时
 
-[发布集合实验](https://github.com/gonglei007/GGFramework-Demo/blob/7214e18f528f0a67b2e411aa07ff39d76cefc0d5/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.Sets.cs)把三组放在同一版本下。切到 v2 时同时核对表值 20、Bundle 文本末尾的版本 v2 和奖励 14。逐个拒绝损坏的表、Bundle、脚本、语法错误的 Lua，再取消一次候选，确认原版本仍可用。离线重开后整体回退，核对三项都回到 v1 的 10、v1 和 7。独立检查等长损坏时也能恢复上一组。
+[发布集合实验](https://github.com/gonglei007/GGFramework-Demo/blob/0bb1825a8d1ba0c82c3640e1e9f337f88bf84945/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.Sets.cs)把三组放在同一版本下。切到 v2 时同时核对表值 20、Bundle 文本末尾的版本 v2 和奖励 14。逐个拒绝损坏的表、Bundle、脚本、语法错误的 Lua，再取消一次候选，确认原版本仍可用。离线重开后整体回退，核对三项都回到 v1 的 10、v1 和 7。独立检查等长损坏时也能恢复上一组。
 
 ### 下载和版本选择记录损坏时
 
 先中断一组传输，再继续请求。用返回的字节区间与最终内容复核断点，服务忽略 Range 时应安全重下。若另一组失败，允许复用已经验证的文件，不能切到半套资源。最后破坏当前选择记录，检查能否从已提交的备份恢复。两份记录都坏时重新获取，不能从目录名猜测有效版本。把传输进度、版本选择和表值分别记录，才能区分下载成功与切换成功。
+
+### 服务端要求回滚时
+
+在[下载实验](https://github.com/gonglei007/GGFramework-Demo/blob/0bb1825a8d1ba0c82c3640e1e9f337f88bf84945/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.Downloads.cs)里分开观察慢速但持续传输、长时间停滞和整个会话超时。再看[恢复实验](https://github.com/gonglei007/GGFramework-Demo/blob/0bb1825a8d1ba0c82c3640e1e9f337f88bf84945/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.Recovery.cs)。持久化被阻断时，不能向服务端确认回滚。写入成功后连续两次离线重开，确认仍使用回滚版本。只检查当前内存里的表值会漏掉后一种失败。
 
 ## 经验教训
 
