@@ -98,6 +98,8 @@ async function auditPromotion(page,testInfo,readmeRef) {
       const title=article.getByRole('heading',{level:1});
       expect(await title.evaluate(el=>el.clientHeight < 1.5*parseFloat(getComputedStyle(el).lineHeight)),
         'README title fits on one line').toBe(true);
+      const problemLink=article.getByRole('link',{name:'按遇到的问题查找',exact:true});
+      expect(await problemLink.evaluate(el=>el.getClientRects().length)).toBe(1);
       const tasks=article.getByRole('link',{name:'新人入门',exact:true}).locator('xpath=ancestor::ul[1]');
       await expect(tasks.locator('li')).toHaveCount(6);
       expect(await tasks.locator('a').evaluateAll(links=>links.filter(a=>a.getClientRects().length>1).map(a=>a.textContent)),
