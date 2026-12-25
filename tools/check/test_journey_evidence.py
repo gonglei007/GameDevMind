@@ -52,7 +52,9 @@ class JourneyTests(unittest.TestCase):
                 values[:] = old
 
     def test_recovery_witness_cannot_be_swapped_even_when_counts_match(self):
-        for witness in ("Release download aborts a stalled response on inactivity",
+        for witness in ("Release protection never restores a withdrawn set when the safe copy is corrupt",
+                        "Release protection quarantines repeated startup failures and recovers the healthy runtime",
+                        "Release download aborts a stalled response on inactivity",
                         "Release set never acknowledges a server rollback when persistence is blocked"):
             data = deepcopy(self.data)
             for stage in data["stages"]:
