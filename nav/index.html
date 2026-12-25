@@ -84,7 +84,7 @@ a, button, input { scroll-margin-block:140px 24px; }
 #problems { padding:0 14px; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); }
 #problems summary { cursor:pointer; line-height:44px; font-weight:600; }
 #problems small, #problems p { color:var(--muted); font-size:.82rem; font-weight:400; }
-#problems a[hidden] { display:none; }
+#problem-links h3 { grid-column:1/-1; font-size:.85rem; color:var(--text); margin-top:12px; }
 #problems a { display:flex; align-items:center; gap:8px; min-height:44px; color:var(--accent); text-decoration:none; }
 #problems a:hover { text-decoration:underline; }
 #problems a small { margin-left:auto; white-space:nowrap; }
@@ -132,6 +132,7 @@ a, button, input { scroll-margin-block:140px 24px; }
   <div class="category-tabs" id="tabs"></div>
   <details id="problems">
     <summary>按遇到的问题查找 <small id="problem-count"></small></summary>
+    <p>用空格组合线索，例如「背包 旧数据」或「Redis 超时」。</p>
     <div id="problem-links"></div>
     <p>分类、等级、角色和学习路径只筛选下方文档。</p>
     <a id="problem-guide">查看全部问题和复现实验 →</a>
@@ -145,6 +146,7 @@ a, button, input { scroll-margin-block:140px 24px; }
 </div>
 
 <script src="content-data.js"></script>
+<script src="problem-search.js"></script>
 <script>
 // ========== DATA ==========
 const COLORS=['#3fb950','#d2991d','#e3b341','#7ee787','#58a6ff','#bc8cff'];
@@ -173,35 +175,38 @@ function selectPath(id){
   render();
 }
 
-function problemKey(value){
-  return value.toLowerCase().replaceAll('账号','帐号');
-}
-
+const findProblems=createProblemSearch(PROBLEMS);
 const problemPanel=document.getElementById('problems');
 const guideUrl=contentHref(PROBLEM_GUIDE);
 document.getElementById('problem-guide').href=guideUrl;
-const problemLinks=PROBLEMS.map(problem=>{
-  const link=document.createElement('a');
-  link.href=guideUrl+'#'+encodeURIComponent(problem.anchor);
-  const time=document.createElement('small');
-  time.textContent=problem.minutes+' 分钟';
-  link.textContent=problem.title;
-  link.appendChild(time);
-  document.getElementById('problem-links').appendChild(link);
-  return {link,keywords:problemKey(problem.title+' '+problem.symptoms)};
-});
+let problemCount;
 
 function filterProblems(query){
-  const words=problemKey(query).split(/\s+/);
-  let matches=0;
-  for(const {link,keywords} of problemLinks){
-    link.hidden=!words.every(word=>keywords.includes(word));
-    if(!link.hidden) matches++;
+  if(query===search && problemCount!==undefined) return problemCount;
+  const matches=findProblems(query);
+  const list=document.getElementById('problem-links');
+  list.replaceChildren();
+  let group;
+  for(const problem of matches){
+    if(!query && group!==problem.group){
+      group=problem.group;
+      const heading=document.createElement('h3');
+      heading.textContent=group;
+      list.appendChild(heading);
+    }
+    const link=document.createElement('a');
+    link.href=guideUrl+'#'+encodeURIComponent(problem.anchor);
+    const time=document.createElement('small');
+    time.textContent=problem.minutes+' 分钟';
+    link.textContent=problem.title;
+    link.appendChild(time);
+    list.appendChild(link);
   }
-  problemPanel.hidden=!matches;
-  if(query!==search) problemPanel.open=Boolean(query && matches);
-  document.getElementById('problem-count').textContent=matches+' 个问题';
-  return matches;
+  problemCount=matches.length;
+  problemPanel.hidden=!problemCount;
+  problemPanel.open=Boolean(query && problemCount);
+  document.getElementById('problem-count').textContent=problemCount+' 个问题';
+  return problemCount;
 }
 
 function render(){

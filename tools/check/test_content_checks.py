@@ -170,7 +170,7 @@ class CatalogChecks(TestCase):
             "README.md": ("Preserve my prose\n<!-- BEGIN GENERATED:content-stats -->\n<!-- END GENERATED:content-stats -->\n"
                           "<!-- BEGIN GENERATED:ai-stats -->\n<!-- END GENERATED:ai-stats -->\n"),
             "docs/按遇到的问题查找.md": ("## 问题索引\n<!-- BEGIN GENERATED:problem-index -->\n"
-                                      "<!-- END GENERATED:problem-index -->\n## 掉帧\n> 慢帧\n**预计阅读**　5 分钟\n"),
+                                      "<!-- END GENERATED:problem-index -->\n## 掉帧\n<!-- 检索：性能 | 卡顿 -->\n> 慢帧\n**预计阅读**　5 分钟\n"),
             "ai-cases/example.md": "# Example\n",
         }
         for name, text in sources.items():

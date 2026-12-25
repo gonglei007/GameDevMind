@@ -1,5 +1,7 @@
 # 两次断线后，资料能重读，支付能重发吗
 
+按问题查找　[断线重连后状态不同步](../docs/按遇到的问题查找.md#断线重连后状态不同步)
+
 [案例目录](README.md) · [跨模块综合案例](../docs/工程实践/GGFramework工程验证.md#跨模块综合案例)
 
 **复现**　Unity 6000.7.0f1，Windows。按 [Demo 步骤](https://github.com/gonglei007/GGFramework-Demo/blob/ad572f9acc187cb2e098aae39096bf29c6e44512/documents/cross-module-regression.md#两次断线与并发刷新)构建示例包后，运行 **Run Startup Smoke Tests**。对照[断言源码](https://github.com/gonglei007/GGFramework-Demo/blob/ad572f9acc187cb2e098aae39096bf29c6e44512/unity_project/Assets/FrameworkShowcase/WebSocket/FrameworkShowcase.RecoveryVerification.cs)。
