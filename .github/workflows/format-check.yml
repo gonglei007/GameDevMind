@@ -73,6 +73,19 @@ jobs:
           path: ${{ runner.temp }}/failure-controls.json
           if-no-files-found: error
           retention-days: 14
+      - name: Rehearse management decisions against a release artifact
+        env:
+          LAB_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python -m unittest discover -s 'code/gamedevmind/5.管理能力/5.3.6.项目管理综合/management_review' -v
+          python 'code/gamedevmind/5.管理能力/5.3.6.项目管理综合/management_review/rehearse.py' > "$RUNNER_TEMP/management-review.json"
+      - name: Publish management review observations
+        uses: actions/upload-artifact@v6
+        with:
+          name: management-review
+          path: ${{ runner.temp }}/management-review.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Install workbook dependency
         run: python -m pip install -r 'code/gamedevmind/4.生产能力/4.2.3.游戏数据文件/excel_to_json/requirements.txt'
       - name: Verify GM approvals and idempotent grants

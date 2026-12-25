@@ -48,7 +48,10 @@ def paths_for(run):
 
 
 def include(name):
-    return not name.endswith(".md") and not set(Path(name).parts) & {
+    # These Markdown tables are runtime fixtures, including the blank templates.
+    if name.endswith(".md") and "/management_review/" not in name:
+        return False
+    return not set(Path(name).parts) & {
         "__pycache__", "bin", "obj", "node_modules", ".pytest_cache", "build", ".venv", ".vs"
     } and not name.endswith((".pyc", ".exe", ".o", ".pdb", ".class"))
 
