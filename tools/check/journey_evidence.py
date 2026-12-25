@@ -23,7 +23,7 @@ ORDER = [
     "Journey Three rounds keep one live subscription and the lobby baseline",
 ]
 PATHS = ("登录进入大厅", "切换帐号", "连续三局", "更新回退", "后台断线恢复")
-STARTUP_COUNT, HOT_COUNT = 90, 61
+STARTUP_COUNT, HOT_COUNT = 90, 71
 HOT = ("PASS: Native HTTP loader ", "PASS: Hot update ", "PASS: Release ")
 
 
@@ -64,10 +64,14 @@ def desktop(data):
             "Startup rejects corrupt v3 and reads retained v1")), "业务路径缺少配套断言")
         require(all("PASS: " + witness in hot for witness in (
             "Release download resumes a partial file across owners with exact byte progress",
+            "Release download aborts a stalled response on inactivity",
+            "Release download keeps a slow stream alive while it makes progress",
+            "Release set never acknowledges a server rollback when persistence is blocked",
+            "Release set keeps the server rollback across two offline restarts",
             "Release set restores both committed pointers from a backup after truncation",
             "Release executes the first Lua patch in ToLua",
             "Release set reopens all v2 groups offline after rejected updates",
-            "Release set rolls back table Bundle and Lua together offline")), "缺少离线回退或 Lua 断言")
+            "Release set rolls back table Bundle and Lua together offline")), "缺少下载、回退或 Lua 断言")
         actual = set(startup + hot)
         require(len(actual) == STARTUP_COUNT + HOT_COUNT and (expected is None or actual == expected), "两端证据不一致")
         expected = actual

@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX one_claim ON claims(role, event);

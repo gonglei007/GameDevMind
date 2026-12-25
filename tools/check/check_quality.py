@@ -15,6 +15,7 @@ import weak_evidence
 import failure_evidence
 import settlement_evidence
 import version_evidence as versions
+import management_evidence as management
 import journey_evidence as journey
 from evidence import (ANDROID_REPORT, ARTIFACT_WARNING_DAYS, KB, DEMO, LEVELS, RETEST_DAYS,
                       WARNING_DAYS, WORKFLOWS, review_dates, verify_offline)
@@ -55,6 +56,7 @@ class Article:
 
 @dataclass
 class Audit:
+    management: list[dict] = field(default_factory=list)
     reviews: list[dict] = field(default_factory=list)
     cross_cases: list[dict] = field(default_factory=list)
     failure_summary: list[str] = field(default_factory=list)
@@ -215,6 +217,7 @@ def check_evidence(root, audit, targets):
         audit.udp_summary = weak_evidence.check(root, runs)
     except (KeyError, IndexError, OSError, TypeError, ValueError, StopIteration) as exc:
         audit.errors.append(Finding("udp-measurements", weak_evidence.GUIDE.as_posix(), 1, str(exc)))
+    managed = {ident: a for ident, a in articles.items() if a.domain == "管理能力"}
     seen = set()
     for run in runs:
         source, record, version, env = (run.get(k, "").strip() for k in
@@ -299,6 +302,12 @@ def check_evidence(root, audit, targets):
                         environment=f"Android API {phone['sdk']} · {phone['model']}", level="device",
                         boundary="单台 ARM64 真机冷启动，未覆盖系统切网与耐久", revision=revision,
                         result=f"两次独立进程，每次 {journey.STARTUP_COUNT} + {journey.HOT_COUNT} 项"))
+
+    if managed or any(r.get("source") == management.RECORD for r in runs):
+        try:
+            audit.management = management.inventory(root, managed, targets, runs)
+        except (KeyError, IndexError, OSError, TypeError, ValueError, AttributeError) as exc:
+            audit.errors.append(Finding("management", management.RECORD, 1, str(exc)))
 
 
 def populated(dest):
@@ -576,6 +585,7 @@ def render(audit: Audit, root: Path = ROOT) -> str:
               "- **实践配套**　正文直接关联具体案例、AI 协作记录、示例代码或工程实践。同一代码目录与 README 合并，有子项目时只计具体入口。",
               "- **运行验证**　仅限[已登记的实验](#运行证据)。记录包括失败与复测，不等于全部通过。"
               "未登记、只有操作步骤或待执行计划均不计入。", "",
+              *management.summary(audit.management, link),
               "## 运行证据", "",
               f"本地实跑关联 {by_kind['local']} 篇，仓库 CI 关联 {by_kind['ci']} 篇，"
               f"其中 {shared} 篇同时具备两类记录。概览按正文去重。", "",
@@ -703,7 +713,10 @@ def render(audit: Audit, root: Path = ROOT) -> str:
     if not runs:
         lines += ["暂无已登记的运行证据。", ""]
     for domain, rows in groups.items():
-        lines += [f"## {domain}", "", "| 正文 | 指南 | 配套 | 最高层级 / CI 轮数 | 运行范围 |", "|---|---|---|---|---|"]
+        lines += [f"## {domain}", ""]
+        if domain == "管理能力" and audit.management:
+            lines += ["评审管理实践时先看[管理交付材料](#管理交付材料)。下表仅列配套实验的验证深度。", ""]
+        lines += ["| 正文 | 指南 | 配套 | 最高层级 / CI 轮数 | 运行范围 |", "|---|---|---|---|---|"]
         for a in rows:
             practice = link(str(len(a.practice)) + " 项", a.path, "延伸实践") if a.practice else "—"
             proof = " · ".join(link(("CI " if e["kind"] == "ci" else "本地 ") + e["scope"],

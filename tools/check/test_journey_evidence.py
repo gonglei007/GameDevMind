@@ -51,6 +51,20 @@ class JourneyTests(unittest.TestCase):
                     j.desktop(self.data)
                 values[:] = old
 
+    def test_recovery_witness_cannot_be_swapped_even_when_counts_match(self):
+        for witness in ("Release download aborts a stalled response on inactivity",
+                        "Release set never acknowledges a server rollback when persistence is blocked"):
+            data = deepcopy(self.data)
+            for stage in data["stages"]:
+                if stage["name"] not in ("editor-smoke", "player-smoke"):
+                    continue
+                report = stage["reports"][0]
+                for key, prefix in (("requiredEvidence", ""), ("assertions", "PASS: ")):
+                    rows = report[key]
+                    rows[rows.index(prefix + witness)] = prefix + "Release unrelated"
+            with self.assertRaisesRegex(ValueError, "缺少下载"):
+                j.desktop(data)
+
     def test_pinned_contract(self):
         stages = [{"name": s["name"], "reports": [{"required": list(s["reports"][0]["requiredEvidence"])}]}
                   for s in self.data["stages"] if s["name"].endswith(("-smoke", "-startup"))]
