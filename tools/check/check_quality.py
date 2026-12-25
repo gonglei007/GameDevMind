@@ -14,6 +14,7 @@ import player_performance as perf
 import weak_evidence
 import failure_evidence
 import settlement_evidence
+import version_evidence as versions
 import journey_evidence as journey
 from evidence import (ANDROID_REPORT, ARTIFACT_WARNING_DAYS, KB, DEMO, LEVELS, RETEST_DAYS,
                       WARNING_DAYS, WORKFLOWS, review_dates, verify_offline)
@@ -348,14 +349,20 @@ def check_version_review(text, spec, evidence):
         fields[key] = values[0]
     if not spec["version"].strip() or spec["version"] not in fields["适用版本"]:
         raise ValueError("适用版本与登记不一致")
-    if not spec["source"].startswith("https://") or spec["source"] not in {link.target for link in links_in(body)}:
+    second = spec.get("round") == 2
+    if second:
+        versions.metadata(body, spec)
+    sources = [spec["source"], *spec.get("references", [])]
+    targets = {link.target for link in links_in(body)}
+    if any(not url.startswith("https://") or url not in targets for url in sources):
         raise ValueError("缺少登记的版本依据")
     prose = re.sub(r"\s+", "", visible_text(text)).casefold()
     for claim in spec["reject"]:
         if re.sub(r"\s+", "", claim).casefold() in prose:
             raise ValueError(f"旧建议重新出现「{claim}」")
     scope = spec.get("exercise")
-    if scope and not any(e["source"] == REVIEW_RECORD and e["scope"] == scope and e["kind"] == "ci"
+    record = versions.GUIDE if second else REVIEW_RECORD
+    if scope and not any(e["source"] == record and e["scope"] == scope and e["kind"] == "ci"
                          for e in evidence):
         raise ValueError("版本实验缺少对应的 CI 作业或正文回链")
 
@@ -364,6 +371,12 @@ def check_review_inventory(root, audit, texts):
     specs = json.loads((root / REVIEWS).read_text(encoding="utf-8-sig"))
     if not isinstance(specs, dict) or not specs:
         raise ValueError("版本复核登记不能为空")
+    if (root / versions.GUIDE).exists() or any(s.get("round") == 2 for s in specs.values()):
+        try:
+            versions.inventory(specs)
+            versions.check(root, json.loads((root / REGISTRY).read_text(encoding="utf-8-sig")))
+        except (ValueError, TypeError, IndexError, KeyError, OSError, AttributeError) as exc:
+            audit.errors.append(Finding("version-evidence", versions.GUIDE, 1, str(exc)))
     articles = {doc_id(Path(a.path)): a for a in audit.articles}
     for ident, spec in specs.items():
         article = articles.get(ident)
@@ -376,7 +389,8 @@ def check_review_inventory(root, audit, texts):
             audit.errors.append(Finding("version-review", article.path, 1, str(exc)))
             continue
         audit.reviews.append(dict(path=article.path, title=article.title, version=spec["version"],
-                                  source=spec["source"], exercise=spec.get("exercise")))
+                                  source=spec["source"], exercise=spec.get("exercise"),
+                                  reviewed=spec.get("reviewed"), due=spec.get("next_review")))
 
 
 def audit_content(root: Path = ROOT) -> Audit:
@@ -582,19 +596,31 @@ def render(audit: Audit, root: Path = ROOT) -> str:
     lines += independence(audit.articles)
     lines += review_schedule(audit.articles, link)
     if audit.reviews:
-        exercises = [item["exercise"] for item in audit.reviews if item["exercise"]]
+        exercises = {(r["due"] is not None, r["exercise"]) for r in audit.reviews if r["exercise"]}
+        covered = sum(bool(item["exercise"]) for item in audit.reviews)
         lines += ["### 历史技术复核", "",
-                  f"复核 {len(audit.reviews)} 篇，{len(exercises)} 篇关联 {len(set(exercises))} 个"
-                  f"{link('版本实验', REVIEW_RECORD)}，"
-                  f"另 {len(audit.reviews) - len(exercises)} 篇仅核对资料。"
-                  "这里仅说明本次复核的范围。查阅资料不增加运行验证篇数，共用实验按名称去重。", "",
-                  "| 正文 | 版本与依据 | 本轮验证 |", "|---|---|---|"]
-        for item in audit.reviews:
-            page = link(item["title"], item["path"], "版本复核")
-            scope = item["exercise"]
-            proof = link(scope, REVIEW_RECORD, scope) if scope else "资料核对"
-            lines.append(f"| {page} | [{item['version']}]({item['source']}) | {proof} |")
-        lines.append("")
+                  f"复核 {len(audit.reviews)} 篇，{covered} 篇关联 {len(exercises)} 个版本实验，"
+                  f"另 {len(audit.reviews) - covered} 篇仅核对资料。"
+                  "同轮共用实验按名称去重。仅核对资料不增加运行篇数，其他主题的既有实验不计入本表。", ""]
+        for second, name, record in [(False, "第一轮", REVIEW_RECORD), (True, "第二轮", versions.GUIDE)]:
+            items = [r for r in audit.reviews if bool(r["due"]) == second]
+            if not items:
+                continue
+            tested = sum(bool(r["exercise"]) for r in items)
+            lines += [f"**{link(name, record)}**　{len(items)} 篇，{tested} 篇有运行对照，"
+                      f"{len(items) - tested} 篇仅核对资料。", ""]
+            if second:
+                lines += ["Windows 和 Linux 各运行一次。模块、栈映射和 TCP 为组件验证，"
+                          "追击意图为规则样例。四项共用一个 CI 作业。", ""]
+            lines += ["| 正文 | 版本与依据 | 本轮验证 |" + (" 复核日 → 下次复核 |" if second else ""),
+                      "|---|---|---|" + ("---|" if second else "")]
+            for item in items:
+                page = link(item["title"], item["path"], "版本复核")
+                scope = item["exercise"]
+                proof = link(scope, record, scope) if scope else "资料核对"
+                dates = f" {item['reviewed']} → {item['due']} |" if second else ""
+                lines.append(f"| {page} | [{item['version']}]({item['source']}) | {proof} |{dates}")
+            lines.append("")
     lines += audit.udp_summary
     lines += audit.settlement_summary
     lines += audit.failure_summary
