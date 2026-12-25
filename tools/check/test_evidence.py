@@ -68,15 +68,16 @@ class ProvenanceTests(unittest.TestCase):
     def test_warning_due_and_timezone(self):
         # Dec 20 + 90 calendar days = Mar 20 at midnight in UTC+8.
         due = datetime(2027, 3, 19, 16, tzinfo=timezone.utc)
-        for left, status in ((15, "ok"), (14, "warning"), (1, "warning"),
+        for left, status in ((31, "ok"), (30, "prepare"), (15, "prepare"),
+                             (14, "warning"), (8, "warning"), (7, "urgent"), (1, "urgent"),
                              (0, "overdue"), (-1, "overdue")):
             with self.subTest(left=left):
                 row = self.inspect_at(due - timedelta(days=left))
                 self.assertEqual((status, left, "2027-03-06", "2027-03-20"),
                                  (row["status"], row["days_left"], row["warn_on"], row["due_on"]))
                 self.assertEqual(left <= 0, health.summarize([row], due, False)["failed"])
-                self.assertEqual(left <= 14, bool(health.annotation(row)))
-        self.assertEqual("warning", self.inspect_at(due - timedelta(seconds=1))["status"])
+                self.assertEqual(left <= 30, bool(health.annotation(row)))
+        self.assertEqual("urgent", self.inspect_at(due - timedelta(seconds=1))["status"])
         self.assertEqual("error", self.inspect_at(datetime(2026, 12, 19, tzinfo=timezone.utc))["status"])
 
     def test_local_history_never_renews_expired_ci(self):

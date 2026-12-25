@@ -61,9 +61,7 @@ def plan(specs, today):
     return urls, due
 
 
-def main():
-    specs = json.loads(Path(__file__).with_name("version_reviews.json").read_text(encoding="utf-8"))
-    today = datetime.now(timezone(timedelta(hours=8))).date()
+def review(specs, today):
     urls, warnings = plan(specs, today)
     body = ["| 正文 | 官方来源 | 可访问性 |", "|---|---|---|"]
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -72,10 +70,17 @@ def main():
             body.append(f"| {ids} | [{urlsplit(url).hostname}]({url}) | {status} |")
             if status != "可访问":
                 warnings.append(f"{ids} {status} {url}")
+    return len(urls), warnings, body
+
+
+def main():
+    specs = json.loads(Path(__file__).with_name("version_reviews.json").read_text(encoding="utf-8"))
+    today = datetime.now(timezone(timedelta(hours=8))).date()
+    count, warnings, body = review(specs, today)
     for message in warnings:
         print(f"::warning::{message}")
     lines = [f"## 版本来源巡检 · {today}", "",
-             f"{len(specs)} 篇，{len(urls)} 个来源，{len(warnings)} 项需复核。"
+             f"{len(specs)} 篇，{count} 个来源，{len(warnings)} 项需复核。"
              "可访问仅表示取得非空响应。跳转、拒访和超时需人工核实，日期提醒仅覆盖已登记计划。", "",
              *["- " + msg for msg in warnings], "", *body]
     print("\n".join(lines))

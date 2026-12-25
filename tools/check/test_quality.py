@@ -242,7 +242,7 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(2, len(audit.articles[0].evidence))
         report = render(audit, self.root)
         self.assertIn("1 条 CI 证据和 1 条本地历史记录", report)
-        self.assertEqual(1, report.count("| 2027-03-06 | 2027-03-20 |"))
+        self.assertEqual(1, report.split("### 运行证据复测计划")[1].count("| 2027-03-06 | 2027-03-20 |"))
         self.assertIn("| 合计 | 1 | 0 | 1 | 1 |", report)
         self.assertIn("1 篇同时具备两类记录", report)
         for old, new in (("/42/", "/43/"), ("/12)", "/13)"), ("workflows/", "elsewhere/"),
