@@ -20,6 +20,7 @@ import journey_evidence as journey
 from evidence import (ANDROID_REPORT, ARTIFACT_WARNING_DAYS, KB, DEMO, LEVELS, RETEST_DAYS,
                       WARNING_DAYS, WORKFLOWS, review_dates, verify_offline)
 from content_catalog import build_catalog, doc_id, md_link, relative
+import retest_plan as plan
 from lib_config import ROOT
 from lib_links import heading_slug, links_in, local_target, visible_text
 
@@ -523,16 +524,60 @@ def independence(articles):
     return lines + [""]
 
 
+def planning(articles, ci, link):
+    by_id = {doc_id(Path(a.path)): a for a in articles}
+    records = {r["source"]: r for r in ci}
+
+    def sources(paths):
+        return "、".join(link(Path(p).stem, p, records[p]["record"]) for p in paths)
+
+    def names(ids):
+        return "、".join(link(by_id[i].title, by_id[i].path) for i in ids)
+
+    lines = ["### 集中到期风险", "",
+             "按北京时间的到期日聚合，同日的正文、运行分别去重。"
+             "单日缺口假设只有当天这批失效，累计缺口假设此前各批也未续测。"
+             "其他组能保留正文覆盖，未必验证相同故障。", "",
+             "| 到期日 | 记录 / 轮次 | 关联正文 | 单日缺口 | 累计缺口 |",
+             "|---|---:|---:|---:|---:|"]
+    days = plan.concentration(ci)
+    for d in days:
+        lines.append(f"| {d['due']} | {d['groups']} / {d['runs']} | {len(d['topics'])} | "
+                     f"{len(d['isolated'])} | {len(d['cumulative'])} |")
+    lines += ["", "<details>", "<summary>按日期查看缺少替代证据的正文及其他验证路径</summary>", ""]
+    for d in days:
+        other = sorted({r["source"] for r in ci if review_dates(r["date"])[1].isoformat() != d["due"]
+                        and set(r["topics"]).intersection(d["topics"])})
+        lines += [f"**{d['due']}**", "",
+                  "- 无其他日期的 CI 记录　" + (names(d["isolated"]) or "无"),
+                  "- 同批其余正文可交叉查阅　" + (sources(other) or "无"), ""]
+    lines += ["</details>", "", "### 分批复测排期", "",
+              f"提前 {plan.PREPARE_DAYS} 天核对环境，提前 {WARNING_DAYS} 天启动，"
+              f"剩余 {plan.URGENT_DAYS} 天内仍未完成则催办，到期当天起巡检失败。"
+              f"知识库每批最多 {plan.LIMIT} 组。下表假设每天调度一次，前一批已在下次调度前合入。"
+              "未合入时先复用待审 PR，实际排期会顺延。", "",
+              "| 最早调度日 | 最早到期日 | 知识库复测范围 |", "|---|---|---|"]
+    for b in plan.batches(ci):
+        risk = "（预计逾期）" if b["late"] else ""
+        lines.append(f"| {b['day']} | {b['due']}{risk} | {sources(b['sources'])} |")
+    lines += ["", "| 准备 | 启动 | 催办 | 到期 | 需单独安排 |", "|---|---|---|---|---|"]
+    for d in days:
+        manual = sources(d["manual"]) or "无"
+        lines.append(f"| {d['prepare']} | {d['warn']} | {d['urgent']} | {d['due']} | {manual} |")
+    return lines + [""]
+
+
 def review_schedule(articles, link):
     records = {}
     for article in articles:
         for item in article.evidence:
-            records[item["source"], item["record"]] = item
+            record = records.setdefault((item["source"], item["record"]), dict(item, topics=[]))
+            record["topics"].append(doc_id(Path(article.path)))
     ci = [e for e in records.values() if e["kind"] == "ci"]
     if not ci:
         return []
     local = len(records) - len(ci)
-    lines = ["### 运行证据复测计划", "",
+    lines = planning(articles, ci, link) + ["### 运行证据复测计划", "",
              f"按记录章节统计 {len(ci)} 条 CI 证据和 {local} 条本地历史记录。"
              f"CI 按北京时间从运行日算起，第 {RETEST_DAYS} 天到期，提前 {WARNING_DAYS} 天预警。"
              "同一篇关联多个实验时逐项复测。本地记录不抵扣 CI 到期项。", "",
@@ -569,11 +614,14 @@ def render(audit: Audit, root: Path = ROOT) -> str:
     by_kind = {k: sum(any(e["kind"] == k for e in a.evidence) for a in audit.articles)
                for k in ("local", "ci")}
     shared = sum(set(e["kind"] for e in a.evidence) == {"local", "ci"} for a in audit.articles)
+    has_ci = bool(ci_sources[KB] or ci_sources[DEMO])
+    shortcuts = ["[人工复核队列](#人工复核队列) · [集中到期风险](#集中到期风险) · "
+                 "[分批复测排期](#分批复测排期)", ""] if has_ci else []
     lines = [
         "# 内容成熟度报告", "",
         "由 `python tools/check/check_quality.py --write` 生成。"
         "[维护与检查](../tools/check/README.md#内容成熟度与质量检查) · [文档索引](../INDEX.md) · [工程专题](工程专题/README.md)", "",
-        "## 覆盖概览", "",
+        *shortcuts, "## 覆盖概览", "",
         "只统计能力目录下的正文，按逻辑归属分组。四项标记可以重叠，不能相加。"
         "它们说明可以找到哪些材料，不代表整篇结论已经通过生产验收。", "",
         "| 能力域 | 知识索引 | 工程指南 | 实践配套 | 运行验证 |", "|---|---:|---:|---:|---:|"]
@@ -595,14 +643,37 @@ def render(audit: Audit, root: Path = ROOT) -> str:
     lines += ["### 验证深度与有效性", "",
               "按正文统计各层的登记范围，同一篇可以出现在多层。组件集成包括本地文件、回环或测试数据库。"
               "桌面 Player 不计入移动真机。没有登记只表示缺少相应证据。", "",
-              "| 验证层级 | 关联正文 |", "|---|---:|"]
+              "| 验证层级 | 关联正文 | 证据可说明的范围 |", "|---|---:|---|"]
+    scope = {"example": "给定输入和反例下的规则结果", "component": "实测组件之间的数据交接和故障行为",
+             "unity": "指定 Editor 或桌面 Player 的断言与采样",
+             "device": "指定设备、系统和构建的运行记录", "live": "已审查的线上环境、流量范围与观察窗口"}
     for key, title in LEVELS.items():
         total = sum(any(e["level"] == key for e in a.evidence) for a in audit.articles)
-        lines.append(f"| {title} | {total} |")
+        lines.append(f"| {title} | {total} | {scope[key]} |")
     lines += ["", "本地记录保留历史结果。知识库 CI 按记录提交核对示例、测试和相关命令的内容摘要。"
               "Unity CI 按固定提交核对归档和阶段表。外部链接、主线变化与产物保留状态见"
               "[在线复核](https://github.com/gonglei007/GameDevMind/actions/workflows/evidence-health.yml)。"
               "静态报告不保证外部服务当前可用。", ""]
+    if has_ci:
+        lines += ["### 人工复核队列", "",
+                  "[集中到期风险](#集中到期风险) · [分批复测排期](#分批复测排期) · [逐条登记](#运行证据复测计划)", "",
+                  "以下为台账依据。作业异常、外部主线变化、下载期限与临期催办见"
+                  "[在线巡检摘要](https://github.com/gonglei007/GameDevMind/actions/workflows/evidence-health.yml)。", ""]
+        if audit.reviews:
+            missing = sum(not r["due"] for r in audit.reviews)
+            lines.append(f"- **版本资料**　{missing} 篇尚未登记下次复核日。查看[历史技术复核](#历史技术复核)和"
+                         "[来源巡检](https://github.com/gonglei007/GameDevMind/actions/workflows/version-source-health.yml)，"
+                         "核实拒访、跳转和版本差异。")
+        if ci_sources[DEMO]:
+            lines.append("- **Unity**　单独安排授权 runner，核对锁文件、Demo 主线和原始归档。"
+                         "桌面运行和 APK 构建不能替代真机冷启动。")
+        if not any(e["level"] == "device" for a in audit.articles for e in a.evidence):
+            lines.append("- **移动真机**　尚无登记。取得设备后单独记录机型、包摘要、冷启动和退出结果。")
+        if audit.management:
+            signed = sum(bool(r["note"]) for r in audit.management)
+            lines.append(f"- **真实项目**　管理交付已登记签收 {signed}/{len(audit.management)} 篇。"
+                         "复核原始交付与签收材料，模板演练不计入。")
+        lines += ["- **独立验证**　依据下表先复核仅有一轮 CI 的正文，优先增加不同环境或不同故障条件的实测。", ""]
     lines += independence(audit.articles)
     lines += review_schedule(audit.articles, link)
     if audit.reviews:

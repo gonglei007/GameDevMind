@@ -21,6 +21,9 @@ jobs:
     if: github.repository == 'gonglei007/GameDevMind' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    # Both the audit and the renewal import validators from the example trees.
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
     permissions:
       actions: write
       contents: write

@@ -10,6 +10,8 @@ import subprocess
 import time
 
 import journey_evidence as journey
+import retest_plan as plan
+import version_sources
 from evidence import (ANDROID_STEP, ARTIFACT_WARNING_DAYS, DEMO, KB, REGISTRY, RETEST_DAYS,
                       WORKFLOWS, current, digest, environment, historical, job_names, review_dates)
 
@@ -168,15 +170,20 @@ def inspect(run, now, history):
             row["note"] = artifact["note"]
         if today >= due:
             row.update(status="overdue", note="到期未复测，请更新作业与登记。" + row["note"])
-        elif today >= warn:
-            row.update(status="warning", note=f"距复测还有 {row['days_left']} 天。" + row["note"])
+        else:
+            row["status"] = plan.stage(row["days_left"])
+            if row["status"] != "ok":
+                row["note"] = f"距到期还有 {row['days_left']} 天。" + row["note"]
     except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as exc:
         row.update(status="error", note=f"无法确认，请排查。{exc}")
     return row
 
 
-LABELS = {"ok": "已核对", "warning": "临期", "overdue": "已到期", "error": "异常",
+LABELS = {"ok": "已核对", "prepare": "准备", "warning": "临期", "urgent": "催办", "overdue": "已到期", "error": "异常",
           "local": "本地", "reminder": "建议复测"}
+
+
+HEALTHY = {"ok", "prepare", "warning", "urgent"}
 
 
 def summarize(rows, now, history):
@@ -187,9 +194,13 @@ def summarize(rows, now, history):
     covered, affected = set(), set()
     for row in rows:
         if row["kind"] == "ci":
-            target = covered if row["status"] in ("ok", "warning") else affected
+            target = covered if row["status"] in HEALTHY else affected
             target.update(row["topics"])
-    return {"checked_at": now.astimezone(CHINA).isoformat(timespec="seconds"), "history": history,
+    today = now.astimezone(CHINA).date()
+    valid = [r for r in rows if r["status"] in HEALTHY]
+    scheduled = [r for r in rows if r["kind"] == "ci" and "due_on" in r]
+    return {"plan": plan.batches(scheduled, today), "concentration": plan.concentration(valid),
+            "checked_at": now.astimezone(CHINA).isoformat(timespec="seconds"), "history": history,
             "counts": counts, "failed": bool(counts["error"] or counts["overdue"]),
             "covered_topics": sorted(covered), "affected_topics": sorted(affected),
             "uncovered_topics": sorted(affected - covered), "records": rows}
@@ -198,7 +209,7 @@ def summarize(rows, now, history):
 def annotation(row):
     if row["status"] in ("error", "overdue"):
         severity = "error"
-    elif (row["status"] in ("warning", "reminder")
+    elif (row["status"] in ("prepare", "warning", "urgent", "reminder")
           or row.get("artifact", {}).get("state", "available") != "available"):
         severity = "warning"
     else:
@@ -218,7 +229,34 @@ def summary(report):
     for key, label in (("affected_topics", "受影响正文"), ("uncovered_topics", "无其他 CI 证据")):
         if report[key]:
             lines.extend([label + " · " + "、".join(report[key]), ""])
-    lines += ["[处理预警](https://github.com/" + KB + "/blob/main/tools/check/README.md#处理运行证据预警)"
+    lines += ["### 人工复核队列", ""]
+    tasks = list(report.get("source_warnings", []))
+    for row in report["records"]:
+        state = row["status"]
+        if (state in ("error", "overdue", "urgent", "reminder")
+                or row.get("artifact", {}).get("state", "available") != "available"
+                or (row["repository"] == DEMO and state in ("prepare", "warning"))):
+            action = "单独复核 Unity 与归档" if row["repository"] == DEMO else "复核"
+            tasks.append(f"{action} {Path(row['source']).stem} · {LABELS[state]} · {row['note']}")
+    lines += ["- " + " ".join(t.splitlines()) for t in tasks] or ["暂无需人工跟进的巡检项。"]
+    lines += ["", "[静态复核清单](https://github.com/" + KB
+              + "/blob/main/docs/内容成熟度.md#人工复核队列) · "
+              + ("已检查版本来源，访问异常仅提醒。" if "source_warnings" in report else "本次未请求版本来源。"), "",
+              "### 同日到期影响", "",
+              "仅统计当前可用记录。单日缺口假设只失去该批，累计缺口假设此前各批也未续测。", "",
+              "| 到期日 | 记录 / 轮次 | 关联正文 | 单日缺口 | 累计缺口 |",
+              "|---|---:|---:|---:|---:|"]
+    for d in report["concentration"]:
+        lines.append(f"| {d['due']} | {d['groups']} / {d['runs']} | {len(d['topics'])} | "
+                     f"{len(d['isolated'])} | {len(d['cumulative'])} |")
+    lines += ["", "### 知识库复测排期", "",
+              f"按北京时间最早可排日期估算，每天至多 {plan.LIMIT} 组，待审 PR 会顺延。"
+              "异常须先排查，Unity 另行安排。", ""]
+    for b in report["plan"]:
+        risk = " · 已无提前量" if b["late"] else ""
+        names = "、".join(Path(p).stem for p in b["sources"])
+        lines.append(f"- {b['day']} · 最早到期 {b['due']}{risk} · {names}")
+    lines += ["", "[处理预警](https://github.com/" + KB + "/blob/main/tools/check/README.md#处理运行证据预警)"
               " · 下载期限独立于复测日期。本地记录只供追溯。", "",
               "| 状态 | 记录 | 运行 / 尝试 | 天数 | 复测到期日 | 核对结果 |", "|---|---|---|---|---|---|"]
     for row in report["records"]:
@@ -235,6 +273,7 @@ def summary(report):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--history", action="store_true", help="Verify digests against full local Git history")
+    parser.add_argument("--sources", action="store_true", help="Also review allowlisted version sources")
     parser.add_argument("--json-out", type=Path, help="Write the diagnostic report, including failures")
     args = parser.parse_args()
     now = datetime.now(CHINA)
@@ -242,6 +281,9 @@ def main():
     with ThreadPoolExecutor(max_workers=3) as pool:
         rows = list(pool.map(lambda run: inspect(run, now, args.history), runs))
     report = summarize(rows, now, args.history)
+    if args.sources:
+        specs = json.loads((ROOT / "tools/check/version_reviews.json").read_text(encoding="utf-8"))
+        _, report["source_warnings"], _ = version_sources.review(specs, now.date())
     if args.json_out:
         args.json_out.parent.mkdir(parents=True, exist_ok=True)
         args.json_out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -250,6 +292,8 @@ def main():
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
             out.write(message)
+        for message in report.get("source_warnings", []):
+            print("::warning::" + message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))
         for row in rows:
             if alert := annotation(row):
                 print(alert)

@@ -14,20 +14,13 @@ from capture_environment import KEYS, MARKER
 from check_evidence_health import CHINA, api, validate_jobs
 from check_quality import REPORT
 from evidence import (KB, REGISTRY, WORKFLOWS, current, environment, historical,
-                      job_names, review_dates)
+                      job_names)
+from retest_plan import select
 from update_readme_pr import GitHub, ensure_ci, git
 
 BRANCH = "codex/auto-evidence-renewal"
 TITLE = "ci: 更新临期运行证据与复测计划"
 SECTION = "自动复测记录"
-LIMIT = 3
-
-
-def select(runs, today, preview):
-    eligible = [r for r in runs if r.get("kind") == "ci" and r["repository"] == KB
-                and (preview or today >= review_dates(r["date"])[0])]
-    eligible.sort(key=lambda r: (r["date"], r["source"]))
-    return eligible if preview else eligible[:LIMIT]
 
 
 def dispatch(base):
@@ -210,18 +203,29 @@ def candidate(runs, selected, meta, page, log, base, today):
     return {p.as_posix(): p.read_text(encoding="utf-8") for p in paths}
 
 
+def check_workspace():
+    if (os.environ.get("GITHUB_REPOSITORY") != KB or os.environ.get("GITHUB_REF") != "refs/heads/main"
+            or os.environ.get("GITHUB_ACTIONS") != "true"):
+        raise ValueError("仅允许在本仓库 main 的 Actions 中复测")
+    changes = git("-c", "core.quotePath=false", "status", "--porcelain", "--untracked-files=all").splitlines()
+    if changes:
+        # Prefix and escape paths so a filename cannot become a runner command.
+        for line in changes[:25]:
+            print("变更 " + json.dumps(line, ensure_ascii=False), flush=True)
+        raise ValueError(f"复测工作区不干净，共 {len(changes)} 项变更。未清理或覆盖任何文件")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true", help="Publish due groups only; default preview tests all")
     args = parser.parse_args()
-    if (os.environ.get("GITHUB_REPOSITORY") != KB or os.environ.get("GITHUB_REF") != "refs/heads/main"
-            or os.environ.get("GITHUB_ACTIONS") != "true" or git("status", "--porcelain").strip()):
-        raise ValueError("仅在 main 的干净 Actions 工作区执行")
+    check_workspace()
     base = git("rev-parse", "HEAD").strip()
     runs = json.loads(REGISTRY.read_text(encoding="utf-8"))
     selected = select(runs, datetime.now(CHINA).date(), not args.apply)
     if not selected:
         return "没有临期的知识库 CI 记录，不触发复测。"
+    print("本批复测 " + "、".join(Path(r["source"]).stem for r in selected), flush=True)
     client = GitHub(KB, os.environ["GH_TOKEN"])
     if args.apply:
         state = pending(client, base, [r["source"] for r in selected])
