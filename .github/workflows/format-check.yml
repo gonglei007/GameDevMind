@@ -209,6 +209,20 @@ jobs:
           cache: false
       - name: Record shared toolchain for evidence renewal
         run: python tools/check/capture_environment.py
+      - name: Verify Node modules source maps TCP frames and AI decisions
+        env:
+          LAB_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          node --version
+          python -m unittest discover -s 'code/gamedevmind/2.技术能力/2.1.7.平台开发/compatibility_checks' -v
+          python 'code/gamedevmind/2.技术能力/2.1.7.平台开发/compatibility_checks/run.py' > "$RUNNER_TEMP/version-round2.json"
+      - name: Publish version review observations
+        uses: actions/upload-artifact@v6
+        with:
+          name: version-round2
+          path: ${{ runner.temp }}/version-round2.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Prepare room diagnostics
         working-directory: 'code/gamedevmind/2.技术能力/2.3.1.通用工具/session_diagnostics'
         run: |
