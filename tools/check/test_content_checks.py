@@ -169,6 +169,8 @@ class CatalogChecks(TestCase):
             "mds/topics/推荐阅读路径.md": "<!-- BEGIN GENERATED:document-count -->\n<!-- END GENERATED:document-count -->\n## 路径 A：新人入门线\n[C#](../1.基础能力/1.1.3.C%23语言.md)\n## 路径 B：研发实战线\n[C#](../1.基础能力/1.1.3.C%23语言.md)\n## 路径 C：上线运营线\n[C#](../1.基础能力/1.1.3.C%23语言.md)\n",
             "README.md": ("Preserve my prose\n<!-- BEGIN GENERATED:content-stats -->\n<!-- END GENERATED:content-stats -->\n"
                           "<!-- BEGIN GENERATED:ai-stats -->\n<!-- END GENERATED:ai-stats -->\n"),
+            "docs/按遇到的问题查找.md": ("## 问题索引\n<!-- BEGIN GENERATED:problem-index -->\n"
+                                      "<!-- END GENERATED:problem-index -->\n## 掉帧\n> 慢帧\n**预计阅读**　5 分钟\n"),
             "ai-cases/example.md": "# Example\n",
         }
         for name, text in sources.items():

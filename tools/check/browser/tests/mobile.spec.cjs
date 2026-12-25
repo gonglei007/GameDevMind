@@ -77,3 +77,19 @@ test('native translated pinch anchors correctly and continues with the remaining
   await expect.poll(async()=>(await transform(page)).y-pinched.y).toBeCloseTo(20,1);
   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
 });
+
+for(const width of [320,390]){
+  test('touch through to a problem at '+width+'px',async({page})=>{
+    await page.setViewportSize({width,height:760});
+    await openNav(page);
+    await page.locator('#problems summary').tap();
+    const links=page.locator('#problem-links a');
+    await expect(links.last()).toBeVisible();
+    expect(await links.evaluateAll(items=>items.every(a=>a.offsetHeight>=44 && a.scrollWidth<=a.clientWidth))).toBe(true);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    await page.getByRole('textbox').fill('掉单');
+    await page.getByRole('link',{name:/支付成功但没有到账/}).tap();
+    await expect.poll(()=>decodeURIComponent(page.url())).toContain('/docs/按遇到的问题查找.md#支付成功但没有到账');
+    await expect(page.locator('body')).toContainText('## 支付成功但没有到账');
+  });
+}

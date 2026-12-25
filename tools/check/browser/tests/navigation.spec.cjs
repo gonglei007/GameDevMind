@@ -2,7 +2,7 @@ const {test,expect,docs,stats,paths,modules,openNav} = require('../helpers.cjs')
 
 test('search handles whitespace, case, no results and clearing', async ({page}) => {
   await openNav(page);
-  const search=page.getByRole('textbox',{name:'搜索文档标题…'});
+  const search=page.getByRole('textbox',{name:'搜索文档或问题，如掉单…'});
   for(const query of ['客户端网络系统',' 网络 ','c#','不存在xyz','<img src=x onerror=alert(1)>','   ']) {
     await search.fill(query);
     const expected=docs.filter(d=>d.t.toLowerCase().includes(query.trim().toLowerCase())).length;
@@ -69,4 +69,45 @@ test('document, example, guide and panorama destinations are usable', async ({pa
   await expect(page.locator('.node')).toHaveCount(docs.length);
   await page.getByRole('link',{name:'← 返回导航'}).click();
   await expect(page.locator('.cat-tab')).toHaveCount(7);
+});
+
+test('symptoms have independent counts, keyboard access and stable links', async ({page})=>{
+  await openNav(page);
+  const search=page.getByRole('textbox');
+  const summary=page.locator('#problems summary');
+  const links=page.locator('#problem-links a:visible');
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  await expect(links).toHaveCount(7);
+  await page.keyboard.press('Tab');
+  await expect(links.first()).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Space');
+  await expect(links).toHaveCount(0);
+  for(const [query,title] of [
+    ['掉帧','游戏越玩越卡'],['橡皮筋','玩家反馈角色回弹'],[' 掉单 ','支付成功但没有到账'],
+    ['切换账号 串号','切换帐号后数据串了'],['黑屏','热更新后无法进入游戏'],
+    ['确认丢失','服务器重启后重复发奖'],['放行','项目临近上线但质量不稳定']
+  ]){
+    await search.fill(query);
+    await expect(search).toBeFocused();
+    await expect(links).toHaveCount(1);
+    await expect(links).toContainText(title);
+    expect(decodeURIComponent(await links.getAttribute('href'))).toBe('../docs/按遇到的问题查找.md#'+title);
+    await expect(page.locator('#stats')).toContainText('另有 1 个相关问题');
+  }
+  await search.fill('串号');
+  await expect(page.locator('.doc-card')).toHaveCount(0);
+  await expect(page.locator('.empty')).toContainText('上方有相关问题');
+  const beginner=page.getByRole('button',{name:'初级',exact:true});
+  await beginner.click();
+  await expect(links).toHaveCount(1);
+  await summary.click();
+  await beginner.click();
+  await expect(links).toHaveCount(0);
+  await search.fill('没有这个现象');
+  await expect(summary).toBeHidden();
+  await search.clear();
+  await expect(summary).toContainText('7 个问题');
+  await expect(page.locator('.doc-card')).toHaveCount(docs.length);
 });

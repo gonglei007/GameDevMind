@@ -9,7 +9,7 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
 // Execute the actual page scripts with a small DOM adapter. These state/gesture
 // checks complement Playwright's real layout, hit testing and mobile gestures.
-function fixture(file, {deferFrames=false}={}) {
+function fixture(file, {deferFrames=false, hostname='localhost'}={}) {
   const document = {readyState:'loading', activeElement:null};
   class Element {
     constructor() {
@@ -71,7 +71,7 @@ function fixture(file, {deferFrames=false}={}) {
   const timers = new Map(), frames = []; let serial = 0;
   const context = vm.createContext({
     document,
-    window: {addEventListener(name,fn) { windowListeners[name] = fn; }, open() {}}, location:{hostname:'localhost'},
+    window: {addEventListener(name,fn) { windowListeners[name] = fn; }, open() {}}, location:{hostname},
     setTimeout(fn) { const id=++serial; timers.set(id,fn); return id; },
     clearTimeout: id=>timers.delete(id), requestAnimationFrame:fn=>deferFrames ? frames.push(fn) : fn(),
   });
@@ -85,6 +85,22 @@ function fixture(file, {deferFrames=false}={}) {
     const pending = [...timers.values()]; timers.clear(); pending.forEach(fn=>fn());
   }};
 }
+
+test('Pages routes issue links to the matching GitHub sections independently of document filters', () => {
+  const f=fixture('nav/index.html',{hostname:'gonglei007.github.io'});
+  const links=f.get('problem-links').children;
+  assert.equal(links.length,7);
+  for(const link of links){
+    const url=new URL(link.href);
+    assert.equal(url.origin,'https://github.com');
+    assert.equal(decodeURIComponent(url.pathname),'/gonglei007/GameDevMind/blob/main/docs/按遇到的问题查找.md');
+    assert.equal(decodeURIComponent(url.hash),'#'+link.textContent);
+  }
+  f.get('search').value='支付';
+  f.run('activeCat=1;render()');
+  assert.equal(links.filter(link=>!link.hidden).length,1);
+  assert.match(f.get('stats').textContent,/显示 0 .*另有 1 个相关问题/);
+});
 
 test('Search trims whitespace; category, level, role and learning path filters intersect', () => {
   const f=fixture('nav/index.html');

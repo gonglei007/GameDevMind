@@ -1,5 +1,7 @@
 # 重连补拉还没到，玩家已经换号
 
+按问题查找　[切换帐号后数据串了](../docs/按遇到的问题查找.md#切换帐号后数据串了)
+
 [案例目录](README.md) · [跨模块综合案例](../docs/工程实践/GGFramework工程验证.md#跨模块综合案例)
 
 **复现**　Unity 6000.7.0f1，Windows。按 [Demo 步骤](https://github.com/gonglei007/GGFramework-Demo/blob/0bb1825a8d1ba0c82c3640e1e9f337f88bf84945/documents/cross-module-regression.md#i3-03-重连中结束会话)构建示例包后，运行 **Run Startup Smoke Tests**。对照[断言源码](https://github.com/gonglei007/GGFramework-Demo/blob/0bb1825a8d1ba0c82c3640e1e9f337f88bf84945/unity_project/Assets/FrameworkShowcase/WebSocket/FrameworkShowcase.RecoveryBoundaries.cs)。
