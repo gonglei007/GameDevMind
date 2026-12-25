@@ -1,57 +1,57 @@
 {
   "schemaVersion": 1,
   "repository": "gonglei007/GGFramework-Demo",
-  "commit": "0bb1825a8d1ba0c82c3640e1e9f337f88bf84945",
+  "commit": "ad572f9acc187cb2e098aae39096bf29c6e44512",
   "unityVersion": "6000.7.0f1",
   "result": "Passed",
   "stages": [
     {
       "name": "sample-bundles",
-      "startedUtc": "2026-12-25T04:30:18.0633207+00:00",
-      "finishedUtc": "2026-12-25T04:30:56.0933478+00:00",
+      "startedUtc": "2026-12-25T08:25:59.7933824+00:00",
+      "finishedUtc": "2026-12-25T08:26:35.9168461+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
       "reports": [],
       "producedFiles": [
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/manifest.json",
-          "sha256": "a6bcddfdd41b3074645f5d4f1853e39f01b89928b95bb0cf3abe0db3db19a77c"
+          "sha256": "a6bcddfdd41b3074645f5d4f1853e39f01b89928b95bb0cf3abe0db3db19a77c",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/manifest.json"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency",
-          "sha256": "2599d268f4a996a85efadda25692ec2c913ad522549b0d52c9a30a80090ddd4d"
+          "sha256": "2599d268f4a996a85efadda25692ec2c913ad522549b0d52c9a30a80090ddd4d",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/HotUpdate/v3/checksums.json",
-          "sha256": "75a96303c8d4528f905a6abb9e22d1a6df69d243d85d03d76c6ad8855131d8ea"
+          "sha256": "75a96303c8d4528f905a6abb9e22d1a6df69d243d85d03d76c6ad8855131d8ea",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/HotUpdate/v3/checksums.json"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/table/v1/achieve.zip",
-          "sha256": "0602872c68a36f682d68f926e224b73aada5b07ed3f7411d456e223cb5decbbf"
+          "sha256": "0602872c68a36f682d68f926e224b73aada5b07ed3f7411d456e223cb5decbbf",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/table/v1/achieve.zip"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/asset/v2/delta.zip",
-          "sha256": "5ae206204f71a3ee10596baba7a59019bb4aa56a2da73610f8934d96ea396767"
+          "sha256": "5ae206204f71a3ee10596baba7a59019bb4aa56a2da73610f8934d96ea396767",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/asset/v2/delta.zip"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/release-sets/v2.json",
-          "sha256": "94523b79b949e531fc01da6be80de6a2ae295d771ef5b0e5ee761358708f12b6"
+          "sha256": "94523b79b949e531fc01da6be80de6a2ae295d771ef5b0e5ee761358708f12b6",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/release-sets/v2.json"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/release-sets/baseline.json",
-          "sha256": "ee6221a54a83015dfc4c005bc25bb6d1dc73c8988e660e9c6a8ee0da4662a58d"
+          "sha256": "ee6221a54a83015dfc4c005bc25bb6d1dc73c8988e660e9c6a8ee0da4662a58d",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/release-sets/baseline.json"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/bundle/v2/showcasehotfix-v2",
-          "sha256": "fb7273070b8f35fb39baabf407bb5ad07dd2e4a988467ae1d26a788a7b4086ba"
+          "sha256": "fb7273070b8f35fb39baabf407bb5ad07dd2e4a988467ae1d26a788a7b4086ba",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/bundle/v2/showcasehotfix-v2"
         }
       ]
     },
     {
       "name": "core-editmode",
-      "startedUtc": "2026-12-25T04:31:06.4741760+00:00",
-      "finishedUtc": "2026-12-25T04:33:08.7789297+00:00",
+      "startedUtc": "2026-12-25T08:26:46.3241417+00:00",
+      "finishedUtc": "2026-12-25T08:28:40.2095224+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": false,
@@ -59,8 +59,8 @@
       "reports": [
         {
           "kind": "nunit",
-          "total": 287,
-          "passed": 287,
+          "total": 288,
+          "passed": 288,
           "failed": 0,
           "skipped": 0,
           "inconclusive": 0,
@@ -658,6 +658,10 @@
               "result": "Passed"
             },
             {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.PublisherRequiresOneVersionAcceptedByAllGroups",
+              "result": "Passed"
+            },
+            {
               "name": "GGFramework.Demo.Tests.HotReleaseTests.RejectsDuplicatesAndFileDirectoryConflict",
               "result": "Passed"
             },
@@ -1214,7 +1218,7 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "daa961da77bfa4508ed5791d1082eab3cc47f08a666e266add0aa325e1feaec5"
+          "rawReportSha256": "db06c69276d5245c410cd8acbd4fa5bdfa31ca5e3b46aeaf345dc6db141f2b28"
         },
         {
           "kind": "text",
@@ -1279,28 +1283,28 @@
             "UiBatch rejected writes=4096",
             "UiBatch accepted writes=64"
           ],
-          "rawReportSha256": "3d4a7216eacac74508c4cd19546dd64b2965664f91900e2815a70c5ebdd2e82f",
+          "rawReportSha256": "7d0d4e9b4e0de418803a1c2c52a24a8af95ce61f1bc97de1cf8aed170e3825d9",
           "timing": {
             "Hz": 10000000,
             "before": [
-              894,
               891,
               891,
-              982,
-              921,
-              892,
-              917,
-              877
+              891,
+              871,
+              874,
+              978,
+              981,
+              898
             ],
             "after": [
+              191,
+              190,
               192,
-              274,
-              205,
-              208,
-              210,
-              207,
-              208,
-              209
+              191,
+              193,
+              191,
+              209,
+              212
             ]
           }
         }
@@ -1309,8 +1313,8 @@
     },
     {
       "name": "optional-audio-playmode",
-      "startedUtc": "2026-12-25T04:33:19.0732023+00:00",
-      "finishedUtc": "2026-12-25T04:33:41.6931511+00:00",
+      "startedUtc": "2026-12-25T08:28:50.5203418+00:00",
+      "finishedUtc": "2026-12-25T08:29:10.9338931+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": true,
@@ -1385,22 +1389,22 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "824b2c401b9f2082467cb367df86b19da07cadda03d6c572236e358417318d93"
+          "rawReportSha256": "40a47c932f680d1320b0b87763d8977abc2c380dbca01001d88ec2fc13253839"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-smoke",
-      "startedUtc": "2026-12-25T04:33:51.9845680+00:00",
-      "finishedUtc": "2026-12-25T04:35:07.7241271+00:00",
+      "startedUtc": "2026-12-25T08:29:21.1931840+00:00",
+      "finishedUtc": "2026-12-25T08:30:35.9864545+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 205,
+          "passedAssertions": 218,
           "assertions": [
             "PASS: FSM guard rejects without coins",
             "PASS: Typed event delivers payload",
@@ -1536,14 +1540,17 @@
             "PASS: Release set commits an online match for a memory only fallback without replacing the VM",
             "PASS: Release set keeps the server rollback across two offline restarts",
             "PASS: Release set cleans interrupted candidates before download and protects both pointers",
+            "PASS: Release set prunes retired installations after healing a stale mirror",
             "PASS: Release set checks authorization before restoring or rolling back Lua",
             "PASS: Release set applies update authorization before any cached or remote factory",
             "PASS: Release set recovers all v1 groups after same-size v2 corruption",
             "PASS: Release download resumes a partial file across owners with exact byte progress",
+            "PASS: Release download reserves only the remaining prefix growth and installation copy",
             "PASS: Release download restarts safely when the origin ignores Range",
             "PASS: Release download discards a mismatched Content-Range before a fresh request",
             "PASS: Release download asks once for the full set and never activates a failed group",
             "PASS: Release download reuses verified objects after another group fails",
+            "PASS: Release download stops dispatch when all sources of a required file fail",
             "PASS: Release download cancels concurrent payloads and stops dispatch on 403",
             "PASS: Release download falls back to another group for the same digest",
             "PASS: Release download keeps a slow stream alive while it makes progress",
@@ -1560,6 +1567,16 @@
             "PASS: Release download selects a smaller delta only for the matching base",
             "PASS: Release download fetches a small changed file instead of the full archive",
             "PASS: Release download prunes old installations and retains a working rollback",
+            "PASS: Release protection rejects invalid signature expiry channel and platform before activation",
+            "PASS: Release protection installs an authenticated table Bundle and Lua set",
+            "PASS: Release protection holds out of cohort and rejects conflicting or replayed grants",
+            "PASS: Release protection keeps the sequence floor across offline restarts",
+            "PASS: Release protection withdraws the bad runtime and blocks manual rollback",
+            "PASS: Release protection never restores a withdrawn set when the safe copy is corrupt",
+            "PASS: Release protection permits one unconfirmed startup retry",
+            "PASS: Release protection quarantines repeated startup failures and recovers the healthy runtime",
+            "PASS: Release protection reports health rollout and recovery events",
+            "PASS: Release protected startup retains real content under a persistent root",
             "PASS: Budget cache protects active textures above budget",
             "PASS: Budget scope retains A and destroys idle B",
             "PASS: Zero budget still preserves protected textures",
@@ -1765,6 +1782,19 @@
             "Release set commits an online match for a memory only fallback without replacing the VM",
             "Release set keeps the server rollback across two offline restarts",
             "Release set cleans interrupted candidates before download and protects both pointers",
+            "Release download reserves only the remaining prefix growth and installation copy",
+            "Release download stops dispatch when all sources of a required file fail",
+            "Release protection rejects invalid signature expiry channel and platform before activation",
+            "Release protection installs an authenticated table Bundle and Lua set",
+            "Release protection holds out of cohort and rejects conflicting or replayed grants",
+            "Release protection keeps the sequence floor across offline restarts",
+            "Release protection withdraws the bad runtime and blocks manual rollback",
+            "Release protection never restores a withdrawn set when the safe copy is corrupt",
+            "Release protection permits one unconfirmed startup retry",
+            "Release protection quarantines repeated startup failures and recovers the healthy runtime",
+            "Release protection reports health rollout and recovery events",
+            "Release protected startup retains real content under a persistent root",
+            "Release set prunes retired installations after healing a stale mirror",
             "Budget cache protects active textures above budget",
             "Budget scope retains A and destroys idle B",
             "Budget LRU touch keeps newest idle A",
@@ -1793,15 +1823,15 @@
             "Scope back destroys old page cards and preserves the shared badge",
             "Scope reopening Inventory rejects its own stale load and restores holds"
           ],
-          "rawReportSha256": "d26d5a19c92a470657a7e7f8d4fd2859d6580394ed447a574558abcf5b47a893"
+          "rawReportSha256": "33f57bf74502962370799c991c3a1d25950e6f81bfee37344d09fc14c2698806"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-lifecycle",
-      "startedUtc": "2026-12-25T04:35:18.0008106+00:00",
-      "finishedUtc": "2026-12-25T04:35:40.7287947+00:00",
+      "startedUtc": "2026-12-25T08:30:46.2406703+00:00",
+      "finishedUtc": "2026-12-25T08:31:05.4240803+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2041,8 +2071,8 @@
     },
     {
       "name": "editor-startup",
-      "startedUtc": "2026-12-25T04:35:51.1792773+00:00",
-      "finishedUtc": "2026-12-25T04:36:30.9263912+00:00",
+      "startedUtc": "2026-12-25T08:31:15.6743773+00:00",
+      "finishedUtc": "2026-12-25T08:31:52.7832001+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2241,30 +2271,30 @@
     },
     {
       "name": "windows-player-build",
-      "startedUtc": "2026-12-25T04:36:41.2142207+00:00",
-      "finishedUtc": "2026-12-25T04:38:06.2569849+00:00",
+      "startedUtc": "2026-12-25T08:32:03.0563503+00:00",
+      "finishedUtc": "2026-12-25T08:32:52.8817508+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
       "reports": [],
       "producedFiles": [
         {
-          "file": "output/showcase/GGFrameworkDemo.exe",
-          "sha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab"
+          "sha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab",
+          "file": "output/showcase/GGFrameworkDemo.exe"
         }
       ]
     },
     {
       "name": "player-smoke",
-      "startedUtc": "2026-12-25T04:38:16.6097316+00:00",
-      "finishedUtc": "2026-12-25T04:39:13.3647106+00:00",
+      "startedUtc": "2026-12-25T08:33:03.2499535+00:00",
+      "finishedUtc": "2026-12-25T08:34:01.7962014+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 204,
+          "passedAssertions": 217,
           "assertions": [
             "PASS: FSM guard rejects without coins",
             "PASS: Typed event delivers payload",
@@ -2399,14 +2429,17 @@
             "PASS: Release set commits an online match for a memory only fallback without replacing the VM",
             "PASS: Release set keeps the server rollback across two offline restarts",
             "PASS: Release set cleans interrupted candidates before download and protects both pointers",
+            "PASS: Release set prunes retired installations after healing a stale mirror",
             "PASS: Release set checks authorization before restoring or rolling back Lua",
             "PASS: Release set applies update authorization before any cached or remote factory",
             "PASS: Release set recovers all v1 groups after same-size v2 corruption",
             "PASS: Release download resumes a partial file across owners with exact byte progress",
+            "PASS: Release download reserves only the remaining prefix growth and installation copy",
             "PASS: Release download restarts safely when the origin ignores Range",
             "PASS: Release download discards a mismatched Content-Range before a fresh request",
             "PASS: Release download asks once for the full set and never activates a failed group",
             "PASS: Release download reuses verified objects after another group fails",
+            "PASS: Release download stops dispatch when all sources of a required file fail",
             "PASS: Release download cancels concurrent payloads and stops dispatch on 403",
             "PASS: Release download falls back to another group for the same digest",
             "PASS: Release download keeps a slow stream alive while it makes progress",
@@ -2423,6 +2456,16 @@
             "PASS: Release download selects a smaller delta only for the matching base",
             "PASS: Release download fetches a small changed file instead of the full archive",
             "PASS: Release download prunes old installations and retains a working rollback",
+            "PASS: Release protection rejects invalid signature expiry channel and platform before activation",
+            "PASS: Release protection installs an authenticated table Bundle and Lua set",
+            "PASS: Release protection holds out of cohort and rejects conflicting or replayed grants",
+            "PASS: Release protection keeps the sequence floor across offline restarts",
+            "PASS: Release protection withdraws the bad runtime and blocks manual rollback",
+            "PASS: Release protection never restores a withdrawn set when the safe copy is corrupt",
+            "PASS: Release protection permits one unconfirmed startup retry",
+            "PASS: Release protection quarantines repeated startup failures and recovers the healthy runtime",
+            "PASS: Release protection reports health rollout and recovery events",
+            "PASS: Release protected startup retains real content under a persistent root",
             "PASS: Budget cache protects active textures above budget",
             "PASS: Budget scope retains A and destroys idle B",
             "PASS: Zero budget still preserves protected textures",
@@ -2628,6 +2671,19 @@
             "Release set commits an online match for a memory only fallback without replacing the VM",
             "Release set keeps the server rollback across two offline restarts",
             "Release set cleans interrupted candidates before download and protects both pointers",
+            "Release download reserves only the remaining prefix growth and installation copy",
+            "Release download stops dispatch when all sources of a required file fail",
+            "Release protection rejects invalid signature expiry channel and platform before activation",
+            "Release protection installs an authenticated table Bundle and Lua set",
+            "Release protection holds out of cohort and rejects conflicting or replayed grants",
+            "Release protection keeps the sequence floor across offline restarts",
+            "Release protection withdraws the bad runtime and blocks manual rollback",
+            "Release protection never restores a withdrawn set when the safe copy is corrupt",
+            "Release protection permits one unconfirmed startup retry",
+            "Release protection quarantines repeated startup failures and recovers the healthy runtime",
+            "Release protection reports health rollout and recovery events",
+            "Release protected startup retains real content under a persistent root",
+            "Release set prunes retired installations after healing a stale mirror",
             "Budget cache protects active textures above budget",
             "Budget scope retains A and destroys idle B",
             "Budget LRU touch keeps newest idle A",
@@ -2656,15 +2712,15 @@
             "Scope back destroys old page cards and preserves the shared badge",
             "Scope reopening Inventory rejects its own stale load and restores holds"
           ],
-          "rawReportSha256": "e23fb53368de18b5f65a39830fc24f11cd1723a0c085e6802fa044af765f22fc"
+          "rawReportSha256": "c74ba9d93442d8bb0fa85542ef7a6b9774c4d78fb4b9ba1bc8e64ef23642710d"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "player-ugui",
-      "startedUtc": "2026-12-25T04:39:13.3678264+00:00",
-      "finishedUtc": "2026-12-25T04:39:18.0181683+00:00",
+      "startedUtc": "2026-12-25T08:34:01.7998197+00:00",
+      "finishedUtc": "2026-12-25T08:34:06.0839051+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": true,
@@ -2704,8 +2760,8 @@
     },
     {
       "name": "player-lifecycle",
-      "startedUtc": "2026-12-25T04:39:18.0212921+00:00",
-      "finishedUtc": "2026-12-25T04:39:22.4591152+00:00",
+      "startedUtc": "2026-12-25T08:34:06.0868128+00:00",
+      "finishedUtc": "2026-12-25T08:34:10.5574674+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -2787,8 +2843,8 @@
     },
     {
       "name": "player-startup",
-      "startedUtc": "2026-12-25T04:39:22.4619667+00:00",
-      "finishedUtc": "2026-12-25T04:39:39.6605891+00:00",
+      "startedUtc": "2026-12-25T08:34:10.5601900+00:00",
+      "finishedUtc": "2026-12-25T08:34:25.9716260+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -2987,9 +3043,9 @@
     }
   ],
   "environment": {
-    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf",
     "os": "Microsoft Windows 10.0.26300",
-    "batchmode": true,
-    "architecture": "X64"
+    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf",
+    "architecture": "X64",
+    "batchmode": true
   }
 }

@@ -23,7 +23,7 @@ ORDER = [
     "Journey Three rounds keep one live subscription and the lobby baseline",
 ]
 PATHS = ("登录进入大厅", "切换帐号", "连续三局", "更新回退", "后台断线恢复")
-STARTUP_COUNT, HOT_COUNT = 90, 71
+STARTUP_COUNT, HOT_COUNT = 90, 84
 HOT = ("PASS: Native HTTP loader ", "PASS: Hot update ", "PASS: Release ")
 
 
@@ -68,6 +68,9 @@ def desktop(data):
             "Release download keeps a slow stream alive while it makes progress",
             "Release set never acknowledges a server rollback when persistence is blocked",
             "Release set keeps the server rollback across two offline restarts",
+            "Release protection keeps the sequence floor across offline restarts",
+            "Release protection never restores a withdrawn set when the safe copy is corrupt",
+            "Release protection quarantines repeated startup failures and recovers the healthy runtime",
             "Release set restores both committed pointers from a backup after truncation",
             "Release executes the first Lua patch in ToLua",
             "Release set reopens all v2 groups offline after rejected updates",
