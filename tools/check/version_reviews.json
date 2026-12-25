@@ -62,7 +62,7 @@
   },
   "2.1.7": {
     "version": "AGP 3.4.0",
-    "source": "https://developer.android.com/build/releases/past-releases/agp-3-4-0-release-notes",
+    "source": "https://developer.android.com/build/releases/agp-3-4-0-release-notes",
     "reject": [
       "ProGuard/R8",
       "适合插件热更新",
@@ -112,6 +112,148 @@
     "reject": [
       "Addressables 支持代码热更新",
       "Unity 原生 C# 热更新方案"
+    ]
+  },
+  "1.1.4": {
+    "round": 2,
+    "version": "Node.js 22",
+    "source": "https://nodejs.org/download/release/v22.14.0/docs/api/packages.html",
+    "references": [
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race",
+      "https://docs.unity3d.com/2018.4/Documentation/Manual/UpgradeGuide2018LTS.html"
+    ],
+    "reviewed": "2026-12-25",
+    "next_review": "2027-03-25",
+    "legacy": "UnityScript 编译器已移除。旧 .js 资产先辨认语言，再把 UnityScript 行为迁到 C#。",
+    "reject": [
+      "Unity 引擎脚本开发",
+      "赋值** | 引用传递",
+      "Promise.race；AbortController",
+      "引用计数、标记清除"
+    ],
+    "exercise": "脚本后到的副作用"
+  },
+  "3.3.4": {
+    "round": 2,
+    "version": "Unity ML-Agents 3.0",
+    "source": "https://docs.unity3d.com/Packages/com.unity.ml-agents@3.0/manual/index.html",
+    "reviewed": "2026-12-25",
+    "next_review": "2027-03-25",
+    "legacy": "保留状态机和行为树作为可回放的规则基线。引入学习策略后仍需定义打断和回退。",
+    "reject": [
+      "生成模型直接发奖",
+      "模型输出无需校验"
+    ],
+    "exercise": "追击意图校验"
+  },
+  "2.1.5": {
+    "round": 2,
+    "version": "Unity 2022.3 / VFX Graph 14.x",
+    "source": "https://docs.unity3d.com/Packages/com.unity.visualeffectgraph@14.0/manual/System-Requirements.html",
+    "reviewed": "2026-12-25",
+    "next_review": "2027-03-25",
+    "legacy": "保留旧粒子预制体作画面对照。切换管线时逐个核查材质、深度输入和排序。",
+    "reject": [
+      "GPU 动画提高性能",
+      "GPU 提高性能"
+    ]
+  },
+  "2.3.3": {
+    "round": 2,
+    "version": "Node.js 22 / Robo 3T 1.4.4",
+    "source": "https://nodejs.org/download/docs/v22.14.0/api/cli.html",
+    "references": [
+      "https://github.com/Studio3T/robomongo"
+    ],
+    "reviewed": "2026-12-25",
+    "next_review": "2027-03-25",
+    "legacy": "Robo 3T 原厂已停止开发，最后版本为 1.4.4。保留名称便于识别旧操作手册。",
+    "reject": [
+      "Robo 3T轻量级，适合日常使用",
+      "需要分析所有网络协议时使用WireShark"
+    ],
+    "exercise": "部署后的错误定位"
+  },
+  "3.1.2": {
+    "round": 2,
+    "version": "Unity 2022.3 SceneManager",
+    "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/SceneManagement.SceneManager.UnloadSceneAsync.html",
+    "references": [
+      "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/SceneManagement.SceneManager.LoadSceneAsync.html"
+    ],
+    "reviewed": "2026-12-25",
+    "next_review": "2027-03-25",
+    "legacy": "整场切换可沿用 Single。拆区前先列出共享天空、光照数据和常驻相机的归属，避免重复初始化。",
+    "reject": [
+      "卸载场景会自动释放全部资源",
+      "水面需要动态效果，不能是静态的"
+    ]
+  },
+  "1.3.5": {
+    "round": 2,
+    "version": "TCP RFC 9293 / HTTP/3 RFC 9114",
+    "source": "https://www.rfc-editor.org/rfc/rfc9293.html",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9114.html",
+      "https://www.rfc-editor.org/rfc/rfc768.html"
+    ],
+    "reviewed": "2026-12-25",
+    "next_review": "2027-06-23",
+    "legacy": "旧图中的 HTTP 经 TCP 可描述常见 HTTP/1.1、HTTP/2 部署。HTTP/3 使用 QUIC，不能直接沿用这条路径。",
+    "reject": [
+      "实时优先 UDP",
+      "低延迟用 UDP",
+      "无连接；快速；低延迟"
+    ],
+    "exercise": "字节流与消息边界"
+  },
+  "2.1.4": {
+    "round": 2,
+    "version": "Unity 2022.3 AudioClipLoadType",
+    "source": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/AudioClipLoadType.html",
+    "references": [
+      "https://openal.org/documentation/",
+      "https://xiph.org/ogg/"
+    ],
+    "reviewed": "2026-12-25",
+    "next_review": "2027-03-25",
+    "legacy": "旧资源清单只列扩展名时，补记容器、编码、平台导入覆盖和实际构建格式。",
+    "reject": [
+      "无 IO 延迟",
+      "开源 OpenAL",
+      "收费，需授权"
+    ]
+  },
+  "4.2.1": {
+    "round": 2,
+    "version": "Unity 2022.3 EditorWindow",
+    "source": "https://docs.unity3d.com/2022.3/Documentation/Manual/UIE-HowTo-CreateEditorWindow.html",
+    "references": [
+      "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Undo.RecordObject.html"
+    ],
+    "reviewed": "2026-12-25",
+    "next_review": "2027-03-25",
+    "legacy": "已有 OnGUI 窗口可保留。IMGUI 与 UI Toolkit 的绘制和回调模型不同，迁移时不要机械改名。",
+    "reject": [
+      "资产改名自动支持撤销",
+      "资产修改 | `AssetDatabase` | `IAssetRegistry`"
+    ]
+  },
+  "6.3.4": {
+    "round": 2,
+    "version": "个人信息保护法（2021）/ GDPR（2016/679）",
+    "source": "https://www.spp.gov.cn/spp/zdgz/202108/t20210820_527240.shtml",
+    "references": [
+      "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+      "https://developer.apple.com/app-store/app-privacy-details/",
+      "https://support.google.com/googleplay/android-developer/answer/10787469?hl=en"
+    ],
+    "reviewed": "2026-12-25",
+    "next_review": "2027-01-24",
+    "legacy": "旧版地区标签和送审截图只作历史记录。变更 SDK、接收方、用途、地区或渠道时提前复核。",
+    "reject": [
+      "政治正确",
+      "聊天敏感词过滤；规范游戏内名词使用"
     ]
   }
 }

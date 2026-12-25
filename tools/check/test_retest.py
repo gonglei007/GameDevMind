@@ -31,7 +31,8 @@ class EnvironmentTests(unittest.TestCase):
 
         self.assertEqual(changed("dotnet-version: '10.0.x'", "dotnet-version: '9.0.x'"),
                          {"结算排障验证", "历史技术复核"})
-        self.assertEqual(changed("node-version: '22'", "node-version: '24'"), {"结算排障验证"})
+        self.assertEqual(changed("node-version: '22'", "node-version: '24'"),
+                         {"结算排障验证", "第二轮历史技术复核"})
         self.assertIn("交易与验收验证", changed("python-version: '3.11'", "python-version: '3.10'"))
         self.assertNotIn("仓库CI验证", changed("runs-on: ubuntu-latest", "runs-on: ubuntu-24.04"))
         self.assertEqual(changed("image: mysql:8.0", "image: mysql:8.4"), {"仓库CI验证"})

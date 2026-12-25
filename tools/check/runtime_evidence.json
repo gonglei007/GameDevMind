@@ -2048,5 +2048,102 @@
     ],
     "inputs_sha256": "ccb2c78ad68fdab097e2255817c1983758fca6fa1a138cd522833f1e97f26f35",
     "environment_sha256": "87469ef190a260771ddba38f1218b62fb24d6a66769888990bfebadb87e36db2"
+  },
+  {
+    "source": "docs/第二轮历史技术复核.md",
+    "record": "本地回归记录",
+    "version": "Node.js 22.14.0",
+    "environment": "Windows",
+    "revision": "c68825cbb4d0ebfab89cf0df3c4c7918afaeece7",
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-25",
+    "level": "component",
+    "boundary": "Node 22 模块和手写映射、TCP 回环、纯规则意图。未测设备、引擎或模型。",
+    "kind": "local",
+    "topics": {
+      "1.1.4": {
+        "scope": "脚本后到的副作用",
+        "stage": "module-race"
+      },
+      "2.3.3": {
+        "scope": "部署后的错误定位",
+        "stage": "mapped-frame"
+      },
+      "1.3.5": {
+        "scope": "字节流与消息边界",
+        "stage": "tcp-boundary"
+      },
+      "3.3.4": {
+        "scope": "追击意图校验",
+        "stage": "intent-check",
+        "level": "example"
+      }
+    }
+  },
+  {
+    "source": "docs/第二轮历史技术复核.md",
+    "record": "仓库回归记录",
+    "version": "Format Check",
+    "environment": "GitHub Actions",
+    "revision": "c68825cbb4d0ebfab89cf0df3c4c7918afaeece7",
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-25",
+    "level": "component",
+    "boundary": "Node 22 模块和手写映射、TCP 回环、纯规则意图。未测设备、引擎或模型。",
+    "kind": "ci",
+    "topics": {
+      "1.1.4": {
+        "scope": "脚本后到的副作用",
+        "stage": "module-race-ci",
+        "jobs": [
+          159870799566
+        ],
+        "step": "Verify Node modules source maps TCP frames and AI decisions"
+      },
+      "2.3.3": {
+        "scope": "部署后的错误定位",
+        "stage": "mapped-frame-ci",
+        "jobs": [
+          159870799566
+        ],
+        "step": "Verify Node modules source maps TCP frames and AI decisions"
+      },
+      "1.3.5": {
+        "scope": "字节流与消息边界",
+        "stage": "tcp-boundary-ci",
+        "jobs": [
+          159870799566
+        ],
+        "step": "Verify Node modules source maps TCP frames and AI decisions"
+      },
+      "3.3.4": {
+        "scope": "追击意图校验",
+        "stage": "intent-check-ci",
+        "level": "example",
+        "jobs": [
+          159870799566
+        ],
+        "step": "Verify Node modules source maps TCP frames and AI decisions"
+      }
+    },
+    "run_id": 51715913561,
+    "attempt": 1,
+    "inputs": [
+      "code/gamedevmind/2.技术能力/2.1.7.平台开发/compatibility_checks"
+    ],
+    "measurement": {
+      "revision": "c68825cbb4d0ebfab89cf0df3c4c7918afaeece7",
+      "date": "2026-12-25",
+      "job": 159870799566,
+      "run_id": 51715913561,
+      "zip": "sha256:98401b9aede92ce1c66c770c47292c116a905ddf78062102918841cf7c1f8ff8",
+      "attempt": 1,
+      "sha256": {
+        "Windows": "9623d10ee2ac11d617103ef7b3a2cf8212e013f7c361abf938cb37a0cda866fe",
+        "CI": "396b29650076211ff1c785afccb4a686a7e47099081283a7845b4ecf61a645dc"
+      }
+    },
+    "inputs_sha256": "62b0617c8491ec85009abd293377d9a4c947cc263c03c2110011245a52934bbd",
+    "environment_sha256": "224ba1b1b2cefd2d579aac4c9d079a60b5fee7a7d7dfa76199273c98f558a788"
   }
 ]
