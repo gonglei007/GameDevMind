@@ -929,6 +929,51 @@ const CONTENT_STATS = {
   "aiCases": 5,
   "codeCollections": 2
 };
+const PROBLEM_GUIDE = "docs/按遇到的问题查找.md";
+const PROBLEMS = [
+  {
+    "title": "游戏越玩越卡",
+    "anchor": "游戏越玩越卡",
+    "symptoms": "卡顿、掉帧、怀疑内存泄漏，内存一直涨，切几次场景才出现。",
+    "minutes": 12
+  },
+  {
+    "title": "玩家反馈角色回弹",
+    "anchor": "玩家反馈角色回弹",
+    "symptoms": "角色瞬移、走路被拉回、弱网橡皮筋，画面又很流畅。",
+    "minutes": 10
+  },
+  {
+    "title": "支付成功但没有到账",
+    "anchor": "支付成功但没有到账",
+    "symptoms": "充值未到账、支付没到账、掉单、重复发货，付款后断线。",
+    "minutes": 15
+  },
+  {
+    "title": "切换帐号后数据串了",
+    "anchor": "切换帐号后数据串了",
+    "symptoms": "切换账号、切号、串号、旧回调覆盖新角色，重连后积分不对。",
+    "minutes": 12
+  },
+  {
+    "title": "热更新后无法进入游戏",
+    "anchor": "热更新后无法进入游戏",
+    "symptoms": "热更失败、更新后进不去、黑屏、卡在启动、版本回退。",
+    "minutes": 15
+  },
+  {
+    "title": "服务器重启后重复发奖",
+    "anchor": "服务器重启后重复发奖",
+    "symptoms": "重启后多发、重复领奖、消息重复投递、确认丢失。",
+    "minutes": 15
+  },
+  {
+    "title": "项目临近上线但质量不稳定",
+    "anchor": "项目临近上线但质量不稳定",
+    "symptoms": "上线前缺陷反复、版本不稳、回归没跑完、能否放行。",
+    "minutes": 10
+  }
+];
 const LEARNING_PATHS = [
   {
     "id": "a",

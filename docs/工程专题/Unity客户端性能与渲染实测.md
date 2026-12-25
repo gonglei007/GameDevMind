@@ -1,5 +1,7 @@
 # Unity 客户端性能与渲染实测
 
+按问题查找　[游戏越玩越卡](../按遇到的问题查找.md#游戏越玩越卡)
+
 [工程专题](README.md) · [性能排查](性能排查.md) · [Demo 复现步骤](https://github.com/gonglei007/GGFramework-Demo/blob/0bb1825a8d1ba0c82c3640e1e9f337f88bf84945/documents/player-performance.md) · [运行证据](../工程实践/GGFramework工程验证.md#性能与渲染对照)
 
 把由 384 个静态方块组成的网格从 384 次绘制合到 1 次，玩家能看出更流畅吗？先对照两张图。上图测量主线程做完指定工作花了多久，下图测量从本次工作开始到下一次协程恢复的时间。两者重叠，不能相加。

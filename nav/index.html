@@ -81,6 +81,16 @@ a, button, input { scroll-margin-block:140px 24px; }
 .path-arrow { color:var(--muted); font-size:.8rem; }
 .code-link { display:inline-flex; align-items:center; gap:4px; padding:4px 10px; border-radius:12px; background:rgba(88,166,255,.1); color:var(--accent); font-size:.72rem; text-decoration:none; }
 .code-link:hover { background:rgba(88,166,255,.2); }
+#problems { padding:0 14px; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); }
+#problems summary { cursor:pointer; line-height:44px; font-weight:600; }
+#problems small, #problems p { color:var(--muted); font-size:.82rem; font-weight:400; }
+#problems a[hidden] { display:none; }
+#problems a { display:flex; align-items:center; gap:8px; min-height:44px; color:var(--accent); text-decoration:none; }
+#problems a:hover { text-decoration:underline; }
+#problems a small { margin-left:auto; white-space:nowrap; }
+#problems :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+#problem-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:0 24px; }
+#problem-links a { border-top:1px solid var(--border); font-size:.9rem; }
 @media (max-width:768px), (pointer:coarse) {
   .doc-card { flex-wrap:wrap; }
   .doc-card .tags { display:none; }
@@ -103,7 +113,7 @@ a, button, input { scroll-margin-block:140px 24px; }
 <div class="container">
   <div class="controls">
     <div class="search-box">
-      <input type="text" id="search" placeholder="搜索文档标题…" oninput="render()">
+      <input type="text" id="search" placeholder="搜索文档或问题，如掉单…" oninput="render()">
     </div>
     <div class="filters">
       <div class="filter-group">
@@ -120,6 +130,12 @@ a, button, input { scroll-margin-block:140px 24px; }
     </div>
   </div>
   <div class="category-tabs" id="tabs"></div>
+  <details id="problems">
+    <summary>按遇到的问题查找 <small id="problem-count"></small></summary>
+    <div id="problem-links"></div>
+    <p>分类、等级、角色和学习路径只筛选下方文档。</p>
+    <a id="problem-guide">查看全部问题和复现实验 →</a>
+  </details>
   <div class="stats" id="stats" role="status" aria-live="polite"></div>
   <div class="doc-list" id="list"></div>
   <div class="paths-section">
@@ -157,6 +173,37 @@ function selectPath(id){
   render();
 }
 
+function problemKey(value){
+  return value.toLowerCase().replaceAll('账号','帐号');
+}
+
+const problemPanel=document.getElementById('problems');
+const guideUrl=contentHref(PROBLEM_GUIDE);
+document.getElementById('problem-guide').href=guideUrl;
+const problemLinks=PROBLEMS.map(problem=>{
+  const link=document.createElement('a');
+  link.href=guideUrl+'#'+encodeURIComponent(problem.anchor);
+  const time=document.createElement('small');
+  time.textContent=problem.minutes+' 分钟';
+  link.textContent=problem.title;
+  link.appendChild(time);
+  document.getElementById('problem-links').appendChild(link);
+  return {link,keywords:problemKey(problem.title+' '+problem.symptoms)};
+});
+
+function filterProblems(query){
+  const words=problemKey(query).split(/\s+/);
+  let matches=0;
+  for(const {link,keywords} of problemLinks){
+    link.hidden=!words.every(word=>keywords.includes(word));
+    if(!link.hidden) matches++;
+  }
+  problemPanel.hidden=!matches;
+  if(query!==search) problemPanel.open=Boolean(query && matches);
+  document.getElementById('problem-count').textContent=matches+' 个问题';
+  return matches;
+}
+
 function render(){
   const focusKey=document.activeElement?.dataset?.focusKey;
   // Tabs
@@ -168,7 +215,9 @@ function render(){
   document.getElementById('tabs').innerHTML=tabsHtml;
 
   // Filter
-  search=document.getElementById('search').value.trim().toLowerCase();
+  const query=document.getElementById('search').value.trim().toLowerCase();
+  const matches=filterProblems(query);
+  search=query;
   let filtered=DOCS.filter(d=>{
     if(activePath){
       const pathSet=LEARNING_PATHS.find(p=>p.id===activePath).paths;
@@ -187,9 +236,13 @@ function render(){
   const pathLabel=activePath?` · ${LEARNING_PATHS.find(p=>p.id===activePath).title}`:'';
   document.getElementById('stats').textContent=`显示 ${filtered.length} / ${CONTENT_STATS.core} 篇核心文档 · 全库 ${CONTENT_STATS.documents} 篇（另含 ${CONTENT_STATS.supplementary} 篇专题与说明）${pathLabel}${search?` (搜索: "${search}")`:''}`;
 
+  if(search && matches) document.getElementById('stats').textContent+=' · 另有 '+matches+' 个相关问题';
+
   // List
   if(filtered.length===0){
-    document.getElementById('list').innerHTML='<div class="empty">没有匹配的文档 😕</div>';
+    document.getElementById('list').innerHTML=search && matches
+      ? '<div class="empty">上方有相关问题，当前没有匹配的文档标题。</div>'
+      : '<div class="empty">没有匹配的文档 😕</div>';
   }else{
     document.getElementById('list').innerHTML=filtered.map((d,i)=>{
       const lvlTag=d.l?`<span class="tag tag-l${d.l}">${LEVELS[d.l]}</span>`:'';

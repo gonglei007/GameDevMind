@@ -1,5 +1,7 @@
 # 热更候选失败后，旧表和 Lua 还能一起用吗
 
+按问题查找　[热更新后无法进入游戏](../docs/按遇到的问题查找.md#热更新后无法进入游戏)
+
 [案例目录](README.md) · [跨模块综合案例](../docs/工程实践/GGFramework工程验证.md#跨模块综合案例)
 
 **复现**　Unity 6000.7.0f1，Windows。按 [Demo 步骤](https://github.com/gonglei007/GGFramework-Demo/blob/0bb1825a8d1ba0c82c3640e1e9f337f88bf84945/documents/cross-module-regression.md#热更新中的旧版本可用性)构建示例包后，运行 **Run Smoke Tests**。对照[断言源码](https://github.com/gonglei007/GGFramework-Demo/blob/0bb1825a8d1ba0c82c3640e1e9f337f88bf84945/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.cs)。

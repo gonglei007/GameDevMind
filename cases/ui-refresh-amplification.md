@@ -1,5 +1,7 @@
 # 拆成逐项通知后列表刷新反而更慢
 
+按问题查找　[游戏越玩越卡](../docs/按遇到的问题查找.md#游戏越玩越卡)
+
 [失败案例与反向验证](../docs/工程专题/失败案例与反向验证.md) · [Unity 测试](https://github.com/gonglei007/GGFramework-Demo/blob/0bb1825a8d1ba0c82c3640e1e9f337f88bf84945/unity_project/Assets/FrameworkShowcase/Tests/Editor/FailureControlTests.cs) · `UiBatch`
 
 ## 故障现象
