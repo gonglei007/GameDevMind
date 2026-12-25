@@ -738,7 +738,8 @@ const DOCS = [
     "c": 5,
     "l": 2,
     "r": "",
-    "parent": "mds/5.管理能力/5.3.项目管理.md"
+    "parent": "mds/5.管理能力/5.3.项目管理.md",
+    "code": "code/gamedevmind/5.管理能力/5.3.6.项目管理综合/"
   },
   {
     "t": "运营能力",
