@@ -84,12 +84,15 @@ for(const width of [320,390]){
     await openNav(page);
     await page.locator('#problems summary').tap();
     const links=page.locator('#problem-links a');
+    await expect(links).toHaveCount(20);
     await expect(links.last()).toBeVisible();
     expect(await links.evaluateAll(items=>items.every(a=>a.offsetHeight>=44 && a.scrollWidth<=a.clientWidth))).toBe(true);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-    await page.getByRole('textbox').fill('掉单');
-    await page.getByRole('link',{name:/支付成功但没有到账/}).tap();
-    await expect.poll(()=>decodeURIComponent(page.url())).toContain('/docs/按遇到的问题查找.md#支付成功但没有到账');
-    await expect(page.locator('body')).toContainText('## 支付成功但没有到账');
+    const [query,issue]=width===320 ? ['背包 旧数据','背包重开后显示旧数据'] : ['充值没到账','支付成功但没有到账'];
+    await page.getByRole('textbox').fill(query);
+    await expect(links.first()).toContainText(issue);
+    await links.first().tap();
+    await expect.poll(()=>decodeURIComponent(page.url())).toContain('/docs/按遇到的问题查找.md#'+issue);
+    await expect(page.locator('body')).toContainText('## '+issue);
   });
 }

@@ -44,6 +44,7 @@ function fixture(file, {deferFrames=false, hostname='localhost'}={}) {
       }
     }
     get innerHTML() { return this.html || ''; }
+    replaceChildren() { this.children = []; }
     appendChild(el) { this.children.push(el); el.parent = this; }
     remove() {
       if (document.activeElement === this) document.activeElement = document.body;
@@ -77,6 +78,7 @@ function fixture(file, {deferFrames=false, hostname='localhost'}={}) {
   });
   vm.runInContext(read('nav/content-data.js'), context);
   vm.runInContext(read('nav/node-activation.js'), context);
+  vm.runInContext(read('nav/problem-search.js'), context);
   const script = read(file).match(/<script>([\s\S]*?)<\/script>/)[1];
   vm.runInContext(script, context);
   return {get, document, windowListeners, run:code=>vm.runInContext(code,context), frame() {
@@ -88,8 +90,8 @@ function fixture(file, {deferFrames=false, hostname='localhost'}={}) {
 
 test('Pages routes issue links to the matching GitHub sections independently of document filters', () => {
   const f=fixture('nav/index.html',{hostname:'gonglei007.github.io'});
-  const links=f.get('problem-links').children;
-  assert.equal(links.length,7);
+  const links=f.get('problem-links').children.filter(child=>child.href);
+  assert.equal(links.length,20);
   for(const link of links){
     const url=new URL(link.href);
     assert.equal(url.origin,'https://github.com');
@@ -98,8 +100,58 @@ test('Pages routes issue links to the matching GitHub sections independently of 
   }
   f.get('search').value='支付';
   f.run('activeCat=1;render()');
-  assert.equal(links.filter(link=>!link.hidden).length,1);
-  assert.match(f.get('stats').textContent,/显示 0 .*另有 1 个相关问题/);
+  const hits=f.get('problem-links').children;
+  assert.equal(hits[0].textContent,'支付成功但没有到账');
+  assert.ok(hits.length>1);
+  assert.match(f.get('stats').textContent,/显示 0 /);
+  assert.ok(f.get('stats').textContent.includes('另有 '+hits.length+' 个相关问题'));
+});
+
+test('spoken search reaches the expected problem in the top three', t=>{
+  const f=fixture('nav/index.html');
+  const corpus=JSON.parse(read('tools/check/problem_queries.json'));
+  const titles=f.run('PROBLEMS.map(p=>p.title)');
+  assert.deepEqual(Object.keys(corpus).sort(),Array.from(titles).sort());
+  const queries=new Set(), misses=[];
+  let first=0;
+  for(const [title,phrases] of Object.entries(corpus)){
+    assert.ok(phrases.length>=5,title);
+    let hits=0;
+    for(const phrase of phrases){
+      assert.ok(phrase.trim() && !queries.has(phrase),phrase);
+      queries.add(phrase);
+      f.get('search').value=phrase;
+      f.run('render()');
+      const results=f.get('problem-links').children.map(link=>link.textContent);
+      assert.equal(results.length,new Set(results).size);
+      if(results[0]===title) first++;
+      if(results.slice(0,3).includes(title)) hits++;
+      else misses.push({phrase,title,results:results.slice(0,3)});
+    }
+    assert.ok(hits>0,title);
+  }
+  t.diagnostic('Top 1: '+first+'/'+queries.size+' | Top 3: '+(queries.size-misses.length)+'/'+queries.size);
+  if(misses.length) t.diagnostic(JSON.stringify(misses));
+  assert.ok(queries.size>=100);
+  assert.ok(misses.length<=queries.size*0.1);
+});
+
+test('problem matching preserves exact titles, combined clues and unknown terms',()=>{
+  const f=fixture('nav/index.html');
+  const search=f.run('findProblems');
+  for(const problem of f.run('PROBLEMS')){
+    assert.equal(search(problem.title)[0].anchor,problem.anchor);
+  }
+  for(const q of ['Redis 背包','热更新 不存在xyz','掉单 死锁','<img src=x onerror=alert(1)>','？']){
+    assert.equal(search(q).length,0,q);
+  }
+  assert.equal(search('掉帧')[0].title,'游戏越玩越卡');
+  assert.equal(search('团战 掉帧')[0].title,search('掉帧　团战')[0].title);
+  assert.equal(search('团战掉帧')[0].title,'团战特效越来越多导致掉帧');
+  assert.equal(search('两行英雄配置为什么只导出一条')[0].title,'配置表导出后部分数据丢失');
+  assert.equal(search('用户与帐号系统').length,2);
+  assert.equal(search('断线重连后不同步')[0].title,'断线重连后状态不同步');
+  assert.equal(search('充值没到账')[0].title,'支付成功但没有到账');
 });
 
 test('Search trims whitespace; category, level, role and learning path filters intersect', () => {

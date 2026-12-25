@@ -350,10 +350,20 @@ test('the problem index reaches a case and returns to the same symptom',async({p
   await link(title).click({timeout:30000});
   await committedPath(page,guide);
   await expect(heading).toBeVisible({timeout:30000});
+  await expect(link('返回问题索引')).toHaveCount(20);
+  for(const section of ['性能与资源','界面与联机','服务端与数据','交易与运营','版本与交付']){
+    await expect(article.getByText(section,{exact:true})).toBeVisible();
+  }
   for(const width of [1440,390,320]){
     await page.setViewportSize({width,height:740});
     await expect.poll(()=>article.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
   }
+  const last='线上修好的问题下个版本又出现';
+  await link(last).click();
+  await expect(article.getByRole('heading',{name:last,exact:true})).toBeInViewport();
+  await article.getByRole('heading',{name:last,exact:true})
+    .locator('xpath=following::a[normalize-space(.)="返回问题索引"][1]').click();
+  await expect(article.getByRole('heading',{name:'问题索引',exact:true})).toBeInViewport();
   await link(issue).click();
   await expect(heading).toBeInViewport();
   await link('掉单与重复发货').click();

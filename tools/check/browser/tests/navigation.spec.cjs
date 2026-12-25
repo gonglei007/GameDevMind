@@ -78,7 +78,8 @@ test('symptoms have independent counts, keyboard access and stable links', async
   const links=page.locator('#problem-links a:visible');
   await summary.focus();
   await page.keyboard.press('Enter');
-  await expect(links).toHaveCount(7);
+  await expect(links).toHaveCount(20);
+  await expect(page.locator('#problem-links h3')).toHaveCount(5);
   await page.keyboard.press('Tab');
   await expect(links.first()).toBeFocused();
   await page.keyboard.press('Shift+Tab');
@@ -87,15 +88,26 @@ test('symptoms have independent counts, keyboard access and stable links', async
   for(const [query,title] of [
     ['掉帧','游戏越玩越卡'],['橡皮筋','玩家反馈角色回弹'],[' 掉单 ','支付成功但没有到账'],
     ['切换账号 串号','切换帐号后数据串了'],['黑屏','热更新后无法进入游戏'],
-    ['确认丢失','服务器重启后重复发奖'],['放行','项目临近上线但质量不稳定']
+    ['确认丢失','服务器重启后重复发奖'],['放行','项目临近上线但质量不稳定'],
+    ['热更进不去','热更新后无法进入游戏'],['支付未到账','支付成功但没有到账'],
+    ['团战 掉帧','团战特效越来越多导致掉帧'],['ｒｅｄｉｓ，超时','缓存故障后榜单超时或分数回退'],
+    ['跨时区 零点','跨天活动奖励重复领取'],['GM补发超时','后台补发超时后重复到账']
   ]){
     await search.fill(query);
     await expect(search).toBeFocused();
-    await expect(links).toHaveCount(1);
-    await expect(links).toContainText(title);
-    expect(decodeURIComponent(await links.getAttribute('href'))).toBe('../docs/按遇到的问题查找.md#'+title);
-    await expect(page.locator('#stats')).toContainText('另有 1 个相关问题');
+    await expect(links.first()).toContainText(title);
+    expect(decodeURIComponent(await links.first().getAttribute('href'))).toBe('../docs/按遇到的问题查找.md#'+title);
+    await expect(page.locator('#stats')).toContainText('另有 '+await links.count()+' 个相关问题');
   }
+  await search.fill('掉帧');
+  await expect(links).toHaveCount(2);
+  await summary.focus();
+  await page.keyboard.press('Tab');
+  await expect(links.first()).toBeFocused();
+  await search.fill('团战 掉帧');
+  await expect(links).toHaveCount(1);
+  await search.fill('Redis 背包');
+  await expect(summary).toBeHidden();
   await search.fill('串号');
   await expect(page.locator('.doc-card')).toHaveCount(0);
   await expect(page.locator('.empty')).toContainText('上方有相关问题');
@@ -108,6 +120,6 @@ test('symptoms have independent counts, keyboard access and stable links', async
   await search.fill('没有这个现象');
   await expect(summary).toBeHidden();
   await search.clear();
-  await expect(summary).toContainText('7 个问题');
+  await expect(summary).toContainText('20 个问题');
   await expect(page.locator('.doc-card')).toHaveCount(docs.length);
 });
