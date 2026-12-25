@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "repository": "gonglei007/GGFramework-Demo",
-  "commit": "ad572f9acc187cb2e098aae39096bf29c6e44512",
+  "commit": "4701bbe0fe4262f7f08160b2cb89b13877c4cfbe",
   "unityVersion": "6000.7.0f1",
   "result": "Passed",
   "stages": [
     {
       "name": "sample-bundles",
-      "startedUtc": "2026-12-25T08:25:59.7933824+00:00",
-      "finishedUtc": "2026-12-25T08:26:35.9168461+00:00",
+      "startedUtc": "2026-12-25T14:43:51.1643299+00:00",
+      "finishedUtc": "2026-12-25T14:44:32.7684359+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
@@ -50,8 +50,8 @@
     },
     {
       "name": "core-editmode",
-      "startedUtc": "2026-12-25T08:26:46.3241417+00:00",
-      "finishedUtc": "2026-12-25T08:28:40.2095224+00:00",
+      "startedUtc": "2026-12-25T14:44:43.4547509+00:00",
+      "finishedUtc": "2026-12-25T14:46:23.0973891+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": false,
@@ -59,8 +59,8 @@
       "reports": [
         {
           "kind": "nunit",
-          "total": 288,
-          "passed": 288,
+          "total": 294,
+          "passed": 294,
           "failed": 0,
           "skipped": 0,
           "inconclusive": 0,
@@ -914,6 +914,22 @@
               "result": "Passed"
             },
             {
+              "name": "GGFramework.GGClient.Runtime.Tests.ClientTaskTests.CancelStillRestoresFocusAfterReleaseFailure",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Runtime.Tests.ClientTaskTests.FailedCleanupDoesNotOrphanTheReplacement",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Runtime.Tests.ClientTaskTests.LateClipCannotReplaceNewVoiceOrTakeFocus",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Runtime.Tests.ClientTaskTests.ReentrantCleanupLeavesNewestChildCurrent",
+              "result": "Passed"
+            },
+            {
               "name": "GGFramework.GGClient.Runtime.Tests.GameClientTests.DuplicateAndLateOwnershipAreSafe",
               "result": "Passed"
             },
@@ -942,7 +958,15 @@
               "result": "Passed"
             },
             {
+              "name": "GGFramework.GGClient.Runtime.Tests.RuntimeBoundaryTests.BorrowersCannotEndClientLifetimes",
+              "result": "Passed"
+            },
+            {
               "name": "GGFramework.GGClient.Runtime.Tests.RuntimeBoundaryTests.MultipleStopFailuresDoNotSkipOtherModulesOrRetryTheirCleanup",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Runtime.Tests.RuntimeBoundaryTests.ReentrantRootDisposalCannotStrandSessionReplacement",
               "result": "Passed"
             },
             {
@@ -1218,7 +1242,7 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "db06c69276d5245c410cd8acbd4fa5bdfa31ca5e3b46aeaf345dc6db141f2b28"
+          "rawReportSha256": "87514df056c3758c17364e413450f9418bd65f3faa009840331185d5dd19543a"
         },
         {
           "kind": "text",
@@ -1283,28 +1307,28 @@
             "UiBatch rejected writes=4096",
             "UiBatch accepted writes=64"
           ],
-          "rawReportSha256": "7d0d4e9b4e0de418803a1c2c52a24a8af95ce61f1bc97de1cf8aed170e3825d9",
+          "rawReportSha256": "dd1dab180ef45beff760ae78f54b9ad7e03e3adea746a7d713436f756c99deff",
           "timing": {
             "Hz": 10000000,
             "before": [
-              891,
-              891,
-              891,
-              871,
-              874,
-              978,
-              981,
-              898
+              985,
+              895,
+              895,
+              991,
+              977,
+              895,
+              906,
+              900
             ],
             "after": [
-              191,
+              211,
+              208,
               190,
               192,
-              191,
               193,
-              191,
-              209,
-              212
+              193,
+              188,
+              189
             ]
           }
         }
@@ -1313,8 +1337,8 @@
     },
     {
       "name": "optional-audio-playmode",
-      "startedUtc": "2026-12-25T08:28:50.5203418+00:00",
-      "finishedUtc": "2026-12-25T08:29:10.9338931+00:00",
+      "startedUtc": "2026-12-25T14:46:33.4316526+00:00",
+      "finishedUtc": "2026-12-25T14:46:54.5619148+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": true,
@@ -1389,22 +1413,22 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "40a47c932f680d1320b0b87763d8977abc2c380dbca01001d88ec2fc13253839"
+          "rawReportSha256": "629f01bc7941b232085a5e46409e23481f0ac167e74ef0c23145d64f42b15007"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-smoke",
-      "startedUtc": "2026-12-25T08:29:21.1931840+00:00",
-      "finishedUtc": "2026-12-25T08:30:35.9864545+00:00",
+      "startedUtc": "2026-12-25T14:47:04.8427679+00:00",
+      "finishedUtc": "2026-12-25T14:48:28.9732907+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 218,
+          "passedAssertions": 225,
           "assertions": [
             "PASS: FSM guard rejects without coins",
             "PASS: Typed event delivers payload",
@@ -1576,6 +1600,13 @@
             "PASS: Release protection permits one unconfirmed startup retry",
             "PASS: Release protection quarantines repeated startup failures and recovers the healthy runtime",
             "PASS: Release protection reports health rollout and recovery events",
+            "PASS: Release preserves healthy v1 after withdrawing v2 and quarantining v3",
+            "PASS: Release fences withdrawn content across failed journal writes",
+            "PASS: Release replays withdrawal intent before offline restart",
+            "PASS: Release renews identical signed content without staging or replacing the runtime",
+            "PASS: Release rejects stale edges while restoring authenticated local content",
+            "PASS: Release transport deadline leaves local recovery usable",
+            "PASS: Release protected login survives repeated authentication rejection and cancellation",
             "PASS: Release protected startup retains real content under a persistent root",
             "PASS: Budget cache protects active textures above budget",
             "PASS: Budget scope retains A and destroys idle B",
@@ -1793,6 +1824,13 @@
             "Release protection permits one unconfirmed startup retry",
             "Release protection quarantines repeated startup failures and recovers the healthy runtime",
             "Release protection reports health rollout and recovery events",
+            "Release preserves healthy v1 after withdrawing v2 and quarantining v3",
+            "Release fences withdrawn content across failed journal writes",
+            "Release replays withdrawal intent before offline restart",
+            "Release renews identical signed content without staging or replacing the runtime",
+            "Release rejects stale edges while restoring authenticated local content",
+            "Release transport deadline leaves local recovery usable",
+            "Release protected login survives repeated authentication rejection and cancellation",
             "Release protected startup retains real content under a persistent root",
             "Release set prunes retired installations after healing a stale mirror",
             "Budget cache protects active textures above budget",
@@ -1823,15 +1861,15 @@
             "Scope back destroys old page cards and preserves the shared badge",
             "Scope reopening Inventory rejects its own stale load and restores holds"
           ],
-          "rawReportSha256": "33f57bf74502962370799c991c3a1d25950e6f81bfee37344d09fc14c2698806"
+          "rawReportSha256": "086873eb111dd51f1770ac6e4f406f7fea37f31127feb66b7af14135c4dbd9b6"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-lifecycle",
-      "startedUtc": "2026-12-25T08:30:46.2406703+00:00",
-      "finishedUtc": "2026-12-25T08:31:05.4240803+00:00",
+      "startedUtc": "2026-12-25T14:48:39.2563575+00:00",
+      "finishedUtc": "2026-12-25T14:48:59.2694666+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2071,8 +2109,8 @@
     },
     {
       "name": "editor-startup",
-      "startedUtc": "2026-12-25T08:31:15.6743773+00:00",
-      "finishedUtc": "2026-12-25T08:31:52.7832001+00:00",
+      "startedUtc": "2026-12-25T14:49:09.5704584+00:00",
+      "finishedUtc": "2026-12-25T14:49:47.2456308+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2271,8 +2309,8 @@
     },
     {
       "name": "windows-player-build",
-      "startedUtc": "2026-12-25T08:32:03.0563503+00:00",
-      "finishedUtc": "2026-12-25T08:32:52.8817508+00:00",
+      "startedUtc": "2026-12-25T14:49:57.5514371+00:00",
+      "finishedUtc": "2026-12-25T14:50:44.7888285+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
@@ -2286,15 +2324,15 @@
     },
     {
       "name": "player-smoke",
-      "startedUtc": "2026-12-25T08:33:03.2499535+00:00",
-      "finishedUtc": "2026-12-25T08:34:01.7962014+00:00",
+      "startedUtc": "2026-12-25T14:50:55.1023748+00:00",
+      "finishedUtc": "2026-12-25T14:52:02.8063810+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 217,
+          "passedAssertions": 224,
           "assertions": [
             "PASS: FSM guard rejects without coins",
             "PASS: Typed event delivers payload",
@@ -2465,6 +2503,13 @@
             "PASS: Release protection permits one unconfirmed startup retry",
             "PASS: Release protection quarantines repeated startup failures and recovers the healthy runtime",
             "PASS: Release protection reports health rollout and recovery events",
+            "PASS: Release preserves healthy v1 after withdrawing v2 and quarantining v3",
+            "PASS: Release fences withdrawn content across failed journal writes",
+            "PASS: Release replays withdrawal intent before offline restart",
+            "PASS: Release renews identical signed content without staging or replacing the runtime",
+            "PASS: Release rejects stale edges while restoring authenticated local content",
+            "PASS: Release transport deadline leaves local recovery usable",
+            "PASS: Release protected login survives repeated authentication rejection and cancellation",
             "PASS: Release protected startup retains real content under a persistent root",
             "PASS: Budget cache protects active textures above budget",
             "PASS: Budget scope retains A and destroys idle B",
@@ -2682,6 +2727,13 @@
             "Release protection permits one unconfirmed startup retry",
             "Release protection quarantines repeated startup failures and recovers the healthy runtime",
             "Release protection reports health rollout and recovery events",
+            "Release preserves healthy v1 after withdrawing v2 and quarantining v3",
+            "Release fences withdrawn content across failed journal writes",
+            "Release replays withdrawal intent before offline restart",
+            "Release renews identical signed content without staging or replacing the runtime",
+            "Release rejects stale edges while restoring authenticated local content",
+            "Release transport deadline leaves local recovery usable",
+            "Release protected login survives repeated authentication rejection and cancellation",
             "Release protected startup retains real content under a persistent root",
             "Release set prunes retired installations after healing a stale mirror",
             "Budget cache protects active textures above budget",
@@ -2712,15 +2764,15 @@
             "Scope back destroys old page cards and preserves the shared badge",
             "Scope reopening Inventory rejects its own stale load and restores holds"
           ],
-          "rawReportSha256": "c74ba9d93442d8bb0fa85542ef7a6b9774c4d78fb4b9ba1bc8e64ef23642710d"
+          "rawReportSha256": "6b7a5953f72f89fa9a7e02120a5b7d951409751b4d82a3af11ecff4b322e8d84"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "player-ugui",
-      "startedUtc": "2026-12-25T08:34:01.7998197+00:00",
-      "finishedUtc": "2026-12-25T08:34:06.0839051+00:00",
+      "startedUtc": "2026-12-25T14:52:02.8095075+00:00",
+      "finishedUtc": "2026-12-25T14:52:07.4218704+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": true,
@@ -2760,8 +2812,8 @@
     },
     {
       "name": "player-lifecycle",
-      "startedUtc": "2026-12-25T08:34:06.0868128+00:00",
-      "finishedUtc": "2026-12-25T08:34:10.5574674+00:00",
+      "startedUtc": "2026-12-25T14:52:07.4247336+00:00",
+      "finishedUtc": "2026-12-25T14:52:11.9692542+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -2843,8 +2895,8 @@
     },
     {
       "name": "player-startup",
-      "startedUtc": "2026-12-25T08:34:10.5601900+00:00",
-      "finishedUtc": "2026-12-25T08:34:25.9716260+00:00",
+      "startedUtc": "2026-12-25T14:52:11.9718764+00:00",
+      "finishedUtc": "2026-12-25T14:52:27.4980973+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -3044,8 +3096,8 @@
   ],
   "environment": {
     "os": "Microsoft Windows 10.0.26300",
-    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf",
     "architecture": "X64",
+    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf",
     "batchmode": true
   }
 }

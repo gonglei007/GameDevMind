@@ -12,7 +12,7 @@ RAW = Path("docs/工程实践/验证记录/Windows-Performance.json")
 GUIDE = Path("docs/工程专题/Unity客户端性能与渲染实测.md")
 STEP = "Measure Windows Player before and after in D3D11"
 CASES = {"pool": "对象复用", "ui": "局部刷新", "effects": "图标引用", "grid": "网格合并"}
-TOPICS = {"3.1.3": "pool", "2.1.3": "ui", "2.1.1": "grid", "2.1.5": "effects"}
+TOPICS = {"3.1.3": "pool", "2.1.3": "ui", "2.1.1": "grid", "2.1.5": "effects", "3.1.2": "room"}
 
 
 def require(test, message):
@@ -32,6 +32,72 @@ def check_archive(root, run, archive):
             require(package.read(name).replace(b"\r\n", b"\n") == recorded, f"归档文件不同 {name}")
 
 
+def validate_transitions(rows):
+    order = [(r, v) for r in range(4) for v in ("AB" if r % 2 == 0 else "BA")]
+    if not isinstance(rows, list) or len(rows) != len(order):
+        raise ValueError("场景实测 · 缺少加载轮次")
+    hashes = set()
+    for row, (rnd, side) in zip(rows, order):
+        base = side == "A"
+        expected = dict(round=rnd, objects=512, quads=512 if base else 128,
+                        litPixels=131072, textureAfterExit=int(base), liveAfterCleanup=0)
+        if row["variant"] != side or any(type(row[k]) is not int or row[k] != v for k, v in expected.items()):
+            raise ValueError("场景实测 · 顺序、工作量或释放不符")
+        for k in ("uploadBytes", "textureBytes", "retainedBytes"):
+            if type(row[k]) is not int or row[k] < 0:
+                raise ValueError("场景实测 · 纹理字节数错误")
+        payload = 1024 * 1024 * 4
+        if (min(row["uploadBytes"], row["textureBytes"]) < payload
+                or (row["retainedBytes"] < payload if base else row["retainedBytes"] != 0)):
+            raise ValueError("场景实测 · 纹理存活与占用不符")
+        if not re.fullmatch("[0-9a-f]{32}", row["pixels"]):
+            raise ValueError("场景实测 · 回读摘要错误")
+        hashes.add(row["pixels"])
+        for k, count in (("sliceMs", 1 if base else 8), ("renderMs", 100), ("draws", 100)):
+            if not isinstance(row[k], list) or len(row[k]) != count:
+                raise ValueError("场景实测 · 样本不完整 " + k)
+        times = [row[k] for k in ("loadMs", "readyMs", "unloadMs")] + row["sliceMs"] + row["renderMs"]
+        if not all(type(x) in (float, int) and math.isfinite(x) and x > 0 for x in times):
+            raise ValueError("场景实测 · 耗时错误")
+        if row["readyMs"] < row["loadMs"] + sum(row["sliceMs"]):
+            raise ValueError("场景实测 · 就绪早于初始化完成")
+        if not all(type(x) is int and x >= 0 for x in row["draws"]) or median(row["draws"]) < row["quads"]:
+            raise ValueError("场景实测 · 绘制调用错误")
+    draws = {v: [median(row["draws"]) for row in rows if row["variant"] == v] for v in "AB"}
+    if len(hashes) != 1 or not all(a > b for a, b in zip(draws["A"], draws["B"])):
+        raise ValueError("场景实测 · 画面不一致或绘制未减少")
+
+
+def transition_table(data):
+    """Reduce trials first for milestones. Only rendering has a 400-frame series per side."""
+    def summary(side):
+        rows = [r for r in data["transitions"] if r["variant"] == side]
+        frames = sorted(v for r in rows for v in r["renderMs"])
+        draws = [v for r in rows for v in r["draws"]]
+        return [median(r["loadMs"] for r in rows),
+                median(max(r["sliceMs"]) for r in rows),
+                median(r["readyMs"] for r in rows),
+                median(r["unloadMs"] for r in rows),
+                median(frames), frames[379], median(draws),
+                median(r["uploadBytes"] for r in rows),
+                median(r["textureBytes"] for r in rows),
+                sum(r["textureAfterExit"] for r in rows),
+                median(r["retainedBytes"] for r in rows),
+                sum(r["liveAfterCleanup"] for r in rows)]
+
+    labels = ["加法加载 ms", "最长创建片段 ms", "请求到创建完成 ms", "卸载 ms",
+              "相机调用 P50 ms", "相机调用 P95 ms", "整帧绘制次数", "上传后纹理计数 B", "绘制后纹理计数 B",
+              "退场仍持有纹理的轮数",
+              "退场纹理计数 B", "最终残留对象合计"]
+    output = ["| 观测项 | A | B |", "|---|---:|---:|"]
+    for label, a, b in zip(labels, summary("A"), summary("B")):
+        fmt = ".4f" if label.endswith(" ms") else ","
+        if fmt == ",":
+            a, b = (int(x) if x == int(x) else x for x in (a, b))
+        output.append(f"| {label} | {a:{fmt}} | {b:{fmt}} |")
+    return "\n".join(output)
+
+
 def read_samples(raw, run):
     require(sha256(raw).hexdigest() == run["performance_sha256"], "原始样本摘要错误")
     data = json.loads(raw)
@@ -42,6 +108,7 @@ def read_samples(raw, run):
              data["warmup"], data["frames"]) == (1280, 720, 0, -1, 16, 100), "采集设置错误")
     require(data["frameProbe"] >= 65536 and data["threadProbe"] >= 0, "分配校准")
     expected = [(name, r, v) for name in CASES for r in range(4) for v in ("BA" if r % 2 else "AB")]
+    validate_transitions(data.get("transitions"))
     blocks = data["blocks"]
     require([(b["scenario"], b["round"], b["variant"]) for b in blocks] == expected, "样本顺序或轮数")
     for block in blocks:
@@ -115,7 +182,11 @@ def table(data):
         row = rows["effects", side]
         lines += [f"- {label}加载四次，调用中位 {row['call']:.4f} ms，就绪中位 {row['ready']:.4f} ms。"]
     lines += ["", f"校准时主动分配 65,536 字节，整帧计数 {data['frameProbe']} B，"
-              f"当前线程计数 {data['threadProbe']} B。上表只使用整帧统计。", "<!-- player:end -->"]
+              f"当前线程计数 {data['threadProbe']} B。上表只使用整帧统计。", "",
+              "### 从进场到退场", "",
+              "同一进程按 AB、BA、AB、BA 交替加载。A 一次创建、四层叠加、延后销毁。B 分八帧创建、单层等亮、退场销毁。各时间点与纹理字节数取四轮中位数。"
+              "每侧绘制数据来自 400 个采样帧，绘制次数取中位数。", "",
+              transition_table(data), "", "<!-- player:end -->"]
     return "\n".join(lines)
 
 
@@ -167,6 +238,9 @@ def verify(root, run, desktop_finished, android_finished):
     require(f"{prefix}/actions/runs/{run['run_id']}/job/{job}" in guide and
             f"{prefix}/blob/{run['revision']}/unity_project/Assets/FrameworkShowcase/PlayerPerformance.cs" in guide,
             "专题作业或源码没有指向本次测量")
+    for source in ("PlayerPerformance.Room.cs", "Resources/PerformanceLayers.shader"):
+        require(f"{prefix}/blob/{run['revision']}/unity_project/Assets/FrameworkShowcase/{source}" in guide,
+                "进退场代码与本次测量版本不同")
     for ident, case in TOPICS.items():
         item = run["topics"][ident]
         require(item["stage"] == "performance-" + case and item["step"] == STEP
@@ -198,4 +272,4 @@ if __name__ == "__main__":
         (root / GUIDE).write_bytes(re.sub(pattern, lambda _: block, text, flags=re.S).encode())
     else:
         require(block in text and (root / CHART).read_text(encoding="utf-8") == chart(data), "请运行 --write 更新表格")
-    print("4 scenarios, 32 blocks, 3200 measured frames")
+    print("32 blocks + 8 additive rooms, 4000 measured frames")
