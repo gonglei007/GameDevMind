@@ -38,6 +38,31 @@ class PlayerPerformanceTest(unittest.TestCase):
         svg = ET.fromstring(perf.chart(data))
         self.assertEqual(17, len(svg.findall(".//{http://www.w3.org/2000/svg}rect")))
 
+    def test_room_measurements(self):
+        rows = self.data["transitions"]
+        self.assertEqual(8, len(rows))
+        self.assertEqual(800, sum(len(r["renderMs"]) for r in rows))
+        self.assertEqual([1, 8, 8, 1] * 2, [len(r["sliceMs"]) for r in rows])
+        a = sorted(max(r["sliceMs"]) for r in rows if r["variant"] == "A")
+        b = sorted(max(r["sliceMs"]) for r in rows if r["variant"] == "B")
+        self.assertIn(f"| 最长创建片段 ms | {(a[1]+a[2])/2:.4f} | {(b[1]+b[2])/2:.4f} |",
+                      perf.transition_table(self.data))
+
+    def test_room_changed_even_with_valid_hash(self):
+        for i, key, value in [(0, "round", 1), (1, "variant", "A"), (1, "sliceMs", [1]),
+                              (2, "objects", 500), (0, "readyMs", 0.00001), (4, "unloadMs", -1),
+                              (1, "uploadBytes", 1), (0, "retainedBytes", 0), (0, "textureAfterExit", 0), (1, "retainedBytes", 1), (0, "textureBytes", 0),
+                              (3, "liveAfterCleanup", True), (7, "liveAfterCleanup", 1),
+                              (0, "quads", 128), (1, "pixels", "f" * 32), (0, "litPixels", 0),
+                              (5, "draws", [10000] * 100), (1, "renderMs", [float("inf")] * 100),
+                              (1, "renderMs", [1] * 99), (None, "transitions", self.data["transitions"][:-1])]:
+            data = deepcopy(self.data)
+            row = data if i is None else data["transitions"][i]
+            row[key] = value
+            raw = json.dumps(data).encode()
+            with self.subTest(i=i, key=key), self.assertRaisesRegex(ValueError, "场景实测"):
+                perf.read_samples(raw, {**self.run_info, "performance_sha256": sha256(raw).hexdigest()})
+
     def test_changed_data_even_with_updated_digest(self):
         with self.assertRaisesRegex(ValueError, "摘要"):
             perf.read_samples(self.raw + b" ", self.run_info)
@@ -91,6 +116,8 @@ class PlayerPerformanceTest(unittest.TestCase):
                 (root / p).parent.mkdir(parents=True, exist_ok=True)
                 (root / p).write_bytes((ROOT / p).read_bytes())
             for p, before, after in [(perf.CHART, "P50", "P90"), (perf.GUIDE, "对象复用 A", "旧表"),
+                                     (perf.GUIDE, "最长创建片段", "伪造片段"),
+                                     (perf.GUIDE, "PlayerPerformance.Room.cs", "OldRoom.cs"),
                                      (perf.GUIDE, f"/job/{self.run_info['topics']['4.3.3']['jobs'][0]}", "/job/1")]:
                 text = (ROOT / p).read_text(encoding="utf-8")
                 (root / p).write_text(text.replace(before, after), encoding="utf-8")

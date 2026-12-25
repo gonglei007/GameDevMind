@@ -324,7 +324,7 @@ def verify_offline(root, run, recorded_date, rows):
             raise ValueError("Unity 运行编号或登记阶段错误")
         raw = (root / "docs/工程实践/验证记录/Unity-Demo.json").read_bytes()
         counts = check_unity(run, raw)
-        counts.update({"performance-" + key: "4 对，800 帧" for key in perf.CASES})
+        counts.update({"performance-" + key: "4 对，800 帧" for key in (*perf.CASES, "room")})
         if rows != counts:
             raise ValueError("Unity 阶段表与实际结果不符")
         if run["topics"].get("4.3.3", {}).get("stage") != "windows-player-build":

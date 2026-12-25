@@ -727,7 +727,7 @@ def render(audit: Audit, root: Path = ROOT) -> str:
                 stats = perf.summarize(sample)
                 lines += ["### Windows Player 性能实测", "",
                           f"{item['date']} · `{item['revision'][:7]}` · {sample['gpu']} · "
-                          "D3D11 · 1280 × 720 · 32 段共 3,200 个采样帧。"
+                          "D3D11 · 1280 × 720 · 四组逐帧对照 3,200 帧，另有 8 次进退场、800 帧透明层绘制。"
                           "与桌面回归共用一次 CI，单独启动开发版 Player。", "",
                           "| 实验 | 工作段 P50 ms，A → B | 帧间隔 P95 ms，A → B |",
                           "|---|---:|---:|"]
@@ -735,6 +735,10 @@ def render(audit: Audit, root: Path = ROOT) -> str:
                     a, b = stats[case, "A"], stats[case, "B"]
                     lines.append(f"| {label} | {a['p50']:.4f} → {b['p50']:.4f} | "
                                  f"{a['interval']:.4f} → {b['interval']:.4f} |")
+                lines += ["", "**进场、透明特效与退场**　A 一次创建、四层叠加、延后释放。"
+                          "B 分八帧创建、单层等亮、退场释放。各阶段分开计时，"
+                          "四轮取中位数，绘制按每侧 400 帧统计。纹理计数只覆盖实验对象。", "",
+                          perf.transition_table(sample)]
                 lines += ["", link("实测、取舍与复现", perf.GUIDE.as_posix()) + " · "
                           + link("逐帧原始数据", perf.RAW.as_posix()) + " · "
                           + link("归档与作业", item["source"], "性能与渲染对照"), "",
