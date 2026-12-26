@@ -9,8 +9,9 @@
 | 要复现什么 | 固定依据 |
 |---|---|
 | 从登录到连续重玩 | [五条路径与逐条断言](../工程专题/GGFramework完整业务流程与真机验证.md)，区分后台模拟和系统行为 |
+| 断线后确认奖励是否到账 | [结算断线联调](#结算断线联调)，独立服务端进程与同一 Windows Player |
 | 核对 Android 打包或接入手机 | [Android 构建与真机验证](#android-构建与真机验证)，ARM64 IL2CPP 开发包，设备待测 |
-| 复核四类作用域和完整 CI | [完整回归](#完整回归)中的宿主提交，Unity 6000.7.0f1、Windows x64 Mono、Groups preview.2 |
+| 复核四类作用域和完整 CI | [完整回归](#完整回归)中的宿主提交，Unity 6000.7.0f1、Windows x64 Mono、Groups preview.3 |
 | 原版九项任务与分批复测 | [Demo d20207c](https://github.com/gonglei007/GGFramework-Demo/blob/d20207c02c1436338ed3f36ba75e47ed475c0b20/README.md)，Unity 6000.7.0f1，Core v0.4.0-preview.3，见[依赖锁](https://github.com/gonglei007/GGFramework-Demo/blob/d20207c02c1436338ed3f36ba75e47ed475c0b20/unity_project/Packages/packages-lock.json) |
 | 早期六篇专题的源码与手工操作 | [e2a7586、Core v0.3.0、Unity 6000.3.13f1](GGFramework.md#固定源码基线) |
 | 首次六仓自动化与历史门禁 | [6fba3a3 及各仓独立提交](GGFramework自动化回归与CI.md)，保留原始测试数量和适用范围 |
@@ -24,12 +25,14 @@
 ```powershell
 git clone https://github.com/gonglei007/GGFramework-Demo.git
 Set-Location GGFramework-Demo
-git checkout --detach 4701bbe0fe4262f7f08160b2cb89b13877c4cfbe
+git checkout --detach b5cb6954a711671d1533f3144e473252ae0f7124
 ```
 
 ## 从持有到退出
 
-[Groups preview.2](https://github.com/gonglei007/GGFramework-GGResource/commit/0050ea65f884653c3aaff5157ebef7075a422f11) 在 [48d57f3](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/resource-groups-showcase.md) 接入，锁解析为 `0050ea6`。[Docs 版本矩阵](https://github.com/gonglei007/GGFramework-Docs/blob/main/architecture/dependency-graph.md#demo-独立包与兼容代码)跟踪最后一次锁变更。[f5d3a9b](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/documents/client-startup-showcase.md#四类资源作用域)增加四类资源作用域，沿用同一份锁。排查引用泄漏时，同时记录宿主提交、锁和场景。
+本轮使用 [Groups preview.3](https://github.com/gonglei007/GGFramework-GGResource/commit/cbb13b0075c82875791f8caee5030547a80f8483) 和 ClientRuntime 0.1.2。[宿主升级](https://github.com/gonglei007/GGFramework-Demo/commit/1b265e7fcd4bd002af51fa4ddec47c1f2ae7c4f6)后，页面从 `SessionContext` 创建子作用域，房间通过 `stage.Context` 登记清理。借用上下文的代码只管理自己取得的资源。复现时对齐[当前实验依赖锁](https://github.com/gonglei007/GGFramework-Demo/blob/b5cb6954a711671d1533f3144e473252ae0f7124/unity_project/Packages/packages-lock.json)，不要混用旧版调用。
+
+历史对照　[Groups preview.2](https://github.com/gonglei007/GGFramework-GGResource/commit/0050ea65f884653c3aaff5157ebef7075a422f11) 在 [48d57f3](https://github.com/gonglei007/GGFramework-Demo/blob/48d57f3297e301c47c0d4cf46ea1644a66630cb7/documents/resource-groups-showcase.md) 接入，锁解析为 `0050ea6`。[Docs 版本矩阵](https://github.com/gonglei007/GGFramework-Docs/blob/main/architecture/dependency-graph.md#demo-独立包与兼容代码)跟踪最后一次锁变更。[f5d3a9b](https://github.com/gonglei007/GGFramework-Demo/blob/f5d3a9b5ee4392d4401a6b55e33e6184e1395d17/documents/client-startup-showcase.md#四类资源作用域)增加四类资源作用域，沿用同一份锁。排查引用泄漏时，同时记录宿主提交、锁和场景。
 
 1. **区分借用与持有**　在资源管理页连续获取同一配置两次，再各释放一次，计数应为 1 → 2 → 1 → 0。`FindAsset` 只借用，重复读取不会延长生命周期。`AcquireAsset` 取得独立句柄，持有方负责归还。旧式按名释放不能替代句柄归还。两个并发特效可以共用一份 Prefab 持有，实例数不能当作资源引用数。
 2. **核对页面和窗口**　在“客户端运行期”看共享徽标，初始三份分别来自全局、当前账号和可见页面。进入背包、打开详情、返回主页，徽标仍为 3。旧页面卡片和所属窗口应清理，重复进入同页不能增加持有。
@@ -130,7 +133,7 @@ UI 导航进入背包并打开详情，返回主页。点击「启动加载并�
 
 ## 跨模块综合案例
 
-从[固定版复现步骤](https://github.com/gonglei007/GGFramework-Demo/blob/4701bbe0fe4262f7f08160b2cb89b13877c4cfbe/documents/cross-module-regression.md)进入。先根据故障点选案例，再从[完整回归](#完整回归)取同一次运行的 Editor 与 Windows Player 记录。每端的 103 条都已包含在启动和冒烟结果中。
+从[固定版复现步骤](https://github.com/gonglei007/GGFramework-Demo/blob/b5cb6954a711671d1533f3144e473252ae0f7124/documents/cross-module-regression.md)进入。先根据故障点选案例，再从[完整回归](#完整回归)取同一次运行的 Editor 与 Windows Player 记录。每端的 103 条都已包含在启动和冒烟结果中。
 
 | 案例 | 最后一个要检查的状态 | 每端证据 |
 |---|---|---|
@@ -161,21 +164,21 @@ $results = Join-Path (Split-Path $PWD.Path -Parent) ("demo-results-" + [guid]::N
 
 ## 完整回归
 
-2026-12-25（北京时间结束），Windows x64 Mono，Unity 6000.7.0f1，系统 Microsoft Windows 10.0.26300。以 [Demo 4701bbe](https://github.com/gonglei007/GGFramework-Demo/blob/4701bbe0fe4262f7f08160b2cb89b13877c4cfbe/.github/workflows/unity-regression.yml) 运行[第 1 次尝试](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51797435878/attempts/1)。本机一次性 runner 连续通过 Windows 端的 11 个阶段，再完成[性能与渲染对照](#性能与渲染对照)，随后通过 [Android 构建检查](#android-构建与真机验证)。[契约](https://github.com/gonglei007/GGFramework-Demo/blob/4701bbe0fe4262f7f08160b2cb89b13877c4cfbe/ci/unity-regression.json) · [依赖锁](https://github.com/gonglei007/GGFramework-Demo/blob/4701bbe0fe4262f7f08160b2cb89b13877c4cfbe/unity_project/Packages/packages-lock.json) · [脱敏结果](验证记录/Unity-Demo.json)
+2026-12-26（北京时间结束），Windows x64 Mono，Unity 6000.7.0f1，系统 Microsoft Windows 10.0.26300。以 [Demo b5cb695](https://github.com/gonglei007/GGFramework-Demo/blob/b5cb6954a711671d1533f3144e473252ae0f7124/.github/workflows/unity-regression.yml) 运行[第 4 次尝试](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/attempts/4)。本机一次性 runner 连续通过 Windows 端的 11 个阶段，再完成[性能与渲染对照](#性能与渲染对照)和[结算断线联调](#结算断线联调)，随后通过 [Android 构建检查](#android-构建与真机验证)。[契约](https://github.com/gonglei007/GGFramework-Demo/blob/b5cb6954a711671d1533f3144e473252ae0f7124/ci/unity-regression.json) · [依赖锁](https://github.com/gonglei007/GGFramework-Demo/blob/b5cb6954a711671d1533f3144e473252ae0f7124/unity_project/Packages/packages-lock.json) · [脱敏结果](验证记录/Unity-Demo.json)
 
 | 阶段 | 结果 | 原作业 |
 |---|---|---|
-| `sample-bundles` | 产物已核验 | [作业 160143686779](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51797435878/job/160143686779) |
-| `core-editmode` | 294 项 | [作业 160143686779](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51797435878/job/160143686779) |
-| `optional-audio-playmode` | 15 项 | [作业 160143686779](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51797435878/job/160143686779) |
-| `editor-smoke` | 225 项 | [作业 160143686779](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51797435878/job/160143686779) |
-| `editor-lifecycle` | 两轮 44、44 项，另 3 项 | [作业 160143686779](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51797435878/job/160143686779) |
-| `editor-startup` | 90 项 | [作业 160143686779](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51797435878/job/160143686779) |
-| `windows-player-build` | 产物已核验 | [作业 160143686779](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51797435878/job/160143686779) |
-| `player-smoke` | 224 项 | [作业 160143686779](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51797435878/job/160143686779) |
-| `player-ugui` | 14 项 | [作业 160143686779](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51797435878/job/160143686779) |
-| `player-lifecycle` | 44 项 | [作业 160143686779](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51797435878/job/160143686779) |
-| `player-startup` | 90 项 | [作业 160143686779](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51797435878/job/160143686779) |
+| `sample-bundles` | 产物已核验 | [作业 160414264144](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144) |
+| `core-editmode` | 298 项 | [作业 160414264144](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144) |
+| `optional-audio-playmode` | 15 项 | [作业 160414264144](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144) |
+| `editor-smoke` | 225 项 | [作业 160414264144](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144) |
+| `editor-lifecycle` | 两轮 44、44 项，另 3 项 | [作业 160414264144](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144) |
+| `editor-startup` | 90 项 | [作业 160414264144](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144) |
+| `windows-player-build` | 产物已核验 | [作业 160414264144](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144) |
+| `player-smoke` | 224 项 | [作业 160414264144](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144) |
+| `player-ugui` | 14 项 | [作业 160414264144](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144) |
+| `player-lifecycle` | 44 项 | [作业 160414264144](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144) |
+| `player-startup` | 90 项 | [作业 160414264144](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144) |
 
 Edit Mode 包含该宿主解析的测试集合。Editor 关闭 Domain Reload 连续播放两轮，报告另有末轮汇总和三项旧 Prefab 检查。Player 退出单独计数。十一个主题按对应阶段的具体断言或产物登记，同一阶段的总数只统计一次。手工操作用于复现，没有逐一点击验收。这 11 个阶段不含 Android 运行、WebGL、生产渠道或 CDN。
 
@@ -183,7 +186,7 @@ Edit Mode 包含该宿主解析的测试集合。Editor 关闭 Domain Reload 连
 
 **连续重玩**　与[扩展启动检查之前的主线](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51513997657)相比，Editor 和 Player 的启动检查各从 82 项增加到 90 项。新增的 8 条按顺序核对[完整业务流程](../工程专题/GGFramework完整业务流程与真机验证.md)，计入本次启动结果。
 
-**热更新**　相较[上一轮 preview.6](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51750101363)，GGHotUpdate preview.7 与 Transport preview.7 在 Editor 和 Player 各增加 7 条发布断言。覆盖撤回与隔离并存、日志写入失败、离线恢复、同内容续期、过期边缘数据、传输超时及登录取消。
+**热更新**　相较[上一轮 preview.6](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51750101363)，宿主在 Editor 和 Player 各增加 7 条发布断言。本轮依赖锁中 GGHotUpdate 为 preview.7，Transport 为 preview.6。覆盖撤回与隔离并存、日志写入失败、离线恢复、同内容续期、过期边缘数据、传输超时及登录取消。
 
 **样例发布恢复**　[修复前的主线](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51501776954)在不同尝试中出现 Windows 构建产物缺失、Android 构建退出和资源打包失败。[第五次尝试](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51501776954/attempts/5)的本地日志指向 ReleasePublisher.ReplaceCurrent。不能据此断定所有失败同因。
 
@@ -203,21 +206,36 @@ Edit Mode 包含该宿主解析的测试集合。Editor 关闭 Domain Reload 连
 
 | 阶段 | 结果 | 原作业 |
 |---|---|---|
-| `performance-pool` | 4 对，800 帧 | [作业 160143686779](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51797435878/job/160143686779) |
-| `performance-ui` | 4 对，800 帧 | [作业 160143686779](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51797435878/job/160143686779) |
-| `performance-effects` | 4 对，800 帧 | [作业 160143686779](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51797435878/job/160143686779) |
-| `performance-grid` | 4 对，800 帧 | [作业 160143686779](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51797435878/job/160143686779) |
-| `performance-room` | 4 对，800 帧 | [作业 160143686779](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51797435878/job/160143686779) |
+| `performance-pool` | 4 对，800 帧 | [作业 160414264144](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144) |
+| `performance-ui` | 4 对，800 帧 | [作业 160414264144](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144) |
+| `performance-effects` | 4 对，800 帧 | [作业 160414264144](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144) |
+| `performance-grid` | 4 对，800 帧 | [作业 160414264144](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144) |
+| `performance-room` | 4 对，800 帧 | [作业 160414264144](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144) |
 
 对应正文见[客户端3D场景开发](../../mds/3.研发能力/3.1.2.客户端3D场景开发.md)、[客户端优化](../../mds/3.研发能力/3.1.3.客户端优化.md)、[UI](../../mds/2.技术能力/2.1.3.UI.md)、[图形与渲染](../../mds/2.技术能力/2.1.1.图形与渲染.md)、[动画与特效](../../mds/2.技术能力/2.1.5.动画与特效.md)。
 
+### 结算断线联调
+
+[联调专题](../工程专题/Unity客户端与服务端结算联调.md) · [同一 Player 的 11 次观测](验证记录/Unity-Settlement.json) · [固定版本复跑步骤](https://github.com/gonglei007/GGFramework-Demo/blob/b5cb6954a711671d1533f3144e473252ae0f7124/documents/settlement-recovery.md)
+
+同一作业在图形对照后，用当前构建另启无图形 Player。只有服务端重启，客户端和账本文件保持不变。下列四行从不同角度核对同一份记录。只覆盖固定帐号、回环 TCP 和 SQLite，不涉及跨机部署、支付或真实大厅。
+
+对应正文见[网络与通信](../../mds/2.技术能力/2.2.1.网络与通信.md)、[数据库](../../mds/2.技术能力/2.2.2.数据库.md)、[服务端基础功能](../../mds/3.研发能力/3.2.4.服务端基础功能.md)、[服务端业务架构](../../mds/3.研发能力/3.2.5.服务端业务架构.md)。
+
+| 阶段 | 结果 | 原作业 |
+|---|---|---|
+| `receipt-connection` | 两次断线，三次连接 | [作业 160414264144](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144) |
+| `receipt-commit` | 三次重开，流水数 0、2、3 | [作业 160414264144](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144) |
+| `receipt-replay` | 两次重放，一次冲突 | [作业 160414264144](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144) |
+| `receipt-recovery` | 三笔入账，最终余额 21 | [作业 160414264144](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144) |
+
 ## Android 构建与真机验证
 
-**已验证到打包，尚无真机结果。** [同一作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51797435878/job/160143686779)在 Windows 阶段之后用 Unity 6000.7.0f1 独立检出 `4701bbe`，生成 ARM64 IL2CPP 开发 APK。[构建记录](验证记录/Android-Demo.json)中 `deviceRun.result` 为 `NotRun`。没有可用测试手机，未安装、启动或测量移动端资源释放。真机还需运行回环资源包、热更与 Lua 补丁用例，核验拒绝候选、保留旧实例和重新加载。
+**已验证到打包，尚无真机结果。** [同一作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144)在 Windows 阶段之后用 Unity 6000.7.0f1 独立检出 `b5cb695`，生成 ARM64 IL2CPP 开发 APK。[构建记录](验证记录/Android-Demo.json)中 `deviceRun.result` 为 `NotRun`。没有可用测试手机，未安装、启动或测量移动端资源释放。真机还需运行回环资源包、热更与 Lua 补丁用例，核验拒绝候选、保留旧实例和重新加载。
 
-- **构建检查**　[打包入口](https://github.com/gonglei007/GGFramework-Demo/blob/4701bbe0fe4262f7f08160b2cb89b13877c4cfbe/unity_project/Assets/FrameworkShowcase/Editor/AndroidRegressionBuild.cs)重建 Android 资源并写入提交号。[检查脚本](https://github.com/gonglei007/GGFramework-Demo/blob/4701bbe0fe4262f7f08160b2cb89b13877c4cfbe/tools/ci/android_regression.py)验证开发签名、独立包名、启动 Activity、唯一 ABI、三份 AArch64 原生库（含 ToLua 的 11 个动态导出）、IL2CPP 元数据与 96 个资源样本（含表、Bundle、Lua、迁移和发布集合清单）。包大小和 SHA-256 以本次归档为准，本地重签或重建后要重新计算。
-- **为什么还要上机**　[启动适配](https://github.com/gonglei007/GGFramework-Demo/blob/4701bbe0fe4262f7f08160b2cb89b13877c4cfbe/unity_project/Assets/FrameworkShowcase/ShowcaseFiles.cs)先把包内资源提取到缓存目录，再交给回环服务和文件加载接口。构建成功无法说明设备上解包、版本回退、网络访问和场景切换都能工作。
-- **补测方法**　用上方宿主提交，按 [开发包与 USB 复现步骤](https://github.com/gonglei007/GGFramework-Demo/blob/4701bbe0fe4262f7f08160b2cb89b13877c4cfbe/documents/android-regression.md)另跑 `Invoke-AndroidRegression.ps1`。准备一台单用户 ARM64 实体手机，确认已授权 USB 调试并且没有同名测试包。仅在本地显式使用 `--physical-usb`，核对安装包摘要，两轮之间强制停止并保留数据，结束卸载。
+- **构建检查**　[打包入口](https://github.com/gonglei007/GGFramework-Demo/blob/b5cb6954a711671d1533f3144e473252ae0f7124/unity_project/Assets/FrameworkShowcase/Editor/AndroidRegressionBuild.cs)重建 Android 资源并写入提交号。[检查脚本](https://github.com/gonglei007/GGFramework-Demo/blob/b5cb6954a711671d1533f3144e473252ae0f7124/tools/ci/android_regression.py)验证开发签名、独立包名、启动 Activity、唯一 ABI、三份 AArch64 原生库（含 ToLua 的 11 个动态导出）、IL2CPP 元数据与 96 个资源样本（含表、Bundle、Lua、迁移和发布集合清单）。包大小和 SHA-256 以本次归档为准，本地重签或重建后要重新计算。
+- **为什么还要上机**　[启动适配](https://github.com/gonglei007/GGFramework-Demo/blob/b5cb6954a711671d1533f3144e473252ae0f7124/unity_project/Assets/FrameworkShowcase/ShowcaseFiles.cs)先把包内资源提取到缓存目录，再交给回环服务和文件加载接口。构建成功无法说明设备上解包、版本回退、网络访问和场景切换都能工作。
+- **补测方法**　用上方宿主提交，按 [开发包与 USB 复现步骤](https://github.com/gonglei007/GGFramework-Demo/blob/b5cb6954a711671d1533f3144e473252ae0f7124/documents/android-regression.md)另跑 `Invoke-AndroidRegression.ps1`。准备一台单用户 ARM64 实体手机，确认已授权 USB 调试并且没有同名测试包。仅在本地显式使用 `--physical-usb`，核对安装包摘要，两轮之间强制停止并保留数据，结束卸载。
 - **通过条件**　每轮独立标识、进程号、Unity 版本、成功标记与 90 条启动断言都要匹配。另查回环 Bundle、热更新和发布的 91 条断言，不能只看启动结果。重点观察前台恢复和断线重连是否共用一次刷新、离线积分能否去重补拉，以及取消后的旧回调、换号时的会话交接、场景切换及最后一份持有释放。拒绝或超时场景还要检查并发刷新能否合并，登录和支付请求会不会被自动重放。登记设备型号、系统 API、提交、实装 APK 摘要、两轮结果和清理情况。离线模拟不计入真机。回环服务模拟的登录与支付只用于验证请求行为。强制停止不能证明自然退出、系统杀进程、前后台恢复、支付渠道或发布包正常。ToLua 只按实机执行的回环补丁用例判断，参见[真机复测](../工程专题/GGFramework完整业务流程与真机验证.md#真机复测)。
 
 <details>

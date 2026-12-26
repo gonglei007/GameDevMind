@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 
 import player_performance as perf
+import receipt_evidence as receipt
 import weak_evidence
 import failure_evidence
 import settlement_evidence
@@ -294,6 +295,8 @@ def check_evidence(root, audit, targets):
                     article.evidence[-1].update(android=android, phone=phone)
                 if "witness" in item:
                     article.evidence[-1]["witness"] = item["witness"]
+                elif repo == DEMO and ident in receipt.TOPICS:
+                    article.evidence[-1]["witness"] = "Unity-Settlement.json · " + item["stage"]
                 elif repo == DEMO and ident in perf.TOPICS:
                     article.evidence[-1]["witness"] = "Windows-Performance.json · " + perf.TOPICS[ident]
                 if android and ident == "4.3.3" and phone:
@@ -744,6 +747,19 @@ def render(audit: Audit, root: Path = ROOT) -> str:
                           + link("归档与作业", item["source"], "性能与渲染对照"), "",
                           "工作段为主线程调用的墙钟时间，包含等待。帧间隔不能当作 GPU 耗时，"
                           "开发版结果不外推到移动设备。", ""]
+            if (root / receipt.RAW).is_file():
+                trace = receipt.replay(json.loads((root / receipt.RAW).read_bytes()))
+                checkpoints = trace["checkpoints"]
+                counts = " → ".join(str(len(c["ledger"])) for c in checkpoints)
+                lines += ["### Unity 客户端与服务端结算联调", "",
+                          link("断线后如何确认结算", receipt.GUIDE.as_posix()) + " · "
+                          + link("客户端观测与账本", receipt.RAW.as_posix()) + " · "
+                          + link("作业与范围", item["source"], "结算断线联调"), "",
+                          f"同一 Windows Player 连接 {len(checkpoints)} 个先后启动的服务端进程，"
+                          f"记录 {len(trace['events'])} 次观测。各进程退出后，流水数为 {counts}。"
+                          f"最终余额 {trace['events'][-1]['label']}。旧回执未覆盖新快照，同键冲突未入账。", "",
+                          "与图形实验共用一次 CI。仅核对回环 TCP、SQLite 和 Text 组件值，"
+                          "未覆盖真实支付、跨机故障或屏幕显示。", ""]
             guide = journey.GUIDE.as_posix()
             phone = item.get("phone")
             status = ("真机两轮冷启动未执行（`NotRun`）。" if not phone else
@@ -781,7 +797,8 @@ def render(audit: Audit, root: Path = ROOT) -> str:
                          f"`{item['stage']}` · {item['result']} |")
         if first["kind"] == "ci" and first["repository"] == DEMO:
             lines += ["", "<details>", "<summary>核对 Unity 断言和产物</summary>", "",
-                      "[桌面回归](工程实践/验证记录/Unity-Demo.json) · [性能实测](工程实践/验证记录/Windows-Performance.json)", ""]
+                      "[桌面回归](工程实践/验证记录/Unity-Demo.json) · [性能实测](工程实践/验证记录/Windows-Performance.json) · "
+                      "[结算联调](工程实践/验证记录/Unity-Settlement.json) · [安卓构建](工程实践/验证记录/Android-Demo.json)", ""]
             lines += [f"- {item['scope']}　`{item['witness']}`" for _, item in rows]
             lines += ["", "</details>"]
         lines.append("")

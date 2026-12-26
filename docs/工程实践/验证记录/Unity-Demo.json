@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "repository": "gonglei007/GGFramework-Demo",
-  "commit": "4701bbe0fe4262f7f08160b2cb89b13877c4cfbe",
+  "commit": "b5cb6954a711671d1533f3144e473252ae0f7124",
   "unityVersion": "6000.7.0f1",
   "result": "Passed",
   "stages": [
     {
       "name": "sample-bundles",
-      "startedUtc": "2026-12-25T14:43:51.1643299+00:00",
-      "finishedUtc": "2026-12-25T14:44:32.7684359+00:00",
+      "startedUtc": "2026-12-26T02:49:51.9436470+00:00",
+      "finishedUtc": "2026-12-26T02:50:40.8618889+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
@@ -50,8 +50,8 @@
     },
     {
       "name": "core-editmode",
-      "startedUtc": "2026-12-25T14:44:43.4547509+00:00",
-      "finishedUtc": "2026-12-25T14:46:23.0973891+00:00",
+      "startedUtc": "2026-12-26T02:50:51.3824344+00:00",
+      "finishedUtc": "2026-12-26T02:52:49.4790182+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": false,
@@ -59,8 +59,8 @@
       "reports": [
         {
           "kind": "nunit",
-          "total": 294,
-          "passed": 294,
+          "total": 298,
+          "passed": 298,
           "failed": 0,
           "skipped": 0,
           "inconclusive": 0,
@@ -862,6 +862,10 @@
               "result": "Passed"
             },
             {
+              "name": "GGFramework.GGClient.Flow.Tests.FlowBoundaryTests.ExitReplacingSessionCannotReturnAnAlreadyRetiredStage",
+              "result": "Passed"
+            },
+            {
               "name": "GGFramework.GGClient.Flow.Tests.FlowBoundaryTests.InlineLoaderCompletionDuringParentReleaseCannotCommit",
               "result": "Passed"
             },
@@ -891,6 +895,10 @@
             },
             {
               "name": "GGFramework.GGClient.Recovery.Tests.ClientRecoveryTests.RetriesOnlyTransientErrorsAndStopsAtLimit",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Recovery.Tests.RecoveryBoundaryTests.BorrowedContextCancelsPendingRecoveryWithoutStoppingRoot",
               "result": "Passed"
             },
             {
@@ -959,6 +967,10 @@
             },
             {
               "name": "GGFramework.GGClient.Runtime.Tests.RuntimeBoundaryTests.BorrowersCannotEndClientLifetimes",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGClient.Runtime.Tests.RuntimeBoundaryTests.ModuleCannotEndItsOwnLifetimeWhileClientKeepsRunning",
               "result": "Passed"
             },
             {
@@ -1118,6 +1130,10 @@
               "result": "Passed"
             },
             {
+              "name": "GroupLifetimeTests.AssetOnlyObserverCanCancelAndNeverTakesOwnership",
+              "result": "Passed"
+            },
+            {
               "name": "GroupLifetimeTests.BorrowDoesNotRetainAndCachedDeliveryIsInline",
               "result": "Passed"
             },
@@ -1242,7 +1258,7 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "87514df056c3758c17364e413450f9418bd65f3faa009840331185d5dd19543a"
+          "rawReportSha256": "d862bb790ff8acbad1b57bd11858272881736286ff2d416f4fce94bb21f6be6b"
         },
         {
           "kind": "text",
@@ -1307,28 +1323,28 @@
             "UiBatch rejected writes=4096",
             "UiBatch accepted writes=64"
           ],
-          "rawReportSha256": "dd1dab180ef45beff760ae78f54b9ad7e03e3adea746a7d713436f756c99deff",
+          "rawReportSha256": "52b836a3615ebb49da51a2562dc0cc7a1d1a9989b6af5fa93df7b9db18ac3e8d",
           "timing": {
             "Hz": 10000000,
             "before": [
-              985,
-              895,
-              895,
+              981,
+              1008,
               991,
-              977,
-              895,
-              906,
-              900
+              1001,
+              992,
+              983,
+              1032,
+              983
             ],
             "after": [
-              211,
+              203,
               208,
-              190,
+              194,
               192,
-              193,
-              193,
-              188,
-              189
+              221,
+              221,
+              214,
+              209
             ]
           }
         }
@@ -1337,8 +1353,8 @@
     },
     {
       "name": "optional-audio-playmode",
-      "startedUtc": "2026-12-25T14:46:33.4316526+00:00",
-      "finishedUtc": "2026-12-25T14:46:54.5619148+00:00",
+      "startedUtc": "2026-12-26T02:52:59.9021905+00:00",
+      "finishedUtc": "2026-12-26T02:53:22.7743905+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": true,
@@ -1413,15 +1429,15 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "629f01bc7941b232085a5e46409e23481f0ac167e74ef0c23145d64f42b15007"
+          "rawReportSha256": "baaaf9a0ae46d2c1537c729c219ab13a5d99981614d66c49eaa2ef81c4444de9"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-smoke",
-      "startedUtc": "2026-12-25T14:47:04.8427679+00:00",
-      "finishedUtc": "2026-12-25T14:48:28.9732907+00:00",
+      "startedUtc": "2026-12-26T02:53:33.0734486+00:00",
+      "finishedUtc": "2026-12-26T02:55:07.5519075+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -1868,8 +1884,8 @@
     },
     {
       "name": "editor-lifecycle",
-      "startedUtc": "2026-12-25T14:48:39.2563575+00:00",
-      "finishedUtc": "2026-12-25T14:48:59.2694666+00:00",
+      "startedUtc": "2026-12-26T02:55:17.8499809+00:00",
+      "finishedUtc": "2026-12-26T02:55:38.1242637+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2109,8 +2125,8 @@
     },
     {
       "name": "editor-startup",
-      "startedUtc": "2026-12-25T14:49:09.5704584+00:00",
-      "finishedUtc": "2026-12-25T14:49:47.2456308+00:00",
+      "startedUtc": "2026-12-26T02:55:48.4216520+00:00",
+      "finishedUtc": "2026-12-26T02:56:36.5269617+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2309,8 +2325,8 @@
     },
     {
       "name": "windows-player-build",
-      "startedUtc": "2026-12-25T14:49:57.5514371+00:00",
-      "finishedUtc": "2026-12-25T14:50:44.7888285+00:00",
+      "startedUtc": "2026-12-26T02:56:46.8178196+00:00",
+      "finishedUtc": "2026-12-26T02:58:28.7165583+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
@@ -2324,8 +2340,8 @@
     },
     {
       "name": "player-smoke",
-      "startedUtc": "2026-12-25T14:50:55.1023748+00:00",
-      "finishedUtc": "2026-12-25T14:52:02.8063810+00:00",
+      "startedUtc": "2026-12-26T02:58:39.4399785+00:00",
+      "finishedUtc": "2026-12-26T02:59:51.3190044+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -2771,8 +2787,8 @@
     },
     {
       "name": "player-ugui",
-      "startedUtc": "2026-12-25T14:52:02.8095075+00:00",
-      "finishedUtc": "2026-12-25T14:52:07.4218704+00:00",
+      "startedUtc": "2026-12-26T02:59:51.3230012+00:00",
+      "finishedUtc": "2026-12-26T02:59:55.9695256+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": true,
@@ -2812,8 +2828,8 @@
     },
     {
       "name": "player-lifecycle",
-      "startedUtc": "2026-12-25T14:52:07.4247336+00:00",
-      "finishedUtc": "2026-12-25T14:52:11.9692542+00:00",
+      "startedUtc": "2026-12-26T02:59:55.9723410+00:00",
+      "finishedUtc": "2026-12-26T03:00:00.2445358+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -2895,8 +2911,8 @@
     },
     {
       "name": "player-startup",
-      "startedUtc": "2026-12-25T14:52:11.9718764+00:00",
-      "finishedUtc": "2026-12-25T14:52:27.4980973+00:00",
+      "startedUtc": "2026-12-26T03:00:00.2475123+00:00",
+      "finishedUtc": "2026-12-26T03:00:17.4983623+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -3095,9 +3111,9 @@
     }
   ],
   "environment": {
-    "os": "Microsoft Windows 10.0.26300",
-    "architecture": "X64",
+    "batchmode": true,
     "editorProductVersion": "6000.7.0f1_ea2b73bb28cf",
-    "batchmode": true
+    "architecture": "X64",
+    "os": "Microsoft Windows 10.0.26300"
   }
 }

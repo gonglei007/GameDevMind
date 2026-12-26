@@ -67,13 +67,15 @@ def artifact_state(run, response, now):
     matches = [item for item in response["artifacts"] if item["name"] == name]
     if response.get("total_count", len(response["artifacts"])) != len(response["artifacts"]):
         raise ValueError("产物列表不完整")
-    if len(matches) > 1:
-        raise ValueError("Actions 同名产物不唯一")
     if not matches:
         return {"state": "missing", "note": "产物不可用，请使用仓内脱敏归档"}
-    item = matches[0]
-    if any(item[field] != run["artifact"][field] for field in ("id", "digest")):
+    # A failed attempt can publish diagnostics under the same commit-based name.
+    if len(matches) > run["attempt"] or len({m["id"] for m in matches}) != len(matches):
+        raise ValueError("Actions 同名产物超过尝试次数或标识重复")
+    pinned = [m for m in matches if m["id"] == run["artifact"]["id"]]
+    if len(pinned) != 1 or pinned[0]["digest"] != run["artifact"]["digest"]:
         raise ValueError("Actions 产物标识或 ZIP 摘要有误")
+    item = pinned[0]
     expires = datetime.fromisoformat(item["expires_at"].replace("Z", "+00:00"))
     if expires.tzinfo is None or type(item["expired"]) is not bool:
         raise ValueError("Actions 产物缺少明确时区或过期状态")

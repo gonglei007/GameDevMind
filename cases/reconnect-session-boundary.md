@@ -4,7 +4,7 @@
 
 [案例目录](README.md) · [跨模块综合案例](../docs/工程实践/GGFramework工程验证.md#跨模块综合案例)
 
-**复现**　Unity 6000.7.0f1，Windows。按 [Demo 步骤](https://github.com/gonglei007/GGFramework-Demo/blob/4701bbe0fe4262f7f08160b2cb89b13877c4cfbe/documents/cross-module-regression.md#i3-03-重连中结束会话)构建示例包后，运行 **Run Startup Smoke Tests**。对照[断言源码](https://github.com/gonglei007/GGFramework-Demo/blob/4701bbe0fe4262f7f08160b2cb89b13877c4cfbe/unity_project/Assets/FrameworkShowcase/WebSocket/FrameworkShowcase.RecoveryBoundaries.cs)。
+**复现**　Unity 6000.7.0f1，Windows。按 [Demo 步骤](https://github.com/gonglei007/GGFramework-Demo/blob/b5cb6954a711671d1533f3144e473252ae0f7124/documents/cross-module-regression.md#i3-03-重连中结束会话)构建示例包后，运行 **Run Startup Smoke Tests**。对照[断言源码](https://github.com/gonglei007/GGFramework-Demo/blob/b5cb6954a711671d1533f3144e473252ae0f7124/unity_project/Assets/FrameworkShowcase/WebSocket/FrameworkShowcase.RecoveryBoundaries.cs)。
 
 ## 背景
 
@@ -38,7 +38,7 @@
 
 独立副本的反向实验只改一处，让延迟回复重新入队时取当前代次。启动套件在 `Late reply escaped: Logout` 停止。恢复原代次后本地 Editor 通过当时的 72 项。合入重试等待用例后，还要确认关闭前大厅确实持有启动数据和共享徽标。这个反例说明检查能识别错误的分发，不能据此断言已经发生了串号或错发积分。
 
-[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51797435878/job/160143686779) · [归档](../docs/工程实践/验证记录/Unity-Demo.json)　检索 `PASS: Recovery boundary`，在 `editor-startup` 和 `player-startup` 各核对 8 条。
+[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144) · [归档](../docs/工程实践/验证记录/Unity-Demo.json)　检索 `PASS: Recovery boundary`，在 `editor-startup` 和 `player-startup` 各核对 8 条。
 
 ## 经验教训
 
