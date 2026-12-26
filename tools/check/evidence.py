@@ -12,6 +12,7 @@ import yaml
 
 import failure_evidence as failures
 import player_performance as perf
+import receipt_evidence as receipt
 
 KB = "gonglei007/GameDevMind"
 DEMO = "gonglei007/GGFramework-Demo"
@@ -245,6 +246,8 @@ def check_unity(run, raw):
         else:
             counts[name] = f"{totals[0]} 项" if totals else "产物已核验"
     for ident, item in run["topics"].items():
+        if ident in receipt.TOPICS and item["stage"] == receipt.TOPICS[ident][0]:
+            continue  # Verified from settlement.json alongside the performance samples.
         if ident in perf.TOPICS and item["stage"] == "performance-" + perf.TOPICS[ident]:
             continue  # Checked independently against the raw performance artifact.
         if not item.get("witness") or item["witness"] not in witnesses[item["stage"]]:
@@ -319,11 +322,13 @@ def verify_offline(root, run, recorded_date, rows):
             raise ValueError("缺少锁或契约摘要")
         if (type(run["run_id"]) is not int or run["run_id"] <= 0
                 or any(t["stage"] not in STAGES and
+                       (ident not in receipt.TOPICS or t["stage"] != receipt.TOPICS[ident][0]) and
                        (ident not in perf.TOPICS or t["stage"] != "performance-" + perf.TOPICS[ident])
                        for ident, t in run["topics"].items())):
             raise ValueError("Unity 运行编号或登记阶段错误")
         raw = (root / "docs/工程实践/验证记录/Unity-Demo.json").read_bytes()
         counts = check_unity(run, raw)
+        counts.update(dict(receipt.TOPICS.values()))
         counts.update({"performance-" + key: "4 对，800 帧" for key in (*perf.CASES, "room")})
         if rows != counts:
             raise ValueError("Unity 阶段表与实际结果不符")
@@ -332,7 +337,9 @@ def verify_offline(root, run, recorded_date, rows):
         finished = json.loads(raw)["stages"][-1]["finishedUtc"]
         mobile = (root / ANDROID_REPORT).read_bytes()
         build = check_android(run, mobile, finished)
-        perf.verify(root, run, finished, json.loads(mobile)["finishedUtc"])
+        android_end = json.loads(mobile)["finishedUtc"]
+        samples = perf.verify(root, run, finished, android_end)
+        receipt.verify(root, run, samples["finishedUtc"], android_end)
         return build
 
 

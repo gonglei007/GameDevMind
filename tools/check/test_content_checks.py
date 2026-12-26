@@ -56,6 +56,18 @@ class EngineeringRouteTests(TestCase):
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
 
+    def test_settlement_route_links_both_ways(self):
+        guide = self.root / "docs/工程专题/Unity客户端与服务端结算联调.md"
+        problem = self.root / "docs/按遇到的问题查找.md"
+        self.assertIn((guide, "按现象定位"), self.destinations(problem))
+        links = self.destinations(guide)
+        self.assertIn((problem, "服务器重启后重复发奖"), links)
+        self.assertIn((self.root / "docs/工程实践/GGFramework工程验证.md", "结算断线联调"), links)
+        for ident in ("2.2.1", "2.2.2", "3.1.4", "3.2.4", "3.2.5"):
+            topic, = (self.root / "mds").glob(f"*/{ident}.*.md")
+            self.assertIn(topic, {p for p, _ in links})
+            self.assertIn((guide, "按现象定位"), self.destinations(topic))
+
     def test_each_demo_exercise_links_back_to_its_own_topic(self):
         guide = self.root / "docs" / "工程实践" / "GGFramework工程验证.md"
         targets = self.destinations(guide)

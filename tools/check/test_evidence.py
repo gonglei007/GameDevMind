@@ -134,6 +134,19 @@ class ProvenanceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check(*items)
 
+    def test_retry_selects_exact_artifact_among_same_named_diagnostics(self):
+        now = datetime(2026, 12, 21, tzinfo=timezone.utc)
+        run = dict(self.run_info, attempt=3, artifact={"id": 9, "digest": "sha256:" + "a" * 64})
+        selected = dict(run["artifact"], name="unity-regression-" + run["revision"],
+                        expired=False, expires_at="2027-01-01T00:00:00Z")
+        failed = dict(selected, id=5, expired=True, digest="sha256:" + "b" * 64)
+        for items in ([failed, selected], [selected, failed]):
+            result = health.artifact_state(run, {"artifacts": items}, now)
+            self.assertEqual(result["state"], "available")
+        for items in ([failed], [failed, failed, selected], [failed, dict(selected, digest=failed["digest"])]):
+            with self.assertRaises(ValueError):
+                health.artifact_state(run, {"artifacts": items}, now)
+
     def test_failed_cli_writes_summary_annotations_and_json(self):
         now = datetime(2027, 3, 20, tzinfo=timezone.utc)
         row = self.inspect_at(now)
@@ -230,9 +243,11 @@ class ProvenanceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check_android({**run, "android_sha256": digest(modified)}, modified, done)
 
-    def test_performance_step_requires_one_success_on_android_job(self):
+    def test_each_player_step_requires_one_success_on_android_job(self):
+        from receipt_evidence import STEP as SETTLE
         from player_performance import STEP
-        run = dict(self.run_info, repository=DEMO, topics={"3.1.3": {"jobs": [42], "step": STEP}})
+        run = dict(self.run_info, repository=DEMO, topics={
+            "3.1.3": {"jobs": [42], "step": STEP}, "3.2.5": {"jobs": [42], "step": SETTLE}})
         meta = dict(self.meta, repository={"full_name": DEMO}, path=WORKFLOWS[DEMO])
         android = {"name": ANDROID_STEP, "conclusion": "success"}
         success = {"name": STEP, "conclusion": "success"}
@@ -241,10 +256,12 @@ class ProvenanceTests(unittest.TestCase):
             job = dict(self.job, name="Unity Regression", steps=[android, *extra])
             health.validate_jobs(run, meta, {"jobs": [job]})
 
-        validate(success)
-        for extra in [[], [dict(success, conclusion="skipped")], [success, success]]:
-            with self.assertRaisesRegex(ValueError, "测试步骤"):
-                validate(*extra)
+        settle = {"name": SETTLE, "conclusion": "success"}
+        validate(success, settle)
+        for base, target in ((settle, success), (success, settle)):
+            for extra in [[], [dict(target, conclusion="skipped")], [target, target]]:
+                with self.assertRaisesRegex(ValueError, "测试步骤"):
+                    validate(base, *extra)
 
     def test_android_step_must_run_on_the_same_job(self):
         run = dict(self.run_info, repository=DEMO, topics={"4.3.3": {"jobs": [42]}})
@@ -264,7 +281,7 @@ class ProvenanceTests(unittest.TestCase):
         self.assertEqual({c["file"]: (c["stage"], len(c["required"])) for c in cases}, {
             "reconnect-session-boundary": ("startup", 8),
             "refresh-replay-boundary": ("startup", 10),
-            "hot-release-fallback": ("smoke", 85),
+            "hot-release-fallback": ("smoke", 90),
         })
         for invalid in ([], cases + [cases[0]], [{**cases[0], "topics": ["missing"]}],
                         [{**cases[0], "modules": ["one"]}], [{**cases[0], "stage": "unknown"}]):

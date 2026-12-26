@@ -1,0 +1,159 @@
+{
+  "run": "9bc93c05a21345e3bb25757f56d881cc",
+  "unity": "6000.7.0f1",
+  "revision": "0bd04764f1eca8a49668400ed35e84ac1d365475",
+  "sqlite": "3.53.1",
+  "python": "3.12.14",
+  "startedUtc": "2026-12-26T03:27:07.979661+00:00",
+  "finishedUtc": "2026-12-26T03:27:10.450279+00:00",
+  "checkpoints": [
+    {
+      "generation": 1,
+      "exit": 41,
+      "ledger": []
+    },
+    {
+      "generation": 2,
+      "exit": 42,
+      "ledger": [
+        [
+          1,
+          "m1",
+          "red",
+          10
+        ],
+        [
+          2,
+          "m2",
+          "blue",
+          17
+        ]
+      ]
+    },
+    {
+      "generation": 3,
+      "exit": 0,
+      "ledger": [
+        [
+          1,
+          "m1",
+          "red",
+          10
+        ],
+        [
+          2,
+          "m2",
+          "blue",
+          17
+        ],
+        [
+          3,
+          "m3",
+          "gold",
+          21
+        ]
+      ]
+    }
+  ],
+  "events": [
+    {
+      "generation": 1,
+      "receivedVersion": 0,
+      "receivedBalance": 0,
+      "shownVersion": 0,
+      "request": "snapshot",
+      "outcome": "snapshot",
+      "label": "0"
+    },
+    {
+      "generation": 1,
+      "receivedVersion": -1,
+      "receivedBalance": -1,
+      "shownVersion": 0,
+      "request": "award m1 red",
+      "outcome": "unknown",
+      "label": "0"
+    },
+    {
+      "generation": 2,
+      "receivedVersion": 0,
+      "receivedBalance": 0,
+      "shownVersion": 0,
+      "request": "snapshot",
+      "outcome": "snapshot",
+      "label": "0"
+    },
+    {
+      "generation": 2,
+      "receivedVersion": 1,
+      "receivedBalance": 10,
+      "shownVersion": 1,
+      "request": "award m1 red",
+      "outcome": "applied",
+      "label": "10"
+    },
+    {
+      "generation": 2,
+      "receivedVersion": -1,
+      "receivedBalance": -1,
+      "shownVersion": 1,
+      "request": "award m2 blue",
+      "outcome": "unknown",
+      "label": "10"
+    },
+    {
+      "generation": 3,
+      "receivedVersion": 2,
+      "receivedBalance": 17,
+      "shownVersion": 2,
+      "request": "snapshot",
+      "outcome": "snapshot",
+      "label": "17"
+    },
+    {
+      "generation": 3,
+      "receivedVersion": 2,
+      "receivedBalance": 17,
+      "shownVersion": 2,
+      "request": "award m2 blue",
+      "outcome": "replay",
+      "label": "17"
+    },
+    {
+      "generation": 3,
+      "receivedVersion": 1,
+      "receivedBalance": 10,
+      "shownVersion": 2,
+      "request": "award m1 red",
+      "outcome": "replay",
+      "label": "17"
+    },
+    {
+      "generation": 3,
+      "receivedVersion": -1,
+      "receivedBalance": -1,
+      "shownVersion": 2,
+      "request": "award m2 red",
+      "outcome": "conflict",
+      "label": "17"
+    },
+    {
+      "generation": 3,
+      "receivedVersion": 3,
+      "receivedBalance": 21,
+      "shownVersion": 3,
+      "request": "award m3 gold",
+      "outcome": "applied",
+      "label": "21"
+    },
+    {
+      "generation": 3,
+      "receivedVersion": 3,
+      "receivedBalance": 21,
+      "shownVersion": 3,
+      "request": "snapshot",
+      "outcome": "snapshot",
+      "label": "21"
+    }
+  ]
+}
