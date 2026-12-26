@@ -56,6 +56,16 @@ class EngineeringRouteTests(TestCase):
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
 
+    def test_pursuit_route_and_case(self):
+        guide = self.root / "docs/工程专题/Unity游戏AI寻路与目标恢复实测.md"
+        links = self.destinations(guide)
+        self.assertIn((self.root / "docs/工程实践/GGFramework工程验证.md", "寻路与目标恢复"), links)
+        for page in ["docs/AI/README.md", "docs/工程专题/README.md", "docs/工程专题/战斗交互与回放.md",
+                     "cases/target-thrashing.md", "mds/3.研发能力/3.3.4.游戏AI系统.md", "mds/3.研发能力/3.3.2.角色.md"]:
+            self.assertIn((guide, ""), self.destinations(self.root / page))
+            if not page.startswith("docs/"):
+                self.assertIn(self.root / page, {p for p, _ in links})
+
     def test_motion_route_reaches_player_and_topics(self):
         guide = self.root / "docs/工程专题/Unity角色碰撞与镜头恢复实测.md"
         links = self.destinations(guide)

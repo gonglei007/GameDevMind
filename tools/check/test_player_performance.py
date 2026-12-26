@@ -98,6 +98,7 @@ class PlayerPerformanceTest(unittest.TestCase):
                 with ZipFile(archive, "w") as package:
                     package.writestr("results.json", (ROOT / ANDROID_REPORT.with_name("Unity-Demo.json")).read_bytes())
                     package.writestr("android.json", (ROOT / ANDROID_REPORT).read_bytes())
+                    package.writestr("pursuit.json", (ROOT / perf.pursuit.RAW).read_bytes())
                     package.writestr("motion.json", (ROOT / perf.motion.RAW).read_bytes())
                     package.writestr("settlement.json", (ROOT / perf.receipt.RAW).read_bytes())
                     package.writestr("performance.json", self.raw + (b" " if changed else b""))
