@@ -26,7 +26,7 @@
 
 ## 主线观测
 
-2026-12-26 · Windows x64 Mono Development · Unity 6000.7.0f1 · Python 3.12.14 · SQLite 3.53.1。[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51940768800/job/160597164019) · [原始记录](../工程实践/验证记录/Unity-Settlement.json) · [客户端](https://github.com/gonglei007/GGFramework-Demo/blob/6ac62bbcaa48f05a9e19b5bef8b1bd054c66ca81/unity_project/Assets/FrameworkShowcase/SettlementPlayer.cs) · [服务端与控制器](https://github.com/gonglei007/GGFramework-Demo/blob/6ac62bbcaa48f05a9e19b5bef8b1bd054c66ca81/tools/ci/settlement.py)
+2026-12-26 · Windows x64 Mono Development · Unity 6000.7.0f1 · Python 3.12.14 · SQLite 3.53.1。[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51945949553/job/160606996032) · [原始记录](../工程实践/验证记录/Unity-Settlement.json) · [客户端](https://github.com/gonglei007/GGFramework-Demo/blob/bc10873ea5cf67721b3bcff5521722cf03eae0c4/unity_project/Assets/FrameworkShowcase/SettlementPlayer.cs) · [服务端与控制器](https://github.com/gonglei007/GGFramework-Demo/blob/bc10873ea5cf67721b3bcff5521722cf03eae0c4/tools/ci/settlement.py)
 
 `unknown` 表示请求发出后未读到回执。回执列中斜线左边是版本，右边是该次回执里的余额。重投 m1 时，回执中的 10 和显示的 17 应同时成立。
 
@@ -48,8 +48,8 @@
 
 ## 怎样复跑和否决结果
 
-1. 按[固定提交的构建说明](https://github.com/gonglei007/GGFramework-Demo/blob/6ac62bbcaa48f05a9e19b5bef8b1bd054c66ca81/documents/settlement-recovery.md)重建 Windows Mono Development Player。用全新输出目录执行 `python tools/ci/settlement.py --output output/settlement-01`。只跑 Python 客户端可检查故障脚本，不能算 Unity 实跑。
-2. 同一提交重跑时，失败诊断和成功归档可能同名。用 `gh api repos/gonglei007/GGFramework-Demo/actions/artifacts/17911276453/zip > output/unity.zip` 下载本轮原始 ZIP（使用 Bash 或 PowerShell 7.4 以上，事先创建 output 目录）。在知识库运行 `python tools/check/player_performance.py --archive output/unity.zip`，比对压缩包与六份记录。安装仓库检查依赖后运行 `python tools/check/check_quality.py --check`，核对提交、作业步骤和时间顺序。
+1. 按[固定提交的构建说明](https://github.com/gonglei007/GGFramework-Demo/blob/bc10873ea5cf67721b3bcff5521722cf03eae0c4/documents/settlement-recovery.md)重建 Windows Mono Development Player。用全新输出目录执行 `python tools/ci/settlement.py --output output/settlement-01`。只跑 Python 客户端可检查故障脚本，不能算 Unity 实跑。
+2. 同一提交重跑时，失败诊断和成功归档可能同名。用 `gh api repos/gonglei007/GGFramework-Demo/actions/artifacts/17913299590/zip > output/unity.zip` 下载本轮原始 ZIP（使用 Bash 或 PowerShell 7.4 以上，事先创建 output 目录）。在知识库运行 `python tools/check/player_performance.py --archive output/unity.zip`，比对压缩包与六份记录。安装仓库检查依赖后运行 `python tools/check/check_quality.py --check`，核对提交、作业步骤和时间顺序。
 3. 在知识库运行 `python -m unittest discover -s tools/check -p test_receipt_evidence.py`。测试只改内存副本，分别模拟中途回退、账本少一行、错误退出码、错用其他作业和观测顺序错乱。即使更新文件摘要，仍须拒绝这些结果。
 
 ## 运行中断与复测

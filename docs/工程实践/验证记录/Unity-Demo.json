@@ -1,57 +1,57 @@
 {
   "schemaVersion": 1,
   "repository": "gonglei007/GGFramework-Demo",
-  "commit": "6ac62bbcaa48f05a9e19b5bef8b1bd054c66ca81",
+  "commit": "bc10873ea5cf67721b3bcff5521722cf03eae0c4",
   "unityVersion": "6000.7.0f1",
   "result": "Passed",
   "stages": [
     {
       "name": "sample-bundles",
-      "startedUtc": "2026-12-26T11:48:48.4220818+00:00",
-      "finishedUtc": "2026-12-26T11:49:24.3325190+00:00",
+      "startedUtc": "2026-12-26T12:31:05.8928450+00:00",
+      "finishedUtc": "2026-12-26T12:32:21.4783447+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
       "reports": [],
       "producedFiles": [
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/manifest.json",
-          "sha256": "a6bcddfdd41b3074645f5d4f1853e39f01b89928b95bb0cf3abe0db3db19a77c"
+          "sha256": "a6bcddfdd41b3074645f5d4f1853e39f01b89928b95bb0cf3abe0db3db19a77c",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/manifest.json"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency",
-          "sha256": "2599d268f4a996a85efadda25692ec2c913ad522549b0d52c9a30a80090ddd4d"
+          "sha256": "2599d268f4a996a85efadda25692ec2c913ad522549b0d52c9a30a80090ddd4d",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/HotUpdate/v3/checksums.json",
-          "sha256": "75a96303c8d4528f905a6abb9e22d1a6df69d243d85d03d76c6ad8855131d8ea"
+          "sha256": "75a96303c8d4528f905a6abb9e22d1a6df69d243d85d03d76c6ad8855131d8ea",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/HotUpdate/v3/checksums.json"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/table/v1/achieve.zip",
-          "sha256": "0602872c68a36f682d68f926e224b73aada5b07ed3f7411d456e223cb5decbbf"
+          "sha256": "0602872c68a36f682d68f926e224b73aada5b07ed3f7411d456e223cb5decbbf",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/table/v1/achieve.zip"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/asset/v2/delta.zip",
-          "sha256": "5ae206204f71a3ee10596baba7a59019bb4aa56a2da73610f8934d96ea396767"
+          "sha256": "5ae206204f71a3ee10596baba7a59019bb4aa56a2da73610f8934d96ea396767",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/asset/v2/delta.zip"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/release-sets/v2.json",
-          "sha256": "94523b79b949e531fc01da6be80de6a2ae295d771ef5b0e5ee761358708f12b6"
+          "sha256": "94523b79b949e531fc01da6be80de6a2ae295d771ef5b0e5ee761358708f12b6",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/release-sets/v2.json"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/release-sets/baseline.json",
-          "sha256": "ee6221a54a83015dfc4c005bc25bb6d1dc73c8988e660e9c6a8ee0da4662a58d"
+          "sha256": "ee6221a54a83015dfc4c005bc25bb6d1dc73c8988e660e9c6a8ee0da4662a58d",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/release-sets/baseline.json"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/bundle/v2/showcasehotfix-v2",
-          "sha256": "fb7273070b8f35fb39baabf407bb5ad07dd2e4a988467ae1d26a788a7b4086ba"
+          "sha256": "fb7273070b8f35fb39baabf407bb5ad07dd2e4a988467ae1d26a788a7b4086ba",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/bundle/v2/showcasehotfix-v2"
         }
       ]
     },
     {
       "name": "core-editmode",
-      "startedUtc": "2026-12-26T11:49:34.7622706+00:00",
-      "finishedUtc": "2026-12-26T11:51:26.8107041+00:00",
+      "startedUtc": "2026-12-26T12:32:32.5542992+00:00",
+      "finishedUtc": "2026-12-26T12:34:44.2851468+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": false,
@@ -59,8 +59,8 @@
       "reports": [
         {
           "kind": "nunit",
-          "total": 312,
-          "passed": 312,
+          "total": 313,
+          "passed": 313,
           "failed": 0,
           "skipped": 0,
           "inconclusive": 0,
@@ -1226,6 +1226,10 @@
               "result": "Passed"
             },
             {
+              "name": "GroupLifetimeTests.SnapshotsAndViewsCannotMutateTheLiveRegistry",
+              "result": "Passed"
+            },
+            {
               "name": "GroupLifetimeTests.TextureAndPrefabLeasesCannotReleaseAReplacementAfterClear",
               "result": "Passed"
             },
@@ -1314,7 +1318,7 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "ed5305717b0e79a41c244655c2eb7bacb84a613d7403bb8a1f1a7eca250e2d62"
+          "rawReportSha256": "2d5d0a991a32a4912557566d5dc81f6f7eef4a9a176ff2b41fe40f26b27590fc"
         },
         {
           "kind": "text",
@@ -1379,28 +1383,28 @@
             "UiBatch rejected writes=4096",
             "UiBatch accepted writes=64"
           ],
-          "rawReportSha256": "6d31666f8963bc8ed76191794e795bd6db398f1ad3e41bc8676ace7882686dd4",
+          "rawReportSha256": "3b5aa441c2634267f079e1fe1cc5b957f8e90232876947f58104439cb9cf21dd",
           "timing": {
             "Hz": 10000000,
             "before": [
+              896,
+              893,
+              897,
+              899,
               891,
-              890,
-              892,
-              1013,
-              984,
-              899,
-              899,
-              898
+              987,
+              898,
+              989
             ],
             "after": [
-              186,
+              192,
+              191,
+              212,
+              211,
+              193,
+              213,
               190,
-              189,
-              206,
-              205,
-              206,
-              188,
-              188
+              195
             ]
           }
         }
@@ -1409,8 +1413,8 @@
     },
     {
       "name": "optional-audio-playmode",
-      "startedUtc": "2026-12-26T11:51:37.2157992+00:00",
-      "finishedUtc": "2026-12-26T11:52:02.1968216+00:00",
+      "startedUtc": "2026-12-26T12:34:54.5898838+00:00",
+      "finishedUtc": "2026-12-26T12:35:19.0100216+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": true,
@@ -1485,22 +1489,22 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "720c484c3de09607b1c606f95b6c0457cf4da1721e6f25b95bccb8141d628813"
+          "rawReportSha256": "60ee51d8d6dc91ad61956f0e98b9997aa79d2418ead6ab748eadbec38e7ec21e"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-smoke",
-      "startedUtc": "2026-12-26T11:52:12.5281437+00:00",
-      "finishedUtc": "2026-12-26T11:53:55.0113785+00:00",
+      "startedUtc": "2026-12-26T12:35:29.2937157+00:00",
+      "finishedUtc": "2026-12-26T12:37:14.9980632+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 239,
+          "passedAssertions": 241,
           "assertions": [
             "PASS: FSM guard rejects without coins",
             "PASS: Typed event delivers payload",
@@ -1726,6 +1730,8 @@
             "PASS: Late successful refresh cannot restore a logged-out game server session",
             "PASS: Flow owns a borrowed scene until teardown",
             "PASS: Group release preserves the replacement prefab",
+            "PASS: Failed UI initialization releases owned backend and retries",
+            "PASS: Single socket cancellation and timeout preserve the live connection",
             "PASS: Disposed socket suppresses remaining push subscribers",
             "PASS: WebSocket handshake returns a session and initial push",
             "PASS: WebSocket request echoes Unicode",
@@ -1783,6 +1789,8 @@
             "WebSocket peer close reconnects with a new session",
             "Flow owns a borrowed scene until teardown",
             "Group release preserves the replacement prefab",
+            "Failed UI initialization releases owned backend and retries",
+            "Single socket cancellation and timeout preserve the live connection",
             "Disposed socket suppresses remaining push subscribers",
             "WebSocket request succeeds after reconnect",
             "WebSocket disconnect cancels a pending reconnect",
@@ -1961,15 +1969,15 @@
             "Scope back destroys old page cards and preserves the shared badge",
             "Scope reopening Inventory rejects its own stale load and restores holds"
           ],
-          "rawReportSha256": "e0066cfc7f8446dc5a8eae84afc07e04806f1e0bc5b9530e642bcd18369ad463"
+          "rawReportSha256": "8423ef510ccdea37799f5c3e5e48d4c0ca2c9f81b9795636306ad3ab5f8c66f8"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-lifecycle",
-      "startedUtc": "2026-12-26T11:54:05.3751166+00:00",
-      "finishedUtc": "2026-12-26T11:54:26.1670987+00:00",
+      "startedUtc": "2026-12-26T12:37:25.3005705+00:00",
+      "finishedUtc": "2026-12-26T12:37:46.3902757+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2209,8 +2217,8 @@
     },
     {
       "name": "editor-startup",
-      "startedUtc": "2026-12-26T11:54:36.5085346+00:00",
-      "finishedUtc": "2026-12-26T11:55:14.9787211+00:00",
+      "startedUtc": "2026-12-26T12:37:56.6680040+00:00",
+      "finishedUtc": "2026-12-26T12:38:36.7344346+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2409,30 +2417,30 @@
     },
     {
       "name": "windows-player-build",
-      "startedUtc": "2026-12-26T11:55:25.2805420+00:00",
-      "finishedUtc": "2026-12-26T11:56:24.5048665+00:00",
+      "startedUtc": "2026-12-26T12:38:47.0596981+00:00",
+      "finishedUtc": "2026-12-26T12:41:08.5087490+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
       "reports": [],
       "producedFiles": [
         {
-          "file": "output/showcase/GGFrameworkDemo.exe",
-          "sha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab"
+          "sha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab",
+          "file": "output/showcase/GGFrameworkDemo.exe"
         }
       ]
     },
     {
       "name": "player-smoke",
-      "startedUtc": "2026-12-26T11:56:34.9232821+00:00",
-      "finishedUtc": "2026-12-26T11:57:55.7126382+00:00",
+      "startedUtc": "2026-12-26T12:41:19.2026885+00:00",
+      "finishedUtc": "2026-12-26T12:42:54.4653677+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 238,
+          "passedAssertions": 240,
           "assertions": [
             "PASS: FSM guard rejects without coins",
             "PASS: Typed event delivers payload",
@@ -2657,6 +2665,8 @@
             "PASS: Late successful refresh cannot restore a logged-out game server session",
             "PASS: Flow owns a borrowed scene until teardown",
             "PASS: Group release preserves the replacement prefab",
+            "PASS: Failed UI initialization releases owned backend and retries",
+            "PASS: Single socket cancellation and timeout preserve the live connection",
             "PASS: Disposed socket suppresses remaining push subscribers",
             "PASS: WebSocket handshake returns a session and initial push",
             "PASS: WebSocket request echoes Unicode",
@@ -2714,6 +2724,8 @@
             "WebSocket peer close reconnects with a new session",
             "Flow owns a borrowed scene until teardown",
             "Group release preserves the replacement prefab",
+            "Failed UI initialization releases owned backend and retries",
+            "Single socket cancellation and timeout preserve the live connection",
             "Disposed socket suppresses remaining push subscribers",
             "WebSocket request succeeds after reconnect",
             "WebSocket disconnect cancels a pending reconnect",
@@ -2892,15 +2904,15 @@
             "Scope back destroys old page cards and preserves the shared badge",
             "Scope reopening Inventory rejects its own stale load and restores holds"
           ],
-          "rawReportSha256": "2c74bdea495799602fdd9eb1d8f218b0de33636ee37bff505644b8b219360aa4"
+          "rawReportSha256": "36e09c3db388833d42aa7aa7e4470463eecd01bf1ef4aa8ca18f3d57b6034411"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "player-ugui",
-      "startedUtc": "2026-12-26T11:57:55.7166638+00:00",
-      "finishedUtc": "2026-12-26T11:58:00.5998311+00:00",
+      "startedUtc": "2026-12-26T12:42:54.4731562+00:00",
+      "finishedUtc": "2026-12-26T12:42:59.5613116+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": true,
@@ -2940,8 +2952,8 @@
     },
     {
       "name": "player-lifecycle",
-      "startedUtc": "2026-12-26T11:58:00.6029962+00:00",
-      "finishedUtc": "2026-12-26T11:58:04.5972971+00:00",
+      "startedUtc": "2026-12-26T12:42:59.5663069+00:00",
+      "finishedUtc": "2026-12-26T12:43:03.8577097+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -3023,8 +3035,8 @@
     },
     {
       "name": "player-startup",
-      "startedUtc": "2026-12-26T11:58:04.5998999+00:00",
-      "finishedUtc": "2026-12-26T11:58:20.7216588+00:00",
+      "startedUtc": "2026-12-26T12:43:03.8633715+00:00",
+      "finishedUtc": "2026-12-26T12:43:20.1391583+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -3223,9 +3235,9 @@
     }
   ],
   "environment": {
-    "batchmode": true,
-    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf",
     "os": "Microsoft Windows 10.0.26300",
-    "architecture": "X64"
+    "architecture": "X64",
+    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf",
+    "batchmode": true
   }
 }
