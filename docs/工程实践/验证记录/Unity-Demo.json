@@ -1,57 +1,57 @@
 {
   "schemaVersion": 1,
   "repository": "gonglei007/GGFramework-Demo",
-  "commit": "6183ce720e9c19ef7926127ceb4b4ef617ca53ca",
+  "commit": "6ac62bbcaa48f05a9e19b5bef8b1bd054c66ca81",
   "unityVersion": "6000.7.0f1",
   "result": "Passed",
   "stages": [
     {
       "name": "sample-bundles",
-      "startedUtc": "2026-12-26T09:30:17.3829105+00:00",
-      "finishedUtc": "2026-12-26T09:30:53.9510712+00:00",
+      "startedUtc": "2026-12-26T11:48:48.4220818+00:00",
+      "finishedUtc": "2026-12-26T11:49:24.3325190+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
       "reports": [],
       "producedFiles": [
         {
-          "sha256": "a6bcddfdd41b3074645f5d4f1853e39f01b89928b95bb0cf3abe0db3db19a77c",
-          "file": "Assets/StreamingAssets/ShowcaseBundles/manifest.json"
+          "file": "Assets/StreamingAssets/ShowcaseBundles/manifest.json",
+          "sha256": "a6bcddfdd41b3074645f5d4f1853e39f01b89928b95bb0cf3abe0db3db19a77c"
         },
         {
-          "sha256": "2599d268f4a996a85efadda25692ec2c913ad522549b0d52c9a30a80090ddd4d",
-          "file": "Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency"
+          "file": "Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency",
+          "sha256": "2599d268f4a996a85efadda25692ec2c913ad522549b0d52c9a30a80090ddd4d"
         },
         {
-          "sha256": "75a96303c8d4528f905a6abb9e22d1a6df69d243d85d03d76c6ad8855131d8ea",
-          "file": "Assets/StreamingAssets/ShowcaseBundles/HotUpdate/v3/checksums.json"
+          "file": "Assets/StreamingAssets/ShowcaseBundles/HotUpdate/v3/checksums.json",
+          "sha256": "75a96303c8d4528f905a6abb9e22d1a6df69d243d85d03d76c6ad8855131d8ea"
         },
         {
-          "sha256": "0602872c68a36f682d68f926e224b73aada5b07ed3f7411d456e223cb5decbbf",
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/table/v1/achieve.zip"
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/table/v1/achieve.zip",
+          "sha256": "0602872c68a36f682d68f926e224b73aada5b07ed3f7411d456e223cb5decbbf"
         },
         {
-          "sha256": "5ae206204f71a3ee10596baba7a59019bb4aa56a2da73610f8934d96ea396767",
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/asset/v2/delta.zip"
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/asset/v2/delta.zip",
+          "sha256": "5ae206204f71a3ee10596baba7a59019bb4aa56a2da73610f8934d96ea396767"
         },
         {
-          "sha256": "94523b79b949e531fc01da6be80de6a2ae295d771ef5b0e5ee761358708f12b6",
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/release-sets/v2.json"
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/release-sets/v2.json",
+          "sha256": "94523b79b949e531fc01da6be80de6a2ae295d771ef5b0e5ee761358708f12b6"
         },
         {
-          "sha256": "ee6221a54a83015dfc4c005bc25bb6d1dc73c8988e660e9c6a8ee0da4662a58d",
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/release-sets/baseline.json"
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/release-sets/baseline.json",
+          "sha256": "ee6221a54a83015dfc4c005bc25bb6d1dc73c8988e660e9c6a8ee0da4662a58d"
         },
         {
-          "sha256": "fb7273070b8f35fb39baabf407bb5ad07dd2e4a988467ae1d26a788a7b4086ba",
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/bundle/v2/showcasehotfix-v2"
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/bundle/v2/showcasehotfix-v2",
+          "sha256": "fb7273070b8f35fb39baabf407bb5ad07dd2e4a988467ae1d26a788a7b4086ba"
         }
       ]
     },
     {
       "name": "core-editmode",
-      "startedUtc": "2026-12-26T09:31:04.6874378+00:00",
-      "finishedUtc": "2026-12-26T09:32:54.7931660+00:00",
+      "startedUtc": "2026-12-26T11:49:34.7622706+00:00",
+      "finishedUtc": "2026-12-26T11:51:26.8107041+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": false,
@@ -1314,7 +1314,7 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "149b9211d42109b5dbe6e6721594c106f0c79fb61d6809b506bf35e2a48ec46d"
+          "rawReportSha256": "ed5305717b0e79a41c244655c2eb7bacb84a613d7403bb8a1f1a7eca250e2d62"
         },
         {
           "kind": "text",
@@ -1379,28 +1379,28 @@
             "UiBatch rejected writes=4096",
             "UiBatch accepted writes=64"
           ],
-          "rawReportSha256": "0f30c9278bbcf20b6493499f625e4c38e5db99cab544320204d37628b7cf5eb2",
+          "rawReportSha256": "6d31666f8963bc8ed76191794e795bd6db398f1ad3e41bc8676ace7882686dd4",
           "timing": {
             "Hz": 10000000,
             "before": [
-              892,
-              885,
-              979,
               891,
+              890,
               892,
-              875,
-              871,
-              934
+              1013,
+              984,
+              899,
+              899,
+              898
             ],
             "after": [
-              187,
-              185,
-              207,
-              188,
+              186,
               190,
-              188,
+              189,
+              206,
               205,
-              209
+              206,
+              188,
+              188
             ]
           }
         }
@@ -1409,8 +1409,8 @@
     },
     {
       "name": "optional-audio-playmode",
-      "startedUtc": "2026-12-26T09:33:05.1450619+00:00",
-      "finishedUtc": "2026-12-26T09:33:26.6638668+00:00",
+      "startedUtc": "2026-12-26T11:51:37.2157992+00:00",
+      "finishedUtc": "2026-12-26T11:52:02.1968216+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": true,
@@ -1485,15 +1485,15 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "823723df6608899041c1010da571cb08990267c8ccb3786efd7f47b3ec51264e"
+          "rawReportSha256": "720c484c3de09607b1c606f95b6c0457cf4da1721e6f25b95bccb8141d628813"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-smoke",
-      "startedUtc": "2026-12-26T09:33:36.9438348+00:00",
-      "finishedUtc": "2026-12-26T09:35:22.1277323+00:00",
+      "startedUtc": "2026-12-26T11:52:12.5281437+00:00",
+      "finishedUtc": "2026-12-26T11:53:55.0113785+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -1968,8 +1968,8 @@
     },
     {
       "name": "editor-lifecycle",
-      "startedUtc": "2026-12-26T09:35:32.4148506+00:00",
-      "finishedUtc": "2026-12-26T09:35:53.1103652+00:00",
+      "startedUtc": "2026-12-26T11:54:05.3751166+00:00",
+      "finishedUtc": "2026-12-26T11:54:26.1670987+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2209,8 +2209,8 @@
     },
     {
       "name": "editor-startup",
-      "startedUtc": "2026-12-26T09:36:03.4291157+00:00",
-      "finishedUtc": "2026-12-26T09:36:46.0095643+00:00",
+      "startedUtc": "2026-12-26T11:54:36.5085346+00:00",
+      "finishedUtc": "2026-12-26T11:55:14.9787211+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2409,23 +2409,23 @@
     },
     {
       "name": "windows-player-build",
-      "startedUtc": "2026-12-26T09:36:56.3069764+00:00",
-      "finishedUtc": "2026-12-26T09:37:54.3678601+00:00",
+      "startedUtc": "2026-12-26T11:55:25.2805420+00:00",
+      "finishedUtc": "2026-12-26T11:56:24.5048665+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
       "reports": [],
       "producedFiles": [
         {
-          "sha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab",
-          "file": "output/showcase/GGFrameworkDemo.exe"
+          "file": "output/showcase/GGFrameworkDemo.exe",
+          "sha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab"
         }
       ]
     },
     {
       "name": "player-smoke",
-      "startedUtc": "2026-12-26T09:38:04.6845201+00:00",
-      "finishedUtc": "2026-12-26T09:39:26.3880931+00:00",
+      "startedUtc": "2026-12-26T11:56:34.9232821+00:00",
+      "finishedUtc": "2026-12-26T11:57:55.7126382+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -2899,8 +2899,8 @@
     },
     {
       "name": "player-ugui",
-      "startedUtc": "2026-12-26T09:39:26.3911205+00:00",
-      "finishedUtc": "2026-12-26T09:39:30.6723072+00:00",
+      "startedUtc": "2026-12-26T11:57:55.7166638+00:00",
+      "finishedUtc": "2026-12-26T11:58:00.5998311+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": true,
@@ -2940,8 +2940,8 @@
     },
     {
       "name": "player-lifecycle",
-      "startedUtc": "2026-12-26T09:39:30.6750544+00:00",
-      "finishedUtc": "2026-12-26T09:39:34.5856922+00:00",
+      "startedUtc": "2026-12-26T11:58:00.6029962+00:00",
+      "finishedUtc": "2026-12-26T11:58:04.5972971+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -3023,8 +3023,8 @@
     },
     {
       "name": "player-startup",
-      "startedUtc": "2026-12-26T09:39:34.5884070+00:00",
-      "finishedUtc": "2026-12-26T09:39:49.7408732+00:00",
+      "startedUtc": "2026-12-26T11:58:04.5998999+00:00",
+      "finishedUtc": "2026-12-26T11:58:20.7216588+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -3223,9 +3223,9 @@
     }
   ],
   "environment": {
+    "batchmode": true,
     "editorProductVersion": "6000.7.0f1_ea2b73bb28cf",
     "os": "Microsoft Windows 10.0.26300",
-    "batchmode": true,
     "architecture": "X64"
   }
 }

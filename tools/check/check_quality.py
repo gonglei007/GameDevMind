@@ -13,6 +13,7 @@ import re
 import player_performance as perf
 import receipt_evidence as receipt
 import motion_evidence as motion
+import pursuit_evidence as pursuit
 import weak_evidence
 import failure_evidence
 import settlement_evidence
@@ -296,6 +297,8 @@ def check_evidence(root, audit, targets):
                     article.evidence[-1].update(android=android, phone=phone)
                 if "witness" in item:
                     article.evidence[-1]["witness"] = item["witness"]
+                elif repo == DEMO and ident in pursuit.TOPICS:
+                    article.evidence[-1]["witness"] = "Unity-Pursuit.json · " + item["stage"]
                 elif repo == DEMO and ident in motion.TOPICS:
                     article.evidence[-1]["witness"] = "Unity-Motion.json · " + item["stage"]
                 elif repo == DEMO and ident in receipt.TOPICS:
@@ -775,6 +778,17 @@ def render(audit: Audit, root: Path = ROOT) -> str:
                           f"角色退离侧墙后，镜头恢复至 {frames[-1]['arm']:.2f} 米。", "",
                           "物理、摄像机控制和角色共用这次作业。验证了固定场景的几何与色块可见性，"
                           "未测动画、真机或镜头舒适度。", ""]
+            if (root / pursuit.RAW).is_file():
+                trials = pursuit.replay(json.loads((root / pursuit.RAW).read_bytes()))
+                lines += ["### Unity 游戏 AI 寻路与目标恢复", "",
+                          link("绕障、停追与重新寻路", pursuit.GUIDE.as_posix()) + " · "
+                          + link("逐条轨迹", pursuit.RAW.as_posix()) + " · "
+                          + link("作业与范围", item["source"], pursuit.SCOPE), "",
+                          f"两轮反向追击共 {sum(len(t['rows']) for t in trials)} 条记录。"
+                          f"目标丢失后共待机 {sum(t['idle'] for t in trials)} 帧，"
+                          f"最大漂移 {max(t['drift'] for t in trials):.3f} 米。"
+                          f"撤障后均穿过原障碍区，最大到达误差约为 {max(t['error'] for t in trials):.3f} 米。", "",
+                          "与角色和镜头共用一次 CI。感知由脚本触发，未测视野判断、群体避让或移动设备。", ""]
             guide = journey.GUIDE.as_posix()
             phone = item.get("phone")
             status = ("真机两轮冷启动未执行（`NotRun`）。" if not phone else
@@ -814,6 +828,7 @@ def render(audit: Audit, root: Path = ROOT) -> str:
             lines += ["", "<details>", "<summary>核对 Unity 断言和产物</summary>", "",
                       "[桌面回归](工程实践/验证记录/Unity-Demo.json) · [性能实测](工程实践/验证记录/Windows-Performance.json) · "
                       "[结算联调](工程实践/验证记录/Unity-Settlement.json) · [角色与镜头](工程实践/验证记录/Unity-Motion.json) · "
+                      "[NPC 追击](工程实践/验证记录/Unity-Pursuit.json) · "
                       "[安卓构建](工程实践/验证记录/Android-Demo.json)", ""]
             lines += [f"- {item['scope']}　`{item['witness']}`" for _, item in rows]
             lines += ["", "</details>"]
