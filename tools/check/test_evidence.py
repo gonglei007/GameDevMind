@@ -244,9 +244,11 @@ class ProvenanceTests(unittest.TestCase):
                 check_android({**run, "android_sha256": digest(modified)}, modified, done)
 
     def test_each_player_step_requires_one_success_on_android_job(self):
+        from motion_evidence import STEP as MOTION
         from receipt_evidence import STEP as SETTLE
         from player_performance import STEP
         run = dict(self.run_info, repository=DEMO, topics={
+            "3.3.1": {"jobs": [42], "step": MOTION},
             "3.1.3": {"jobs": [42], "step": STEP}, "3.2.5": {"jobs": [42], "step": SETTLE}})
         meta = dict(self.meta, repository={"full_name": DEMO}, path=WORKFLOWS[DEMO])
         android = {"name": ANDROID_STEP, "conclusion": "success"}
@@ -257,11 +259,13 @@ class ProvenanceTests(unittest.TestCase):
             health.validate_jobs(run, meta, {"jobs": [job]})
 
         settle = {"name": SETTLE, "conclusion": "success"}
-        validate(success, settle)
-        for base, target in ((settle, success), (success, settle)):
+        steps = [success, settle, {"name": MOTION, "conclusion": "success"}]
+        validate(*steps)
+        for target in steps:
+            base = [s for s in steps if s != target]
             for extra in [[], [dict(target, conclusion="skipped")], [target, target]]:
                 with self.assertRaisesRegex(ValueError, "测试步骤"):
-                    validate(base, *extra)
+                    validate(*base, *extra)
 
     def test_android_step_must_run_on_the_same_job(self):
         run = dict(self.run_info, repository=DEMO, topics={"4.3.3": {"jobs": [42]}})
@@ -281,7 +285,7 @@ class ProvenanceTests(unittest.TestCase):
         self.assertEqual({c["file"]: (c["stage"], len(c["required"])) for c in cases}, {
             "reconnect-session-boundary": ("startup", 8),
             "refresh-replay-boundary": ("startup", 10),
-            "hot-release-fallback": ("smoke", 90),
+            "hot-release-fallback": ("smoke", 96),
         })
         for invalid in ([], cases + [cases[0]], [{**cases[0], "topics": ["missing"]}],
                         [{**cases[0], "modules": ["one"]}], [{**cases[0], "stage": "unknown"}]):

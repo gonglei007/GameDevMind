@@ -12,6 +12,7 @@ import re
 
 import player_performance as perf
 import receipt_evidence as receipt
+import motion_evidence as motion
 import weak_evidence
 import failure_evidence
 import settlement_evidence
@@ -295,6 +296,8 @@ def check_evidence(root, audit, targets):
                     article.evidence[-1].update(android=android, phone=phone)
                 if "witness" in item:
                     article.evidence[-1]["witness"] = item["witness"]
+                elif repo == DEMO and ident in motion.TOPICS:
+                    article.evidence[-1]["witness"] = "Unity-Motion.json · " + item["stage"]
                 elif repo == DEMO and ident in receipt.TOPICS:
                     article.evidence[-1]["witness"] = "Unity-Settlement.json · " + item["stage"]
                 elif repo == DEMO and ident in perf.TOPICS:
@@ -760,6 +763,18 @@ def render(audit: Audit, root: Path = ROOT) -> str:
                           f"最终余额 {trace['events'][-1]['label']}。旧回执未覆盖新快照，同键冲突未入账。", "",
                           "与图形实验共用一次 CI。仅核对回环 TCP、SQLite 和 Text 组件值，"
                           "未覆盖真实支付、跨机故障或屏幕显示。", ""]
+            if (root / motion.RAW).is_file():
+                frames = motion.replay(json.loads((root / motion.RAW).read_bytes()))
+                edges = [s for s in frames if not s["ray"] and s["hit"] > 0]
+                lines += ["### Unity 角色碰撞与镜头恢复", "",
+                          link("移动、遮挡与恢复实测", motion.GUIDE.as_posix()) + " · "
+                          + link("逐步观测", motion.RAW.as_posix()) + " · "
+                          + link("作业与范围", item["source"], motion.SCOPE), "",
+                          f"Windows D3D11 两轮共 {len(frames)} 步，原位和修正后共 {len(frames)*2} 次像素读回。"
+                          f"中心射线未中、球扫命中 {len(edges)} 步。"
+                          f"角色退离侧墙后，镜头恢复至 {frames[-1]['arm']:.2f} 米。", "",
+                          "物理、摄像机控制和角色共用这次作业。验证了固定场景的几何与色块可见性，"
+                          "未测动画、真机或镜头舒适度。", ""]
             guide = journey.GUIDE.as_posix()
             phone = item.get("phone")
             status = ("真机两轮冷启动未执行（`NotRun`）。" if not phone else
@@ -798,7 +813,8 @@ def render(audit: Audit, root: Path = ROOT) -> str:
         if first["kind"] == "ci" and first["repository"] == DEMO:
             lines += ["", "<details>", "<summary>核对 Unity 断言和产物</summary>", "",
                       "[桌面回归](工程实践/验证记录/Unity-Demo.json) · [性能实测](工程实践/验证记录/Windows-Performance.json) · "
-                      "[结算联调](工程实践/验证记录/Unity-Settlement.json) · [安卓构建](工程实践/验证记录/Android-Demo.json)", ""]
+                      "[结算联调](工程实践/验证记录/Unity-Settlement.json) · [角色与镜头](工程实践/验证记录/Unity-Motion.json) · "
+                      "[安卓构建](工程实践/验证记录/Android-Demo.json)", ""]
             lines += [f"- {item['scope']}　`{item['witness']}`" for _, item in rows]
             lines += ["", "</details>"]
         lines.append("")
