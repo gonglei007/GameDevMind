@@ -53,13 +53,13 @@
     "record": "完整回归",
     "version": "Unity 6000.7.0f1",
     "environment": "Windows x64 Mono",
-    "revision": "b5cb6954a711671d1533f3144e473252ae0f7124",
+    "revision": "0bd04764f1eca8a49668400ed35e84ac1d365475",
     "topics": {
       "1.1.6": {
         "scope": "资源引用",
         "stage": "editor-smoke",
         "jobs": [
-          160414264144
+          160424527139
         ],
         "witness": "PASS: Groups repeated config borrows add no holds"
       },
@@ -67,7 +67,7 @@
         "scope": "状态与复用",
         "stage": "editor-smoke",
         "jobs": [
-          160414264144
+          160424527139
         ],
         "witness": "PASS: Pool reuses same instance"
       },
@@ -75,7 +75,7 @@
         "scope": "启动与退出",
         "stage": "editor-startup",
         "jobs": [
-          160414264144
+          160424527139
         ],
         "witness": "PASS: Scope scene commit destroys a replaced asset exactly once after the last hold"
       },
@@ -83,7 +83,7 @@
         "scope": "取消与重连",
         "stage": "editor-smoke",
         "jobs": [
-          160414264144
+          160424527139
         ],
         "witness": "PASS: WebSocket peer close reconnects with a new session"
       },
@@ -91,7 +91,7 @@
         "scope": "特效租约",
         "stage": "editor-smoke",
         "jobs": [
-          160414264144
+          160424527139
         ],
         "witness": "PASS: Groups concurrent effects share one prefab handle"
       },
@@ -99,7 +99,7 @@
         "scope": "页面与窗口",
         "stage": "editor-smoke",
         "jobs": [
-          160414264144
+          160424527139
         ],
         "witness": "PASS: Scope reopening Inventory rejects its own stale load and restores holds"
       },
@@ -107,7 +107,7 @@
         "scope": "身份切换",
         "stage": "player-startup",
         "jobs": [
-          160414264144
+          160424527139
         ],
         "witness": "PASS: Scope account replacement clears old page window room and account"
       },
@@ -116,14 +116,14 @@
         "stage": "player-smoke",
         "witness": "PASS: Release failed candidates preserve the readable table and live Lua reward",
         "jobs": [
-          160414264144
+          160424527139
         ]
       },
       "4.3.3": {
         "scope": "构建与回归",
         "stage": "windows-player-build",
         "jobs": [
-          160414264144
+          160424527139
         ],
         "witness": "output/showcase/GGFrameworkDemo.exe"
       },
@@ -131,7 +131,7 @@
         "scope": "本地版本回退",
         "stage": "editor-smoke",
         "jobs": [
-          160414264144
+          160424527139
         ],
         "witness": "PASS: Hot update rejects corrupt v3 and still reads v2"
       },
@@ -140,14 +140,14 @@
         "stage": "player-startup",
         "witness": "PASS: Recovery faults Payment 401 and 503 each reach the server once without refresh or replay",
         "jobs": [
-          160414264144
+          160424527139
         ]
       },
       "3.1.3": {
         "scope": "性能与渲染对照",
         "stage": "performance-pool",
         "jobs": [
-          160414264144
+          160424527139
         ],
         "step": "Measure Windows Player before and after in D3D11"
       },
@@ -155,7 +155,7 @@
         "scope": "性能与渲染对照",
         "stage": "performance-ui",
         "jobs": [
-          160414264144
+          160424527139
         ],
         "step": "Measure Windows Player before and after in D3D11"
       },
@@ -163,7 +163,7 @@
         "scope": "性能与渲染对照",
         "stage": "performance-grid",
         "jobs": [
-          160414264144
+          160424527139
         ],
         "step": "Measure Windows Player before and after in D3D11"
       },
@@ -171,7 +171,7 @@
         "scope": "性能与渲染对照",
         "stage": "performance-effects",
         "jobs": [
-          160414264144
+          160424527139
         ],
         "step": "Measure Windows Player before and after in D3D11"
       },
@@ -179,7 +179,7 @@
         "scope": "性能与渲染对照",
         "stage": "performance-room",
         "jobs": [
-          160414264144
+          160424527139
         ],
         "step": "Measure Windows Player before and after in D3D11"
       },
@@ -188,7 +188,7 @@
         "stage": "receipt-connection",
         "step": "Verify Windows Player settlement across server restarts",
         "jobs": [
-          160414264144
+          160424527139
         ]
       },
       "2.2.2": {
@@ -196,7 +196,7 @@
         "stage": "receipt-commit",
         "step": "Verify Windows Player settlement across server restarts",
         "jobs": [
-          160414264144
+          160424527139
         ]
       },
       "3.2.4": {
@@ -204,7 +204,7 @@
         "stage": "receipt-replay",
         "step": "Verify Windows Player settlement across server restarts",
         "jobs": [
-          160414264144
+          160424527139
         ]
       },
       "3.2.5": {
@@ -212,7 +212,7 @@
         "stage": "receipt-recovery",
         "step": "Verify Windows Player settlement across server restarts",
         "jobs": [
-          160414264144
+          160424527139
         ]
       }
     },
@@ -221,17 +221,17 @@
     "level": "unity",
     "boundary": "Windows 桌面 11 个阶段通过。同一 D3D11 开发版 Player 采集 3,200 帧逐帧对照与 8 次进退场的 800 个绘制帧。另启无图形 Player 与独立服务端联调，核对 11 次观测和 3 次账本快照。Android 仅构建 ARM64 IL2CPP 开发包，未测真机、GPU 耗时或生产负载。",
     "kind": "ci",
-    "run_id": 51869150169,
-    "results_sha256": "8f61a025fbb3b475922bcecc6ed86e4c567f4e46937eabb46d9341ce24ec1b97",
-    "lock_sha256": "394dca7a0d5214363ddb554169dbadc471133e7d50c75af3721eb4d4dbafece2",
-    "contract_sha256": "81da1a53b28e58db186720289218de06eb1b7e65df101dad42e3b3de9b5d8119",
-    "attempt": 4,
+    "run_id": 51885983247,
+    "results_sha256": "e48db4fdb4fa8d99fc013505f46a28f1916d30a34f13eb5ee4cf0120b37b99d6",
+    "lock_sha256": "4f23b3c7541fd0be6a35292c6beb75636f359d1b3eb3b1a7ee3c28284e7816ce",
+    "contract_sha256": "659561adf4718af3aad8c741a9266a1ffd095d3254d161221905b3869eb3e392",
+    "attempt": 1,
     "artifact": {
-      "id": 17887959786,
-      "digest": "sha256:b39d05b42cfcf3e2887396ab65964b8aa216b294111138315971fb5f2ed4763d",
-      "expires_at": "2027-01-09T03:10:35Z"
+      "id": 17889063910,
+      "digest": "sha256:7d10eba9e770a583ed209f63d6bf0ab33a11f57799029751da015eff1e2f0065",
+      "expires_at": "2027-01-09T03:35:59Z"
     },
-    "android_sha256": "8ffb84aed9fdf09ca91bdd480ee7ee7ee4c80e63ad030e9f60e110301e677425",
+    "android_sha256": "16a77ca949b045b0db3fec5c49467bedcf98a01250e53ba838c904c1f9e7f2fd",
     "android_fixtures": 96,
     "cross_cases": [
       {
@@ -395,13 +395,18 @@
           "Release rejects stale edges while restoring authenticated local content",
           "Release transport deadline leaves local recovery usable",
           "Release protected login survives repeated authentication rejection and cancellation",
+          "Release fences both failed withdrawal writes until storage recovers",
+          "Release primary journal survives an unwritable withdrawal intent across restart",
+          "Release online policy requires verified authorization before offline recovery",
+          "Release classifies invalid business data and keeps healthy fallback across launches",
+          "Release avoids a failed primary across fifty nested payloads with one mirror switch",
           "Release protected startup retains real content under a persistent root",
           "Release set prunes retired installations after healing a stale mirror"
         ]
       }
     ],
-    "performance_sha256": "b5cf9ae968822221f086d65887ac6478ea43a39cb37ade873318a6c40e6e017c",
-    "settlement_sha256": "36e04fe1721d51ca33d170a52da7d3da66c3673405af3ea50ffdb09465fa575e"
+    "performance_sha256": "5227e3ad30264a93b551acb101aa33cb5bc0413af7edbf2d8d2728923a439d5f",
+    "settlement_sha256": "9c39aeb754e0fcdd8bb917f1294a598723c85bdee3c16dca9c1ad4803a4799b5"
   },
   {
     "source": "docs/仓库CI验证.md",
