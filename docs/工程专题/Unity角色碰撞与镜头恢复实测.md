@@ -31,7 +31,7 @@
 
 ## 同一轮的实测数据
 
-2026-12-26 · Windows x64 Mono Development · Unity 6000.7.0f1 · D3D11。[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51940768800/job/160597164019) · [两轮逐步记录](../工程实践/验证记录/Unity-Motion.json) · [Player 脚本](https://github.com/gonglei007/GGFramework-Demo/blob/6ac62bbcaa48f05a9e19b5bef8b1bd054c66ca81/unity_project/Assets/FrameworkShowcase/MotionPlayer.cs) · [校验器](https://github.com/gonglei007/GGFramework-Demo/blob/6ac62bbcaa48f05a9e19b5bef8b1bd054c66ca81/tools/ci/motion.py)
+2026-12-26 · Windows x64 Mono Development · Unity 6000.7.0f1 · D3D11。[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51945949553/job/160606996032) · [两轮逐步记录](../工程实践/验证记录/Unity-Motion.json) · [Player 脚本](https://github.com/gonglei007/GGFramework-Demo/blob/bc10873ea5cf67721b3bcff5521722cf03eae0c4/unity_project/Assets/FrameworkShowcase/MotionPlayer.cs) · [校验器](https://github.com/gonglei007/GGFramework-Demo/blob/bc10873ea5cf67721b3bcff5521722cf03eae0c4/tools/ci/motion.py)
 
 下表摘自第一轮，位置和距离单位为米，末两列为像素数。图和表都从原始数据生成。第二轮重新创建角色、墙、挡板和相机，逐步比较两轮的位置、球扫距离和镜头距离。
 
@@ -64,7 +64,7 @@
 
 ## 如何复跑和判错
 
-1. 按[固定版本说明](https://github.com/gonglei007/GGFramework-Demo/blob/6ac62bbcaa48f05a9e19b5bef8b1bd054c66ca81/documents/player-motion.md)重建 Windows Mono Development Player。使用带图形设备的桌面，在 Demo 根目录运行 `python tools/ci/motion.py --output output/motion-01`，每次用新目录。失败时先查 `motion-private/player.log`。
+1. 按[固定版本说明](https://github.com/gonglei007/GGFramework-Demo/blob/bc10873ea5cf67721b3bcff5521722cf03eae0c4/documents/player-motion.md)重建 Windows Mono Development Player。使用带图形设备的桌面，在 Demo 根目录运行 `python tools/ci/motion.py --output output/motion-01`，每次用新目录。失败时先查 `motion-private/player.log`。
 2. 按[同轮归档复核步骤](Unity客户端与服务端结算联调.md#怎样复跑和否决结果)下载原始 ZIP，核验六份记录和摘要。归档过期后仍可检查仓内记录，无法再比对原 ZIP。
 3. 运行 `python -m unittest discover -s tools/check -p test_motion_evidence.py`。反例包括人为移除一次顶墙标记、把边缘球扫改成未命中、把恢复首步改成满距离、伪造原位蓝色像素和删去第二轮。即使最后坐标正确，这些记录也应被拒绝。
 

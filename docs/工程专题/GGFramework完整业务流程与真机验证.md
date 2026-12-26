@@ -2,13 +2,13 @@
 
 按问题查找　[切换帐号后数据串了](../按遇到的问题查找.md#切换帐号后数据串了) · [热更新后无法进入游戏](../按遇到的问题查找.md#热更新后无法进入游戏)
 
-[工程专题](README.md) · [工程验证](../工程实践/GGFramework工程验证.md#完整回归) · [五条路径的操作入口](https://github.com/gonglei007/GGFramework-Demo/blob/6ac62bbcaa48f05a9e19b5bef8b1bd054c66ca81/documents/cross-module-regression.md#从登录到连续重玩) · [真机复测](#真机复测)
+[工程专题](README.md) · [工程验证](../工程实践/GGFramework工程验证.md#完整回归) · [五条路径的操作入口](https://github.com/gonglei007/GGFramework-Demo/blob/bc10873ea5cf67721b3bcff5521722cf03eae0c4/documents/cross-module-regression.md#从登录到连续重玩) · [真机复测](#真机复测)
 
 玩家断线时换了帐号，重新进入大厅后连打三局。即使每一局都能打开，旧帐号的积分也可能落到新帐号上，或者每退出一局就多留一个订阅。判断恢复成功，要同时看**谁还可以写、哪些数据能读、哪些对象应该已经消失**。
 
 ## 实测与复现
 
-Unity 6000.7.0f1，Windows x64 Mono，GGHotUpdate preview.9、Transport preview.6。[Demo 主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51940768800/job/160597164019) · [逐阶段断言](../工程实践/验证记录/Unity-Demo.json) · [检查契约](https://github.com/gonglei007/GGFramework-Demo/blob/6ac62bbcaa48f05a9e19b5bef8b1bd054c66ca81/ci/unity-regression.json)
+Unity 6000.7.0f1，Windows x64 Mono，GGHotUpdate preview.9、Transport preview.6。[Demo 主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51945949553/job/160606996032) · [逐阶段断言](../工程实践/验证记录/Unity-Demo.json) · [检查契约](https://github.com/gonglei007/GGFramework-Demo/blob/bc10873ea5cf67721b3bcff5521722cf03eae0c4/ci/unity-regression.json)
 
 | 同一作业中的检查 | Editor | Windows Player | 怎样查原始记录 |
 |---|---:|---:|---|
@@ -66,7 +66,7 @@ Unity 6000.7.0f1，Windows x64 Mono，GGHotUpdate preview.9、Transport preview.
 
 本轮 ADB 未发现可用设备。[CI 开发包](../工程实践/验证记录/Android-Demo.json)只验证 ARM64 IL2CPP 打包和内容，设备状态为 `NotRun`。以下步骤供拿到授权测试机后执行。
 
-1. 在同一提交按 [Demo Android 说明](https://github.com/gonglei007/GGFramework-Demo/blob/6ac62bbcaa48f05a9e19b5bef8b1bd054c66ca81/documents/android-regression.md)构建本地开发包。只连一台已授权、未装同名包的单用户 ARM64 实体机。使用文中的 `--physical-usb` 命令，保留本地构建和本次手机报告。
+1. 在同一提交按 [Demo Android 说明](https://github.com/gonglei007/GGFramework-Demo/blob/bc10873ea5cf67721b3bcff5521722cf03eae0c4/documents/android-regression.md)构建本地开发包。只连一台已授权、未装同名包的单用户 ARM64 实体机。使用文中的 `--physical-usb` 命令，保留本地构建和本次手机报告。
 2. 核对安装摘要，两次进程号与启动标识均须不同。保留应用数据，每轮检查 90 条启动和 102 条热更断言、强停后进程消失，最后核对卸载。任一轮失败都不能只重跑另一轮拼接结果。
 3. 在知识库按[证据登记](../../tools/check/README.md#登记真机复测)预检。CI 构建与本机签名可能不同，登记时使用同机同包的两份记录，需人工复核来源。参见 [DevOps](../../mds/4.生产能力/4.3.3.DevOps.md)。
 
