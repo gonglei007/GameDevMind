@@ -9,6 +9,7 @@ from statistics import median
 from zipfile import ZipFile
 
 import receipt_evidence as receipt
+import motion_evidence as motion
 
 RAW = Path("docs/工程实践/验证记录/Windows-Performance.json")
 GUIDE = Path("docs/工程专题/Unity客户端性能与渲染实测.md")
@@ -23,11 +24,11 @@ def require(test, message):
 
 
 def check_archive(root, run, archive):
-    """Only read the four known reports. Never unpack an artifact into the checkout."""
+    """Only read the five known reports. Never unpack an artifact into the checkout."""
     require("sha256:" + sha256(archive.read_bytes()).hexdigest() == run["artifact"]["digest"], "归档摘要错误")
     reports = {"results.json": RAW.with_name("Unity-Demo.json"),
                "android.json": RAW.with_name("Android-Demo.json"), "performance.json": RAW,
-               "settlement.json": receipt.RAW}
+               "settlement.json": receipt.RAW, "motion.json": motion.RAW}
     with ZipFile(archive) as package:
         for name, path in reports.items():
             require(package.namelist().count(name) == 1, f"缺少或重复 {name}")
@@ -256,7 +257,7 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Update the generated measurement tables and SVG")
-    parser.add_argument("--archive", type=Path, help="Check the original GitHub artifact ZIP and all four files")
+    parser.add_argument("--archive", type=Path, help="Check the original GitHub artifact ZIP and all five files")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
     run, = [r for r in json.loads((root / REGISTRY).read_text(encoding="utf-8-sig"))

@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "repository": "gonglei007/GGFramework-Demo",
-  "commit": "0bd04764f1eca8a49668400ed35e84ac1d365475",
+  "commit": "6183ce720e9c19ef7926127ceb4b4ef617ca53ca",
   "unityVersion": "6000.7.0f1",
   "result": "Passed",
   "stages": [
     {
       "name": "sample-bundles",
-      "startedUtc": "2026-12-26T03:17:28.0549167+00:00",
-      "finishedUtc": "2026-12-26T03:18:10.5356690+00:00",
+      "startedUtc": "2026-12-26T09:30:17.3829105+00:00",
+      "finishedUtc": "2026-12-26T09:30:53.9510712+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
@@ -50,8 +50,8 @@
     },
     {
       "name": "core-editmode",
-      "startedUtc": "2026-12-26T03:18:21.4460187+00:00",
-      "finishedUtc": "2026-12-26T03:20:14.2761146+00:00",
+      "startedUtc": "2026-12-26T09:31:04.6874378+00:00",
+      "finishedUtc": "2026-12-26T09:32:54.7931660+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": false,
@@ -59,8 +59,8 @@
       "reports": [
         {
           "kind": "nunit",
-          "total": 298,
-          "passed": 298,
+          "total": 312,
+          "passed": 312,
           "failed": 0,
           "skipped": 0,
           "inconclusive": 0,
@@ -870,6 +870,10 @@
               "result": "Passed"
             },
             {
+              "name": "GGFramework.GGClient.Flow.Tests.FlowBoundaryTests.OnlyFlowCanRetireAStageButBorrowersCanEndTheirOwnChildren",
+              "result": "Passed"
+            },
+            {
               "name": "GGFramework.GGClient.Flow.Tests.FlowBoundaryTests.ProgressIsMonotonicBoundedAndStartsOverForEachCandidate",
               "result": "Passed"
             },
@@ -1106,6 +1110,50 @@
               "result": "Passed"
             },
             {
+              "name": "GGFramework.GGHotUpdate.Editor.Tests.ReleaseProfileTests.IncrementalSetPinsReusedGroupAndBuildsDeltaFromSelectedVersion",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGHotUpdate.Editor.Tests.ReleaseProfileTests.InvalidSecondGroupFailsBeforeWritingFirst",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGHotUpdate.Editor.Tests.ReleaseProfileTests.RejectsEscapes(\"../outside\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGHotUpdate.Editor.Tests.ReleaseProfileTests.RejectsEscapes(\"Library/../outside\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGHotUpdate.Editor.Tests.ReleaseProfileTests.RejectsEscapes(\"C:/outside\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGHotUpdate.Editor.Tests.ReleaseProfileTests.RejectsOverlapReservedFilesEmptyInputsAndUnknownKeys",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGHotUpdate.Editor.Tests.ReleaseProfileTests.ReuseChecksSnapshotAndWholeGroupRemovalIsVisible",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGHotUpdate.Editor.Tests.ReleaseProfileTests.RoundTripAndReadOnlyPreview",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGHotUpdate.Editor.Tests.ReleaseProfileTests.StaleApprovalNeverSwitchesCurrent",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGHotUpdate.Editor.Tests.ReleaseProfileTests.StandalonePublicationKeepsItsOwnPointer",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.GGHotUpdate.Editor.Tests.ReleaseProfileTests.WindowLoadsJsonWithoutPublishing",
+              "result": "Passed"
+            },
+            {
               "name": "GGFramework.GGRendering.Effects.Tests.EffectPlayerTests.CancellationDuringLoadDoesNotStopAnotherCaller",
               "result": "Passed"
             },
@@ -1171,6 +1219,14 @@
             },
             {
               "name": "GroupLifetimeTests.LateCompletionCannotChangeLoadingOfReusedRequest(True)",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.LegacyReleaseMatchesTheOldestRetainedInstanceAcrossReplacements",
+              "result": "Passed"
+            },
+            {
+              "name": "GroupLifetimeTests.TextureAndPrefabLeasesCannotReleaseAReplacementAfterClear",
               "result": "Passed"
             },
             {
@@ -1258,7 +1314,7 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "7a0253835b5f8f3ee735a69dcd77ab2c1ea646987f2804fad35f7dc2d6ad4c1a"
+          "rawReportSha256": "149b9211d42109b5dbe6e6721594c106f0c79fb61d6809b506bf35e2a48ec46d"
         },
         {
           "kind": "text",
@@ -1323,28 +1379,28 @@
             "UiBatch rejected writes=4096",
             "UiBatch accepted writes=64"
           ],
-          "rawReportSha256": "7274368e5e0c15a33e6c74a3cb46415381dfcdd830e91077e858660f45159a72",
+          "rawReportSha256": "0f30c9278bbcf20b6493499f625e4c38e5db99cab544320204d37628b7cf5eb2",
           "timing": {
             "Hz": 10000000,
             "before": [
-              982,
-              988,
-              988,
-              989,
-              986,
-              982,
-              989,
-              939
+              892,
+              885,
+              979,
+              891,
+              892,
+              875,
+              871,
+              934
             ],
             "after": [
-              209,
-              208,
-              209,
-              298,
-              210,
-              211,
-              206,
-              212
+              187,
+              185,
+              207,
+              188,
+              190,
+              188,
+              205,
+              209
             ]
           }
         }
@@ -1353,8 +1409,8 @@
     },
     {
       "name": "optional-audio-playmode",
-      "startedUtc": "2026-12-26T03:20:24.9179290+00:00",
-      "finishedUtc": "2026-12-26T03:20:46.7857845+00:00",
+      "startedUtc": "2026-12-26T09:33:05.1450619+00:00",
+      "finishedUtc": "2026-12-26T09:33:26.6638668+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": true,
@@ -1429,22 +1485,22 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "3c45e4f0efe4a01e84536adfe0bbb54d2df1a8ae7b26f8eaa7f97237a4f89021"
+          "rawReportSha256": "823723df6608899041c1010da571cb08990267c8ccb3786efd7f47b3ec51264e"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-smoke",
-      "startedUtc": "2026-12-26T03:20:57.0682977+00:00",
-      "finishedUtc": "2026-12-26T03:22:24.3286491+00:00",
+      "startedUtc": "2026-12-26T09:33:36.9438348+00:00",
+      "finishedUtc": "2026-12-26T09:35:22.1277323+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 230,
+          "passedAssertions": 239,
           "assertions": [
             "PASS: FSM guard rejects without coins",
             "PASS: Typed event delivers payload",
@@ -1602,12 +1658,18 @@
             "PASS: Release download trims its cache without removing live content",
             "PASS: Release download shares the retry budget between status and digest errors",
             "PASS: Release avoids a failed primary across fifty nested payloads with one mirror switch",
+            "PASS: Release repeated 404 responses cool a lagging replica across fifty payloads",
             "PASS: Release download changes mirrors immediately on 404",
             "PASS: Release download rejects an oversized response and uses a healthy mirror",
             "PASS: Release download stops on authorization failure without trying another mirror",
             "PASS: Release download selects a smaller delta only for the matching base",
             "PASS: Release download fetches a small changed file instead of the full archive",
             "PASS: Release download prunes old installations and retains a working rollback",
+            "PASS: Release cold rollout miss and pause install the signed stable baseline",
+            "PASS: Release eligible cold startup installs the canary and verifies its business result",
+            "PASS: Release signed packaged bootstrap works offline and cannot override a withdrawal",
+            "PASS: Release transient factory IO preserves the last healthy set after two failed starts",
+            "PASS: Release runtime Lua call failure rejects the candidate before selector commit",
             "PASS: Release protection rejects invalid signature expiry channel and platform before activation",
             "PASS: Release protection installs an authenticated table Bundle and Lua set",
             "PASS: Release protection holds out of cohort and rejects conflicting or replayed grants",
@@ -1662,6 +1724,9 @@
             "PASS: Game server logout revokes the session",
             "PASS: Concurrent game server 401 responses share one refresh",
             "PASS: Late successful refresh cannot restore a logged-out game server session",
+            "PASS: Flow owns a borrowed scene until teardown",
+            "PASS: Group release preserves the replacement prefab",
+            "PASS: Disposed socket suppresses remaining push subscribers",
             "PASS: WebSocket handshake returns a session and initial push",
             "PASS: WebSocket request echoes Unicode",
             "PASS: WebSocket notification receives server push",
@@ -1716,6 +1781,9 @@
             "WebSocket request echoes Unicode",
             "WebSocket notification receives server push",
             "WebSocket peer close reconnects with a new session",
+            "Flow owns a borrowed scene until teardown",
+            "Group release preserves the replacement prefab",
+            "Disposed socket suppresses remaining push subscribers",
             "WebSocket request succeeds after reconnect",
             "WebSocket disconnect cancels a pending reconnect",
             "WebSocket ignores a late push from a previous session",
@@ -1805,6 +1873,7 @@
             "Release download shares the retry budget between status and digest errors",
             "Release download stops on authorization failure without trying another mirror",
             "Release download rejects an oversized response and uses a healthy mirror",
+            "Release repeated 404 responses cool a lagging replica across fifty payloads",
             "Release download changes mirrors immediately on 404",
             "Release download selects a smaller delta only for the matching base",
             "Release download fetches a small changed file instead of the full archive",
@@ -1836,6 +1905,11 @@
             "Release set cleans interrupted candidates before download and protects both pointers",
             "Release download reserves only the remaining prefix growth and installation copy",
             "Release download stops dispatch when all sources of a required file fail",
+            "Release cold rollout miss and pause install the signed stable baseline",
+            "Release eligible cold startup installs the canary and verifies its business result",
+            "Release signed packaged bootstrap works offline and cannot override a withdrawal",
+            "Release transient factory IO preserves the last healthy set after two failed starts",
+            "Release runtime Lua call failure rejects the candidate before selector commit",
             "Release protection rejects invalid signature expiry channel and platform before activation",
             "Release protection installs an authenticated table Bundle and Lua set",
             "Release protection holds out of cohort and rejects conflicting or replayed grants",
@@ -1887,15 +1961,15 @@
             "Scope back destroys old page cards and preserves the shared badge",
             "Scope reopening Inventory rejects its own stale load and restores holds"
           ],
-          "rawReportSha256": "d597ffb8cb672829b2b8a78928651abeb4e532d40cb88e3e0d721cc6715e4f91"
+          "rawReportSha256": "e0066cfc7f8446dc5a8eae84afc07e04806f1e0bc5b9530e642bcd18369ad463"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-lifecycle",
-      "startedUtc": "2026-12-26T03:22:34.6279703+00:00",
-      "finishedUtc": "2026-12-26T03:22:54.0052936+00:00",
+      "startedUtc": "2026-12-26T09:35:32.4148506+00:00",
+      "finishedUtc": "2026-12-26T09:35:53.1103652+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2135,8 +2209,8 @@
     },
     {
       "name": "editor-startup",
-      "startedUtc": "2026-12-26T03:23:04.3036199+00:00",
-      "finishedUtc": "2026-12-26T03:23:41.3557162+00:00",
+      "startedUtc": "2026-12-26T09:36:03.4291157+00:00",
+      "finishedUtc": "2026-12-26T09:36:46.0095643+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2335,8 +2409,8 @@
     },
     {
       "name": "windows-player-build",
-      "startedUtc": "2026-12-26T03:23:51.6675132+00:00",
-      "finishedUtc": "2026-12-26T03:24:39.7177697+00:00",
+      "startedUtc": "2026-12-26T09:36:56.3069764+00:00",
+      "finishedUtc": "2026-12-26T09:37:54.3678601+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
@@ -2350,15 +2424,15 @@
     },
     {
       "name": "player-smoke",
-      "startedUtc": "2026-12-26T03:24:50.0559330+00:00",
-      "finishedUtc": "2026-12-26T03:26:06.8903631+00:00",
+      "startedUtc": "2026-12-26T09:38:04.6845201+00:00",
+      "finishedUtc": "2026-12-26T09:39:26.3880931+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 229,
+          "passedAssertions": 238,
           "assertions": [
             "PASS: FSM guard rejects without coins",
             "PASS: Typed event delivers payload",
@@ -2515,12 +2589,18 @@
             "PASS: Release download trims its cache without removing live content",
             "PASS: Release download shares the retry budget between status and digest errors",
             "PASS: Release avoids a failed primary across fifty nested payloads with one mirror switch",
+            "PASS: Release repeated 404 responses cool a lagging replica across fifty payloads",
             "PASS: Release download changes mirrors immediately on 404",
             "PASS: Release download rejects an oversized response and uses a healthy mirror",
             "PASS: Release download stops on authorization failure without trying another mirror",
             "PASS: Release download selects a smaller delta only for the matching base",
             "PASS: Release download fetches a small changed file instead of the full archive",
             "PASS: Release download prunes old installations and retains a working rollback",
+            "PASS: Release cold rollout miss and pause install the signed stable baseline",
+            "PASS: Release eligible cold startup installs the canary and verifies its business result",
+            "PASS: Release signed packaged bootstrap works offline and cannot override a withdrawal",
+            "PASS: Release transient factory IO preserves the last healthy set after two failed starts",
+            "PASS: Release runtime Lua call failure rejects the candidate before selector commit",
             "PASS: Release protection rejects invalid signature expiry channel and platform before activation",
             "PASS: Release protection installs an authenticated table Bundle and Lua set",
             "PASS: Release protection holds out of cohort and rejects conflicting or replayed grants",
@@ -2575,6 +2655,9 @@
             "PASS: Game server logout revokes the session",
             "PASS: Concurrent game server 401 responses share one refresh",
             "PASS: Late successful refresh cannot restore a logged-out game server session",
+            "PASS: Flow owns a borrowed scene until teardown",
+            "PASS: Group release preserves the replacement prefab",
+            "PASS: Disposed socket suppresses remaining push subscribers",
             "PASS: WebSocket handshake returns a session and initial push",
             "PASS: WebSocket request echoes Unicode",
             "PASS: WebSocket notification receives server push",
@@ -2629,6 +2712,9 @@
             "WebSocket request echoes Unicode",
             "WebSocket notification receives server push",
             "WebSocket peer close reconnects with a new session",
+            "Flow owns a borrowed scene until teardown",
+            "Group release preserves the replacement prefab",
+            "Disposed socket suppresses remaining push subscribers",
             "WebSocket request succeeds after reconnect",
             "WebSocket disconnect cancels a pending reconnect",
             "WebSocket ignores a late push from a previous session",
@@ -2718,6 +2804,7 @@
             "Release download shares the retry budget between status and digest errors",
             "Release download stops on authorization failure without trying another mirror",
             "Release download rejects an oversized response and uses a healthy mirror",
+            "Release repeated 404 responses cool a lagging replica across fifty payloads",
             "Release download changes mirrors immediately on 404",
             "Release download selects a smaller delta only for the matching base",
             "Release download fetches a small changed file instead of the full archive",
@@ -2749,6 +2836,11 @@
             "Release set cleans interrupted candidates before download and protects both pointers",
             "Release download reserves only the remaining prefix growth and installation copy",
             "Release download stops dispatch when all sources of a required file fail",
+            "Release cold rollout miss and pause install the signed stable baseline",
+            "Release eligible cold startup installs the canary and verifies its business result",
+            "Release signed packaged bootstrap works offline and cannot override a withdrawal",
+            "Release transient factory IO preserves the last healthy set after two failed starts",
+            "Release runtime Lua call failure rejects the candidate before selector commit",
             "Release protection rejects invalid signature expiry channel and platform before activation",
             "Release protection installs an authenticated table Bundle and Lua set",
             "Release protection holds out of cohort and rejects conflicting or replayed grants",
@@ -2800,15 +2892,15 @@
             "Scope back destroys old page cards and preserves the shared badge",
             "Scope reopening Inventory rejects its own stale load and restores holds"
           ],
-          "rawReportSha256": "10a3ecbae4dcce83c9800d751782ea7da7b607e78a26fea45b9b98a128e1f75c"
+          "rawReportSha256": "2c74bdea495799602fdd9eb1d8f218b0de33636ee37bff505644b8b219360aa4"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "player-ugui",
-      "startedUtc": "2026-12-26T03:26:06.8934840+00:00",
-      "finishedUtc": "2026-12-26T03:26:11.2026009+00:00",
+      "startedUtc": "2026-12-26T09:39:26.3911205+00:00",
+      "finishedUtc": "2026-12-26T09:39:30.6723072+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": true,
@@ -2848,8 +2940,8 @@
     },
     {
       "name": "player-lifecycle",
-      "startedUtc": "2026-12-26T03:26:11.2053681+00:00",
-      "finishedUtc": "2026-12-26T03:26:14.6768521+00:00",
+      "startedUtc": "2026-12-26T09:39:30.6750544+00:00",
+      "finishedUtc": "2026-12-26T09:39:34.5856922+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -2931,8 +3023,8 @@
     },
     {
       "name": "player-startup",
-      "startedUtc": "2026-12-26T03:26:14.6795066+00:00",
-      "finishedUtc": "2026-12-26T03:26:31.1042031+00:00",
+      "startedUtc": "2026-12-26T09:39:34.5884070+00:00",
+      "finishedUtc": "2026-12-26T09:39:49.7408732+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -3132,8 +3224,8 @@
   ],
   "environment": {
     "editorProductVersion": "6000.7.0f1_ea2b73bb28cf",
-    "batchmode": true,
     "os": "Microsoft Windows 10.0.26300",
+    "batchmode": true,
     "architecture": "X64"
   }
 }

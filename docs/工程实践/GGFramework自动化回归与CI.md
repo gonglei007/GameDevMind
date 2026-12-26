@@ -8,7 +8,7 @@
 
 复核[跨模块综合案例](GGFramework工程验证.md#跨模块综合案例)时，先查两端相应阶段的 `requiredEvidence`，再逐条比对 `assertions` 中的完整通过记录。仅有阶段总数不足以定位问题。
 
-以[完整回归](GGFramework工程验证.md#完整回归)中的工作流和宿主提交为准。只复核结果时，可比对[脱敏结果](验证记录/Unity-Demo.json)的 `commit`、`unityVersion`、11 个阶段和[登记文件](../../tools/check/runtime_evidence.json)中的 `witness`。同一作业还需核对[图形采样](验证记录/Windows-Performance.json)、[断线结算观测](验证记录/Unity-Settlement.json)、[Android 开发包摘要](验证记录/Android-Demo.json)和[设备验证范围](GGFramework工程验证.md#android-构建与真机验证)。四份报告应对应同一提交，三个追加步骤和整个作业都必须通过。用[复核命令](../../tools/check/README.md#更新结算联调记录)验证原始 ZIP 和结算轨迹。过往六仓使用的计数见下文。
+以[完整回归](GGFramework工程验证.md#完整回归)中的工作流和宿主提交为准。只复核结果时，可比对[脱敏结果](验证记录/Unity-Demo.json)的 `commit`、`unityVersion`、11 个阶段和[登记文件](../../tools/check/runtime_evidence.json)中的 `witness`。同一作业还需核对[图形采样](验证记录/Windows-Performance.json)、[断线结算观测](验证记录/Unity-Settlement.json)、[角色与镜头](验证记录/Unity-Motion.json)、[Android 开发包摘要](验证记录/Android-Demo.json)和[设备验证范围](GGFramework工程验证.md#android-构建与真机验证)。五份报告应对应同一提交，四个追加步骤和整个作业都必须通过。用[复核命令](../../tools/check/README.md#更新结算联调记录)验证原始 ZIP 和结算轨迹，再[重算相机曲线](../../tools/check/README.md#更新角色与镜头记录)。过往六仓使用的计数见下文。
 
 **重跑**　先在可信检出中查看 `gh run list -w unity-regression.yml` 和 `gh api repos/gonglei007/GGFramework-Demo/actions/runners`，确认目标作业还未被接单。选择所有者发起的 push 或手动运行。核对完整提交、工作流、执行脚本和运行编号，再在装有 Unity 6000.7.0f1、Windows Mono 支持、Android Build Support（含 SDK、NDK、OpenJDK 和 Build Tools 36.0.0）与 Python 3.10+ 的机器上使用 PowerShell 7.2+。以下命令在 Demo 根目录执行，示例编辑器路径按本机安装位置调整。
 

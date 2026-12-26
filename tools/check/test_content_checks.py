@@ -56,6 +56,18 @@ class EngineeringRouteTests(TestCase):
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
 
+    def test_motion_route_reaches_player_and_topics(self):
+        guide = self.root / "docs/工程专题/Unity角色碰撞与镜头恢复实测.md"
+        links = self.destinations(guide)
+        self.assertIn((self.root / "docs/工程实践/GGFramework工程验证.md", "角色碰撞与镜头恢复"), links)
+        self.assertIn((self.root / "cases/camera-corner.md", ""), links)
+        for ident in ("2.1.2", "3.3.1", "3.3.2"):
+            topic, = (self.root / "mds").glob(f"*/{ident}.*.md")
+            self.assertIn(topic, {p for p, _ in links})
+            self.assertIn((guide, "按现象排查"), self.destinations(topic))
+        problem = self.root / "docs/按遇到的问题查找.md"
+        self.assertIn((guide, "按现象排查"), self.destinations(problem))
+
     def test_settlement_route_links_both_ways(self):
         guide = self.root / "docs/工程专题/Unity客户端与服务端结算联调.md"
         problem = self.root / "docs/按遇到的问题查找.md"
