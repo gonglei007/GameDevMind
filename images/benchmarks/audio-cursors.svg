@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="572" height="408" viewBox="0 0 572 408">
+<title>背景声播放位置，横轴为观测顺序，纵轴为片段采样点</title>
+<rect width="572" height="408" rx="14" fill="#f5f8fc"/>
+<g font-family="sans-serif" font-size="18" fill="#163653">
+<text x="20" y="33" font-weight="bold">先暂停 · 采样点</text>
+<rect x="106" y="40" width="264" height="115" rx="5" fill="#fceacf"/>
+<path d="M16 155h540" stroke="#a4b5c5"/>
+<polyline points="56,87.8 148,87.8 240,87.8 332,87.8 424,87.8 516,59.0" fill="none" stroke="#125598" stroke-width="3"/>
+<circle cx="56" cy="87.8" r="5" fill="#125598"/>
+<text x="56" y="76.8" text-anchor="middle">14336</text>
+<text x="56" y="181" text-anchor="middle">播放中</text>
+<circle cx="148" cy="87.8" r="5" fill="#125598"/>
+<text x="148" y="76.8" text-anchor="middle">14336</text>
+<text x="148" y="181" text-anchor="middle">单条件</text>
+<circle cx="240" cy="87.8" r="5" fill="#125598"/>
+<text x="240" y="76.8" text-anchor="middle">14336</text>
+<text x="240" y="181" text-anchor="middle">双条件</text>
+<circle cx="332" cy="87.8" r="5" fill="#125598"/>
+<text x="332" y="76.8" text-anchor="middle">14336</text>
+<text x="332" y="181" text-anchor="middle">解除一项</text>
+<circle cx="424" cy="87.8" r="5" fill="#125598"/>
+<text x="424" y="76.8" text-anchor="middle">14336</text>
+<text x="424" y="181" text-anchor="middle">全部解除</text>
+<circle cx="516" cy="59.0" r="5" fill="#125598"/>
+<text x="516" y="48.0" text-anchor="middle">20480</text>
+<text x="516" y="181" text-anchor="middle">稍后</text>
+<text x="20" y="233" font-weight="bold">先失焦 · 采样点</text>
+<rect x="106" y="240" width="264" height="115" rx="5" fill="#fceacf"/>
+<path d="M16 355h540" stroke="#a4b5c5"/>
+<polyline points="56,285.4 148,285.4 240,285.4 332,285.4 424,285.4 516,259.0" fill="none" stroke="#125598" stroke-width="3"/>
+<circle cx="56" cy="285.4" r="5" fill="#125598"/>
+<text x="56" y="274.4" text-anchor="middle">14848</text>
+<text x="56" y="381" text-anchor="middle">播放中</text>
+<circle cx="148" cy="285.4" r="5" fill="#125598"/>
+<text x="148" y="274.4" text-anchor="middle">14848</text>
+<text x="148" y="381" text-anchor="middle">单条件</text>
+<circle cx="240" cy="285.4" r="5" fill="#125598"/>
+<text x="240" y="274.4" text-anchor="middle">14848</text>
+<text x="240" y="381" text-anchor="middle">双条件</text>
+<circle cx="332" cy="285.4" r="5" fill="#125598"/>
+<text x="332" y="274.4" text-anchor="middle">14848</text>
+<text x="332" y="381" text-anchor="middle">解除一项</text>
+<circle cx="424" cy="285.4" r="5" fill="#125598"/>
+<text x="424" y="274.4" text-anchor="middle">14848</text>
+<text x="424" y="381" text-anchor="middle">全部解除</text>
+<circle cx="516" cy="259.0" r="5" fill="#125598"/>
+<text x="516" y="248.0" text-anchor="middle">20480</text>
+<text x="516" y="381" text-anchor="middle">稍后</text>
+</g></svg>

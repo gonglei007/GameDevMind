@@ -11,6 +11,7 @@ from zipfile import ZipFile
 import receipt_evidence as receipt
 import motion_evidence as motion
 import pursuit_evidence as pursuit
+import audio_evidence as audio
 
 RAW = Path("docs/工程实践/验证记录/Windows-Performance.json")
 GUIDE = Path("docs/工程专题/Unity客户端性能与渲染实测.md")
@@ -25,11 +26,12 @@ def require(test, message):
 
 
 def check_archive(root, run, archive):
-    """Only read the six known reports. Never unpack an artifact into the checkout."""
+    """Only read the seven known reports. Never unpack an artifact into the checkout."""
     require("sha256:" + sha256(archive.read_bytes()).hexdigest() == run["artifact"]["digest"], "归档摘要错误")
     reports = {"results.json": RAW.with_name("Unity-Demo.json"),
                "android.json": RAW.with_name("Android-Demo.json"), "performance.json": RAW,
-               "settlement.json": receipt.RAW, "motion.json": motion.RAW, "pursuit.json": pursuit.RAW}
+               "settlement.json": receipt.RAW, "motion.json": motion.RAW,
+               "pursuit.json": pursuit.RAW, "audio.json": audio.RAW}
     with ZipFile(archive) as package:
         for name, path in reports.items():
             require(package.namelist().count(name) == 1, f"缺少或重复 {name}")

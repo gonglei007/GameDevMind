@@ -2,7 +2,7 @@
 
 按问题查找　[游戏越玩越卡](../docs/按遇到的问题查找.md#游戏越玩越卡) · [关闭界面后仍然收到事件](../docs/按遇到的问题查找.md#关闭界面后仍然收到事件)
 
-[失败案例与反向验证](../docs/工程专题/失败案例与反向验证.md) · [Unity 测试](https://github.com/gonglei007/GGFramework-Demo/blob/bc10873ea5cf67721b3bcff5521722cf03eae0c4/unity_project/Assets/FrameworkShowcase/Tests/Editor/FailureControlTests.cs) · `EventAfterExit`
+[失败案例与反向验证](../docs/工程专题/失败案例与反向验证.md) · [Unity 测试](https://github.com/gonglei007/GGFramework-Demo/blob/8c174515e9a48f72d4753925a0e21bd6e39d4eb6/unity_project/Assets/FrameworkShowcase/Tests/Editor/FailureControlTests.cs) · `EventAfterExit`
 
 ## 故障现象
 

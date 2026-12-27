@@ -23,7 +23,7 @@ ORDER = [
     "Journey Three rounds keep one live subscription and the lobby baseline",
 ]
 PATHS = ("登录进入大厅", "切换帐号", "连续三局", "更新回退", "后台断线恢复")
-STARTUP_COUNT, HOT_COUNT = 90, 102
+STARTUP_COUNT, HOT_COUNT = 90, 109
 HOT = ("PASS: Native HTTP loader ", "PASS: Hot update ", "PASS: Release ")
 
 
@@ -72,6 +72,10 @@ def desktop(data):
             "Release protection never restores a withdrawn set when the safe copy is corrupt",
             "Release protection quarantines repeated startup failures and recovers the healthy runtime",
             "Release set restores both committed pointers from a backup after truncation",
+            "Release repairs corrupt selectors with a verified package and preserves the sequence floor",
+            "Release Lua instruction limit stops a looping candidate and retains the live VM",
+            "Release Lua heap limit rejects a growing table without committing it",
+            "Release Lua result validation rejects fractional rewards before committing",
             "Release executes the first Lua patch in ToLua",
             "Release set reopens all v2 groups offline after rejected updates",
             "Release set rolls back table Bundle and Lua together offline")), "缺少下载、回退或 Lua 断言")
@@ -114,7 +118,7 @@ def usb(run, build_report, phone, expected):
     validate_build(run, phone["build"])
     require(build_report["deviceRun"] == {"result": "NotRun"} and build == phone["build"]
             and set(build) == {"abi", "backend", "metadata", "fixtureCount", "package", "launcher",
-                               "toluaSha256", "apkSha256", "bytes", "signatureVerified"}, "本地安装包不一致")
+                               "toluaSha256", "rewardGuardSha256", "apkSha256", "bytes", "signatureVerified"}, "本地安装包不一致")
     result = phone["deviceRun"]
     require(set(result) == {"result", "device", "rounds", "installedSha256", "uninstalled"}
             and result["result"] == "Passed" and result["uninstalled"] is True
@@ -166,7 +170,8 @@ def check(root, run):
     info, hashes = pair(run, root / LOCAL, root / PHONE, expected)
     ci = json.loads((root / ANDROID_REPORT).read_bytes())
     local = json.loads((root / LOCAL).read_bytes())
-    require(ci["build"]["toluaSha256"] == local["build"]["toluaSha256"], "真机 ToLua 与固定提交不一致")
+    for key in ("toluaSha256", "rewardGuardSha256"):
+        require(ci["build"][key] == local["build"][key], f"真机原生库与固定提交不一致 {key}")
     require(run["device_pair"] == dict(hashes, physical_usb=True, date=info["date"])
             and run["device_pair"]["physical_usb"] is True, "真机登记或摘要不符")
     return info

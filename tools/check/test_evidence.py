@@ -236,6 +236,8 @@ class ProvenanceTests(unittest.TestCase):
                        lambda d: d["build"].update(abi="x86"), lambda d: d["build"].update(backend="Mono"),
                        lambda d: d["build"].update(fixtureCount=83), lambda d: d["build"].update(bytes=0),
                        lambda d: d["build"].pop("toluaSha256"),
+                       lambda d: d["build"].pop("rewardGuardSha256"),
+                       lambda d: d["build"].update(rewardGuardSha256="invalid"),
                        lambda d: d["build"].update(apkSha256="invalid")):
             report = json.loads(raw)
             change(report)
@@ -244,26 +246,26 @@ class ProvenanceTests(unittest.TestCase):
                 check_android({**run, "android_sha256": digest(modified)}, modified, done)
 
     def test_each_player_step_requires_one_success_on_android_job(self):
+        from audio_evidence import STEP as AUDIO
         from motion_evidence import STEP as MOTION
+        from pursuit_evidence import STEP as PURSUIT
         from receipt_evidence import STEP as SETTLE
         from player_performance import STEP
+        probes = {"3.1.3": STEP, "3.2.5": SETTLE, "3.3.1": MOTION, "3.3.4": PURSUIT, "2.1.4": AUDIO}
         run = dict(self.run_info, repository=DEMO, topics={
-            "3.3.1": {"jobs": [42], "step": MOTION},
-            "3.1.3": {"jobs": [42], "step": STEP}, "3.2.5": {"jobs": [42], "step": SETTLE}})
+            topic: {"jobs": [42], "step": name} for topic, name in probes.items()})
         meta = dict(self.meta, repository={"full_name": DEMO}, path=WORKFLOWS[DEMO])
         android = {"name": ANDROID_STEP, "conclusion": "success"}
-        success = {"name": STEP, "conclusion": "success"}
 
         def validate(*extra):
             job = dict(self.job, name="Unity Regression", steps=[android, *extra])
             health.validate_jobs(run, meta, {"jobs": [job]})
 
-        settle = {"name": SETTLE, "conclusion": "success"}
-        steps = [success, settle, {"name": MOTION, "conclusion": "success"}]
+        steps = [{"name": name, "conclusion": "success"} for name in probes.values()]
         validate(*steps)
         for target in steps:
             base = [s for s in steps if s != target]
-            for extra in [[], [dict(target, conclusion="skipped")], [target, target]]:
+            for extra in [[], [dict(target, conclusion="skipped")], [dict(target, conclusion="failure")], [target, target]]:
                 with self.assertRaisesRegex(ValueError, "测试步骤"):
                     validate(*base, *extra)
 
@@ -285,7 +287,7 @@ class ProvenanceTests(unittest.TestCase):
         self.assertEqual({c["file"]: (c["stage"], len(c["required"])) for c in cases}, {
             "reconnect-session-boundary": ("startup", 8),
             "refresh-replay-boundary": ("startup", 10),
-            "hot-release-fallback": ("smoke", 96),
+            "hot-release-fallback": ("smoke", 103),
         })
         for invalid in ([], cases + [cases[0]], [{**cases[0], "topics": ["missing"]}],
                         [{**cases[0], "modules": ["one"]}], [{**cases[0], "stage": "unknown"}]):

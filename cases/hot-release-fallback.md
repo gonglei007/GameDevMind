@@ -4,7 +4,7 @@
 
 [案例目录](README.md) · [跨模块综合案例](../docs/工程实践/GGFramework工程验证.md#跨模块综合案例)
 
-**复现**　Unity 6000.7.0f1，Windows。按 [Demo 步骤](https://github.com/gonglei007/GGFramework-Demo/blob/bc10873ea5cf67721b3bcff5521722cf03eae0c4/documents/cross-module-regression.md#热更新中的旧版本可用性)构建示例包后，运行 **Run Smoke Tests**。对照[断言源码](https://github.com/gonglei007/GGFramework-Demo/blob/bc10873ea5cf67721b3bcff5521722cf03eae0c4/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.cs)。
+**复现**　Unity 6000.7.0f1，Windows。按 [Demo 步骤](https://github.com/gonglei007/GGFramework-Demo/blob/8c174515e9a48f72d4753925a0e21bd6e39d4eb6/documents/cross-module-regression.md#热更新中的旧版本可用性)构建示例包后，运行 **Run Smoke Tests**。对照[断言源码](https://github.com/gonglei007/GGFramework-Demo/blob/8c174515e9a48f72d4753925a0e21bd6e39d4eb6/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.cs)。
 
 ## 背景
 
@@ -33,23 +33,29 @@
 
 回归在连续失败后同时读到 `1,20` 和返回值 14。14 条发布断言还包含不兼容版本拒绝与旧清单迁移。表值与脚本返回值是两个独立观测点，脚本没有用这行表数据计算奖励。
 
-[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51945949553/job/160606996032) · [归档](../docs/工程实践/验证记录/Unity-Demo.json)　检索 `PASS: Release`，在 `editor-smoke` 和 `player-smoke` 各核对 96 条。原有单组 14 条、下载 23 条、发布集合 31 条、保护与受保护启动 10 条。preview.7 增加 7 条核对撤回与隔离并存、日志写入失败、离线恢复、相同内容续期、过期边缘数据、传输超时和登录取消。preview.8 再增加 5 条，分别核对两次撤回写入失败后的保护、撤回意图写入受阻时重读主日志、离线前的授权、无效业务数据下的健康回退版本和 50 个文件共用一次镜像切换。preview.9 增加 6 条，覆盖重复 404 后的镜像冷却、灰度未命中和暂停时的稳定首装、灰度命中后的业务结果、离线救援遵守撤回、连续启动失败后保留健康版本，以及提交选择前拒绝 Lua 运行错误。
+[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52078040156/job/161028744881) · [归档](../docs/工程实践/验证记录/Unity-Demo.json)　检索 `PASS: Release`，在 `editor-smoke` 和 `player-smoke` 各核对 103 条。
+
+- 原有单组 14 条、下载 23 条、发布集合 31 条、保护与受保护启动 10 条。
+- preview.7 增加 7 条核对撤回与隔离并存、日志写入失败、离线恢复、相同内容续期、过期边缘数据、传输超时和登录取消。
+- preview.8 再增加 5 条，分别核对两次撤回写入失败后的保护、撤回意图写入受阻时重读主日志、离线前的授权、无效业务数据下的健康回退版本和 50 个文件共用一次镜像切换。
+- preview.9 增加 6 条，覆盖重复 404 后的镜像冷却、灰度未命中和暂停时的稳定首装、灰度命中后的业务结果、离线救援遵守撤回、连续启动失败后保留健康版本，以及提交选择前拒绝 Lua 运行错误。
+- preview.10 增加 7 条。先看隔离后第三次启动是否恢复随包基线、稳定版本续期是否保留虚拟机。再检查选择记录损坏、旧版本损坏且另一份暂时不可读时的恢复。最后分别让候选脚本超过指令限制、超过堆内存限制、返回小数奖励，观察候选是否被拒绝。
 
 ### 表、Bundle 和 Lua 一起切换时
 
-[发布集合实验](https://github.com/gonglei007/GGFramework-Demo/blob/bc10873ea5cf67721b3bcff5521722cf03eae0c4/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.Sets.cs)把三组放在同一版本下。切到 v2 时同时核对表值 20、Bundle 文本末尾的版本 v2 和奖励 14。逐个拒绝损坏的表、Bundle、脚本、语法错误的 Lua，再取消一次候选，确认原版本仍可用。离线重开后整体回退，核对三项都回到 v1 的 10、v1 和 7。独立检查等长损坏时也能恢复上一组。
+[发布集合实验](https://github.com/gonglei007/GGFramework-Demo/blob/8c174515e9a48f72d4753925a0e21bd6e39d4eb6/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.Sets.cs)把三组放在同一版本下。切到 v2 时同时核对表值 20、Bundle 文本末尾的版本 v2 和奖励 14。逐个拒绝损坏的表、Bundle、脚本、语法错误的 Lua，再取消一次候选，确认原版本仍可用。离线重开后整体回退，核对三项都回到 v1 的 10、v1 和 7。独立检查等长损坏时也能恢复上一组。
 
 ### 下载和版本选择记录损坏时
 
-先中断一组传输，再继续请求。用返回的字节区间与最终内容复核断点，服务忽略 Range 时应安全重下。若另一组失败，允许复用已经验证的文件，不能切到半套资源。最后破坏当前选择记录，检查能否从已提交的备份恢复。两份记录都坏时重新获取，不能从目录名猜测有效版本。把传输进度、版本选择和表值分别记录，才能区分下载成功与切换成功。
+先中断一组传输，再继续请求。用返回的字节区间与最终内容复核断点，服务忽略 Range 时应安全重下。若另一组失败，允许复用已经验证的文件，不能切到半套资源。最后破坏当前选择记录，检查能否从已提交的备份恢复。两份记录都坏时，普通下载流程需要重新获取，不能从目录名猜测有效版本。若启用了随包救援，另测用经过验证的随包内容修复选择记录，确认允许的最低序号没有下降。把传输进度、版本选择和表值分别记录，才能区分下载成功与切换成功。
 
 ### 服务端要求回滚时
 
-在[下载实验](https://github.com/gonglei007/GGFramework-Demo/blob/bc10873ea5cf67721b3bcff5521722cf03eae0c4/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.Downloads.cs)里分开观察慢速但持续传输、长时间停滞和整个会话超时。再看[恢复实验](https://github.com/gonglei007/GGFramework-Demo/blob/bc10873ea5cf67721b3bcff5521722cf03eae0c4/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.Recovery.cs)。持久化被阻断时，不能向服务端确认回滚。写入成功后连续两次离线重开，确认仍使用回滚版本。只检查当前内存里的表值会漏掉后一种失败。
+在[下载实验](https://github.com/gonglei007/GGFramework-Demo/blob/8c174515e9a48f72d4753925a0e21bd6e39d4eb6/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.Downloads.cs)里分开观察慢速但持续传输、长时间停滞和整个会话超时。再看[恢复实验](https://github.com/gonglei007/GGFramework-Demo/blob/8c174515e9a48f72d4753925a0e21bd6e39d4eb6/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.Recovery.cs)。持久化被阻断时，不能向服务端确认回滚。写入成功后连续两次离线重开，确认仍使用回滚版本。只检查当前内存里的表值会漏掉后一种失败。
 
 ### 撤回后怎样验证重启
 
-在[发布保护实验](https://github.com/gonglei007/GGFramework-Demo/blob/bc10873ea5cf67721b3bcff5521722cf03eae0c4/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.Protection.cs)中，先确认撤回的版本不能再被手工回退选中。破坏安全副本后离线重启，检查已撤回的版本仍不可用。另跑启动失败场景，第一次未确认可重试，重复失败后应隔离失败版本并恢复健康版本。这些是本地样本的恢复行为，线上灰度策略还需独立验证。
+在[发布保护实验](https://github.com/gonglei007/GGFramework-Demo/blob/8c174515e9a48f72d4753925a0e21bd6e39d4eb6/unity_project/Assets/FrameworkShowcase/HotUpdate/ReleaseExercise.Protection.cs)中，先确认撤回的版本不能再被手工回退选中。破坏安全副本后离线重启，检查已撤回的版本仍不可用。另跑启动失败场景，第一次未确认可重试，重复失败后应隔离失败版本并恢复健康版本。这些是本地样本的恢复行为，线上灰度策略还需独立验证。
 
 ## 经验教训
 

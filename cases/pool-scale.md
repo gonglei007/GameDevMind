@@ -1,6 +1,6 @@
 # 新取出的目标沿用上局缩放
 
-[失败案例与反向验证](../docs/工程专题/失败案例与反向验证.md) · [Unity 测试](https://github.com/gonglei007/GGFramework-Demo/blob/bc10873ea5cf67721b3bcff5521722cf03eae0c4/unity_project/Assets/FrameworkShowcase/Tests/Editor/FailureControlTests.cs) · `PoolReuse`
+[失败案例与反向验证](../docs/工程专题/失败案例与反向验证.md) · [Unity 测试](https://github.com/gonglei007/GGFramework-Demo/blob/8c174515e9a48f72d4753925a0e21bd6e39d4eb6/unity_project/Assets/FrameworkShowcase/Tests/Editor/FailureControlTests.cs) · `PoolReuse`
 
 ## 故障现象
 
