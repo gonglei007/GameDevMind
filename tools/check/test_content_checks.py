@@ -56,6 +56,21 @@ class EngineeringRouteTests(TestCase):
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
 
+    def test_audio_route_and_pcm_case(self):
+        guide = self.root / "docs/工程专题/Unity声音并发与切场释放实测.md"
+        topic = self.root / "mds/2.技术能力/2.1.4.声音.md"
+        record = (self.root / "docs/工程实践/GGFramework工程验证.md", "声音并发与切场释放")
+        links = self.destinations(guide)
+        self.assertIn(record, links)
+        self.assertIn(record, self.destinations(topic))
+        report = (self.root / "docs/内容成熟度.md").read_text(encoding="utf-8")
+        self.assertIn("[CI 声音并发与切场释放](工程实践/GGFramework工程验证.md#声音并发与切场释放)", report)
+        for page in (topic, guide.parent / "README.md", guide.parent / "小地图点选与切场验收.md",
+                     self.root / "cases/cue-clipping.md"):
+            with self.subTest(page=page.name):
+                self.assertIn((guide, ""), self.destinations(page))
+                self.assertIn(page, {p for p, _ in links})
+
     def test_pursuit_route_and_case(self):
         guide = self.root / "docs/工程专题/Unity游戏AI寻路与目标恢复实测.md"
         links = self.destinations(guide)

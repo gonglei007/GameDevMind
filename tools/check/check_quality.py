@@ -14,6 +14,7 @@ import player_performance as perf
 import receipt_evidence as receipt
 import motion_evidence as motion
 import pursuit_evidence as pursuit
+import audio_evidence as audio
 import weak_evidence
 import failure_evidence
 import settlement_evidence
@@ -21,7 +22,7 @@ import version_evidence as versions
 import management_evidence as management
 import journey_evidence as journey
 from evidence import (ANDROID_REPORT, ARTIFACT_WARNING_DAYS, KB, DEMO, LEVELS, RETEST_DAYS,
-                      WARNING_DAYS, WORKFLOWS, review_dates, verify_offline)
+                      STAGES, WARNING_DAYS, WORKFLOWS, review_dates, verify_offline)
 from content_catalog import build_catalog, doc_id, md_link, relative
 import retest_plan as plan
 from lib_config import ROOT
@@ -297,6 +298,8 @@ def check_evidence(root, audit, targets):
                     article.evidence[-1].update(android=android, phone=phone)
                 if "witness" in item:
                     article.evidence[-1]["witness"] = item["witness"]
+                elif repo == DEMO and ident in audio.TOPICS:
+                    article.evidence[-1]["witness"] = audio.RAW.name + " · " + item["stage"]
                 elif repo == DEMO and ident in pursuit.TOPICS:
                     article.evidence[-1]["witness"] = "Unity-Pursuit.json · " + item["stage"]
                 elif repo == DEMO and ident in motion.TOPICS:
@@ -789,6 +792,19 @@ def render(audit: Audit, root: Path = ROOT) -> str:
                           f"最大漂移 {max(t['drift'] for t in trials):.3f} 米。"
                           f"撤障后均穿过原障碍区，最大到达误差约为 {max(t['error'] for t in trials):.3f} 米。", "",
                           "与角色和镜头共用一次 CI。感知由脚本触发，未测视野判断、群体避让或移动设备。", ""]
+            if (root / audio.RAW).is_file():
+                rounds = audio.replay(json.loads((root / audio.RAW).read_bytes()))
+                drift = max(abs(t[k] - t["paused"]) for t in rounds for k in ("held", "partial"))
+                progress = min(t["resumed"] - t["unpaused"] for t in rounds)
+                advance = min(t["afterUnload"] - t["beforeUnload"] for t in rounds)
+                lines += ["### Unity 声音并发与切场释放", "",
+                          link("声源抢占、暂停与恢复", audio.GUIDE.as_posix()) + " · "
+                          + link("播放游标与清场记录", audio.RAW.as_posix()) + " · "
+                          + link("作业与范围", item["source"], audio.SCOPE), "",
+                          f"业务声源池完成 {len(rounds)} 轮抢占与复用。背景音通道暂停期间游标最大偏移 {drift} 个采样点，"
+                          f"恢复后至少前进 {progress} 个采样点。对比旧场景卸载前后，新场景共享片段的游标"
+                          f"至少前进 {advance} 个采样点。最终跟踪到的残留对象共 {sum(t['remaining'] for t in rounds)} 个。", "",
+                          "与追击实验共用一次 CI。Windows Player 使用静音 PCM 观测播放游标，未测听感、设备输出或引擎全局并发上限。", ""]
             guide = journey.GUIDE.as_posix()
             phone = item.get("phone")
             status = ("真机两轮冷启动未执行（`NotRun`）。" if not phone else
@@ -829,6 +845,7 @@ def render(audit: Audit, root: Path = ROOT) -> str:
                       "[桌面回归](工程实践/验证记录/Unity-Demo.json) · [性能实测](工程实践/验证记录/Windows-Performance.json) · "
                       "[结算联调](工程实践/验证记录/Unity-Settlement.json) · [角色与镜头](工程实践/验证记录/Unity-Motion.json) · "
                       "[NPC 追击](工程实践/验证记录/Unity-Pursuit.json) · "
+                      "[声音并发](工程实践/验证记录/Unity-Audio.json) · "
                       "[安卓构建](工程实践/验证记录/Android-Demo.json)", ""]
             lines += [f"- {item['scope']}　`{item['witness']}`" for _, item in rows]
             lines += ["", "</details>"]
@@ -844,7 +861,7 @@ def render(audit: Audit, root: Path = ROOT) -> str:
             practice = link(str(len(a.practice)) + " 项", a.path, "延伸实践") if a.practice else "—"
             proof = " · ".join(link(("CI " if e["kind"] == "ci" else "本地 ") + e["scope"],
                                     e["source"], e["record"] if e["repository"] == DEMO and e["kind"] == "ci"
-                                    else e["scope"]) for e in a.evidence)
+                                    and e["stage"] in STAGES else e["scope"]) for e in a.evidence)
             lines.append(f"| {link(a.title, a.path)} | {'有' if a.guide else '—'} | {practice} | "
                          f"{LEVELS.get(depth(a), '—')} / {len(ci_runs(a))} | {proof or '—'} |")
         lines += ["", "[回到概览](#覆盖概览)", ""]

@@ -92,20 +92,29 @@ class PlayerPerformanceTest(unittest.TestCase):
             perf.verify(ROOT, self.run_info, self.end, self.end)
 
     def test_zip_provenance(self):
+        audio = (ROOT / perf.audio.RAW).read_bytes()
         with tempfile.TemporaryDirectory() as folder:
             archive = Path(folder) / "ci.zip"
-            for changed in (False, True):
+            for variant in ("valid", "performance", "audio", "missing", "duplicate"):
                 with ZipFile(archive, "w") as package:
                     package.writestr("results.json", (ROOT / ANDROID_REPORT.with_name("Unity-Demo.json")).read_bytes())
                     package.writestr("android.json", (ROOT / ANDROID_REPORT).read_bytes())
                     package.writestr("pursuit.json", (ROOT / perf.pursuit.RAW).read_bytes())
                     package.writestr("motion.json", (ROOT / perf.motion.RAW).read_bytes())
                     package.writestr("settlement.json", (ROOT / perf.receipt.RAW).read_bytes())
-                    package.writestr("performance.json", self.raw + (b" " if changed else b""))
+                    package.writestr("performance.json", self.raw + (b" " if variant == "performance" else b""))
+                    if variant != "missing":
+                        package.writestr("audio.json", audio + (b" " if variant == "audio" else b""))
+                    if variant == "duplicate":
+                        with self.assertWarns(UserWarning):
+                            package.writestr("audio.json", audio)
                 digest = "sha256:" + sha256(archive.read_bytes()).hexdigest()
                 info = {**self.run_info, "artifact": {"digest": digest}}
-                if changed:
-                    with self.assertRaisesRegex(ValueError, "归档文件不同"):
+                if variant in ("missing", "duplicate"):
+                    with self.subTest(variant=variant), self.assertRaisesRegex(ValueError, "缺少或重复 audio.json"):
+                        perf.check_archive(ROOT, info, archive)
+                elif variant != "valid":
+                    with self.subTest(variant=variant), self.assertRaisesRegex(ValueError, f"归档文件不同 {variant}.json"):
                         perf.check_archive(ROOT, info, archive)
                 else:
                     perf.check_archive(ROOT, info, archive)

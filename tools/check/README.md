@@ -120,9 +120,11 @@ python tools/check/check_quality.py --write
 
 ### 更新 Windows Player 对照样本
 
-[实测专题](../../docs/工程专题/Unity客户端性能与渲染实测.md)和[成熟度摘要](../../docs/内容成熟度.md#windows-player-性能实测)共用 Demo 的同一次主线运行。重跑时，失败诊断和成功结果可能同名。按成功作业的产物 ID 下载，核对尝试次数和 ZIP 摘要，再取同一包的 `results.json`、`performance.json`、`settlement.json`、`motion.json`、`pursuit.json` 和 `android.json`。核对 `blocks` 的 32 段共 3,200 帧和 `transitions` 的 8 次进退场共 800 个绘制帧。每轮只取一次最长创建片段，不能将每帧创建量不同的方案混合算分位数。检查透明层回读的像素数和摘要，以及退场采样和最终清理两个时点。性能文件原样存入 `docs/工程实践/验证记录/Windows-Performance.json`。保留每帧数据、测量顺序和工作负载，不用手抄均值替代。
+[实测专题](../../docs/工程专题/Unity客户端性能与渲染实测.md)和[成熟度摘要](../../docs/内容成熟度.md#windows-player-性能实测)共用 Demo 的同一次主线运行。重跑时，失败诊断和成功结果可能同名。按成功作业的产物 ID 下载，核对尝试次数和 ZIP 摘要，再取同一包的 `results.json`、`performance.json`、`settlement.json`、`motion.json`、`pursuit.json`、`audio.json` 和 `android.json`。每份报告在包内应恰好出现一次。
 
-将性能文件的 SHA-256 登记为 `performance_sha256`，同批更新提交、作业、记录表和案例回链。下载 GitHub 原始 ZIP 并保留原始压缩字节，重新打包会改变摘要。执行 `python tools/check/player_performance.py --archive output/unity.zip --write` 核验原包及六份文件，再刷新 SVG 和专题中两处标记之间的结果，再执行 `python tools/check/check_quality.py --write` 和全量检查。文字解读须人工对照当次结果，特别关注反向变化。自动门禁校验步骤、顺序、原始数据、工作量和像素，避免拿开发机的绝对耗时作跨机器门槛。
+核对 `blocks` 的 32 段共 3,200 帧和 `transitions` 的 8 次进退场共 800 个绘制帧。每轮只取一次最长创建片段，不能将每帧创建量不同的方案混合算分位数。检查透明层回读的像素数和摘要，以及退场采样和最终清理两个时点。性能文件原样存入 `docs/工程实践/验证记录/Windows-Performance.json`。保留每帧数据、测量顺序和工作负载，不用手抄均值替代。
+
+将性能文件的 SHA-256 登记为 `performance_sha256`，同批更新提交、作业、记录表和案例回链。下载 GitHub 原始 ZIP 并保留原始压缩字节，重新打包会改变摘要。执行 `python tools/check/player_performance.py --archive output/unity.zip --write` 核验原包及七份文件，刷新 SVG 和专题中两处标记之间的结果。完成下列各专题的复核后，执行 `python tools/check/check_quality.py --write` 和全量检查。文字解读须人工对照当次结果，特别关注反向变化。自动门禁校验步骤、顺序、原始数据、工作量和像素，避免拿开发机的绝对耗时作跨机器门槛。
 
 ### 更新角色与镜头记录
 
@@ -132,7 +134,13 @@ python tools/check/check_quality.py --write
 
 ### 更新游戏 AI 追击记录
 
-把同一次成功作业的 `pursuit.json` 存为 [Unity-Pursuit.json](../../docs/工程实践/验证记录/Unity-Pursuit.json)，按 LF 字节登记 `pursuit_sha256`。核对追击步骤在角色与镜头之后，Android 构建结束之前。执行 `python tools/check/pursuit_evidence.py --write` 更新[专题](../../docs/工程专题/Unity游戏AI寻路与目标恢复实测.md)的图表，再核对首轮绕行增量、作业与源码链接。重算表格不能代替原始 ZIP 核对。
+把同一次成功作业的 `pursuit.json` 存为 [Unity-Pursuit.json](../../docs/工程实践/验证记录/Unity-Pursuit.json)，按 LF 字节登记 `pursuit_sha256`。核对追击步骤在角色与镜头之后，声音实验之前。执行 `python tools/check/pursuit_evidence.py --write` 更新[专题](../../docs/工程专题/Unity游戏AI寻路与目标恢复实测.md)的图表，再核对首轮绕行增量、作业与源码链接。重算表格不能代替原始 ZIP 核对。
+
+### 更新声音并发与切场释放记录
+
+将同一 ZIP 的 `audio.json` 保存为 [Unity-Audio.json](../../docs/工程实践/验证记录/Unity-Audio.json)，按 LF 字节登记 `audio_sha256`。在 Demo 本轮记录的 `2.1.4` 下绑定 `audio-voices`、同一作业号和 `Verify audio voice replacement, pause gates and scene teardown` 步骤。核对声音实验在追击完成后开始，结束时间不晚于 Android 构建完成。桌面回归中的 `optional-audio-playmode` 另有测试范围，不能替代本次 Player 记录。
+
+执行 `python tools/check/audio_evidence.py --write` 重算[声音实测专题](../../docs/工程专题/Unity声音并发与切场释放实测.md)。逐轮检查声源池抢占、暂停期间游标、恢复播放、切场后借用声源的状态和最终残留。静音 PCM 只能用于观测播放行为，无法评价听感、设备输出或引擎全局并发上限。
 
 ### 更新结算联调记录
 
