@@ -2,13 +2,13 @@
 
 按问题查找　[游戏越玩越卡](../按遇到的问题查找.md#游戏越玩越卡) · [切换场景时内存突然暴涨](../按遇到的问题查找.md#切换场景时内存突然暴涨)
 
-[工程专题](README.md) · [性能排查](性能排查.md) · [Demo 复现步骤](https://github.com/gonglei007/GGFramework-Demo/blob/628d75d459d0e46142021027a3ed6c418df30bb8/documents/player-performance.md) · [运行证据](../工程实践/GGFramework工程验证.md#性能与渲染对照)
+[工程专题](README.md) · [性能排查](性能排查.md) · [Demo 复现步骤](https://github.com/gonglei007/GGFramework-Demo/blob/9ca10209afc5823552e29404c2c4fc3217e913cf/documents/player-performance.md) · [运行证据](../工程实践/GGFramework工程验证.md#性能与渲染对照)
 
 把由 384 个静态方块组成的网格从 384 次绘制合到 1 次，玩家能看出更流畅吗？先对照两张图。上图测量主线程做完指定工作花了多久，下图测量从本次工作开始到下一次协程恢复的时间。两者重叠，不能相加。
 
 ![同一 Player 内四组工作段中位数与帧间隔 P95 对照，两图各自从零起算](../../images/benchmarks/player-comparison.svg)
 
-**结论**　网格合并后，工作段中位数从 0.4673 ms 变为 0.2466 ms，帧间隔 P95 从 5.7905 ms 变为 5.7484 ms。工作段和整帧受不同因素影响。一次隐藏窗口采样无法证明玩家能感到更流畅。
+**结论**　网格合并后，工作段中位数从 0.2570 ms 变为 0.1088 ms，帧间隔 P95 从 5.6118 ms 变为 5.6323 ms。工作段和整帧受不同因素影响。一次隐藏窗口采样无法证明玩家能感到更流畅。
 
 ## 实验条件
 
@@ -25,37 +25,37 @@
 
 ## 主线实测
 
-[原始逐帧 JSON](../工程实践/验证记录/Windows-Performance.json) · [同一作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52334140997/job/161868314761) · [测量代码](https://github.com/gonglei007/GGFramework-Demo/blob/628d75d459d0e46142021027a3ed6c418df30bb8/unity_project/Assets/FrameworkShowcase/PlayerPerformance.cs)
+[原始逐帧 JSON](../工程实践/验证记录/Windows-Performance.json) · [同一作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52344613316/job/161896687252) · [测量代码](https://github.com/gonglei007/GGFramework-Demo/blob/9ca10209afc5823552e29404c2c4fc3217e913cf/unity_project/Assets/FrameworkShowcase/PlayerPerformance.cs)
 
 <!-- player:start -->
 Windows x64 Mono Development · Unity 6000.7.0f1 · Direct3D 11.0 [level 11.1]
 13th Gen Intel(R) Core(TM) i5-13400 · NVIDIA GeForce RTX 4060 Ti
-采样从 2026-12-28 16:42:14 UTC 开始，提交 `628d75d`。
+采样从 2026-12-28 17:24:57 UTC 开始，提交 `9ca1020`。
 
 | 组别 | 工作段 P50 ms | 工作段 P95 ms | 帧间隔 P95 ms | 整帧 GC 中位 B | 准备中位 ms |
 |---|---:|---:|---:|---:|---:|
-| 对象复用 A | 0.3870 | 0.5125 | 5.6749 | 6144 | 0.0046 |
-| 对象复用 B | 0.0844 | 0.0995 | 5.6553 | 0 | 0.2552 |
-| 局部刷新 A | 0.4012 | 0.6743 | 5.7179 | 0 | 3.9489 |
-| 局部刷新 B | 0.0982 | 0.1470 | 5.6898 | 0 | 3.4451 |
-| 图标引用 A | 0.0849 | 0.1381 | 5.8992 | 0 | 5.5549 |
-| 图标引用 B | 0.0265 | 0.0313 | 5.8832 | 0 | 5.4988 |
-| 网格合并 A | 0.4673 | 0.6068 | 5.7905 | 0 | 2.1078 |
-| 网格合并 B | 0.2466 | 0.3229 | 5.7484 | 0 | 0.4653 |
+| 对象复用 A | 0.3517 | 0.3897 | 5.6142 | 6144 | 0.0037 |
+| 对象复用 B | 0.0769 | 0.0848 | 5.6236 | 0 | 0.2526 |
+| 局部刷新 A | 0.3358 | 0.3897 | 5.6246 | 0 | 3.1232 |
+| 局部刷新 B | 0.0648 | 0.0910 | 5.6240 | 0 | 3.1525 |
+| 图标引用 A | 0.0585 | 0.0675 | 5.6210 | 0 | 3.0605 |
+| 图标引用 B | 0.0118 | 0.0173 | 5.6269 | 0 | 3.3911 |
+| 网格合并 A | 0.2570 | 0.3138 | 5.6118 | 0 | 1.5669 |
+| 网格合并 B | 0.1088 | 0.1797 | 5.6323 | 0 | 0.2643 |
 
 每一列是一对同轮工作段的 P50，按 A → B 排列，单位为毫秒。
 
 | 实验 | 第 1 轮 | 第 2 轮 | 第 3 轮 | 第 4 轮 |
 |---|---|---|---|---|
-| 对象复用 | 0.3800 → 0.0832 | 0.3881 → 0.0844 | 0.3894 → 0.0852 | 0.3885 → 0.0847 |
-| 局部刷新 | 0.3777 → 0.0920 | 0.3508 → 0.0945 | 0.4237 → 0.1073 | 0.4933 → 0.1007 |
-| 图标引用 | 0.0713 → 0.0200 | 0.1023 → 0.0208 | 0.0756 → 0.0275 | 0.1082 → 0.0280 |
-| 网格合并 | 0.5107 → 0.2570 | 0.4672 → 0.2243 | 0.4696 → 0.2508 | 0.3979 → 0.2409 |
+| 对象复用 | 0.3536 → 0.0746 | 0.3574 → 0.0772 | 0.3549 → 0.0789 | 0.3352 → 0.0767 |
+| 局部刷新 | 0.3234 → 0.0621 | 0.3382 → 0.0624 | 0.3543 → 0.0819 | 0.3247 → 0.0641 |
+| 图标引用 | 0.0552 → 0.0122 | 0.0635 → 0.0122 | 0.0600 → 0.0118 | 0.0554 → 0.0113 |
+| 网格合并 | 0.2536 → 0.1269 | 0.2583 → 0.1413 | 0.2588 → 0.0972 | 0.2573 → 0.1019 |
 
 网格绘制调用中位数从 384 降至 1。八段离屏图像摘要相同，每张 98,304 个着色像素。32 次场景卸载均无被检查对象残留。
 
-- 同步加载四次，调用中位 0.1035 ms，就绪中位 0.1036 ms。
-- 异步加载四次，调用中位 0.0246 ms，就绪中位 5.0881 ms。
+- 同步加载四次，调用中位 0.0610 ms，就绪中位 0.0610 ms。
+- 异步加载四次，调用中位 0.0149 ms，就绪中位 5.3020 ms。
 
 校准时主动分配 65,536 字节，整帧计数 65568 B，当前线程计数 0 B。上表只使用整帧统计。
 
@@ -65,12 +65,12 @@ Windows x64 Mono Development · Unity 6000.7.0f1 · Direct3D 11.0 [level 11.1]
 
 | 观测项 | A | B |
 |---|---:|---:|
-| 加法加载 ms | 10.9214 | 10.8756 |
-| 最长创建片段 ms | 1.2711 | 0.2230 |
-| 请求到创建完成 ms | 12.3537 | 50.1229 |
-| 卸载 ms | 3.4968 | 3.3157 |
-| 相机调用 P50 ms | 0.4211 | 0.2581 |
-| 相机调用 P95 ms | 0.5659 | 0.3435 |
+| 加法加载 ms | 10.9794 | 10.9311 |
+| 最长创建片段 ms | 1.1671 | 0.1895 |
+| 请求到创建完成 ms | 12.1463 | 49.9890 |
+| 卸载 ms | 4.0577 | 3.6453 |
+| 相机调用 P50 ms | 0.3075 | 0.1626 |
+| 相机调用 P95 ms | 0.3895 | 0.2272 |
 | 整帧绘制次数 | 512 | 128 |
 | 上传后纹理计数 B | 12,583,808 | 12,583,808 |
 | 绘制后纹理计数 B | 4,194,992 | 4,194,992 |
@@ -84,7 +84,7 @@ Windows x64 Mono Development · Unity 6000.7.0f1 · Direct3D 11.0 [level 11.1]
 
 ## 怎样看一次切场
 
-[场景与计时实现](https://github.com/gonglei007/GGFramework-Demo/blob/628d75d459d0e46142021027a3ed6c418df30bb8/unity_project/Assets/FrameworkShowcase/PlayerPerformance.Room.cs) · [叠加着色器](https://github.com/gonglei007/GGFramework-Demo/blob/628d75d459d0e46142021027a3ed6c418df30bb8/unity_project/Assets/FrameworkShowcase/Resources/PerformanceLayers.shader) · [原始数据](../工程实践/验证记录/Windows-Performance.json) 中的 `transitions`
+[场景与计时实现](https://github.com/gonglei007/GGFramework-Demo/blob/9ca10209afc5823552e29404c2c4fc3217e913cf/unity_project/Assets/FrameworkShowcase/PlayerPerformance.Room.cs) · [叠加着色器](https://github.com/gonglei007/GGFramework-Demo/blob/9ca10209afc5823552e29404c2c4fc3217e913cf/unity_project/Assets/FrameworkShowcase/Resources/PerformanceLayers.shader) · [原始数据](../工程实践/验证记录/Windows-Performance.json) 中的 `transitions`
 
 ### 进场要同时看最长片段和总等待
 
@@ -136,7 +136,7 @@ Windows x64 Mono Development · Unity 6000.7.0f1 · Direct3D 11.0 [level 11.1]
 
 早期四组对照的 [PR 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51262201516/attempts/4)在第四次尝试通过。前三次分别遇到辅助进程清理超时、未生成 Player 和 Edit Mode 返回非零退出码。此前存在并行构建，尚不能确定根因。失败轮次均未进入性能采样。上表仅取一次完整主线作业，没有跨次拼接。
 
-1. 从 [Demo 固定提交](https://github.com/gonglei007/GGFramework-Demo/tree/628d75d459d0e46142021027a3ed6c418df30bb8)重建 Windows Player，按上方步骤运行独立进程。记录驱动、电源模式、分辨率、构建类型与负载。先核对两侧输入、可见结果和最终清理结果。退场首次采样应有意保留一侧纹理。
+1. 从 [Demo 固定提交](https://github.com/gonglei007/GGFramework-Demo/tree/9ca10209afc5823552e29404c2c4fc3217e913cf)重建 Windows Player，按上方步骤运行独立进程。记录驱动、电源模式、分辨率、构建类型与负载。先核对两侧输入、可见结果和最终清理结果。退场首次采样应有意保留一侧纹理。
 2. 若主要指标改善只出现在某一轮，交换顺序并重启进程复测。若 P95 恶化，保留慢帧和相邻帧查原因。提交流程拦截缺样本、错误提交、画面不一致、工作量缩水与对象残留，绝对毫秒值留给同条件性能预算判断。
 3. 用真实玩法回放到发布构建，分别测高低负载、连续进出和长时间运行。任何漏画、交互错位、内存无法回落或首帧超预算都应阻止直接推广。移动真机、温升和生产负载本轮均未测。
 4. 在知识库根目录执行 `python tools/check/player_performance.py` 和 `python tools/check/check_quality.py --check`，从归档重算图表并核对作业、步骤与时间顺序。更新见[维护说明](../../tools/check/README.md#更新-windows-player-对照样本)。

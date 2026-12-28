@@ -45,6 +45,34 @@ def count(row, key, expected):
     require(type(row[key]) is int and row[key] == expected, key)
 
 
+SMOKE_PHASES = (
+    "play-mode core optional-core shop effects resources bundles groups files dns legacy-http "
+    "legacy-download legacy-package hot-update budget navigation channel auth ownership websocket "
+    "http lua complete"
+).split()
+
+
+def shop_timing(data):
+    stage, = (s for s in data["stages"] if s["name"] == "editor-smoke")
+    rows = stage.get("smokeTiming", [])
+    require([row["phase"] for row in rows] == SMOKE_PHASES, "Editor 计时阶段")
+    observations = stage["reports"][0]["assertions"]
+    start = total = hot = 0
+    for row in rows:
+        require(all(type(row[k]) is int and row[k] >= 0 for k in
+                    ("totalMs", "phaseMs", "gapMs", "hotMs", "leftMs", "checks", "delta")), "计时字段")
+        require(abs(row["totalMs"] - total - row["phaseMs"]) <= 1 and row["gapMs"] <= row["phaseMs"] + 1
+                and hot <= row["hotMs"] <= 240000, "阶段耗时")
+        end = row["checks"]
+        require(end - start == row["delta"] and end <= len(observations), "断言增量")
+        if row["phase"] == "shop":
+            require(all("PASS: " + item in observations[start:end] for item in SHOP), "商店断言跨阶段")
+            shop = row
+        start, total, hot = end, row["totalMs"], row["hotMs"]
+    require(start == len(observations), "累计断言")
+    return shop
+
+
 def check_shop(data, contract=None):
     """Keep optional shop coverage separate from the mobile startup/hot-update suite."""
     for name in ("editor-smoke", "player-smoke"):
@@ -114,7 +142,9 @@ def verify(root, run, after, before):
     topic = run["topics"].get("4.3.1", {})
     require(topic.get("jobs") == jobs and topic.get("stage") == TOPICS["4.3.1"][0]
             and topic.get("step") == STEP and topic.get("scope") == SCOPE, "作业步骤")
-    check_shop(json.loads((root / RAW.with_name("Unity-Demo.json")).read_bytes()))
+    desktop = json.loads((root / RAW.with_name("Unity-Demo.json")).read_bytes())
+    check_shop(desktop)
+    shop_timing(desktop)
     guide = (root / GUIDE).read_text(encoding="utf-8-sig")
     base = f"https://github.com/{run['repository']}"
     source = f"{base}/blob/{run['revision']}"

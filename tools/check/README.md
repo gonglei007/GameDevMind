@@ -170,7 +170,7 @@ python tools/check/check_quality.py --write
 
 保存同轮 `scopes.json` 为 [Unity-Scopes.json](../../docs/工程实践/验证记录/Unity-Scopes.json)，按 LF 字节登记 `scopes_sha256`。在 Demo 的 `4.3.1` 下登记 `client-scopes`、同一作业号和 `Verify interchangeable loaders, client scopes and teardown after a release fault`。在资源导入实验之后运行，结束时间不晚于 Android 报告完成时间。
 
-运行 `python tools/check/scope_evidence.py` 按页面复算[响应表](../../docs/工程专题/Unity实现替换与作用域隔离实测.md)。分别核对两轮的版本拒绝、过期回调和清理错误，只有第二轮允许一次指定异常。逐端核对 `Shop batch` 的 8 条冒烟断言。在线巡检还比对 ClientRuntime 锁定来源和固定提交的契约。升级时同步核对 GameClient 与 ClientScope 代码、测试和专题中的固定链接。
+运行 `python tools/check/scope_evidence.py` 按页面复算[响应表](../../docs/工程专题/Unity实现替换与作用域隔离实测.md)。分别核对两轮的版本拒绝、过期回调和清理错误，只有第二轮允许一次指定异常。逐端核对 `Shop batch` 的 8 条冒烟断言。按 `editor-smoke` 的 `smokeTiming` 校验阶段顺序、毫秒数与断言增量，确认这 8 条都归在 `shop` 阶段。升级计时格式时对照固定提交的 `tools/ci/verify_results.py`。在线巡检还比对 ClientRuntime 锁定来源和固定提交的契约。升级时同步核对 GameClient 与 ClientScope 代码、测试和专题中的固定链接。
 
 ### 更新结算联调记录
 

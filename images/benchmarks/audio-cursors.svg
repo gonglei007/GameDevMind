@@ -27,7 +27,7 @@
 <text x="20" y="233" font-weight="bold">先失焦 · 采样点</text>
 <rect x="106" y="240" width="264" height="115" rx="5" fill="#fceacf"/>
 <path d="M16 355h540" stroke="#a4b5c5"/>
-<polyline points="56,287.8 148,287.8 240,287.8 332,287.8 424,287.8 516,261.4" fill="none" stroke="#125598" stroke-width="3"/>
+<polyline points="56,287.8 148,287.8 240,287.8 332,287.8 424,287.8 516,259.0" fill="none" stroke="#125598" stroke-width="3"/>
 <circle cx="56" cy="287.8" r="5" fill="#125598"/>
 <text x="56" y="276.8" text-anchor="middle">14336</text>
 <text x="56" y="381" text-anchor="middle">播放中</text>
@@ -43,7 +43,7 @@
 <circle cx="424" cy="287.8" r="5" fill="#125598"/>
 <text x="424" y="276.8" text-anchor="middle">14336</text>
 <text x="424" y="381" text-anchor="middle">全部解除</text>
-<circle cx="516" cy="261.4" r="5" fill="#125598"/>
-<text x="516" y="250.4" text-anchor="middle">19968</text>
+<circle cx="516" cy="259.0" r="5" fill="#125598"/>
+<text x="516" y="248.0" text-anchor="middle">20480</text>
 <text x="516" y="381" text-anchor="middle">稍后</text>
 </g></svg>

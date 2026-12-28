@@ -91,6 +91,23 @@ class ScopeEvidence(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "player-smoke"):
             probe.check_shop(desktop, contract)
 
+    def test_shop_timing_is_bound_to_observations(self):
+        source = json.loads((ROOT / probe.RAW.with_name("Unity-Demo.json")).read_bytes())
+        stage = next(s for s in source["stages"] if s["name"] == "editor-smoke")
+        rows = stage["smokeTiming"]
+        self.assertGreaterEqual(probe.shop_timing(source)["delta"], len(probe.SHOP))
+        for key, value in dict(phase="other", delta=0, totalMs=rows[3]["totalMs"] + 8,
+                               hotMs=-1, checks=True, gapMs=rows[3]["phaseMs"] + 5).items():
+            changed = deepcopy(stage)
+            changed["smokeTiming"][3][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                probe.shop_timing({"stages": [changed]})
+        values = stage["reports"][0]["assertions"]
+        idx = values.index("PASS: " + probe.SHOP[0])
+        values[0], values[idx] = values[idx], values[0]
+        with self.assertRaisesRegex(ValueError, "跨阶段"):
+            probe.shop_timing(source)
+
     def test_links_and_table(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)

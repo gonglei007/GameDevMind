@@ -854,6 +854,7 @@ def render(audit: Audit, root: Path = ROOT) -> str:
             if (root / scopes.RAW).is_file():
                 rounds = scopes.replay(json.loads((root / scopes.RAW).read_bytes()))
                 shop_count = len(scopes.SHOP)
+                timing = scopes.shop_timing(json.loads((root / journey.DESKTOP).read_bytes()))
                 lines += ["### Unity 实现替换与作用域隔离", "",
                           link("作用域隔离实测", scopes.GUIDE.as_posix()) + " · "
                           + link("逐页响应", scopes.RAW.as_posix()) + " · "
@@ -861,7 +862,9 @@ def render(audit: Audit, root: Path = ROOT) -> str:
                           f"两轮分别从内存换到文件、从文件换回内存。共拒绝 {sum(t['rejected'] for t in rounds)} 次版本不符的读取，"
                           f"忽略 {sum(t['ignored'] for t in rounds)} 次过期回调，释放 {sum(t['releases'] for t in rounds)} 个页面。"
                           f"第二轮捕获 {rounds[1]['errors']} 个预设清理异常。两轮停止后订阅与测试对象均归零。", "",
-                          f"另核对 Editor 和 Player 各 {shop_count} 条商店图标批量加载断言。与双向替换实验共用一次 CI，未验证进程强杀。", ""]
+                          f"Editor 的商店阶段耗时 {timing['phaseMs']} ms，共 {timing['delta']} 条断言，"
+                          f"其中 {shop_count} 条验证图标批次，Player 也逐项通过这 {shop_count} 条。"
+                          "记录与双向替换实验共用一次 CI。阶段耗时包含测试等待，不能当作加载性能。", ""]
             guide = journey.GUIDE.as_posix()
             phone = item.get("phone")
             status = ("真机两轮冷启动未执行（`NotRun`）。" if not phone else
