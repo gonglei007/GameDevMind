@@ -56,6 +56,21 @@ class EngineeringRouteTests(TestCase):
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
 
+    def test_client_scope_route_and_loader_case(self):
+        guide = self.root / "docs/工程专题/Unity实现替换与作用域隔离实测.md"
+        topic = self.root / "mds/4.生产能力/4.3.1.快速开发框架.md"
+        record = (self.root / "docs/工程实践/GGFramework工程验证.md", "实现替换与作用域隔离")
+        links = self.destinations(guide)
+        self.assertIn(record, links)
+        self.assertIn(record, self.destinations(topic))
+        report = (self.root / "docs/内容成熟度.md").read_text(encoding="utf-8")
+        self.assertIn("[CI 实现替换与作用域隔离](工程实践/GGFramework工程验证.md#实现替换与作用域隔离)", report)
+        for page in (topic, guide.parent / "README.md", guide.parent / "技能资源生产与交付.md",
+                     self.root / "cases/loader-contract.md"):
+            with self.subTest(page=page.name):
+                self.assertIn((guide, ""), self.destinations(page))
+                self.assertIn(page, {p for p, _ in links})
+
     def test_editor_import_route_and_delivery_case(self):
         guide = self.root / "docs/工程专题/Unity资源导入与错误恢复实测.md"
         topic = self.root / "mds/4.生产能力/4.2.2.工具开发与应用.md"

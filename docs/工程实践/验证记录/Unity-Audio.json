@@ -1,5 +1,5 @@
 {
-  "run": "c5d3937278aa49f4b071dbcab5cf6f2d",
+  "run": "45644ea1692b4414abd2535b692082bb",
   "unity": "6000.7.0f1",
   "graphics": "Direct3D11",
   "frequency": 24000,
@@ -10,9 +10,9 @@
     {
       "round": 1,
       "capacity": 2,
-      "aStart": 8704,
-      "bStart": 8704,
-      "cAfter": 5632,
+      "aStart": 8192,
+      "bStart": 8192,
+      "cAfter": 6144,
       "bAfter": 14336,
       "active": 2,
       "before": 14336,
@@ -20,7 +20,7 @@
       "held": 14336,
       "partial": 14336,
       "unpaused": 14336,
-      "resumed": 19968,
+      "resumed": 20480,
       "firstGate": "pause",
       "pair": "AB",
       "replaced": "CB",
@@ -34,7 +34,7 @@
       "resumedEffects": 0,
       "duringSwitch": 2,
       "beforeUnload": 5120,
-      "afterUnload": 10752,
+      "afterUnload": 10240,
       "oldDisposed": true,
       "staleRejected": true,
       "oldLoaded": true,
@@ -49,14 +49,14 @@
       "oldUnloaded": true,
       "nextUnloaded": true,
       "newPlaying": true,
-      "holdSeconds": 0.5019841999999999
+      "holdSeconds": 0.5017302999999997
     },
     {
       "round": 2,
       "capacity": 2,
-      "aStart": 8704,
-      "bStart": 8704,
-      "cAfter": 5632,
+      "aStart": 8192,
+      "bStart": 8192,
+      "cAfter": 6144,
       "bAfter": 14336,
       "active": 2,
       "before": 14336,
@@ -64,7 +64,7 @@
       "held": 14336,
       "partial": 14336,
       "unpaused": 14336,
-      "resumed": 20480,
+      "resumed": 19968,
       "firstGate": "focus",
       "pair": "AB",
       "replaced": "CB",
@@ -77,8 +77,8 @@
       "pausedEffects": 0,
       "resumedEffects": 0,
       "duringSwitch": 2,
-      "beforeUnload": 4608,
-      "afterUnload": 9728,
+      "beforeUnload": 5120,
+      "afterUnload": 10240,
       "oldDisposed": true,
       "staleRejected": true,
       "oldLoaded": true,
@@ -93,10 +93,10 @@
       "oldUnloaded": true,
       "nextUnloaded": true,
       "newPlaying": true,
-      "holdSeconds": 0.500896
+      "holdSeconds": 0.5022142
     }
   ],
-  "revision": "d47ff944a84cddf9b4278807b558399c0edbd0a3",
-  "startedUtc": "2026-12-28T12:13:05.306918+00:00",
-  "finishedUtc": "2026-12-28T12:13:12.799023+00:00"
+  "revision": "628d75d459d0e46142021027a3ed6c418df30bb8",
+  "startedUtc": "2026-12-28T16:43:00.834109+00:00",
+  "finishedUtc": "2026-12-28T16:43:07.854031+00:00"
 }

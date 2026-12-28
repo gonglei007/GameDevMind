@@ -1,57 +1,57 @@
 {
   "schemaVersion": 1,
   "repository": "gonglei007/GGFramework-Demo",
-  "commit": "d47ff944a84cddf9b4278807b558399c0edbd0a3",
+  "commit": "628d75d459d0e46142021027a3ed6c418df30bb8",
   "unityVersion": "6000.7.0f1",
   "result": "Passed",
   "stages": [
     {
       "name": "sample-bundles",
-      "startedUtc": "2026-12-28T12:02:48.3162973+00:00",
-      "finishedUtc": "2026-12-28T12:03:56.3108980+00:00",
+      "startedUtc": "2026-12-28T16:33:26.7134622+00:00",
+      "finishedUtc": "2026-12-28T16:34:10.7548298+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
       "reports": [],
       "producedFiles": [
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/manifest.json",
-          "sha256": "a6bcddfdd41b3074645f5d4f1853e39f01b89928b95bb0cf3abe0db3db19a77c"
+          "sha256": "a6bcddfdd41b3074645f5d4f1853e39f01b89928b95bb0cf3abe0db3db19a77c",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/manifest.json"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency",
-          "sha256": "2599d268f4a996a85efadda25692ec2c913ad522549b0d52c9a30a80090ddd4d"
+          "sha256": "2599d268f4a996a85efadda25692ec2c913ad522549b0d52c9a30a80090ddd4d",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/HotUpdate/v3/checksums.json",
-          "sha256": "75a96303c8d4528f905a6abb9e22d1a6df69d243d85d03d76c6ad8855131d8ea"
+          "sha256": "75a96303c8d4528f905a6abb9e22d1a6df69d243d85d03d76c6ad8855131d8ea",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/HotUpdate/v3/checksums.json"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/table/v1/achieve.zip",
-          "sha256": "0602872c68a36f682d68f926e224b73aada5b07ed3f7411d456e223cb5decbbf"
+          "sha256": "0602872c68a36f682d68f926e224b73aada5b07ed3f7411d456e223cb5decbbf",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/table/v1/achieve.zip"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/asset/v2/delta.zip",
-          "sha256": "5ae206204f71a3ee10596baba7a59019bb4aa56a2da73610f8934d96ea396767"
+          "sha256": "5ae206204f71a3ee10596baba7a59019bb4aa56a2da73610f8934d96ea396767",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/asset/v2/delta.zip"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/release-sets/v2.json",
-          "sha256": "94523b79b949e531fc01da6be80de6a2ae295d771ef5b0e5ee761358708f12b6"
+          "sha256": "94523b79b949e531fc01da6be80de6a2ae295d771ef5b0e5ee761358708f12b6",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/release-sets/v2.json"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/release-sets/baseline.json",
-          "sha256": "ee6221a54a83015dfc4c005bc25bb6d1dc73c8988e660e9c6a8ee0da4662a58d"
+          "sha256": "ee6221a54a83015dfc4c005bc25bb6d1dc73c8988e660e9c6a8ee0da4662a58d",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/release-sets/baseline.json"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/bundle/v2/showcasehotfix-v2",
-          "sha256": "fb7273070b8f35fb39baabf407bb5ad07dd2e4a988467ae1d26a788a7b4086ba"
+          "sha256": "fb7273070b8f35fb39baabf407bb5ad07dd2e4a988467ae1d26a788a7b4086ba",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/bundle/v2/showcasehotfix-v2"
         }
       ]
     },
     {
       "name": "core-editmode",
-      "startedUtc": "2026-12-28T12:04:07.1437330+00:00",
-      "finishedUtc": "2026-12-28T12:05:03.2519414+00:00",
+      "startedUtc": "2026-12-28T16:34:21.6113206+00:00",
+      "finishedUtc": "2026-12-28T16:35:36.0393488+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": false,
@@ -1370,7 +1370,7 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "4742058d8739ac55f3406d2870d40c1084f8e258e16062ce435e0c358637b31f"
+          "rawReportSha256": "31fa4c7fc74aa28ad526318296b1d4c6e0676faecf066d31eb1f54e82b7126ba"
         },
         {
           "kind": "text",
@@ -1435,28 +1435,28 @@
             "UiBatch rejected writes=4096",
             "UiBatch accepted writes=64"
           ],
-          "rawReportSha256": "a9cd1f26284909d6d41eb61b238e232d8abce8cca200210ef3dc164d839beef8",
+          "rawReportSha256": "1def5c3dc070886658f4505ea428df4f15be9d4f3191b41a69780029ee908587",
           "timing": {
             "Hz": 10000000,
             "before": [
-              978,
-              983,
-              981,
-              979,
+              900,
+              894,
+              893,
               985,
-              1000,
-              981,
-              894
+              980,
+              921,
+              870,
+              872
             ],
             "after": [
-              212,
-              208,
-              212,
-              205,
-              208,
+              189,
+              203,
+              187,
+              183,
+              204,
               202,
-              210,
-              191
+              181,
+              179
             ]
           }
         }
@@ -1465,8 +1465,8 @@
     },
     {
       "name": "optional-audio-playmode",
-      "startedUtc": "2026-12-28T12:05:13.9405196+00:00",
-      "finishedUtc": "2026-12-28T12:05:36.0185976+00:00",
+      "startedUtc": "2026-12-28T16:35:46.6419137+00:00",
+      "finishedUtc": "2026-12-28T16:36:06.6659792+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": true,
@@ -1541,22 +1541,22 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "25bdfdd26b4e3823cd66e1cb6db8d53cc1c104c8ac4c1284821ddaa8153f4c76"
+          "rawReportSha256": "a81b4d814ceec9082ccdc60c3c864a2e159c19772cca561f5a3b67a0047680d3"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-smoke",
-      "startedUtc": "2026-12-28T12:05:46.6296317+00:00",
-      "finishedUtc": "2026-12-28T12:07:16.1520390+00:00",
+      "startedUtc": "2026-12-28T16:36:17.2802035+00:00",
+      "finishedUtc": "2026-12-28T16:37:47.6244345+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 261,
+          "passedAssertions": 269,
           "assertions": [
             "PASS: FSM guard rejects without coins",
             "PASS: Typed event delivers payload",
@@ -1587,6 +1587,14 @@
             "PASS: Config closes pending shop without late writes",
             "PASS: Groups reopened shop owns only current icons",
             "PASS: Config releases icons on page exit and reopen",
+            "PASS: Shop batch holds two pending reads and queues six",
+            "PASS: Shop batch uses CsAsync for limited icon dispatch",
+            "PASS: Shop batch continues after a missing icon without a phantom hold",
+            "PASS: Shop batch retry releases the old copies and owns all eight icons",
+            "PASS: Shop batch serial mode peaks at one",
+            "PASS: Shop batch four slots complete with independent icon holds",
+            "PASS: Shop batch cancellation stops queued work and releases partial results",
+            "PASS: Shop batch exit isolates late callbacks from the reopened catalog",
             "PASS: Effects starts an asynchronous GGResource read",
             "PASS: Effects plays real hit particles with a resource lease",
             "PASS: Effects early stop clears and pools the instance",
@@ -2044,6 +2052,14 @@
             "Config ignores old icons across rapid swaps",
             "Config closes pending shop without late writes",
             "Config releases icons on page exit and reopen",
+            "Shop batch uses CsAsync for limited icon dispatch",
+            "Shop batch holds two pending reads and queues six",
+            "Shop batch continues after a missing icon without a phantom hold",
+            "Shop batch retry releases the old copies and owns all eight icons",
+            "Shop batch serial mode peaks at one",
+            "Shop batch four slots complete with independent icon holds",
+            "Shop batch cancellation stops queued work and releases partial results",
+            "Shop batch exit isolates late callbacks from the reopened catalog",
             "Groups cancelling a waiter preserves a legacy listener",
             "Outbox rejects overflow and keeps the durable head",
             "Outbox preserves pending reports on GGData write conflict",
@@ -2061,15 +2077,15 @@
             "Scope back destroys old page cards and preserves the shared badge",
             "Scope reopening Inventory rejects its own stale load and restores holds"
           ],
-          "rawReportSha256": "a527cee28987077b3c1b9b165c5c0d3755c112657d080ff0a4010a812f714afb"
+          "rawReportSha256": "05bf1bf33f7e13bef501daed712827351907000d128fee80fc67a7ec2707e2db"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-lifecycle",
-      "startedUtc": "2026-12-28T12:07:26.7980915+00:00",
-      "finishedUtc": "2026-12-28T12:07:49.5358587+00:00",
+      "startedUtc": "2026-12-28T16:37:58.3386728+00:00",
+      "finishedUtc": "2026-12-28T16:38:19.3137168+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2309,8 +2325,8 @@
     },
     {
       "name": "editor-startup",
-      "startedUtc": "2026-12-28T12:08:00.1681439+00:00",
-      "finishedUtc": "2026-12-28T12:08:35.2711232+00:00",
+      "startedUtc": "2026-12-28T16:38:29.9182697+00:00",
+      "finishedUtc": "2026-12-28T16:39:05.7627504+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2523,30 +2539,30 @@
     },
     {
       "name": "windows-player-build",
-      "startedUtc": "2026-12-28T12:08:45.9495009+00:00",
-      "finishedUtc": "2026-12-28T12:10:38.9065504+00:00",
+      "startedUtc": "2026-12-28T16:39:16.4995825+00:00",
+      "finishedUtc": "2026-12-28T16:40:14.0892454+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
       "reports": [],
       "producedFiles": [
         {
-          "file": "output/showcase/GGFrameworkDemo.exe",
-          "sha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab"
+          "sha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab",
+          "file": "output/showcase/GGFrameworkDemo.exe"
         }
       ]
     },
     {
       "name": "player-smoke",
-      "startedUtc": "2026-12-28T12:10:49.6132321+00:00",
-      "finishedUtc": "2026-12-28T12:11:50.3363517+00:00",
+      "startedUtc": "2026-12-28T16:40:24.7882034+00:00",
+      "finishedUtc": "2026-12-28T16:41:36.5206732+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 260,
+          "passedAssertions": 268,
           "assertions": [
             "PASS: FSM guard rejects without coins",
             "PASS: Typed event delivers payload",
@@ -2577,6 +2593,14 @@
             "PASS: Config closes pending shop without late writes",
             "PASS: Groups reopened shop owns only current icons",
             "PASS: Config releases icons on page exit and reopen",
+            "PASS: Shop batch holds two pending reads and queues six",
+            "PASS: Shop batch uses CsAsync for limited icon dispatch",
+            "PASS: Shop batch continues after a missing icon without a phantom hold",
+            "PASS: Shop batch retry releases the old copies and owns all eight icons",
+            "PASS: Shop batch serial mode peaks at one",
+            "PASS: Shop batch four slots complete with independent icon holds",
+            "PASS: Shop batch cancellation stops queued work and releases partial results",
+            "PASS: Shop batch exit isolates late callbacks from the reopened catalog",
             "PASS: Effects starts an asynchronous GGResource read",
             "PASS: Effects plays real hit particles with a resource lease",
             "PASS: Effects early stop clears and pools the instance",
@@ -3033,6 +3057,14 @@
             "Config ignores old icons across rapid swaps",
             "Config closes pending shop without late writes",
             "Config releases icons on page exit and reopen",
+            "Shop batch uses CsAsync for limited icon dispatch",
+            "Shop batch holds two pending reads and queues six",
+            "Shop batch continues after a missing icon without a phantom hold",
+            "Shop batch retry releases the old copies and owns all eight icons",
+            "Shop batch serial mode peaks at one",
+            "Shop batch four slots complete with independent icon holds",
+            "Shop batch cancellation stops queued work and releases partial results",
+            "Shop batch exit isolates late callbacks from the reopened catalog",
             "Groups cancelling a waiter preserves a legacy listener",
             "Outbox rejects overflow and keeps the durable head",
             "Outbox preserves pending reports on GGData write conflict",
@@ -3050,15 +3082,15 @@
             "Scope back destroys old page cards and preserves the shared badge",
             "Scope reopening Inventory rejects its own stale load and restores holds"
           ],
-          "rawReportSha256": "bcb75e7bdb09e8223070bad2650cd540e1a5c931a83d8d3a09def5acd642367c"
+          "rawReportSha256": "329e5d8fe4914aa4d6b1057a31ed09999b86628fd2e1652a00a6661e5f599be9"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "player-ugui",
-      "startedUtc": "2026-12-28T12:11:50.3414311+00:00",
-      "finishedUtc": "2026-12-28T12:11:54.7646287+00:00",
+      "startedUtc": "2026-12-28T16:41:36.5277204+00:00",
+      "finishedUtc": "2026-12-28T16:41:45.3275148+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": true,
@@ -3098,8 +3130,8 @@
     },
     {
       "name": "player-lifecycle",
-      "startedUtc": "2026-12-28T12:11:54.7686445+00:00",
-      "finishedUtc": "2026-12-28T12:11:59.2587377+00:00",
+      "startedUtc": "2026-12-28T16:41:45.3322554+00:00",
+      "finishedUtc": "2026-12-28T16:41:50.1642429+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -3181,8 +3213,8 @@
     },
     {
       "name": "player-startup",
-      "startedUtc": "2026-12-28T12:11:59.2633581+00:00",
-      "finishedUtc": "2026-12-28T12:12:13.0325549+00:00",
+      "startedUtc": "2026-12-28T16:41:50.1683878+00:00",
+      "finishedUtc": "2026-12-28T16:42:05.7922506+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -3396,8 +3428,8 @@
   ],
   "environment": {
     "os": "Microsoft Windows 10.0.26300",
+    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf",
     "batchmode": true,
-    "architecture": "X64",
-    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf"
+    "architecture": "X64"
   }
 }
