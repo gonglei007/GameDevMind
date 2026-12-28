@@ -14,6 +14,7 @@ import pursuit_evidence as pursuit
 import audio_evidence as audio
 import lifecycle_evidence as life
 import lease_evidence as leases
+import middleware_evidence as middleware
 
 RAW = Path("docs/工程实践/验证记录/Windows-Performance.json")
 GUIDE = Path("docs/工程专题/Unity客户端性能与渲染实测.md")
@@ -29,7 +30,8 @@ def require(test, message):
 
 # Execution order after performance.json and before the Android build.
 PROBES = {"settlement.json": receipt, "motion.json": motion, "pursuit.json": pursuit,
-          "audio.json": audio, "lifecycle.json": life, "leases.json": leases}
+          "audio.json": audio, "lifecycle.json": life, "leases.json": leases,
+          "middleware.json": middleware}
 PROBE_TOPICS = {(ident, stage): probe for probe in PROBES.values()
                 for ident, (stage, _) in probe.TOPICS.items()}
 REPORTS = {"results.json": RAW.with_name("Unity-Demo.json"), "android.json": RAW.with_name("Android-Demo.json"),

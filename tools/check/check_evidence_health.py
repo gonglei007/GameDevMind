@@ -10,6 +10,7 @@ import subprocess
 import time
 
 import journey_evidence as journey
+import middleware_evidence as middleware
 import retest_plan as plan
 import version_sources
 from evidence import (ANDROID_STEP, ARTIFACT_WARNING_DAYS, DEMO, KB, REGISTRY, RETEST_DAYS,
@@ -122,6 +123,8 @@ def demo_health(run, now):
         raw = contents(DEMO, path, revision)
         if digest(raw) != run[key]:
             raise ValueError("固定提交与登记摘要不一致 " + path)
+        if key == "lock_sha256":
+            middleware.check_lock(json.loads(raw))
         if key == "contract_sha256":
             contract = json.loads(raw)
             compare_case_contract(run["cross_cases"], contract)

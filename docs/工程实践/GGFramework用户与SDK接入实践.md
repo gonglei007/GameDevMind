@@ -13,6 +13,8 @@
 
 ## 三条路径与版本边界
 
+下表保留历史源码基线。当前 Demo 的独立回归使用 GGUser Channels preview.2。[插件初始化与回调隔离实测](../工程专题/Unity插件初始化与回调隔离实测.md)核对了 `ChannelSdkSession` 的重试与退出行为，不能把该结果套用到下表的旧接口。
+
 | 核对对象 | 已有实现 | 不能混用的边界 |
 |---|---|---|
 | 独立 GGUser 的传统接口 | [2f9f5ad](https://github.com/gonglei007/GGFramework-GGUser/tree/2f9f5ad9291300faff00c31d953c3218323bdc82)，固定 Core `v0.2.0`；`GGFramework.GGUser` 命名空间，`UserSystem / ISDK / UserManager` | UserSystem 使用 Core 状态机；SDK 登录成功不表示游戏服认证完成 |

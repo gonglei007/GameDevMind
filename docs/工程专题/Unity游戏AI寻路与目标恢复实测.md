@@ -21,7 +21,7 @@
 
 ## 实测结果
 
-2026-12-28 · Windows x64 Mono Development · Unity 6000.7.0f1 · D3D11。[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52238716021/job/161543237589) · [逐条原始记录](../工程实践/验证记录/Unity-Pursuit.json) · [Player 脚本](https://github.com/gonglei007/GGFramework-Demo/blob/2f7206ed1f9b4910c24d08a093508dea06e01c24/unity_project/Assets/FrameworkShowcase/PursuitPlayer.cs) · [校验器](https://github.com/gonglei007/GGFramework-Demo/blob/2f7206ed1f9b4910c24d08a093508dea06e01c24/tools/ci/pursuit.py)
+2026-12-28 · Windows x64 Mono Development · Unity 6000.7.0f1 · D3D11。[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52265558340/job/161629862954) · [逐条原始记录](../工程实践/验证记录/Unity-Pursuit.json) · [Player 脚本](https://github.com/gonglei007/GGFramework-Demo/blob/09ae540587e616fdbe484326f3c84096d4715e83/unity_project/Assets/FrameworkShowcase/PursuitPlayer.cs) · [校验器](https://github.com/gonglei007/GGFramework-Demo/blob/09ae540587e616fdbe484326f3c84096d4715e83/tools/ci/pursuit.py)
 
 距离单位为米。重算处直距与绕行路径从同一位置量起。最大侧移取绕行阶段相对中线的最大绝对 Z 值。漂移按丢失至重新取得目标期间各位置与停追点的最大距离计算。状态切换会在同一帧追加记录，记录数不能直接换算为耗时。
 
@@ -44,7 +44,7 @@
 
 ## 复现与故障注入
 
-1. 按 [Demo 复跑说明](https://github.com/gonglei007/GGFramework-Demo/blob/2f7206ed1f9b4910c24d08a093508dea06e01c24/documents/player-pursuit.md#复跑)构建同一提交的 Windows Player。运行 `python tools/ci/pursuit.py --output ./output/pursuit-01`（每次换用新目录），查看该目录下的 `public/pursuit.json`。
+1. 按 [Demo 复跑说明](https://github.com/gonglei007/GGFramework-Demo/blob/09ae540587e616fdbe484326f3c84096d4715e83/documents/player-pursuit.md#复跑)构建同一提交的 Windows Player。运行 `python tools/ci/pursuit.py --output ./output/pursuit-01`（每次换用新目录），查看该目录下的 `public/pursuit.json`。
 2. 在第一轮找 `detour` 和 `around`。障碍占 X 从 −1 到 1、Z 从 −2 到 2 的区域。若只有拐点变化，角色没穿过中线，就没有证据表明绕行成功。
 3. 在 `lost` 核对目标编号归零、`active=false`、`stopped=true` 和零路径长度。无路径时也可能读到一个位置点。随后看 `reacquired` 的目标编号为 2。第一轮终点 X 应为 −6，第二轮应为 6。
 4. 在知识库根目录运行 `python -m unittest discover -s tools/check -p test_pursuit_evidence.py`。测试在内存副本里保留旧路径、篡改新终点或跳过撤障，确认末尾仍抵达也会被拒绝。原始归档保持不变。
