@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "repository": "gonglei007/GGFramework-Demo",
-  "commit": "09ae540587e616fdbe484326f3c84096d4715e83",
+  "commit": "d47ff944a84cddf9b4278807b558399c0edbd0a3",
   "unityVersion": "6000.7.0f1",
   "result": "Passed",
   "stages": [
     {
       "name": "sample-bundles",
-      "startedUtc": "2026-12-28T09:34:10.1981504+00:00",
-      "finishedUtc": "2026-12-28T09:34:40.1200887+00:00",
+      "startedUtc": "2026-12-28T12:02:48.3162973+00:00",
+      "finishedUtc": "2026-12-28T12:03:56.3108980+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
@@ -50,8 +50,8 @@
     },
     {
       "name": "core-editmode",
-      "startedUtc": "2026-12-28T09:34:50.8586048+00:00",
-      "finishedUtc": "2026-12-28T09:35:42.5487301+00:00",
+      "startedUtc": "2026-12-28T12:04:07.1437330+00:00",
+      "finishedUtc": "2026-12-28T12:05:03.2519414+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": false,
@@ -1370,7 +1370,7 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "e5c889eb6135144490b6d8b65b7ba50a993b7100f761245a5f231f8e6cc954c3"
+          "rawReportSha256": "4742058d8739ac55f3406d2870d40c1084f8e258e16062ce435e0c358637b31f"
         },
         {
           "kind": "text",
@@ -1435,28 +1435,28 @@
             "UiBatch rejected writes=4096",
             "UiBatch accepted writes=64"
           ],
-          "rawReportSha256": "13ab923129358a064c6c0cf6a0d7edc08b9fdd798b61eac266a6d50a287ef2f8",
+          "rawReportSha256": "a9cd1f26284909d6d41eb61b238e232d8abce8cca200210ef3dc164d839beef8",
           "timing": {
             "Hz": 10000000,
             "before": [
-              889,
               978,
-              910,
               983,
-              896,
-              895,
-              889,
-              996
+              981,
+              979,
+              985,
+              1000,
+              981,
+              894
             ],
             "after": [
-              181,
-              1176,
-              210,
+              212,
+              208,
+              212,
               205,
-              185,
-              186,
+              208,
               202,
-              185
+              210,
+              191
             ]
           }
         }
@@ -1465,8 +1465,8 @@
     },
     {
       "name": "optional-audio-playmode",
-      "startedUtc": "2026-12-28T09:35:53.2334752+00:00",
-      "finishedUtc": "2026-12-28T09:36:14.0158139+00:00",
+      "startedUtc": "2026-12-28T12:05:13.9405196+00:00",
+      "finishedUtc": "2026-12-28T12:05:36.0185976+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": true,
@@ -1541,15 +1541,15 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "6f6f2ef2cb8b307782881d592045d5dd2a1a6338fbb53083037f8a85bff8d5f6"
+          "rawReportSha256": "25bdfdd26b4e3823cd66e1cb6db8d53cc1c104c8ac4c1284821ddaa8153f4c76"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-smoke",
-      "startedUtc": "2026-12-28T09:36:24.7312978+00:00",
-      "finishedUtc": "2026-12-28T09:37:48.0214537+00:00",
+      "startedUtc": "2026-12-28T12:05:46.6296317+00:00",
+      "finishedUtc": "2026-12-28T12:07:16.1520390+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2068,8 +2068,8 @@
     },
     {
       "name": "editor-lifecycle",
-      "startedUtc": "2026-12-28T09:37:58.7575281+00:00",
-      "finishedUtc": "2026-12-28T09:38:19.6524200+00:00",
+      "startedUtc": "2026-12-28T12:07:26.7980915+00:00",
+      "finishedUtc": "2026-12-28T12:07:49.5358587+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2309,15 +2309,15 @@
     },
     {
       "name": "editor-startup",
-      "startedUtc": "2026-12-28T09:38:30.3527197+00:00",
-      "finishedUtc": "2026-12-28T09:39:11.4439269+00:00",
+      "startedUtc": "2026-12-28T12:08:00.1681439+00:00",
+      "finishedUtc": "2026-12-28T12:08:35.2711232+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 91,
+          "passedAssertions": 97,
           "assertions": [
             "PASS: Default entry opens ClientStartup alone before choosing a mode",
             "PASS: Startup activates and reads v2",
@@ -2326,6 +2326,12 @@
             "PASS: Online recovery skips authentication and sockets on offline resume",
             "PASS: Lobby receives live startup data exactly once",
             "PASS: Lobby unload releases handed-off data",
+            "PASS: CsAsync serial configuration reaches the selected lobby panel",
+            "PASS: CsAsync holds exactly two of four resource slots",
+            "PASS: CsAsync switching GGUI pages cancels queued work and ignores late results",
+            "PASS: CsAsync loads real text assets in input order",
+            "PASS: CsAsync publishes once on the Unity main thread",
+            "PASS: CsAsync leaving the tab cancels the page batch",
             "PASS: Startup rejects corrupt v3 and reads retained v1",
             "PASS: Journey Fallback v1 remains readable in the lobby and releases on exit",
             "PASS: Fallback startup enters the lobby",
@@ -2417,6 +2423,12 @@
             "Normal startup enters the lobby",
             "Lobby receives live startup data exactly once",
             "Lobby unload releases handed-off data",
+            "CsAsync serial configuration reaches the selected lobby panel",
+            "CsAsync holds exactly two of four resource slots",
+            "CsAsync switching GGUI pages cancels queued work and ignores late results",
+            "CsAsync loads real text assets in input order",
+            "CsAsync publishes once on the Unity main thread",
+            "CsAsync leaving the tab cancels the page batch",
             "Startup rejects corrupt v3 and reads retained v1",
             "Fallback startup enters the lobby",
             "Initialization failure releases prepared data and skips the lobby",
@@ -2504,15 +2516,15 @@
             "Journey Battle 3 ends once and returns all round resources",
             "Journey Three rounds keep one live subscription and the lobby baseline"
           ],
-          "rawReportSha256": "61e9231e427bdf1166c8161fb833fc06c733caed3a0d2c31d21e5c608c509e9f"
+          "rawReportSha256": "6f8e4c0ebf25b253640c34a8dfb42d78c373347837b91c1372a3f06843dbdfd7"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "windows-player-build",
-      "startedUtc": "2026-12-28T09:39:22.1671614+00:00",
-      "finishedUtc": "2026-12-28T09:40:40.5707926+00:00",
+      "startedUtc": "2026-12-28T12:08:45.9495009+00:00",
+      "finishedUtc": "2026-12-28T12:10:38.9065504+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
@@ -2526,8 +2538,8 @@
     },
     {
       "name": "player-smoke",
-      "startedUtc": "2026-12-28T09:40:51.3319363+00:00",
-      "finishedUtc": "2026-12-28T09:41:54.4135562+00:00",
+      "startedUtc": "2026-12-28T12:10:49.6132321+00:00",
+      "finishedUtc": "2026-12-28T12:11:50.3363517+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -3045,8 +3057,8 @@
     },
     {
       "name": "player-ugui",
-      "startedUtc": "2026-12-28T09:41:54.4181161+00:00",
-      "finishedUtc": "2026-12-28T09:41:58.7522835+00:00",
+      "startedUtc": "2026-12-28T12:11:50.3414311+00:00",
+      "finishedUtc": "2026-12-28T12:11:54.7646287+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": true,
@@ -3086,8 +3098,8 @@
     },
     {
       "name": "player-lifecycle",
-      "startedUtc": "2026-12-28T09:41:58.7563791+00:00",
-      "finishedUtc": "2026-12-28T09:42:03.2734219+00:00",
+      "startedUtc": "2026-12-28T12:11:54.7686445+00:00",
+      "finishedUtc": "2026-12-28T12:11:59.2587377+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -3169,15 +3181,15 @@
     },
     {
       "name": "player-startup",
-      "startedUtc": "2026-12-28T09:42:03.2774691+00:00",
-      "finishedUtc": "2026-12-28T09:42:15.8223767+00:00",
+      "startedUtc": "2026-12-28T12:11:59.2633581+00:00",
+      "finishedUtc": "2026-12-28T12:12:13.0325549+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 91,
+          "passedAssertions": 97,
           "assertions": [
             "PASS: Default entry opens ClientStartup alone before choosing a mode",
             "PASS: Startup activates and reads v2",
@@ -3186,6 +3198,12 @@
             "PASS: Online recovery skips authentication and sockets on offline resume",
             "PASS: Lobby receives live startup data exactly once",
             "PASS: Lobby unload releases handed-off data",
+            "PASS: CsAsync serial configuration reaches the selected lobby panel",
+            "PASS: CsAsync holds exactly two of four resource slots",
+            "PASS: CsAsync switching GGUI pages cancels queued work and ignores late results",
+            "PASS: CsAsync loads real text assets in input order",
+            "PASS: CsAsync publishes once on the Unity main thread",
+            "PASS: CsAsync leaving the tab cancels the page batch",
             "PASS: Startup rejects corrupt v3 and reads retained v1",
             "PASS: Journey Fallback v1 remains readable in the lobby and releases on exit",
             "PASS: Fallback startup enters the lobby",
@@ -3277,6 +3295,12 @@
             "Normal startup enters the lobby",
             "Lobby receives live startup data exactly once",
             "Lobby unload releases handed-off data",
+            "CsAsync serial configuration reaches the selected lobby panel",
+            "CsAsync holds exactly two of four resource slots",
+            "CsAsync switching GGUI pages cancels queued work and ignores late results",
+            "CsAsync loads real text assets in input order",
+            "CsAsync publishes once on the Unity main thread",
+            "CsAsync leaving the tab cancels the page batch",
             "Startup rejects corrupt v3 and reads retained v1",
             "Fallback startup enters the lobby",
             "Initialization failure releases prepared data and skips the lobby",
@@ -3364,7 +3388,7 @@
             "Journey Battle 3 ends once and returns all round resources",
             "Journey Three rounds keep one live subscription and the lobby baseline"
           ],
-          "rawReportSha256": "61e9231e427bdf1166c8161fb833fc06c733caed3a0d2c31d21e5c608c509e9f"
+          "rawReportSha256": "6f8e4c0ebf25b253640c34a8dfb42d78c373347837b91c1372a3f06843dbdfd7"
         }
       ],
       "producedFiles": []
@@ -3372,8 +3396,8 @@
   ],
   "environment": {
     "os": "Microsoft Windows 10.0.26300",
-    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf",
     "batchmode": true,
-    "architecture": "X64"
+    "architecture": "X64",
+    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf"
   }
 }

@@ -120,11 +120,11 @@ python tools/check/check_quality.py --write
 
 ### 更新 Windows Player 对照样本
 
-[实测专题](../../docs/工程专题/Unity客户端性能与渲染实测.md)和[成熟度摘要](../../docs/内容成熟度.md#windows-player-性能实测)共用 Demo 的同一次主线运行。重跑时，失败诊断和成功结果可能同名。按成功作业的产物 ID 下载，核对尝试次数和 ZIP 摘要，再取同一包的 `results.json`、`performance.json`、`settlement.json`、`motion.json`、`pursuit.json`、`audio.json`、`lifecycle.json`、`leases.json`、`middleware.json` 和 `android.json`。每份报告在包内应恰好出现一次。
+[实测专题](../../docs/工程专题/Unity客户端性能与渲染实测.md)和[成熟度摘要](../../docs/内容成熟度.md#windows-player-性能实测)共用 Demo 的同一次主线运行。重跑时，失败诊断和成功结果可能同名。按成功作业的产物 ID 下载，核对尝试次数和 ZIP 摘要，再取同一包的 `results.json`、`performance.json`、`settlement.json`、`motion.json`、`pursuit.json`、`audio.json`、`lifecycle.json`、`leases.json`、`middleware.json`、`import.json` 和 `android.json`。每份报告在包内应恰好出现一次。
 
 核对 `blocks` 的 32 段共 3,200 帧和 `transitions` 的 8 次进退场共 800 个绘制帧。每轮只取一次最长创建片段，不能将每帧创建量不同的方案混合算分位数。检查透明层回读的像素数和摘要，以及退场采样和最终清理两个时点。性能文件原样存入 `docs/工程实践/验证记录/Windows-Performance.json`。保留每帧数据、测量顺序和工作负载，不用手抄均值替代。
 
-将性能文件的 SHA-256 登记为 `performance_sha256`，同批更新提交、作业、记录表和案例回链。下载 GitHub 原始 ZIP 并保留原始压缩字节，重新打包会改变摘要。执行 `python tools/check/player_performance.py --archive output/unity.zip --write` 核验原包及十份文件，刷新 SVG 和专题中两处标记之间的结果。完成下列各专题的复核后，执行 `python tools/check/check_quality.py --write` 和全量检查。文字解读须人工对照当次结果，特别关注反向变化。自动门禁校验步骤、顺序、原始数据、工作量和像素，避免拿开发机的绝对耗时作跨机器门槛。
+将性能文件的 SHA-256 登记为 `performance_sha256`，同批更新提交、作业、记录表和案例回链。下载 GitHub 原始 ZIP 并保留原始压缩字节，重新打包会改变摘要。执行 `python tools/check/player_performance.py --archive output/unity.zip --write` 核验原包及十一份文件，刷新 SVG 和专题中两处标记之间的结果。完成下列各专题的复核后，执行 `python tools/check/check_quality.py --write` 和全量检查。文字解读须人工对照当次结果，特别关注反向变化。自动门禁校验步骤、顺序、原始数据、工作量和像素，避免拿开发机的绝对耗时作跨机器门槛。
 
 ### 更新角色与镜头记录
 
@@ -159,6 +159,12 @@ python tools/check/check_quality.py --write
 将同轮 `middleware.json` 保存为 [Unity-Middleware.json](../../docs/工程实践/验证记录/Unity-Middleware.json)，按 LF 字节登记 `middleware_sha256`。在 Demo 的 `3.1.7` 下登记 `channel-host`、同一作业号和 `Verify channel initialization, callback isolation and Unity host teardown`。核对本次 Player 在资源实验之后启动，结束时间不晚于 Android 构建完成。
 
 运行 `python tools/check/middleware_evidence.py` 重算[实测表](../../docs/工程专题/Unity插件初始化与回调隔离实测.md)。逐轮检查旧结果实际送达、初始化重试和重复退出，核对宿主销毁次数与插件释放次数。在线巡检还比对 Demo 的渠道包锁定提交与专题的源码依据。升级包时重新检查接口和会话实现，更新 [校验器](middleware_evidence.py) 与专题链接，再用同版本实跑续期。
+
+### 更新资源导入与错误恢复记录
+
+将同轮 `import.json` 按 LF 字节保存为 [Unity-Import.json](../../docs/工程实践/验证记录/Unity-Import.json)，登记 `import_sha256`。在 Demo 的 `4.2.2` 下登记 `editor-import`、同一作业号和 `Verify Unity texture import, rollback and prefab binding after Editor restart`。两次 Editor 启动合计一份报告，时间应在插件实验完成后、Android 构建完成前。
+
+运行 `python tools/check/import_evidence.py` 重算[读回表](../../docs/工程专题/Unity资源导入与错误恢复实测.md)。确认恢复和重开均读到旧字节和红色，覆盖与重试均读到新字节和绿色，六次读回的目标 GUID 和引用一致。跨轮无需复用临时目录和 GUID。
 
 ### 更新结算联调记录
 

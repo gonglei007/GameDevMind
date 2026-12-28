@@ -221,6 +221,18 @@ class ProvenanceTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "重跑"):
                     health.demo_health(self.run_info, datetime.now(timezone.utc))
 
+    def test_published_cross_case_counts(self):
+        runs = json.loads((health.ROOT / REGISTRY).read_text(encoding="utf-8-sig"))
+        demo, = (r for r in runs if r["repository"] == DEMO and r.get("kind") == "ci")
+        text = (health.ROOT / demo["source"]).read_text(encoding="utf-8-sig")
+        section = text.split("## 跨模块综合案例", 1)[1].split("### ", 1)[0]
+        total = 0
+        for case in demo["cross_cases"]:
+            count = len(case["required"])
+            total += count
+            self.assertIn(f"{case['stage']} · `{case['prefix'].strip()}` {count} 条", section)
+        self.assertIn(f"每端的 {total} 条都已包含在启动和冒烟结果中", section)
+
     def test_android_build_is_not_device_evidence(self):
         runs = json.loads((health.ROOT / REGISTRY).read_text(encoding="utf-8-sig"))
         run, = [r for r in runs if r["repository"] == DEMO and r.get("kind") == "ci"]
@@ -246,6 +258,7 @@ class ProvenanceTests(unittest.TestCase):
                 check_android({**run, "android_sha256": digest(modified)}, modified, done)
 
     def test_each_player_step_requires_one_success_on_android_job(self):
+        from import_evidence import STEP as IMPORT
         from middleware_evidence import STEP as MIDDLEWARE
         from lease_evidence import STEP as LEASES
         from lifecycle_evidence import STEP as LIFE
@@ -255,7 +268,7 @@ class ProvenanceTests(unittest.TestCase):
         from receipt_evidence import STEP as SETTLE
         from player_performance import STEP
         probes = {"3.1.3": STEP, "3.2.5": SETTLE, "3.3.1": MOTION, "3.3.4": PURSUIT, "2.1.4": AUDIO,
-                  "4.1.3": LIFE, "4.1.4": LEASES, "3.1.7": MIDDLEWARE}
+                  "4.1.3": LIFE, "4.1.4": LEASES, "3.1.7": MIDDLEWARE, "4.2.2": IMPORT}
         run = dict(self.run_info, repository=DEMO, topics={
             topic: {"jobs": [42], "step": name} for topic, name in probes.items()})
         meta = dict(self.meta, repository={"full_name": DEMO}, path=WORKFLOWS[DEMO])

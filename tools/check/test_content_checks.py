@@ -56,6 +56,21 @@ class EngineeringRouteTests(TestCase):
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
 
+    def test_editor_import_route_and_delivery_case(self):
+        guide = self.root / "docs/工程专题/Unity资源导入与错误恢复实测.md"
+        topic = self.root / "mds/4.生产能力/4.2.2.工具开发与应用.md"
+        record = (self.root / "docs/工程实践/GGFramework工程验证.md", "资源导入与错误恢复")
+        links = self.destinations(guide)
+        self.assertIn(record, links)
+        self.assertIn(record, self.destinations(topic))
+        report = (self.root / "docs/内容成熟度.md").read_text(encoding="utf-8")
+        self.assertIn("[CI 资源导入与错误恢复](工程实践/GGFramework工程验证.md#资源导入与错误恢复)", report)
+        for page in (topic, guide.parent / "README.md", guide.parent / "技能资源生产与交付.md",
+                     self.root / "cases/build-preserve.md"):
+            with self.subTest(page=page.name):
+                self.assertIn((guide, ""), self.destinations(page))
+                self.assertIn(page, {p for p, _ in links})
+
     def test_middleware_route_and_callback_case(self):
         guide = self.root / "docs/工程专题/Unity插件初始化与回调隔离实测.md"
         topic = self.root / "mds/3.研发能力/3.1.7.客户端中间件.md"

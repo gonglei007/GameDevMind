@@ -23,7 +23,7 @@ ORDER = [
     "Journey Three rounds keep one live subscription and the lobby baseline",
 ]
 PATHS = ("登录进入大厅", "切换帐号", "连续三局", "更新回退", "后台断线恢复")
-STARTUP_COUNT, HOT_COUNT = 91, 115
+STARTUP_COUNT, HOT_COUNT = 97, 115
 LOGIN_MODES = ("Online", "RejectAuthentication", "RejectAuthentication", "OnlineHeld", "OnlineHeld", "Online")
 HOT = ("PASS: Native HTTP loader ", "PASS: Hot update ", "PASS: Release ")
 
@@ -59,6 +59,12 @@ def desktop(data):
         require([r for r in startup if r.startswith("PASS: Journey ")] ==
                 ["PASS: " + r for r in ORDER], "业务流程遗漏或乱序")
         require(all("PASS: " + witness in startup for witness in (
+            "CsAsync serial configuration reaches the selected lobby panel",
+            "CsAsync holds exactly two of four resource slots",
+            "CsAsync switching GGUI pages cancels queued work and ignores late results",
+            "CsAsync loads real text assets in input order",
+            "CsAsync publishes once on the Unity main thread",
+            "CsAsync leaving the tab cancels the page batch",
             "Lobby detaches subscriptions and resource ownership during shutdown",
             "Lobby still clears effects, cache, event listeners and pooled objects after a release failure",
             "Online lobby reads a protected profile with the handed-off session",
