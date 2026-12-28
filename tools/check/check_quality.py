@@ -17,6 +17,7 @@ import pursuit_evidence as pursuit
 import audio_evidence as audio
 import lifecycle_evidence as life
 import lease_evidence as leases
+import middleware_evidence as middleware
 import weak_evidence
 import failure_evidence
 import settlement_evidence
@@ -826,6 +827,17 @@ def render(audit: Audit, root: Path = ROOT) -> str:
                           f"旧组迟到的副本销毁 {sum(t['oldGone'] for t in trials)} 份。"
                           "两轮持有数均为 2 → 1 → 0，最后归还后包内原件仍可读，卸载后失效。", "",
                           "与场景实测共用一次 CI。使用本地文本资源，未验证物理读取消、图集或设备内存回落。", ""]
+            if (root / middleware.RAW).is_file():
+                trials = middleware.replay(json.loads((root / middleware.RAW).read_bytes()))
+                lines += ["### Unity 插件初始化与回调隔离", "",
+                          link("初始化与重进实测", middleware.GUIDE.as_posix()) + " · "
+                          + link("逐轮记录", middleware.RAW.as_posix()) + " · "
+                          + link("作业与范围", item["source"], middleware.SCOPE), "",
+                          f"在初始化中和登录中分别退出。工作线程共投递 {sum(t['posted'] for t in trials)} 条通知，"
+                          f"主线程处理 {sum(t['pumped'] for t in trials)} 条。"
+                          f"两个新会话各重试一次初始化，各接受一次登录。共销毁 {sum(t['destroyed'] for t in trials)} 个宿主，"
+                          f"插件释放 {sum(t['disposed'] for t in trials)} 次，队列剩余 {sum(t['queued'] for t in trials)} 条。", "",
+                          "使用 GGUser Channels 和测试适配器，与资源实测共用一次 CI。未接入厂商原生 SDK、真实帐号或支付。", ""]
             guide = journey.GUIDE.as_posix()
             phone = item.get("phone")
             status = ("真机两轮冷启动未执行（`NotRun`）。" if not phone else

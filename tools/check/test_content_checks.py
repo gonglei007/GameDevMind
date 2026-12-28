@@ -56,6 +56,21 @@ class EngineeringRouteTests(TestCase):
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
 
+    def test_middleware_route_and_callback_case(self):
+        guide = self.root / "docs/工程专题/Unity插件初始化与回调隔离实测.md"
+        topic = self.root / "mds/3.研发能力/3.1.7.客户端中间件.md"
+        record = (self.root / "docs/工程实践/GGFramework工程验证.md", "插件初始化与回调隔离")
+        links = self.destinations(guide)
+        self.assertIn(record, links)
+        self.assertIn(record, self.destinations(topic))
+        report = (self.root / "docs/内容成熟度.md").read_text(encoding="utf-8")
+        self.assertIn("[CI 插件初始化与回调隔离](工程实践/GGFramework工程验证.md#插件初始化与回调隔离)", report)
+        for page in (topic, guide.parent / "README.md", guide.parent / "战斗交互与回放.md",
+                     self.root / "cases/plugin-restart.md"):
+            with self.subTest(page=page.name):
+                self.assertIn((guide, ""), self.destinations(page))
+                self.assertIn(page, {p for p, _ in links})
+
     def test_lease_route_and_shared_icon_case(self):
         guide = self.root / "docs/工程专题/Unity共享资源与异步取消实测.md"
         topic = self.root / "mds/4.生产能力/4.1.4.引擎的其它系统.md"

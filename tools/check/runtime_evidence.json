@@ -53,13 +53,13 @@
     "record": "完整回归",
     "version": "Unity 6000.7.0f1",
     "environment": "Windows x64 Mono",
-    "revision": "2f7206ed1f9b4910c24d08a093508dea06e01c24",
+    "revision": "09ae540587e616fdbe484326f3c84096d4715e83",
     "topics": {
       "1.1.6": {
         "scope": "资源引用",
         "stage": "editor-smoke",
         "jobs": [
-          161543237589
+          161629862954
         ],
         "witness": "PASS: Groups repeated config borrows add no holds"
       },
@@ -67,7 +67,7 @@
         "scope": "状态与复用",
         "stage": "editor-smoke",
         "jobs": [
-          161543237589
+          161629862954
         ],
         "witness": "PASS: Pool reuses same instance"
       },
@@ -75,7 +75,7 @@
         "scope": "启动与退出",
         "stage": "editor-startup",
         "jobs": [
-          161543237589
+          161629862954
         ],
         "witness": "PASS: Scope scene commit destroys a replaced asset exactly once after the last hold"
       },
@@ -83,7 +83,7 @@
         "scope": "取消与重连",
         "stage": "editor-smoke",
         "jobs": [
-          161543237589
+          161629862954
         ],
         "witness": "PASS: WebSocket peer close reconnects with a new session"
       },
@@ -91,7 +91,7 @@
         "scope": "特效租约",
         "stage": "editor-smoke",
         "jobs": [
-          161543237589
+          161629862954
         ],
         "witness": "PASS: Groups concurrent effects share one prefab handle"
       },
@@ -99,7 +99,7 @@
         "scope": "页面与窗口",
         "stage": "editor-smoke",
         "jobs": [
-          161543237589
+          161629862954
         ],
         "witness": "PASS: Scope reopening Inventory rejects its own stale load and restores holds"
       },
@@ -107,7 +107,7 @@
         "scope": "身份切换",
         "stage": "player-startup",
         "jobs": [
-          161543237589
+          161629862954
         ],
         "witness": "PASS: Scope account replacement clears old page window room and account"
       },
@@ -116,14 +116,14 @@
         "stage": "player-smoke",
         "witness": "PASS: Release failed candidates preserve the readable table and live Lua reward",
         "jobs": [
-          161543237589
+          161629862954
         ]
       },
       "4.3.3": {
         "scope": "构建与回归",
         "stage": "windows-player-build",
         "jobs": [
-          161543237589
+          161629862954
         ],
         "witness": "output/showcase/GGFrameworkDemo.exe"
       },
@@ -131,7 +131,7 @@
         "scope": "本地版本回退",
         "stage": "editor-smoke",
         "jobs": [
-          161543237589
+          161629862954
         ],
         "witness": "PASS: Hot update rejects corrupt v3 and still reads v2"
       },
@@ -140,14 +140,14 @@
         "stage": "player-startup",
         "witness": "PASS: Recovery faults Payment 401 and 503 each reach the server once without refresh or replay",
         "jobs": [
-          161543237589
+          161629862954
         ]
       },
       "3.1.3": {
         "scope": "性能与渲染对照",
         "stage": "performance-pool",
         "jobs": [
-          161543237589
+          161629862954
         ],
         "step": "Measure Windows Player before and after in D3D11"
       },
@@ -155,7 +155,7 @@
         "scope": "性能与渲染对照",
         "stage": "performance-ui",
         "jobs": [
-          161543237589
+          161629862954
         ],
         "step": "Measure Windows Player before and after in D3D11"
       },
@@ -163,7 +163,7 @@
         "scope": "性能与渲染对照",
         "stage": "performance-grid",
         "jobs": [
-          161543237589
+          161629862954
         ],
         "step": "Measure Windows Player before and after in D3D11"
       },
@@ -171,7 +171,7 @@
         "scope": "性能与渲染对照",
         "stage": "performance-effects",
         "jobs": [
-          161543237589
+          161629862954
         ],
         "step": "Measure Windows Player before and after in D3D11"
       },
@@ -179,7 +179,7 @@
         "scope": "性能与渲染对照",
         "stage": "performance-room",
         "jobs": [
-          161543237589
+          161629862954
         ],
         "step": "Measure Windows Player before and after in D3D11"
       },
@@ -188,7 +188,7 @@
         "stage": "receipt-connection",
         "step": "Verify Windows Player settlement across server restarts",
         "jobs": [
-          161543237589
+          161629862954
         ]
       },
       "2.2.2": {
@@ -196,7 +196,7 @@
         "stage": "receipt-commit",
         "step": "Verify Windows Player settlement across server restarts",
         "jobs": [
-          161543237589
+          161629862954
         ]
       },
       "3.2.4": {
@@ -204,7 +204,7 @@
         "stage": "receipt-replay",
         "step": "Verify Windows Player settlement across server restarts",
         "jobs": [
-          161543237589
+          161629862954
         ]
       },
       "3.2.5": {
@@ -212,7 +212,7 @@
         "stage": "receipt-recovery",
         "step": "Verify Windows Player settlement across server restarts",
         "jobs": [
-          161543237589
+          161629862954
         ]
       },
       "2.1.2": {
@@ -220,7 +220,7 @@
         "stage": "motion-wall",
         "step": "Verify character collisions and camera recovery in D3D11",
         "jobs": [
-          161543237589
+          161629862954
         ]
       },
       "3.3.1": {
@@ -228,7 +228,7 @@
         "stage": "motion-camera",
         "step": "Verify character collisions and camera recovery in D3D11",
         "jobs": [
-          161543237589
+          161629862954
         ]
       },
       "3.3.2": {
@@ -236,7 +236,7 @@
         "stage": "motion-actor",
         "step": "Verify character collisions and camera recovery in D3D11",
         "jobs": [
-          161543237589
+          161629862954
         ]
       },
       "3.3.4": {
@@ -244,7 +244,7 @@
         "stage": "pursuit-ai",
         "step": "Verify NavMesh pursuit, dynamic carving and reacquisition",
         "jobs": [
-          161543237589
+          161629862954
         ]
       },
       "2.1.4": {
@@ -252,7 +252,7 @@
         "stage": "audio-voices",
         "step": "Verify audio voice replacement, pause gates and scene teardown",
         "jobs": [
-          161543237589
+          161629862954
         ]
       },
       "4.1.3": {
@@ -260,7 +260,7 @@
         "stage": "lifecycle-rooms",
         "step": "Verify additive scene lifecycle, actor reuse and checkpoint restoration",
         "jobs": [
-          161543237589
+          161629862954
         ]
       },
       "4.1.4": {
@@ -268,26 +268,34 @@
         "stage": "resource-leases",
         "step": "Verify shared resource leases, cancelled waits and late asset delivery",
         "jobs": [
-          161543237589
+          161629862954
+        ]
+      },
+      "3.1.7": {
+        "scope": "插件初始化与回调隔离",
+        "stage": "channel-host",
+        "step": "Verify channel initialization, callback isolation and Unity host teardown",
+        "jobs": [
+          161629862954
         ]
       }
     },
     "repository": "gonglei007/GGFramework-Demo",
     "date": "2026-12-28",
     "level": "unity",
-    "boundary": "Windows 桌面 11 个阶段通过。同一 D3D11 开发版 Player 采集 3,200 帧逐帧对照与 8 次进退场的 800 个绘制帧。另启无图形 Player 与独立服务端联调，核对 11 次观测和 3 次账本快照。D3D11 两轮角色碰撞、镜头遮挡和恢复共 120 步、240 次画面读回。另用 NavMeshAgent 两轮反向追击，验证绕障、目标丢失与重新寻路。另以静音 PCM 实测 GGAudio 声部轮转、双条件暂停和四次场景卸载。同一角色六次进出房间，验证两次回访恢复和新局清档。两轮验证共享配置、取消等待、迟到副本清理与最后归还。Android 仅构建 ARM64 IL2CPP 开发包，未测真机、GPU 耗时或生产负载。",
+    "boundary": "Windows 桌面 11 个阶段通过。同一 D3D11 开发版 Player 采集 3,200 帧逐帧对照与 8 次进退场的 800 个绘制帧。另启无图形 Player 与独立服务端联调，核对 11 次观测和 3 次账本快照。D3D11 两轮角色碰撞、镜头遮挡和恢复共 120 步、240 次画面读回。另用 NavMeshAgent 两轮反向追击，验证绕障、目标丢失与重新寻路。另以静音 PCM 实测 GGAudio 声部轮转、双条件暂停和四次场景卸载。同一角色六次进出房间，验证两次回访恢复和新局清档。两轮验证共享配置、取消等待、迟到副本清理与最后归还。两轮验证渠道初始化重试、旧回调隔离及四个宿主销毁。Android 仅构建 ARM64 IL2CPP 开发包，未测真机、GPU 耗时或生产负载。",
     "kind": "ci",
-    "run_id": 52238716021,
-    "results_sha256": "260e61a5ca872ef5eb7bf63fc9548823e34214fb1fb58a5915a0740765bffbbc",
+    "run_id": 52265558340,
+    "results_sha256": "b5682b0af2934df7760671022eef1d7054b991a17705d6cccda24a9418023975",
     "lock_sha256": "318dd0476652553ffeef36cfc5547ff5e0a1cd0073531ab9a37d60ea3fd51c51",
     "contract_sha256": "a1f834eaf403524c690c11632ed6015b88b2601dae977ae850dd3cf09b377680",
     "attempt": 1,
     "artifact": {
-      "id": 18027933635,
-      "digest": "sha256:fcb46ad0e59f6d07ab93fa5bd85a9aa69cb774c50353d174112e4a6eacfdfa05",
-      "expires_at": "2027-01-11T06:53:43Z"
+      "id": 18039591703,
+      "digest": "sha256:82285f41735ad4abf02532d378968a0a7d6ff205016be63ae6fea18b42a814fe",
+      "expires_at": "2027-01-11T09:52:19Z"
     },
-    "android_sha256": "652d3b6536dee33bfe3ddcb06a86981801237914482b95faac383216bba7d03c",
+    "android_sha256": "4c4f63fd6b52f5d4288d4abe5f266d535ba4b8f73ec616d6aa02e5ca0a19bc8d",
     "android_fixtures": 96,
     "cross_cases": [
       {
@@ -480,13 +488,14 @@
         ]
       }
     ],
-    "performance_sha256": "c4020aefaa565a6cfb5439ce12092c8a73f7b2fe62768694a3f6d2661ff55992",
-    "settlement_sha256": "ecfff3203a49b5767dfab2daa9fd6e07b03ad4b5b1bc65f2d62bcd6949f133c6",
-    "motion_sha256": "90e783ad234cf1ed0cf6984f81bf3424338e547634f20a57f5135d471d65b84d",
-    "pursuit_sha256": "9f97ab686f8ed4e2d35a14dcf3deb2c546802d6275d03dd728e70f48a2041a9d",
-    "audio_sha256": "d25fb6a37dbcc0df0403fb9897ab11332d9954a1f555bc8726cd46a0ae205533",
-    "lifecycle_sha256": "6acb1d3bee3251b8c4b3bc58de7f95e8bea938084c3aef447b113f2bed2a6efe",
-    "leases_sha256": "3235e9d6d2ab721c56ee0f0f36ceb8fe19348ae4b24a9595c712ba590f936997"
+    "performance_sha256": "87397f362ce76cc41f70cd6df269e95cc760d45b71669a02f4d4927afff70aee",
+    "settlement_sha256": "a786750d315ef5fad03f44f9e495ffe57aa463de79f8cf61a709e8e529c423f4",
+    "motion_sha256": "dd523ef14934ba3bcc33f7de1260e32144a30b6c0cd2a655be13eda95c278563",
+    "pursuit_sha256": "c9356f4048b3fbf0d7bae21561b87993253d839e1179bcabfb8ba2cfeebc99a1",
+    "audio_sha256": "334b7ebd89e12600bbc7f386d16571b19a1af4dfff6285f75f37e90876bf4b8b",
+    "lifecycle_sha256": "575d39de92e382c43514e88206f4c134e5b0d6161dc40283b53e1e7d2858eb31",
+    "leases_sha256": "5472ef41831849d520f7d6ce61516a6148f6387664b9eca983fca7c061d65a47",
+    "middleware_sha256": "c4bcd4d75c7e9ac99328d15b06f60f1ff341b881f4f0772af70a7ed2d4e991fd"
   },
   {
     "source": "docs/仓库CI验证.md",

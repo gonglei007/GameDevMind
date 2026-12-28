@@ -2,7 +2,7 @@
 
 按问题查找　[游戏越玩越卡](../docs/按遇到的问题查找.md#游戏越玩越卡)
 
-[失败案例与反向验证](../docs/工程专题/失败案例与反向验证.md) · [Unity 测试](https://github.com/gonglei007/GGFramework-Demo/blob/2f7206ed1f9b4910c24d08a093508dea06e01c24/unity_project/Assets/FrameworkShowcase/Tests/Editor/FailureControlTests.cs) · `UiBatch`
+[失败案例与反向验证](../docs/工程专题/失败案例与反向验证.md) · [Unity 测试](https://github.com/gonglei007/GGFramework-Demo/blob/09ae540587e616fdbe484326f3c84096d4715e83/unity_project/Assets/FrameworkShowcase/Tests/Editor/FailureControlTests.cs) · `UiBatch`
 
 ## 故障现象
 
