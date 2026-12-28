@@ -2,11 +2,13 @@
 
 按问题查找　[游戏越玩越卡](../docs/按遇到的问题查找.md#游戏越玩越卡) · [关闭界面后仍然收到事件](../docs/按遇到的问题查找.md#关闭界面后仍然收到事件)
 
-[失败案例与反向验证](../docs/工程专题/失败案例与反向验证.md) · [Unity 测试](https://github.com/gonglei007/GGFramework-Demo/blob/8c174515e9a48f72d4753925a0e21bd6e39d4eb6/unity_project/Assets/FrameworkShowcase/Tests/Editor/FailureControlTests.cs) · `EventAfterExit`
+[失败案例与反向验证](../docs/工程专题/失败案例与反向验证.md) · [Unity 测试](https://github.com/gonglei007/GGFramework-Demo/blob/88bc51b492ee542394caf604cbc0229ae23570ad/unity_project/Assets/FrameworkShowcase/Tests/Editor/FailureControlTests.cs) · `EventAfterExit`
 
 ## 故障现象
 
 已离开界面却仍收到事件。
+
+对象回池后也可能收到旧事件。见[场景生命周期实测](../docs/工程专题/Unity场景生命周期与状态恢复实测.md)，在闲置时和重新租出后各触发一次旧命令，区分漏退订与租用序号失效。
 
 ## 复现条件
 

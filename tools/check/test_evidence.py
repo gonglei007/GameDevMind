@@ -246,12 +246,14 @@ class ProvenanceTests(unittest.TestCase):
                 check_android({**run, "android_sha256": digest(modified)}, modified, done)
 
     def test_each_player_step_requires_one_success_on_android_job(self):
+        from lifecycle_evidence import STEP as LIFE
         from audio_evidence import STEP as AUDIO
         from motion_evidence import STEP as MOTION
         from pursuit_evidence import STEP as PURSUIT
         from receipt_evidence import STEP as SETTLE
         from player_performance import STEP
-        probes = {"3.1.3": STEP, "3.2.5": SETTLE, "3.3.1": MOTION, "3.3.4": PURSUIT, "2.1.4": AUDIO}
+        probes = {"3.1.3": STEP, "3.2.5": SETTLE, "3.3.1": MOTION, "3.3.4": PURSUIT, "2.1.4": AUDIO,
+                  "4.1.3": LIFE}
         run = dict(self.run_info, repository=DEMO, topics={
             topic: {"jobs": [42], "step": name} for topic, name in probes.items()})
         meta = dict(self.meta, repository={"full_name": DEMO}, path=WORKFLOWS[DEMO])

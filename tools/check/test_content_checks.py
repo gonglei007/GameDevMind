@@ -56,6 +56,21 @@ class EngineeringRouteTests(TestCase):
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
 
+    def test_lifecycle_route_and_event_case(self):
+        guide = self.root / "docs/工程专题/Unity场景生命周期与状态恢复实测.md"
+        topic = self.root / "mds/4.生产能力/4.1.3.引擎的基本功能系统.md"
+        record = (self.root / "docs/工程实践/GGFramework工程验证.md", "场景生命周期与状态恢复")
+        links = self.destinations(guide)
+        self.assertIn(record, links)
+        self.assertIn(record, self.destinations(topic))
+        report = (self.root / "docs/内容成熟度.md").read_text(encoding="utf-8")
+        self.assertIn("[CI 场景生命周期与状态恢复](工程实践/GGFramework工程验证.md#场景生命周期与状态恢复)", report)
+        for page in (topic, guide.parent / "README.md", guide.parent / "小地图点选与切场验收.md",
+                     self.root / "cases/event-after-exit.md"):
+            with self.subTest(page=page.name):
+                self.assertIn((guide, ""), self.destinations(page))
+                self.assertIn(page, {p for p, _ in links})
+
     def test_audio_route_and_pcm_case(self):
         guide = self.root / "docs/工程专题/Unity声音并发与切场释放实测.md"
         topic = self.root / "mds/2.技术能力/2.1.4.声音.md"
