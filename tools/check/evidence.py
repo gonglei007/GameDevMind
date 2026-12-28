@@ -16,6 +16,7 @@ import receipt_evidence as receipt
 import motion_evidence as motion
 import pursuit_evidence as pursuit
 import audio_evidence as audio
+import lifecycle_evidence as life
 
 KB = "gonglei007/GameDevMind"
 DEMO = "gonglei007/GGFramework-Demo"
@@ -249,6 +250,8 @@ def check_unity(run, raw):
         else:
             counts[name] = f"{totals[0]} 项" if totals else "产物已核验"
     for ident, item in run["topics"].items():
+        if ident in life.TOPICS and item["stage"] == life.TOPICS[ident][0]:
+            continue  # Validated against lifecycle.json in verify_offline.
         if ident in audio.TOPICS and item["stage"] == audio.TOPICS[ident][0]:
             continue  # The Player trace is separate from optional-audio-playmode.
         if ident in pursuit.TOPICS and item["stage"] == pursuit.TOPICS[ident][0]:
@@ -332,6 +335,7 @@ def verify_offline(root, run, recorded_date, rows):
             raise ValueError("缺少锁或契约摘要")
         if (type(run["run_id"]) is not int or run["run_id"] <= 0
                 or any(t["stage"] not in STAGES and
+                       (ident not in life.TOPICS or t["stage"] != life.TOPICS[ident][0]) and
                        (ident not in audio.TOPICS or t["stage"] != audio.TOPICS[ident][0]) and
                        (ident not in pursuit.TOPICS or t["stage"] != pursuit.TOPICS[ident][0]) and
                        (ident not in motion.TOPICS or t["stage"] != motion.TOPICS[ident][0]) and
@@ -345,6 +349,7 @@ def verify_offline(root, run, recorded_date, rows):
         counts.update(dict(motion.TOPICS.values()))
         counts.update(dict(pursuit.TOPICS.values()))
         counts.update(dict(audio.TOPICS.values()))
+        counts.update(dict(life.TOPICS.values()))
         counts.update({"performance-" + key: "4 对，800 帧" for key in (*perf.CASES, "room")})
         if rows != counts:
             raise ValueError("Unity 阶段表与实际结果不符")
@@ -361,6 +366,8 @@ def verify_offline(root, run, recorded_date, rows):
         pursuit.verify(root, run, movement["finishedUtc"], android_end)
         chase = json.loads((root / pursuit.RAW).read_bytes())
         audio.verify(root, run, chase["finishedUtc"], android_end)
+        sound = json.loads((root / audio.RAW).read_bytes())
+        life.verify(root, run, sound["finishedUtc"], android_end)
         return build
 
 

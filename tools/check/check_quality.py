@@ -15,6 +15,7 @@ import receipt_evidence as receipt
 import motion_evidence as motion
 import pursuit_evidence as pursuit
 import audio_evidence as audio
+import lifecycle_evidence as life
 import weak_evidence
 import failure_evidence
 import settlement_evidence
@@ -298,6 +299,8 @@ def check_evidence(root, audit, targets):
                     article.evidence[-1].update(android=android, phone=phone)
                 if "witness" in item:
                     article.evidence[-1]["witness"] = item["witness"]
+                elif repo == DEMO and ident in life.TOPICS:
+                    article.evidence[-1]["witness"] = life.RAW.name + " · " + item["stage"]
                 elif repo == DEMO and ident in audio.TOPICS:
                     article.evidence[-1]["witness"] = audio.RAW.name + " · " + item["stage"]
                 elif repo == DEMO and ident in pursuit.TOPICS:
@@ -805,6 +808,19 @@ def render(audit: Audit, root: Path = ROOT) -> str:
                           f"恢复后至少前进 {progress} 个采样点。对比旧场景卸载前后，新场景共享片段的游标"
                           f"至少前进 {advance} 个采样点。最终跟踪到的残留对象共 {sum(t['remaining'] for t in rounds)} 个。", "",
                           "与追击实验共用一次 CI。Windows Player 使用静音 PCM 观测播放游标，未测听感、设备输出或引擎全局并发上限。", ""]
+            if (root / life.RAW).is_file():
+                trace = json.loads((root / life.RAW).read_bytes())
+                visits = life.replay(trace)
+                lines += ["### Unity 场景生命周期与状态恢复", "",
+                          link("切场与复用实测", life.GUIDE.as_posix()) + " · "
+                          + link("逐次记录", life.RAW.as_posix()) + " · "
+                          + link("作业与范围", item["source"], life.SCOPE), "",
+                          f"Windows Player 加载并卸载房间 {len(visits)} 次，只创建 {trace['created']} 个角色。"
+                          f"{sum(v['restored'] for v in visits)} 次回访按房间恢复位置和生命值。"
+                          f"闲置期间拒绝 {sum(v['idleBlocked'] for v in visits)} 次旧命令，"
+                          f"再次租用后拒绝 {sum(v['staleBlocked'] for v in visits)} 次。"
+                          f"清池后剩余 {trace['pooled']} 个池对象和 {trace['listeners']} 个广播订阅。", "",
+                          "两轮使用同一场景模板与进程内存档，未测重启恢复或并发加载。与声音实测共用一次 CI。", ""]
             guide = journey.GUIDE.as_posix()
             phone = item.get("phone")
             status = ("真机两轮冷启动未执行（`NotRun`）。" if not phone else

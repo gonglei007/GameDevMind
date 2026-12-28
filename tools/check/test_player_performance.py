@@ -93,9 +93,10 @@ class PlayerPerformanceTest(unittest.TestCase):
 
     def test_zip_provenance(self):
         audio = (ROOT / perf.audio.RAW).read_bytes()
+        rooms = (ROOT / perf.life.RAW).read_bytes()
         with tempfile.TemporaryDirectory() as folder:
             archive = Path(folder) / "ci.zip"
-            for variant in ("valid", "performance", "audio", "missing", "duplicate"):
+            for variant in ("valid", "performance", "audio", "lifecycle", "missing", "duplicate", "absent", "twice"):
                 with ZipFile(archive, "w") as package:
                     package.writestr("results.json", (ROOT / ANDROID_REPORT.with_name("Unity-Demo.json")).read_bytes())
                     package.writestr("android.json", (ROOT / ANDROID_REPORT).read_bytes())
@@ -103,6 +104,11 @@ class PlayerPerformanceTest(unittest.TestCase):
                     package.writestr("motion.json", (ROOT / perf.motion.RAW).read_bytes())
                     package.writestr("settlement.json", (ROOT / perf.receipt.RAW).read_bytes())
                     package.writestr("performance.json", self.raw + (b" " if variant == "performance" else b""))
+                    if variant != "absent":
+                        package.writestr("lifecycle.json", rooms + (b" " if variant == "lifecycle" else b""))
+                    if variant == "twice":
+                        with self.assertWarns(UserWarning):
+                            package.writestr("lifecycle.json", rooms)
                     if variant != "missing":
                         package.writestr("audio.json", audio + (b" " if variant == "audio" else b""))
                     if variant == "duplicate":
@@ -110,7 +116,10 @@ class PlayerPerformanceTest(unittest.TestCase):
                             package.writestr("audio.json", audio)
                 digest = "sha256:" + sha256(archive.read_bytes()).hexdigest()
                 info = {**self.run_info, "artifact": {"digest": digest}}
-                if variant in ("missing", "duplicate"):
+                if variant in ("absent", "twice"):
+                    with self.subTest(variant=variant), self.assertRaisesRegex(ValueError, "缺少或重复 lifecycle.json"):
+                        perf.check_archive(ROOT, info, archive)
+                elif variant in ("missing", "duplicate"):
                     with self.subTest(variant=variant), self.assertRaisesRegex(ValueError, "缺少或重复 audio.json"):
                         perf.check_archive(ROOT, info, archive)
                 elif variant != "valid":

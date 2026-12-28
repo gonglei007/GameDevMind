@@ -31,7 +31,7 @@
 
 ## 同一轮的实测数据
 
-2026-12-27 · Windows x64 Mono Development · Unity 6000.7.0f1 · D3D11。[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52078040156/job/161028744881) · [两轮逐步记录](../工程实践/验证记录/Unity-Motion.json) · [Player 脚本](https://github.com/gonglei007/GGFramework-Demo/blob/8c174515e9a48f72d4753925a0e21bd6e39d4eb6/unity_project/Assets/FrameworkShowcase/MotionPlayer.cs) · [校验器](https://github.com/gonglei007/GGFramework-Demo/blob/8c174515e9a48f72d4753925a0e21bd6e39d4eb6/tools/ci/motion.py)
+2026-12-28 · Windows x64 Mono Development · Unity 6000.7.0f1 · D3D11。[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52205817558/job/161438124300) · [两轮逐步记录](../工程实践/验证记录/Unity-Motion.json) · [Player 脚本](https://github.com/gonglei007/GGFramework-Demo/blob/88bc51b492ee542394caf604cbc0229ae23570ad/unity_project/Assets/FrameworkShowcase/MotionPlayer.cs) · [校验器](https://github.com/gonglei007/GGFramework-Demo/blob/88bc51b492ee542394caf604cbc0229ae23570ad/tools/ci/motion.py)
 
 下表摘自第一轮，位置和距离单位为米，末两列为像素数。图和表都从原始数据生成。第二轮重新创建角色、墙、挡板和相机，逐步比较两轮的位置、球扫距离和镜头距离。
 
@@ -64,8 +64,8 @@
 
 ## 如何复跑和判错
 
-1. 按[固定版本说明](https://github.com/gonglei007/GGFramework-Demo/blob/8c174515e9a48f72d4753925a0e21bd6e39d4eb6/documents/player-motion.md)重建 Windows Mono Development Player。使用带图形设备的桌面，在 Demo 根目录运行 `python tools/ci/motion.py --output output/motion-01`，每次用新目录。失败时先查 `motion-private/player.log`。
-2. 按[同轮归档复核步骤](Unity客户端与服务端结算联调.md#怎样复跑和否决结果)下载原始 ZIP，核验七份记录和摘要。归档过期后仍可检查仓内记录，无法再比对原 ZIP。
+1. 按[固定版本说明](https://github.com/gonglei007/GGFramework-Demo/blob/88bc51b492ee542394caf604cbc0229ae23570ad/documents/player-motion.md)重建 Windows Mono Development Player。使用带图形设备的桌面，在 Demo 根目录运行 `python tools/ci/motion.py --output output/motion-01`，每次用新目录。失败时先查 `motion-private/player.log`。
+2. 按[同轮归档复核步骤](Unity客户端与服务端结算联调.md#怎样复跑和否决结果)下载原始 ZIP，核验八份记录和摘要。归档过期后仍可检查仓内记录，无法再比对原 ZIP。
 3. 运行 `python -m unittest discover -s tools/check -p test_motion_evidence.py`。反例包括人为移除一次顶墙标记、把边缘球扫改成未命中、把恢复首步改成满距离、伪造原位蓝色像素和删去第二轮。即使最后坐标正确，这些记录也应被拒绝。
 
 ## 方案取舍与边界
