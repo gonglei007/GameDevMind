@@ -23,7 +23,8 @@ ORDER = [
     "Journey Three rounds keep one live subscription and the lobby baseline",
 ]
 PATHS = ("登录进入大厅", "切换帐号", "连续三局", "更新回退", "后台断线恢复")
-STARTUP_COUNT, HOT_COUNT = 90, 109
+STARTUP_COUNT, HOT_COUNT = 91, 115
+LOGIN_MODES = ("Online", "RejectAuthentication", "RejectAuthentication", "OnlineHeld", "OnlineHeld", "Online")
 HOT = ("PASS: Native HTTP loader ", "PASS: Hot update ", "PASS: Release ")
 
 
@@ -58,10 +59,14 @@ def desktop(data):
         require([r for r in startup if r.startswith("PASS: Journey ")] ==
                 ["PASS: " + r for r in ORDER], "业务流程遗漏或乱序")
         require(all("PASS: " + witness in startup for witness in (
+            "Lobby detaches subscriptions and resource ownership during shutdown",
+            "Lobby still clears effects, cache, event listeners and pooled objects after a release failure",
             "Online lobby reads a protected profile with the handed-off session",
             "Reconnect isolation Only the new account receives its first live score update",
             "Online recovery avoids duplicate credit and keeps the new subscription live",
             "Startup rejects corrupt v3 and reads retained v1")), "业务路径缺少配套断言")
+        require(all(f"PASS: Release protected login {i} {mode} reached the server exactly once" in hot
+                    for i, mode in enumerate(LOGIN_MODES, 1)), "受保护登录缺少单次到达断言")
         require(all("PASS: " + witness in hot for witness in (
             "Release download resumes a partial file across owners with exact byte progress",
             "Release download aborts a stalled response on inactivity",

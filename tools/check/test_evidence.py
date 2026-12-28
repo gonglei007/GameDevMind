@@ -246,6 +246,7 @@ class ProvenanceTests(unittest.TestCase):
                 check_android({**run, "android_sha256": digest(modified)}, modified, done)
 
     def test_each_player_step_requires_one_success_on_android_job(self):
+        from lease_evidence import STEP as LEASES
         from lifecycle_evidence import STEP as LIFE
         from audio_evidence import STEP as AUDIO
         from motion_evidence import STEP as MOTION
@@ -253,7 +254,7 @@ class ProvenanceTests(unittest.TestCase):
         from receipt_evidence import STEP as SETTLE
         from player_performance import STEP
         probes = {"3.1.3": STEP, "3.2.5": SETTLE, "3.3.1": MOTION, "3.3.4": PURSUIT, "2.1.4": AUDIO,
-                  "4.1.3": LIFE}
+                  "4.1.3": LIFE, "4.1.4": LEASES}
         run = dict(self.run_info, repository=DEMO, topics={
             topic: {"jobs": [42], "step": name} for topic, name in probes.items()})
         meta = dict(self.meta, repository={"full_name": DEMO}, path=WORKFLOWS[DEMO])
@@ -289,7 +290,7 @@ class ProvenanceTests(unittest.TestCase):
         self.assertEqual({c["file"]: (c["stage"], len(c["required"])) for c in cases}, {
             "reconnect-session-boundary": ("startup", 8),
             "refresh-replay-boundary": ("startup", 10),
-            "hot-release-fallback": ("smoke", 103),
+            "hot-release-fallback": ("smoke", 109),
         })
         for invalid in ([], cases + [cases[0]], [{**cases[0], "topics": ["missing"]}],
                         [{**cases[0], "modules": ["one"]}], [{**cases[0], "stage": "unknown"}]):

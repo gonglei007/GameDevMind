@@ -1,57 +1,57 @@
 {
   "schemaVersion": 1,
   "repository": "gonglei007/GGFramework-Demo",
-  "commit": "88bc51b492ee542394caf604cbc0229ae23570ad",
+  "commit": "2f7206ed1f9b4910c24d08a093508dea06e01c24",
   "unityVersion": "6000.7.0f1",
   "result": "Passed",
   "stages": [
     {
       "name": "sample-bundles",
-      "startedUtc": "2026-12-28T02:01:01.9434973+00:00",
-      "finishedUtc": "2026-12-28T02:01:40.5502657+00:00",
+      "startedUtc": "2026-12-28T06:27:53.0600240+00:00",
+      "finishedUtc": "2026-12-28T06:29:10.8792414+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
       "reports": [],
       "producedFiles": [
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/manifest.json",
-          "sha256": "a6bcddfdd41b3074645f5d4f1853e39f01b89928b95bb0cf3abe0db3db19a77c"
+          "sha256": "a6bcddfdd41b3074645f5d4f1853e39f01b89928b95bb0cf3abe0db3db19a77c",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/manifest.json"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency",
-          "sha256": "2599d268f4a996a85efadda25692ec2c913ad522549b0d52c9a30a80090ddd4d"
+          "sha256": "2599d268f4a996a85efadda25692ec2c913ad522549b0d52c9a30a80090ddd4d",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/showcasegroups-dependency"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/HotUpdate/v3/checksums.json",
-          "sha256": "75a96303c8d4528f905a6abb9e22d1a6df69d243d85d03d76c6ad8855131d8ea"
+          "sha256": "75a96303c8d4528f905a6abb9e22d1a6df69d243d85d03d76c6ad8855131d8ea",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/HotUpdate/v3/checksums.json"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/table/v1/achieve.zip",
-          "sha256": "0602872c68a36f682d68f926e224b73aada5b07ed3f7411d456e223cb5decbbf"
+          "sha256": "0602872c68a36f682d68f926e224b73aada5b07ed3f7411d456e223cb5decbbf",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/table/v1/achieve.zip"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/asset/v2/delta.zip",
-          "sha256": "5ae206204f71a3ee10596baba7a59019bb4aa56a2da73610f8934d96ea396767"
+          "sha256": "5ae206204f71a3ee10596baba7a59019bb4aa56a2da73610f8934d96ea396767",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/asset/v2/delta.zip"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/release-sets/v2.json",
-          "sha256": "94523b79b949e531fc01da6be80de6a2ae295d771ef5b0e5ee761358708f12b6"
+          "sha256": "94523b79b949e531fc01da6be80de6a2ae295d771ef5b0e5ee761358708f12b6",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/release-sets/v2.json"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/release-sets/baseline.json",
-          "sha256": "ee6221a54a83015dfc4c005bc25bb6d1dc73c8988e660e9c6a8ee0da4662a58d"
+          "sha256": "ee6221a54a83015dfc4c005bc25bb6d1dc73c8988e660e9c6a8ee0da4662a58d",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/release-sets/baseline.json"
         },
         {
-          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/bundle/v2/showcasehotfix-v2",
-          "sha256": "fb7273070b8f35fb39baabf407bb5ad07dd2e4a988467ae1d26a788a7b4086ba"
+          "sha256": "fb7273070b8f35fb39baabf407bb5ad07dd2e4a988467ae1d26a788a7b4086ba",
+          "file": "Assets/StreamingAssets/ShowcaseBundles/Releases/bundle/v2/showcasehotfix-v2"
         }
       ]
     },
     {
       "name": "core-editmode",
-      "startedUtc": "2026-12-28T02:01:51.4898532+00:00",
-      "finishedUtc": "2026-12-28T02:02:39.4148810+00:00",
+      "startedUtc": "2026-12-28T06:29:21.9564283+00:00",
+      "finishedUtc": "2026-12-28T06:30:14.8218035+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": false,
@@ -59,8 +59,8 @@
       "reports": [
         {
           "kind": "nunit",
-          "total": 319,
-          "passed": 319,
+          "total": 326,
+          "passed": 326,
           "failed": 0,
           "skipped": 0,
           "inconclusive": 0,
@@ -642,6 +642,18 @@
               "result": "Passed"
             },
             {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.FixturePointerRequiresConfirmedSelection(\"transient\",2)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.FixturePointerRequiresConfirmedSelection(\"busy\",5)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.HotReleaseTests.FixturePointerRequiresConfirmedSelection(\"mismatch\",1)",
+              "result": "Passed"
+            },
+            {
               "name": "GGFramework.Demo.Tests.HotReleaseTests.FixtureRejectsMismatchedSelectionAndPermanentIOFailure",
               "result": "Passed"
             },
@@ -771,6 +783,22 @@
             },
             {
               "name": "GGFramework.Demo.Tests.ShowcaseConfigurationTests.StartupRejectsInvalidSettings(\"\\\"maxDownloadRetries\\\":0\",\"\\\"maxDownloadRetries\\\":6\")",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseHttpTests.OnlyCompletePostsReachUnavailable(0)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseHttpTests.OnlyCompletePostsReachUnavailable(34)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseHttpTests.OnlyCompletePostsReachUnavailable(-1)",
+              "result": "Passed"
+            },
+            {
+              "name": "GGFramework.Demo.Tests.ShowcaseHttpTests.OnlyCompletePostsReachUnavailable(-2)",
               "result": "Passed"
             },
             {
@@ -1342,7 +1370,7 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "7ead551055ea7704f2cb4d6f0d42612b31703ee66ab65782e0047374d7bb9043"
+          "rawReportSha256": "905d2b28e8694a17e7412cb2abb93b263ea9bb3f9d0caa9a7e456f76e5d23f53"
         },
         {
           "kind": "text",
@@ -1407,28 +1435,28 @@
             "UiBatch rejected writes=4096",
             "UiBatch accepted writes=64"
           ],
-          "rawReportSha256": "39ca66b1d6202002dc2e8663c2f2f42d32a46ccc88d7ef08dc99d130621fce2e",
+          "rawReportSha256": "2e5f89770a99d504d8a93d2a5253d2533e8f2b344cbe13c215a0bc788552f2c3",
           "timing": {
             "Hz": 10000000,
             "before": [
-              977,
-              977,
-              1007,
-              981,
-              893,
-              981,
-              983,
-              982
+              914,
+              933,
+              933,
+              1026,
+              1006,
+              1024,
+              916,
+              926
             ],
             "after": [
-              210,
-              208,
-              210,
-              210,
-              208,
-              211,
-              210,
-              209
+              231,
+              232,
+              231,
+              251,
+              232,
+              253,
+              224,
+              229
             ]
           }
         }
@@ -1437,8 +1465,8 @@
     },
     {
       "name": "optional-audio-playmode",
-      "startedUtc": "2026-12-28T02:02:49.7892138+00:00",
-      "finishedUtc": "2026-12-28T02:03:09.0179231+00:00",
+      "startedUtc": "2026-12-28T06:30:25.4669016+00:00",
+      "finishedUtc": "2026-12-28T06:30:49.2280716+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": true,
@@ -1513,22 +1541,22 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "9642803f12844a5a8ab99ce41e5e8f2be5f0c3ac70a6797a30e6602004bdf905"
+          "rawReportSha256": "0480c296dc4e104aaa743e82c6b05f7a3ff2fec110900065bb884cea4e27888c"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-smoke",
-      "startedUtc": "2026-12-28T02:03:19.3563946+00:00",
-      "finishedUtc": "2026-12-28T02:04:38.0347258+00:00",
+      "startedUtc": "2026-12-28T06:30:59.8120925+00:00",
+      "finishedUtc": "2026-12-28T06:32:16.6528298+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 254,
+          "passedAssertions": 261,
           "assertions": [
             "PASS: FSM guard rejects without coins",
             "PASS: Typed event delivers payload",
@@ -1730,6 +1758,12 @@
             "PASS: Release renews identical signed content without staging or replacing the runtime",
             "PASS: Release rejects stale edges while restoring authenticated local content",
             "PASS: Release transport deadline leaves local recovery usable",
+            "PASS: Release protected login 1 Online reached the server exactly once",
+            "PASS: Release protected login 2 RejectAuthentication reached the server exactly once",
+            "PASS: Release protected login 3 RejectAuthentication reached the server exactly once",
+            "PASS: Release protected login 4 OnlineHeld reached the server exactly once",
+            "PASS: Release protected login 5 OnlineHeld reached the server exactly once",
+            "PASS: Release protected login 6 Online reached the server exactly once",
             "PASS: Release protected login survives repeated authentication rejection and cancellation",
             "PASS: Release protected startup retains real content under a persistent root",
             "PASS: Budget cache protects active textures above budget",
@@ -1779,6 +1813,7 @@
             "PASS: WebSocket ignores a late push from a previous session",
             "PASS: Real loopback HTTP 200",
             "PASS: Business error feedback",
+            "PASS: HTTP 503 validates status payload and manual retry",
             "PASS: Manual HTTP retry sends exactly one request",
             "PASS: Cancel retry leaves HTTP idle",
             "PASS: Cancel in-flight HTTP request clears the active attempt",
@@ -1806,6 +1841,7 @@
             "Audio reuses two voices for three effect plays",
             "Audio pauses music and holds its position",
             "Audio resumes music from the paused position",
+            "HTTP 503 validates status payload and manual retry",
             "Manual HTTP retry sends exactly one request",
             "Cancel in-flight HTTP request clears the active attempt",
             "Channel SDK emits one login failure",
@@ -1979,6 +2015,12 @@
             "Release renews identical signed content without staging or replacing the runtime",
             "Release rejects stale edges while restoring authenticated local content",
             "Release transport deadline leaves local recovery usable",
+            "Release protected login 1 Online reached the server exactly once",
+            "Release protected login 2 RejectAuthentication reached the server exactly once",
+            "Release protected login 3 RejectAuthentication reached the server exactly once",
+            "Release protected login 4 OnlineHeld reached the server exactly once",
+            "Release protected login 5 OnlineHeld reached the server exactly once",
+            "Release protected login 6 Online reached the server exactly once",
             "Release protected login survives repeated authentication rejection and cancellation",
             "Release fences both failed withdrawal writes until storage recovers",
             "Release primary journal survives an unwritable withdrawal intent across restart",
@@ -2019,15 +2061,15 @@
             "Scope back destroys old page cards and preserves the shared badge",
             "Scope reopening Inventory rejects its own stale load and restores holds"
           ],
-          "rawReportSha256": "268d85e7d7508572d03670652e372e9e7055ef0abe0e9d19a16f54506d9de663"
+          "rawReportSha256": "a527cee28987077b3c1b9b165c5c0d3755c112657d080ff0a4010a812f714afb"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-lifecycle",
-      "startedUtc": "2026-12-28T02:04:48.4171654+00:00",
-      "finishedUtc": "2026-12-28T02:05:08.6945882+00:00",
+      "startedUtc": "2026-12-28T06:32:27.2776466+00:00",
+      "finishedUtc": "2026-12-28T06:32:46.9735939+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2267,15 +2309,15 @@
     },
     {
       "name": "editor-startup",
-      "startedUtc": "2026-12-28T02:05:19.0190480+00:00",
-      "finishedUtc": "2026-12-28T02:05:50.4480613+00:00",
+      "startedUtc": "2026-12-28T06:32:57.5841168+00:00",
+      "finishedUtc": "2026-12-28T06:33:32.7581077+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 90,
+          "passedAssertions": 91,
           "assertions": [
             "PASS: Default entry opens ClientStartup alone before choosing a mode",
             "PASS: Startup activates and reads v2",
@@ -2295,6 +2337,7 @@
             "PASS: Only the successful retry hands its data to the lobby",
             "PASS: Lobby owns live resources before a simulated release failure",
             "PASS: A failed handoff release is reported once and other startup resources are released",
+            "PASS: Lobby detaches subscriptions and resource ownership during shutdown",
             "PASS: Lobby still clears effects, cache, event listeners and pooled objects after a release failure",
             "PASS: Scope cleanup survives a throwing handoff and repeated shutdown",
             "PASS: Online lobby reads a protected profile with the handed-off session",
@@ -2392,6 +2435,7 @@
             "Retry hands off only the new online session",
             "Lobby owns live resources before a simulated release failure",
             "A failed handoff release is reported once and other startup resources are released",
+            "Lobby detaches subscriptions and resource ownership during shutdown",
             "Lobby still clears effects, cache, event listeners and pooled objects after a release failure",
             "Runtime initialization failure rolls back the partial module",
             "Runtime restart ignores the previous session callback",
@@ -2460,37 +2504,37 @@
             "Journey Battle 3 ends once and returns all round resources",
             "Journey Three rounds keep one live subscription and the lobby baseline"
           ],
-          "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+          "rawReportSha256": "61e9231e427bdf1166c8161fb833fc06c733caed3a0d2c31d21e5c608c509e9f"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "windows-player-build",
-      "startedUtc": "2026-12-28T02:06:00.8253293+00:00",
-      "finishedUtc": "2026-12-28T02:07:23.7828056+00:00",
+      "startedUtc": "2026-12-28T06:33:43.2603564+00:00",
+      "finishedUtc": "2026-12-28T06:36:01.4376811+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
       "reports": [],
       "producedFiles": [
         {
-          "file": "output/showcase/GGFrameworkDemo.exe",
-          "sha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab"
+          "sha256": "729e4487c655a72b64e6c69e5bbacc3b61fc2b672497017d4f0b624d585eb3ab",
+          "file": "output/showcase/GGFrameworkDemo.exe"
         }
       ]
     },
     {
       "name": "player-smoke",
-      "startedUtc": "2026-12-28T02:07:34.4795796+00:00",
-      "finishedUtc": "2026-12-28T02:08:34.5207238+00:00",
+      "startedUtc": "2026-12-28T06:36:12.3310624+00:00",
+      "finishedUtc": "2026-12-28T06:37:12.0663528+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 253,
+          "passedAssertions": 260,
           "assertions": [
             "PASS: FSM guard rejects without coins",
             "PASS: Typed event delivers payload",
@@ -2691,6 +2735,12 @@
             "PASS: Release renews identical signed content without staging or replacing the runtime",
             "PASS: Release rejects stale edges while restoring authenticated local content",
             "PASS: Release transport deadline leaves local recovery usable",
+            "PASS: Release protected login 1 Online reached the server exactly once",
+            "PASS: Release protected login 2 RejectAuthentication reached the server exactly once",
+            "PASS: Release protected login 3 RejectAuthentication reached the server exactly once",
+            "PASS: Release protected login 4 OnlineHeld reached the server exactly once",
+            "PASS: Release protected login 5 OnlineHeld reached the server exactly once",
+            "PASS: Release protected login 6 Online reached the server exactly once",
             "PASS: Release protected login survives repeated authentication rejection and cancellation",
             "PASS: Release protected startup retains real content under a persistent root",
             "PASS: Budget cache protects active textures above budget",
@@ -2740,6 +2790,7 @@
             "PASS: WebSocket ignores a late push from a previous session",
             "PASS: Real loopback HTTP 200",
             "PASS: Business error feedback",
+            "PASS: HTTP 503 validates status payload and manual retry",
             "PASS: Manual HTTP retry sends exactly one request",
             "PASS: Cancel retry leaves HTTP idle",
             "PASS: Cancel in-flight HTTP request clears the active attempt",
@@ -2767,6 +2818,7 @@
             "Audio reuses two voices for three effect plays",
             "Audio pauses music and holds its position",
             "Audio resumes music from the paused position",
+            "HTTP 503 validates status payload and manual retry",
             "Manual HTTP retry sends exactly one request",
             "Cancel in-flight HTTP request clears the active attempt",
             "Channel SDK emits one login failure",
@@ -2940,6 +2992,12 @@
             "Release renews identical signed content without staging or replacing the runtime",
             "Release rejects stale edges while restoring authenticated local content",
             "Release transport deadline leaves local recovery usable",
+            "Release protected login 1 Online reached the server exactly once",
+            "Release protected login 2 RejectAuthentication reached the server exactly once",
+            "Release protected login 3 RejectAuthentication reached the server exactly once",
+            "Release protected login 4 OnlineHeld reached the server exactly once",
+            "Release protected login 5 OnlineHeld reached the server exactly once",
+            "Release protected login 6 Online reached the server exactly once",
             "Release protected login survives repeated authentication rejection and cancellation",
             "Release fences both failed withdrawal writes until storage recovers",
             "Release primary journal survives an unwritable withdrawal intent across restart",
@@ -2980,15 +3038,15 @@
             "Scope back destroys old page cards and preserves the shared badge",
             "Scope reopening Inventory rejects its own stale load and restores holds"
           ],
-          "rawReportSha256": "99121a7019a8bb7d9d4f0813f9a75d61f781eb79823551e69a50f5ca40957c91"
+          "rawReportSha256": "bcb75e7bdb09e8223070bad2650cd540e1a5c931a83d8d3a09def5acd642367c"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "player-ugui",
-      "startedUtc": "2026-12-28T02:08:34.5257744+00:00",
-      "finishedUtc": "2026-12-28T02:08:39.0618606+00:00",
+      "startedUtc": "2026-12-28T06:37:12.0801258+00:00",
+      "finishedUtc": "2026-12-28T06:37:16.5541264+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": true,
@@ -3028,8 +3086,8 @@
     },
     {
       "name": "player-lifecycle",
-      "startedUtc": "2026-12-28T02:08:39.0659481+00:00",
-      "finishedUtc": "2026-12-28T02:08:43.5579691+00:00",
+      "startedUtc": "2026-12-28T06:37:16.5627282+00:00",
+      "finishedUtc": "2026-12-28T06:37:20.8702488+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -3111,15 +3169,15 @@
     },
     {
       "name": "player-startup",
-      "startedUtc": "2026-12-28T02:08:43.5619276+00:00",
-      "finishedUtc": "2026-12-28T02:08:55.8119846+00:00",
+      "startedUtc": "2026-12-28T06:37:20.8774961+00:00",
+      "finishedUtc": "2026-12-28T06:37:32.7218388+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 90,
+          "passedAssertions": 91,
           "assertions": [
             "PASS: Default entry opens ClientStartup alone before choosing a mode",
             "PASS: Startup activates and reads v2",
@@ -3139,6 +3197,7 @@
             "PASS: Only the successful retry hands its data to the lobby",
             "PASS: Lobby owns live resources before a simulated release failure",
             "PASS: A failed handoff release is reported once and other startup resources are released",
+            "PASS: Lobby detaches subscriptions and resource ownership during shutdown",
             "PASS: Lobby still clears effects, cache, event listeners and pooled objects after a release failure",
             "PASS: Scope cleanup survives a throwing handoff and repeated shutdown",
             "PASS: Online lobby reads a protected profile with the handed-off session",
@@ -3236,6 +3295,7 @@
             "Retry hands off only the new online session",
             "Lobby owns live resources before a simulated release failure",
             "A failed handoff release is reported once and other startup resources are released",
+            "Lobby detaches subscriptions and resource ownership during shutdown",
             "Lobby still clears effects, cache, event listeners and pooled objects after a release failure",
             "Runtime initialization failure rolls back the partial module",
             "Runtime restart ignores the previous session callback",
@@ -3304,7 +3364,7 @@
             "Journey Battle 3 ends once and returns all round resources",
             "Journey Three rounds keep one live subscription and the lobby baseline"
           ],
-          "rawReportSha256": "14d86dc4d78a73f6d8979ad38e337755c3eb806b7e3b8bbb0232a96f5dae423e"
+          "rawReportSha256": "61e9231e427bdf1166c8161fb833fc06c733caed3a0d2c31d21e5c608c509e9f"
         }
       ],
       "producedFiles": []

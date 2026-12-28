@@ -92,43 +92,35 @@ class PlayerPerformanceTest(unittest.TestCase):
             perf.verify(ROOT, self.run_info, self.end, self.end)
 
     def test_zip_provenance(self):
-        audio = (ROOT / perf.audio.RAW).read_bytes()
-        rooms = (ROOT / perf.life.RAW).read_bytes()
+        names = {"results.json", "android.json", "performance.json", "settlement.json", "motion.json",
+                 "pursuit.json", "audio.json", "lifecycle.json", "leases.json"}
+        self.assertEqual(names, set(perf.REPORTS))
+        reports = {name: (ROOT / path).read_bytes() for name, path in perf.REPORTS.items()}
         with tempfile.TemporaryDirectory() as folder:
             archive = Path(folder) / "ci.zip"
-            for variant in ("valid", "performance", "audio", "lifecycle", "missing", "duplicate", "absent", "twice"):
+
+            def pack(target=None, fault=None):
                 with ZipFile(archive, "w") as package:
-                    package.writestr("results.json", (ROOT / ANDROID_REPORT.with_name("Unity-Demo.json")).read_bytes())
-                    package.writestr("android.json", (ROOT / ANDROID_REPORT).read_bytes())
-                    package.writestr("pursuit.json", (ROOT / perf.pursuit.RAW).read_bytes())
-                    package.writestr("motion.json", (ROOT / perf.motion.RAW).read_bytes())
-                    package.writestr("settlement.json", (ROOT / perf.receipt.RAW).read_bytes())
-                    package.writestr("performance.json", self.raw + (b" " if variant == "performance" else b""))
-                    if variant != "absent":
-                        package.writestr("lifecycle.json", rooms + (b" " if variant == "lifecycle" else b""))
-                    if variant == "twice":
+                    for name, data in reports.items():
+                        if name == target:
+                            if fault == "omit":
+                                continue
+                            if fault == "edit":
+                                data += b" "
+                        package.writestr(name, data)
+                    if fault == "duplicate":
                         with self.assertWarns(UserWarning):
-                            package.writestr("lifecycle.json", rooms)
-                    if variant != "missing":
-                        package.writestr("audio.json", audio + (b" " if variant == "audio" else b""))
-                    if variant == "duplicate":
-                        with self.assertWarns(UserWarning):
-                            package.writestr("audio.json", audio)
-                digest = "sha256:" + sha256(archive.read_bytes()).hexdigest()
-                info = {**self.run_info, "artifact": {"digest": digest}}
-                if variant in ("absent", "twice"):
-                    with self.subTest(variant=variant), self.assertRaisesRegex(ValueError, "缺少或重复 lifecycle.json"):
-                        perf.check_archive(ROOT, info, archive)
-                elif variant in ("missing", "duplicate"):
-                    with self.subTest(variant=variant), self.assertRaisesRegex(ValueError, "缺少或重复 audio.json"):
-                        perf.check_archive(ROOT, info, archive)
-                elif variant != "valid":
-                    with self.subTest(variant=variant), self.assertRaisesRegex(ValueError, f"归档文件不同 {variant}.json"):
-                        perf.check_archive(ROOT, info, archive)
-                else:
-                    perf.check_archive(ROOT, info, archive)
-                    with self.assertRaisesRegex(ValueError, "归档摘要错误"):
-                        perf.check_archive(ROOT, {"artifact": {"digest": "invalid"}}, archive)
+                            package.writestr(target, reports[target])
+                return {"artifact": {"digest": "sha256:" + sha256(archive.read_bytes()).hexdigest()}}
+
+            perf.check_archive(ROOT, pack(), archive)
+            with self.assertRaisesRegex(ValueError, "归档摘要错误"):
+                perf.check_archive(ROOT, {"artifact": {"digest": "invalid"}}, archive)
+            for name in sorted(names):
+                for fault in ("omit", "duplicate", "edit"):
+                    message = "归档文件不同" if fault == "edit" else "缺少或重复"
+                    with self.subTest(name=name, fault=fault), self.assertRaisesRegex(ValueError, f"{message} {name}"):
+                        perf.check_archive(ROOT, pack(name, fault), archive)
 
     def test_stale_publication(self):
         with tempfile.TemporaryDirectory() as folder:

@@ -13,6 +13,7 @@ import motion_evidence as motion
 import pursuit_evidence as pursuit
 import audio_evidence as audio
 import lifecycle_evidence as life
+import lease_evidence as leases
 
 RAW = Path("docs/工程实践/验证记录/Windows-Performance.json")
 GUIDE = Path("docs/工程专题/Unity客户端性能与渲染实测.md")
@@ -26,15 +27,20 @@ def require(test, message):
         raise ValueError("Player 对照实验 · " + message)
 
 
+# Execution order after performance.json and before the Android build.
+PROBES = {"settlement.json": receipt, "motion.json": motion, "pursuit.json": pursuit,
+          "audio.json": audio, "lifecycle.json": life, "leases.json": leases}
+PROBE_TOPICS = {(ident, stage): probe for probe in PROBES.values()
+                for ident, (stage, _) in probe.TOPICS.items()}
+REPORTS = {"results.json": RAW.with_name("Unity-Demo.json"), "android.json": RAW.with_name("Android-Demo.json"),
+           "performance.json": RAW, **{name: probe.RAW for name, probe in PROBES.items()}}
+
+
 def check_archive(root, run, archive):
-    """Only read the seven known reports. Never unpack an artifact into the checkout."""
+    """Read only the declared reports. Never unpack an artifact into the checkout."""
     require("sha256:" + sha256(archive.read_bytes()).hexdigest() == run["artifact"]["digest"], "归档摘要错误")
-    reports = {"results.json": RAW.with_name("Unity-Demo.json"),
-               "android.json": RAW.with_name("Android-Demo.json"), "performance.json": RAW,
-               "settlement.json": receipt.RAW, "motion.json": motion.RAW,
-               "pursuit.json": pursuit.RAW, "audio.json": audio.RAW, "lifecycle.json": life.RAW}
     with ZipFile(archive) as package:
-        for name, path in reports.items():
+        for name, path in REPORTS.items():
             require(package.namelist().count(name) == 1, f"缺少或重复 {name}")
             recorded = (root / path).read_bytes().replace(b"\r\n", b"\n")
             require(package.read(name).replace(b"\r\n", b"\n") == recorded, f"归档文件不同 {name}")

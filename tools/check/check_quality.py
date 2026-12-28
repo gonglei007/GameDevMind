@@ -16,6 +16,7 @@ import motion_evidence as motion
 import pursuit_evidence as pursuit
 import audio_evidence as audio
 import lifecycle_evidence as life
+import lease_evidence as leases
 import weak_evidence
 import failure_evidence
 import settlement_evidence
@@ -299,16 +300,8 @@ def check_evidence(root, audit, targets):
                     article.evidence[-1].update(android=android, phone=phone)
                 if "witness" in item:
                     article.evidence[-1]["witness"] = item["witness"]
-                elif repo == DEMO and ident in life.TOPICS:
-                    article.evidence[-1]["witness"] = life.RAW.name + " · " + item["stage"]
-                elif repo == DEMO and ident in audio.TOPICS:
-                    article.evidence[-1]["witness"] = audio.RAW.name + " · " + item["stage"]
-                elif repo == DEMO and ident in pursuit.TOPICS:
-                    article.evidence[-1]["witness"] = "Unity-Pursuit.json · " + item["stage"]
-                elif repo == DEMO and ident in motion.TOPICS:
-                    article.evidence[-1]["witness"] = "Unity-Motion.json · " + item["stage"]
-                elif repo == DEMO and ident in receipt.TOPICS:
-                    article.evidence[-1]["witness"] = "Unity-Settlement.json · " + item["stage"]
+                elif repo == DEMO and (ident, stage) in perf.PROBE_TOPICS:
+                    article.evidence[-1]["witness"] = perf.PROBE_TOPICS[ident, stage].RAW.name + " · " + stage
                 elif repo == DEMO and ident in perf.TOPICS:
                     article.evidence[-1]["witness"] = "Windows-Performance.json · " + perf.TOPICS[ident]
                 if android and ident == "4.3.3" and phone:
@@ -821,6 +814,18 @@ def render(audit: Audit, root: Path = ROOT) -> str:
                           f"再次租用后拒绝 {sum(v['staleBlocked'] for v in visits)} 次。"
                           f"清池后剩余 {trace['pooled']} 个池对象和 {trace['listeners']} 个广播订阅。", "",
                           "两轮使用同一场景模板与进程内存档，未测重启恢复或并发加载。与声音实测共用一次 CI。", ""]
+            if (root / leases.RAW).is_file():
+                trials = leases.replay(json.loads((root / leases.RAW).read_bytes()))
+                lines += ["### Unity 共享资源与异步取消", "",
+                          link("共享与取消实测", leases.GUIDE.as_posix()) + " · "
+                          + link("分组记录", leases.RAW.as_posix()) + " · "
+                          + link("作业与范围", item["source"], leases.SCOPE), "",
+                          f"Windows Player 完成 {len(trials)} 轮相反顺序的归还，"
+                          f"共发起 {sum(t['reads'] for t in trials)} 次异步读取。"
+                          f"已取消的等待者收到 {sum(t['cancelled'] for t in trials)} 次回调，"
+                          f"旧组迟到的副本销毁 {sum(t['oldGone'] for t in trials)} 份。"
+                          "两轮持有数均为 2 → 1 → 0，最后归还后包内原件仍可读，卸载后失效。", "",
+                          "与场景实测共用一次 CI。使用本地文本资源，未验证物理读取消、图集或设备内存回落。", ""]
             guide = journey.GUIDE.as_posix()
             phone = item.get("phone")
             status = ("真机两轮冷启动未执行（`NotRun`）。" if not phone else
