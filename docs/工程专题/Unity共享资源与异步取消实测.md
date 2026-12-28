@@ -8,7 +8,7 @@
 
 ## 两种释放顺序
 
-2026-12-29 · Windows x64 Mono Development · Unity 6000.7.0f1 · D3D11。[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52334140997/job/161868314761) · [分组记录](../工程实践/验证记录/Unity-Leases.json) · [Player 脚本](https://github.com/gonglei007/GGFramework-Demo/blob/628d75d459d0e46142021027a3ed6c418df30bb8/unity_project/Assets/FrameworkShowcase/LeasePlayer.cs) · [Demo 校验器](https://github.com/gonglei007/GGFramework-Demo/blob/628d75d459d0e46142021027a3ed6c418df30bb8/tools/ci/leases.py)
+2026-12-29 · Windows x64 Mono Development · Unity 6000.7.0f1 · D3D11。[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52344613316/job/161896687252) · [分组记录](../工程实践/验证记录/Unity-Leases.json) · [Player 脚本](https://github.com/gonglei007/GGFramework-Demo/blob/9ca10209afc5823552e29404c2c4fc3217e913cf/unity_project/Assets/FrameworkShowcase/LeasePlayer.cs) · [Demo 校验器](https://github.com/gonglei007/GGFramework-Demo/blob/9ca10209afc5823552e29404c2c4fc3217e913cf/tools/ci/leases.py)
 
 | 先归还 | 异步读取 | 地图 / 任务栏回调 | 已取消 / 旧组回调 | 持有数 | 最终缓存 |
 | --- | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@
 
 每轮的两次读取分别属于旧批次和新批次。新批次显式排入一项资源请求，地图、任务栏和一个临时使用方都等待这项请求。临时使用方在交付前取消，另外两方各获得一次回调，指向同一个运行时副本。这个结果不能用来推断任意两次加载都会自动合并。
 
-**第一位使用方重复归还后**，等待一帧，持有数仍为 1。另一方从同一个对象读到[样例中的完整文本](https://github.com/gonglei007/GGFramework-Demo/blob/628d75d459d0e46142021027a3ed6c418df30bb8/unity_project/Assets/FrameworkShowcase/ResourceGroups/Fixtures/group-shared.txt)。**最后一位归还后**，等一帧再看，缓存条目和持有数归零，副本销毁。此时包内原件仍可读。释放加载器后，才观察到原件、主包和依赖包都失效。
+**第一位使用方重复归还后**，等待一帧，持有数仍为 1。另一方从同一个对象读到[样例中的完整文本](https://github.com/gonglei007/GGFramework-Demo/blob/9ca10209afc5823552e29404c2c4fc3217e913cf/unity_project/Assets/FrameworkShowcase/ResourceGroups/Fixtures/group-shared.txt)。**最后一位归还后**，等一帧再看，缓存条目和持有数归零，副本销毁。此时包内原件仍可读。释放加载器后，才观察到原件、主包和依赖包都失效。
 
 ## 如何稳定复现迟到结果
 
@@ -41,7 +41,7 @@
 
 ## 复跑与定位
 
-1. 按 [Demo 复现步骤](https://github.com/gonglei007/GGFramework-Demo/blob/628d75d459d0e46142021027a3ed6c418df30bb8/documents/player-leases.md#复现)构建示例包和 Win64 Player。在 Demo 根目录运行 `python tools/ci/leases.py --output ./output/leases-01`，每次使用新目录。失败先查 `leases-private/player.log`。
+1. 按 [Demo 复现步骤](https://github.com/gonglei007/GGFramework-Demo/blob/9ca10209afc5823552e29404c2c4fc3217e913cf/documents/player-leases.md#复现)构建示例包和 Win64 Player。在 Demo 根目录运行 `python tools/ci/leases.py --output ./output/leases-01`，每次使用新目录。失败先查 `leases-private/player.log`。
 2. 查看 `public/leases.json`。取消后仍收到结果，先查 `pending`、`cancelled` 和 `obsolete`。若新视图拿到旧数据，查 `current` 与 `oldGone`。若第二位使用方读不到配置，查 `remaining`、`survivor` 和加载器释放时机。
 3. 在知识库根目录运行 `python tools/check/lease_evidence.py` 重算表格。运行 `python -m unittest discover -s tools/check -p test_lease_evidence.py` 注入错误顺序、重复回调、过早销毁和缓存残留。按[归档核验步骤](../../tools/check/README.md#更新共享资源与异步取消记录)核对提交、作业、摘要和时间顺序。
 

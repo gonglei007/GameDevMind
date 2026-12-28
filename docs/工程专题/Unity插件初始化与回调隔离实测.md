@@ -8,7 +8,7 @@
 
 ## 两次退出，分别把什么留在队列里
 
-2026-12-29 · Windows x64 Mono Development · Unity 6000.7.0f1 · D3D11。[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52334140997/job/161868314761) · [原始记录](../工程实践/验证记录/Unity-Middleware.json) · [Player 剧本](https://github.com/gonglei007/GGFramework-Demo/blob/628d75d459d0e46142021027a3ed6c418df30bb8/unity_project/Assets/FrameworkShowcase/MiddlewarePlayer.cs) · [宿主与适配器](https://github.com/gonglei007/GGFramework-Demo/blob/628d75d459d0e46142021027a3ed6c418df30bb8/unity_project/Assets/FrameworkShowcase/MiddlewareHost.cs) · [校验器](https://github.com/gonglei007/GGFramework-Demo/blob/628d75d459d0e46142021027a3ed6c418df30bb8/tools/ci/middleware.py)
+2026-12-29 · Windows x64 Mono Development · Unity 6000.7.0f1 · D3D11。[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52344613316/job/161896687252) · [原始记录](../工程实践/验证记录/Unity-Middleware.json) · [Player 剧本](https://github.com/gonglei007/GGFramework-Demo/blob/9ca10209afc5823552e29404c2c4fc3217e913cf/unity_project/Assets/FrameworkShowcase/MiddlewarePlayer.cs) · [宿主与适配器](https://github.com/gonglei007/GGFramework-Demo/blob/9ca10209afc5823552e29404c2c4fc3217e913cf/unity_project/Assets/FrameworkShowcase/MiddlewareHost.cs) · [校验器](https://github.com/gonglei007/GGFramework-Demo/blob/9ca10209afc5823552e29404c2c4fc3217e913cf/tools/ci/middleware.py)
 
 | 退出时点 | 投递 / 处理 | 新会话初始化 / 登录 | 宿主销毁 / 插件释放 | 队列剩余 |
 | --- | --- | --- | --- | --- |
@@ -38,8 +38,8 @@
 
 ## 复跑与定位
 
-- 按 [Demo 复现说明](https://github.com/gonglei007/GGFramework-Demo/blob/628d75d459d0e46142021027a3ed6c418df30bb8/documents/player-middleware.md#复现)重建相同提交的 Win64 Player。在 Demo 根目录执行 `python tools/ci/middleware.py --output ./output/middleware-01`，每次换新目录。没有报告时查看 `middleware-private/player.log`。
+- 按 [Demo 复现说明](https://github.com/gonglei007/GGFramework-Demo/blob/9ca10209afc5823552e29404c2c4fc3217e913cf/documents/player-middleware.md#复现)重建相同提交的 Win64 Player。在 Demo 根目录执行 `python tools/ci/middleware.py --output ./output/middleware-01`，每次换新目录。没有报告时查看 `middleware-private/player.log`。
 - 打开 `public/middleware.json`。旧帐号闪现先查 `lateIsolated` 和 `events`。重试后登录执行两次，查 `retryIsolated`、`starts` 和 `logins`。退出后仍有通知，先比较 `posted` 和 `pumped`，再查 `closed`、`disposed` 与 `detached`。
 - 在知识库执行 `python tools/check/middleware_evidence.py` 重算上表。运行 `python -m unittest discover -s tools/check -p test_middleware_evidence.py` 验证错误顺序、身份替换和释放异常能被拒收。[更新证据](../../tools/check/README.md#更新插件初始化与回调隔离记录)时还要核对渠道包版本、源码和同轮作业。
 
-**验证边界**　实跑使用 [Demo 依赖锁](https://github.com/gonglei007/GGFramework-Demo/blob/628d75d459d0e46142021027a3ed6c418df30bb8/unity_project/Packages/packages-lock.json)中的 GGUser Channels preview.2，渠道实现是可控测试适配器。验证了 Windows Player 中宿主销毁与重建，没有验证厂商原生线程停机、系统杀进程、真实渠道登录、服务端鉴权、支付或移动真机。旧版接口和验单责任见 [GGFramework 用户与 SDK 接入实践](../工程实践/GGFramework用户与SDK接入实践.md#三条路径与版本边界)。
+**验证边界**　实跑使用 [Demo 依赖锁](https://github.com/gonglei007/GGFramework-Demo/blob/9ca10209afc5823552e29404c2c4fc3217e913cf/unity_project/Packages/packages-lock.json)中的 GGUser Channels preview.2，渠道实现是可控测试适配器。验证了 Windows Player 中宿主销毁与重建，没有验证厂商原生线程停机、系统杀进程、真实渠道登录、服务端鉴权、支付或移动真机。旧版接口和验单责任见 [GGFramework 用户与 SDK 接入实践](../工程实践/GGFramework用户与SDK接入实践.md#三条路径与版本边界)。

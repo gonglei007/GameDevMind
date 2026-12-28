@@ -4,7 +4,7 @@
 
 [案例目录](README.md) · [跨模块综合案例](../docs/工程实践/GGFramework工程验证.md#跨模块综合案例)
 
-**复现**　Unity 6000.7.0f1，Windows。按 [Demo 步骤](https://github.com/gonglei007/GGFramework-Demo/blob/628d75d459d0e46142021027a3ed6c418df30bb8/documents/cross-module-regression.md#两次断线与并发刷新)构建示例包后，运行 **Run Startup Smoke Tests**。对照[断言源码](https://github.com/gonglei007/GGFramework-Demo/blob/628d75d459d0e46142021027a3ed6c418df30bb8/unity_project/Assets/FrameworkShowcase/WebSocket/FrameworkShowcase.RecoveryVerification.cs)。
+**复现**　Unity 6000.7.0f1，Windows。按 [Demo 步骤](https://github.com/gonglei007/GGFramework-Demo/blob/9ca10209afc5823552e29404c2c4fc3217e913cf/documents/cross-module-regression.md#两次断线与并发刷新)构建示例包后，运行 **Run Startup Smoke Tests**。对照[断言源码](https://github.com/gonglei007/GGFramework-Demo/blob/9ca10209afc5823552e29404c2c4fc3217e913cf/unity_project/Assets/FrameworkShowcase/WebSocket/FrameworkShowcase.RecoveryVerification.cs)。
 
 ## 背景
 
@@ -36,7 +36,7 @@
 
 双端回归覆盖重复断线、预算耗尽、手动恢复、拒绝刷新与模拟支付。若把支付移入资料读取的重试路径，即使最终仍返回 503，只要请求数或刷新数增加，检查就应失败。可优先比对 `PaymentRequests` 与 `ProfileRequests`，再查恢复轮次。
 
-[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52334140997/job/161868314761) · [归档](../docs/工程实践/验证记录/Unity-Demo.json)　检索 `PASS: Recovery faults`，在 `editor-startup` 和 `player-startup` 各核对 10 条。
+[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52344613316/job/161896687252) · [归档](../docs/工程实践/验证记录/Unity-Demo.json)　检索 `PASS: Recovery faults`，在 `editor-startup` 和 `player-startup` 各核对 10 条。
 
 ## 经验教训
 
