@@ -246,7 +246,7 @@ def check_unity(run, raw):
             counts[name] = f"{totals[0]} 项" if totals else "产物已核验"
     for ident, item in run["topics"].items():
         if (ident, item["stage"]) in perf.PROBE_TOPICS:
-            continue  # Verified independently against this step's raw Player report.
+            continue  # Verified independently against this step's raw Unity report.
         if ident in perf.TOPICS and item["stage"] == "performance-" + perf.TOPICS[ident]:
             continue  # Checked independently against the raw performance artifact.
         if not item.get("witness") or item["witness"] not in witnesses[item["stage"]]:

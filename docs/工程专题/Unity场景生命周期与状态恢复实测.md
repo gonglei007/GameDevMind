@@ -6,7 +6,7 @@
 
 ## 回访时读到了什么
 
-2026-12-28 · Windows x64 Mono Development · Unity 6000.7.0f1 · D3D11。[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52265558340/job/161629862954) · [逐次记录](../工程实践/验证记录/Unity-Lifecycle.json) · [场景脚本](https://github.com/gonglei007/GGFramework-Demo/blob/09ae540587e616fdbe484326f3c84096d4715e83/unity_project/Assets/FrameworkShowcase/LifecyclePlayer.cs) · [角色脚本](https://github.com/gonglei007/GGFramework-Demo/blob/09ae540587e616fdbe484326f3c84096d4715e83/unity_project/Assets/FrameworkShowcase/LifecycleActor.cs) · [Demo 校验器](https://github.com/gonglei007/GGFramework-Demo/blob/09ae540587e616fdbe484326f3c84096d4715e83/tools/ci/lifecycle.py)
+2026-12-28 · Windows x64 Mono Development · Unity 6000.7.0f1 · D3D11。[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52288354041/job/161710122492) · [逐次记录](../工程实践/验证记录/Unity-Lifecycle.json) · [场景脚本](https://github.com/gonglei007/GGFramework-Demo/blob/d47ff944a84cddf9b4278807b558399c0edbd0a3/unity_project/Assets/FrameworkShowcase/LifecyclePlayer.cs) · [角色脚本](https://github.com/gonglei007/GGFramework-Demo/blob/d47ff944a84cddf9b4278807b558399c0edbd0a3/unity_project/Assets/FrameworkShowcase/LifecycleActor.cs) · [Demo 校验器](https://github.com/gonglei007/GGFramework-Demo/blob/d47ff944a84cddf9b4278807b558399c0edbd0a3/tools/ci/lifecycle.py)
 
 两个逻辑房间使用同一份 `PerformanceRoom` 模板，每次都重新加载。全程只创建一个角色。第 n 次入场后让角色向右移动 n 个单位，生命值减少 5n。这样每次保存的结果都可由入场值复算。
 
@@ -33,7 +33,7 @@
 
 ## 怎样复跑和定位错误
 
-- 按 [Demo 构建与复现步骤](https://github.com/gonglei007/GGFramework-Demo/blob/09ae540587e616fdbe484326f3c84096d4715e83/documents/player-lifecycle.md#复现)重建同一提交的 Windows Player。在 Demo 根目录执行 `python tools/ci/lifecycle.py --output ./output/rooms-01`，每次换新目录。检查 `public/lifecycle.json`。没有报告时查 `lifecycle-private/player.log`。
+- 按 [Demo 构建与复现步骤](https://github.com/gonglei007/GGFramework-Demo/blob/d47ff944a84cddf9b4278807b558399c0edbd0a3/documents/player-lifecycle.md#复现)重建同一提交的 Windows Player。在 Demo 根目录执行 `python tools/ci/lifecycle.py --output ./output/rooms-01`，每次换新目录。检查 `public/lifecycle.json`。没有报告时查 `lifecycle-private/player.log`。
 - 若 `rootGone` 失败，分别查房间根引用、场景卸载和池对象存活。若 `created` 增大，查归还时角色的场景归属。若 `idleHits` 非零，查退订。回访数值错但 `sameInstance` 正常时，先查存档键和保存时机。
 - 在知识库根目录执行 `python tools/check/lifecycle_evidence.py` 复算表格，再执行 `python -m unittest discover -s tools/check -p test_lifecycle_evidence.py`。反例会把别的房间的值写进入场记录，同时修正离场扣血，检查门禁能否识别串档。[同轮归档复核](../../tools/check/README.md#更新场景生命周期记录)还核对来源和步骤。
 

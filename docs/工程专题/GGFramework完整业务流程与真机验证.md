@@ -2,18 +2,20 @@
 
 按问题查找　[切换帐号后数据串了](../按遇到的问题查找.md#切换帐号后数据串了) · [热更新后无法进入游戏](../按遇到的问题查找.md#热更新后无法进入游戏)
 
-[工程专题](README.md) · [工程验证](../工程实践/GGFramework工程验证.md#完整回归) · [五条路径的操作入口](https://github.com/gonglei007/GGFramework-Demo/blob/09ae540587e616fdbe484326f3c84096d4715e83/documents/cross-module-regression.md#从登录到连续重玩) · [真机复测](#真机复测)
+[工程专题](README.md) · [工程验证](../工程实践/GGFramework工程验证.md#完整回归) · [五条路径的操作入口](https://github.com/gonglei007/GGFramework-Demo/blob/d47ff944a84cddf9b4278807b558399c0edbd0a3/documents/cross-module-regression.md#从登录到连续重玩) · [真机复测](#真机复测)
 
 玩家断线时换了帐号，重新进入大厅后连打三局。即使每一局都能打开，旧帐号的积分也可能落到新帐号上，或者每退出一局就多留一个订阅。判断恢复成功，要同时看**谁还可以写、哪些数据能读、哪些对象应该已经消失**。
 
 ## 实测与复现
 
-Unity 6000.7.0f1，Windows x64 Mono，GGHotUpdate preview.10、Transport preview.6。[Demo 主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52265558340/job/161629862954) · [逐阶段断言](../工程实践/验证记录/Unity-Demo.json) · [检查契约](https://github.com/gonglei007/GGFramework-Demo/blob/09ae540587e616fdbe484326f3c84096d4715e83/ci/unity-regression.json)
+Unity 6000.7.0f1，Windows x64 Mono，GGHotUpdate preview.10、Transport preview.6。[Demo 主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52288354041/job/161710122492) · [逐阶段断言](../工程实践/验证记录/Unity-Demo.json) · [检查契约](https://github.com/gonglei007/GGFramework-Demo/blob/d47ff944a84cddf9b4278807b558399c0edbd0a3/ci/unity-regression.json)
 
 | 同一作业中的检查 | Editor | Windows Player | 怎样查原始记录 |
 |---|---:|---:|---|
-| 启动与运行时协作 | 91 | 91 | 搜索 `-startup`，其中 8 行以 `PASS: Journey ` 开头 |
+| 启动与运行时协作 | 97 | 97 | 搜索 `-startup`，其中 8 行以 `PASS: Journey ` 开头 |
 | 回环加载、热更与发布 | 115 | 115 | 在 `-smoke` 中筛选 Native HTTP loader、Hot update、Release 三组前缀 |
+
+其中 6 条以 `PASS: CsAsync ` 开头，检查串行启动、并发上限、按输入顺序交付、主线程单次发布、切页和离开页签时的取消。
 
 启动回归先验证离线回退，再跑联机交接、恢复、换号和三局训练。故障用例之间可以重建大厅，**换到 B 后的三局必须在同一个大厅连续执行**。表里的数字是断言数。两端用的是同一套样本，没有五份独立的 CI 证据。
 
@@ -66,8 +68,8 @@ Unity 6000.7.0f1，Windows x64 Mono，GGHotUpdate preview.10、Transport preview
 
 本轮 ADB 未发现可用设备。[CI 开发包](../工程实践/验证记录/Android-Demo.json)只验证 ARM64 IL2CPP 打包和内容，设备状态为 `NotRun`。以下步骤供拿到授权测试机后执行。
 
-1. 在同一提交按 [Demo Android 说明](https://github.com/gonglei007/GGFramework-Demo/blob/09ae540587e616fdbe484326f3c84096d4715e83/documents/android-regression.md)构建本地开发包。只连一台已授权、未装同名包的单用户 ARM64 实体机。使用文中的 `--physical-usb` 命令，保留本地构建和本次手机报告。
-2. 核对安装摘要，两次进程号与启动标识均须不同。保留应用数据，每轮检查 91 条启动和 115 条热更断言、强停后进程消失，最后核对卸载。任一轮失败都不能只重跑另一轮拼接结果。
+1. 在同一提交按 [Demo Android 说明](https://github.com/gonglei007/GGFramework-Demo/blob/d47ff944a84cddf9b4278807b558399c0edbd0a3/documents/android-regression.md)构建本地开发包。只连一台已授权、未装同名包的单用户 ARM64 实体机。使用文中的 `--physical-usb` 命令，保留本地构建和本次手机报告。
+2. 核对安装摘要，两次进程号与启动标识均须不同。保留应用数据，每轮检查 97 条启动和 115 条热更断言、强停后进程消失，最后核对卸载。任一轮失败都不能只重跑另一轮拼接结果。
 3. 在知识库按[证据登记](../../tools/check/README.md#登记真机复测)预检。CI 构建与本机签名可能不同，登记时使用同机同包的两份记录，需人工复核来源。参见 [DevOps](../../mds/4.生产能力/4.3.3.DevOps.md)。
 
 | 另行验收的情形 | 需要保留的证据 |

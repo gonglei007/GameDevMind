@@ -18,6 +18,7 @@ import audio_evidence as audio
 import lifecycle_evidence as life
 import lease_evidence as leases
 import middleware_evidence as middleware
+import import_evidence as imports
 import weak_evidence
 import failure_evidence
 import settlement_evidence
@@ -838,6 +839,17 @@ def render(audit: Audit, root: Path = ROOT) -> str:
                           f"两个新会话各重试一次初始化，各接受一次登录。共销毁 {sum(t['destroyed'] for t in trials)} 个宿主，"
                           f"插件释放 {sum(t['disposed'] for t in trials)} 次，队列剩余 {sum(t['queued'] for t in trials)} 条。", "",
                           "使用 GGUser Channels 和测试适配器，与资源实测共用一次 CI。未接入厂商原生 SDK、真实帐号或支付。", ""]
+            if (root / imports.RAW).is_file():
+                trace = json.loads((root / imports.RAW).read_bytes())
+                observations = imports.replay(trace)
+                lines += ["### Unity 资源导入与错误恢复", "",
+                          link("资源导入实测", imports.GUIDE.as_posix()) + " · "
+                          + link("逐次读回", imports.RAW.as_posix()) + " · "
+                          + link("作业与范围", item["source"], imports.SCOPE), "",
+                          f"两个 Editor 进程共读回 {len(observations)} 次。拒收 {trace['rejectedWidth']}×{trace['rejectedHeight']} "
+                          f"候选图，写入目标 {trace['writes']} 次，回滚 {trace['restores']} 次。"
+                          "重开时读到原图，重试后读到新图，预制体始终指向原 GUID。", "",
+                          "使用临时 PNG 与 RawImage 预制体。只验证捕获异常后的单文件恢复，与 Player 实验共用一轮 CI。", ""]
             guide = journey.GUIDE.as_posix()
             phone = item.get("phone")
             status = ("真机两轮冷启动未执行（`NotRun`）。" if not phone else
