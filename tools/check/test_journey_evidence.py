@@ -26,6 +26,19 @@ class JourneyTests(unittest.TestCase):
             "rounds": [dict(nonce=str(i)*32, pid=i, stopped=True, assertions=list(rows)) for i in (1, 2)]
         })
 
+    def test_witness_replacement_with_equal_totals(self):
+        for prefix, message in [("Lobby detaches", "业务路径"), ("Lobby still clears", "业务路径"),
+                                ("Release protected login 5", "单次到达")]:
+            data = deepcopy(self.data)
+            for stage in data["stages"]:
+                if stage["name"] not in ("editor-startup", "player-startup", "editor-smoke", "player-smoke"):
+                    continue
+                report = stage["reports"][0]
+                for field in ("assertions", "requiredEvidence"):
+                    report[field] = [line.replace(prefix, prefix + " changed") for line in report[field]]
+            with self.subTest(prefix=prefix), self.assertRaisesRegex(ValueError, message):
+                j.desktop(data)
+
     def test_each_stage(self):
         for stage in self.data["stages"]:
             name = stage["name"]

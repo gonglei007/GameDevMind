@@ -56,6 +56,21 @@ class EngineeringRouteTests(TestCase):
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
 
+    def test_lease_route_and_shared_icon_case(self):
+        guide = self.root / "docs/工程专题/Unity共享资源与异步取消实测.md"
+        topic = self.root / "mds/4.生产能力/4.1.4.引擎的其它系统.md"
+        record = (self.root / "docs/工程实践/GGFramework工程验证.md", "共享资源与异步取消")
+        links = self.destinations(guide)
+        self.assertIn(record, links)
+        self.assertIn(record, self.destinations(topic))
+        report = (self.root / "docs/内容成熟度.md").read_text(encoding="utf-8")
+        self.assertIn("[CI 共享资源与异步取消](工程实践/GGFramework工程验证.md#共享资源与异步取消)", report)
+        for page in (topic, guide.parent / "README.md", guide.parent / "小地图点选与切场验收.md",
+                     self.root / "cases/shared-icon.md"):
+            with self.subTest(page=page.name):
+                self.assertIn((guide, ""), self.destinations(page))
+                self.assertIn(page, {p for p, _ in links})
+
     def test_lifecycle_route_and_event_case(self):
         guide = self.root / "docs/工程专题/Unity场景生命周期与状态恢复实测.md"
         topic = self.root / "mds/4.生产能力/4.1.3.引擎的基本功能系统.md"
