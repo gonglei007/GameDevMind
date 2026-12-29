@@ -39,6 +39,18 @@ class ArchiveTest(unittest.TestCase):
     def verify(self):
         return archive.verify(self.root, self.run, REPORTS)
 
+    def test_historical_revision_must_match_raw_results(self):
+        self.save()
+        previous = self.target.with_suffix(".json")
+        self.run["attempt"] += 1
+        with patch.object(archive, "download", return_value=self.data):
+            archive.preserve(self.root, self.run, REPORTS)
+        record = json.loads(previous.read_bytes())
+        record["revision"] = "0" * 40
+        previous.write_text(json.dumps(record))
+        with self.assertRaisesRegex(ValueError, "主报告"):
+            self.verify()
+
     def test_register_once_then_offline(self):
         with patch.object(archive, "download", return_value=self.data) as fetch:
             archive.register(self.root)
