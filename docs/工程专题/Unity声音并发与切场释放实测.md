@@ -55,7 +55,7 @@ CI 也有过依赖下载中断、runner 失联，以及 PlayMode 前 Unity Data 
 
 - **普通高频反馈**　接受旧声被截断时，固定池轮转成本可控。若警报或对白必须完整播放，先预留独立声部或比较重要性再决定是否接纳。这里没有验证优先级调度，也没有测 Unity 全局声部耗尽。
 - **切换场景时仍需持续播放**　跨场景片段的所有者应活得比借用者久。本例验证两个场景先重叠再分离。它没有测资源包卸载、流式解码、无缝衔接或长期内存趋势。
-- **复跑**　按 [Demo 操作步骤](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/documents/player-audio.md#如何实跑)构建当前提交的 Windows Player，在新的输出目录运行 `python tools/ci/audio.py --output ./output/audio-01`。先看 `public/audio.json`，再按[原始归档核对方法](Unity客户端与服务端结算联调.md#怎样复跑和否决结果)比对同轮十五份报告。
+- **复跑**　按 [Demo 操作步骤](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/documents/player-audio.md#如何实跑)构建当前提交的 Windows Player，在新的输出目录运行 `python tools/ci/audio.py --output ./output/audio-01`。先看 `public/audio.json`，再按[原始归档核对方法](Unity客户端与服务端结算联调.md#怎样复跑和否决结果)比对同轮十六份报告。
 - **故障注入**　在知识库根目录运行 `python -m unittest discover -s tools/check -p test_audio_evidence.py`。测试只改内存副本，模拟抢错声部、暂停漂移、提前销毁共享片段及退出残留。
 
 实验直接调用暂停、焦点接口，使用现场创建的静音 PCM。它验证 Windows Player 中组件和游标的变化，未覆盖系统后台事件投递、耳机切换、移动真机、扬声器输出、听感和端到端延迟。

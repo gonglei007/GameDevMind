@@ -128,7 +128,7 @@ python tools/check/check_quality.py --write
 
 运行 `python tools/check/unity_archive.py` 可离线检查历次原包和清单，当前批次还会逐项对照仓内报告。清单使用原始字节的 SHA-256，仅在对照检出文本时统一换行。质量检查和日常巡检都会复核仓内原件，Actions 下载过期不影响离线验证。
 
-将性能文件的 SHA-256 登记为 `performance_sha256`，同批更新提交、作业、记录表和案例回链。下载 GitHub 原始 ZIP 并保留原始压缩字节，重新打包会改变摘要。执行 `python tools/check/player_performance.py --archive output/unity.zip --write` 核验原包及十五份文件，刷新 SVG 和专题中两处标记之间的结果。完成下列各专题的复核后，执行 `python tools/check/check_quality.py --write` 和全量检查。文字解读须人工对照当次结果，特别关注反向变化。自动门禁校验步骤、顺序、原始数据、工作量和像素，避免拿开发机的绝对耗时作跨机器门槛。
+将性能文件的 SHA-256 登记为 `performance_sha256`，同批更新提交、作业、记录表和案例回链。下载 GitHub 原始 ZIP 并保留原始压缩字节，重新打包会改变摘要。执行 `python tools/check/player_performance.py --archive output/unity.zip --write` 核验原包及十六份文件，刷新 SVG 和专题中两处标记之间的结果。完成下列各专题的复核后，执行 `python tools/check/check_quality.py --write` 和全量检查。文字解读须人工对照当次结果，特别关注反向变化。自动门禁校验步骤、顺序、原始数据、工作量和像素，避免拿开发机的绝对耗时作跨机器门槛。
 
 ### 更新角色与镜头记录
 
@@ -187,6 +187,12 @@ python tools/check/check_quality.py --write
 从同一主线作业保存 `delivery.json` 为 [Unity-Delivery.json](../../docs/工程实践/验证记录/Unity-Delivery.json)，按 LF 字节登记 `delivery_sha256`。在 Demo 的 `4.1.1` 下登记 `editor-delivery`、同一作业号和 `Verify content dependencies, change impact and delivery acceptance after Editor restart`。在批量改名之后、Android 构建之前运行。
 
 执行 `python tools/check/delivery_evidence.py` 重算[验收表](../../docs/工程专题/Unity资源依赖与交付验收实测.md)。从每一行的版本索引取回三个预制体、三个材质和三张图的摘要，按入口逐个比较。拒收时保留初版清单，修复后必须与重开结果一致。交付集合漏项不改变本机资源，仍需单独验收。
+
+### 更新候选图复核记录
+
+从同一主线作业取 `candidate.json` 保存为 [Unity-Candidate.json](../../docs/工程实践/验证记录/Unity-Candidate.json)，按 LF 字节登记 `candidate_sha256`。在 Demo 的 `4.1.2` 下登记 `editor-candidate`、同一作业号和 `Verify candidate approval, Unity admission and isolated bundle delivery`。执行时间应在数字内容交付与 Android 检查之间。
+
+执行 `python tools/check/candidate_evidence.py` 重算[观测表](../../docs/工程专题/Unity候选资源复核与交付隔离实测.md)。核对三次构建和两次 Editor 启动。严格区分只改图、只换来源和包内混入备注。脱敏记录只保留必要的判定字段与摘要，不提交私有制品或复核人信息。若调整固定图样，先独立复核 PNG 字节和解码像素，再更新校验常量和反例。
 
 ### 更新协程回退记录
 

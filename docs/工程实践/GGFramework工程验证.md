@@ -9,6 +9,7 @@
 | 要复现什么 | 固定依据 |
 |---|---|
 | 从登录到连续重玩 | [五条路径与逐条断言](../工程专题/GGFramework完整业务流程与真机验证.md)，区分后台模拟和系统行为 |
+| 图没变但来源变了，旧审批还能用吗 | [候选资源复核与交付隔离](#候选资源复核与交付隔离)，核对内容、来源和真实包内文件 |
 | 交付前确认哪些预制体受改稿影响 | [资源依赖与交付验收](#资源依赖与交付验收)，对照静态依赖、实际绑定与交付清单 |
 | 改名后担心引用失效 | [批量改名与引用保持](#批量改名与引用保持)，检查冲突、回滚与重开后的引用 |
 | 换会话后旧页面仍在响应 | [实现替换与作用域隔离](#实现替换与作用域隔离)，逐页核对订阅与清理顺序 |
@@ -174,7 +175,7 @@ $results = Join-Path (Split-Path $PWD.Path -Parent) ("demo-results-" + [guid]::N
 
 ## 完整回归
 
-2026-12-29（北京时间结束），Windows x64 Mono，Unity 6000.7.0f1，系统 Microsoft Windows 10.0.26300。以 [Demo 94c6bdf](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/.github/workflows/unity-regression.yml) 运行[第 1 次尝试](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52517245508/attempts/1)。本机一次性 runner 连续通过 Windows 端的 11 个阶段，另在独立检出中完成[协程回退](验证记录/Unity-Coroutine.json)的 6 个阶段，再完成[性能与渲染对照](#性能与渲染对照)、[结算断线联调](#结算断线联调)、[角色碰撞与镜头恢复](#角色碰撞与镜头恢复)、[游戏 AI 寻路与目标恢复](#寻路与目标恢复)、[声音并发与切场释放](#声音并发与切场释放)、[场景生命周期与状态恢复](#场景生命周期与状态恢复)、[共享资源与异步取消](#共享资源与异步取消)、[插件初始化与回调隔离](#插件初始化与回调隔离)、[资源导入与错误恢复](#资源导入与错误恢复)、[实现替换与作用域隔离](#实现替换与作用域隔离)、[批量改名与引用保持](#批量改名与引用保持)和[资源依赖与交付验收](#资源依赖与交付验收)，随后通过 [Android 构建检查](#android-构建与真机验证)。[契约](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/ci/unity-regression.json) · [依赖锁](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/unity_project/Packages/packages-lock.json) · [脱敏结果](验证记录/Unity-Demo.json)
+2026-12-29（北京时间结束），Windows x64 Mono，Unity 6000.7.0f1，系统 Microsoft Windows 10.0.26300。以 [Demo 94c6bdf](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/.github/workflows/unity-regression.yml) 运行[第 1 次尝试](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52517245508/attempts/1)。本机一次性 runner 连续通过 Windows 端的 11 个阶段，另在独立检出中完成[协程回退](验证记录/Unity-Coroutine.json)的 6 个阶段，再完成[性能与渲染对照](#性能与渲染对照)、[结算断线联调](#结算断线联调)、[角色碰撞与镜头恢复](#角色碰撞与镜头恢复)、[游戏 AI 寻路与目标恢复](#寻路与目标恢复)、[声音并发与切场释放](#声音并发与切场释放)、[场景生命周期与状态恢复](#场景生命周期与状态恢复)、[共享资源与异步取消](#共享资源与异步取消)、[插件初始化与回调隔离](#插件初始化与回调隔离)、[资源导入与错误恢复](#资源导入与错误恢复)、[实现替换与作用域隔离](#实现替换与作用域隔离)、[批量改名与引用保持](#批量改名与引用保持)、[资源依赖与交付验收](#资源依赖与交付验收)和[候选资源复核与交付隔离](#候选资源复核与交付隔离)，随后通过 [Android 构建检查](#android-构建与真机验证)。[契约](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/ci/unity-regression.json) · [依赖锁](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/unity_project/Packages/packages-lock.json) · [脱敏结果](验证记录/Unity-Demo.json)
 
 当前锁定 WebSocket preview.4、资源分组 preview.5、UGUI preview.6 和 Outbox preview.2。Editor 和 Player 冒烟均核对队列溢出、写入冲突、淘汰后的旧确认以及重启后的顺序恢复。表中只列本轮结果。
 

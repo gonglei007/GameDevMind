@@ -65,7 +65,7 @@
 ## 如何复跑和判错
 
 1. 按[固定版本说明](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/documents/player-motion.md)重建 Windows Mono Development Player。使用带图形设备的桌面，在 Demo 根目录运行 `python tools/ci/motion.py --output output/motion-01`，每次用新目录。失败时先查 `motion-private/player.log`。
-2. 按[同轮归档复核步骤](Unity客户端与服务端结算联调.md#怎样复跑和否决结果)下载原始 ZIP，核验十五份记录和摘要。归档过期后仍可检查仓内记录，无法再比对原 ZIP。
+2. 按[同轮归档复核步骤](Unity客户端与服务端结算联调.md#怎样复跑和否决结果)下载原始 ZIP，核验十六份记录和摘要。归档过期后仍可检查仓内记录，无法再比对原 ZIP。
 3. 运行 `python -m unittest discover -s tools/check -p test_motion_evidence.py`。反例包括人为移除一次顶墙标记、把边缘球扫改成未命中、把恢复首步改成满距离、伪造原位蓝色像素和删去第二轮。即使最后坐标正确，这些记录也应被拒绝。
 
 ## 方案取舍与边界

@@ -71,6 +71,19 @@ class EngineeringRouteTests(TestCase):
                 self.assertIn((guide, ""), self.destinations(page))
                 self.assertIn(page, {p for p, _ in links})
 
+    def test_candidate_case_and_ai_index_point_to_observations(self):
+        guide = self.root / "docs/工程专题/Unity候选资源复核与交付隔离实测.md"
+        topic = self.root / "mds/4.生产能力/4.1.2.AI助力游戏生产.md"
+        record = (self.root / "docs/工程实践/GGFramework工程验证.md", "候选资源复核与交付隔离")
+        for page in (topic, guide):
+            self.assertIn(record, self.destinations(page))
+        for page in (topic, guide.parent / "README.md", guide.parent / "技能资源生产与交付.md",
+                     self.root / "docs/AI/README.md", self.root / "cases/candidate-review.md"):
+            with self.subTest(page=page.name):
+                self.assertIn((guide, ""), self.destinations(page))
+        report = (self.root / "docs/内容成熟度.md").read_text(encoding="utf-8-sig")
+        self.assertIn("[作业与范围](工程实践/GGFramework工程验证.md#候选资源复核与交付隔离)", report)
+
     def test_editor_delivery_route_and_dependency_case(self):
         guide = self.root / "docs/工程专题/Unity资源依赖与交付验收实测.md"
         topic = self.root / "mds/4.生产能力/4.1.1.数字内容生产.md"

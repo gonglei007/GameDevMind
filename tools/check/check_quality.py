@@ -22,6 +22,7 @@ import scope_evidence as scopes
 import import_evidence as imports
 import rename_evidence as rename
 import delivery_evidence as delivery
+import candidate_evidence as candidate
 import weak_evidence
 import failure_evidence
 import settlement_evidence
@@ -885,6 +886,15 @@ def render(audit: Audit, root: Path = ROOT) -> str:
                           f"两个 Editor 进程共 {len(checks)} 次观测。改动共享贴图或其导入设置均影响 A 和 B，C 保持不变。"
                           "漏交贴图与错绑均未覆盖初版，修复后重开仍匹配新版。只验临时目录内的静态依赖和清单，"
                           "与其他 Unity 实验共用一轮 CI。", ""]
+            if (root / candidate.RAW).is_file():
+                checks = candidate.replay(json.loads((root / candidate.RAW).read_bytes()))
+                lines += ["### Unity 候选资源复核与交付隔离", "",
+                          link("候选图复核实测", candidate.GUIDE.as_posix()) + " · "
+                          + link("入库与交付记录", candidate.RAW.as_posix()) + " · "
+                          + link("作业与范围", item["source"], candidate.SCOPE), "",
+                          f"两个 Editor 进程共 {len(checks)} 次观测。换图或只换来源时拦截旧审批。"
+                          "新版入库后，含模拟备注的包未替换旧版。重建后只读到一张图。"
+                          "使用固定图样和模拟复核记录，未验证模型或授权。与其他 Unity 实验共用一轮 CI。", ""]
             guide = journey.GUIDE.as_posix()
             phone = item.get("phone")
             status = ("真机两轮冷启动未执行（`NotRun`）。" if not phone else
