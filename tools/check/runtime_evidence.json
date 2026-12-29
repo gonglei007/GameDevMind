@@ -325,7 +325,8 @@
     "artifact": {
       "id": 18148475467,
       "digest": "sha256:979b8838feea1cd7303542149a6bd6d6c6b0d5cd5edd524ae44ca5a6d92e238f",
-      "expires_at": "2027-01-12T13:16:11Z"
+      "expires_at": "2027-01-12T13:16:11Z",
+      "archive": "tools/check/archives/unity/52517245508-1-18148475467.zip"
     },
     "android_sha256": "579cac6660e78d408591e6ab7a2f5af423dccae608c7173104c5be59307bf360",
     "android_fixtures": 96,

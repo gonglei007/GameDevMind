@@ -1,0 +1,2 @@
+tools/check/archives/unity/*.zip binary
+tools/check/archives/unity/*.json text eol=lf

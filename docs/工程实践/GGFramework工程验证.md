@@ -178,7 +178,7 @@ $results = Join-Path (Split-Path $PWD.Path -Parent) ("demo-results-" + [guid]::N
 
 当前锁定 WebSocket preview.4、资源分组 preview.5、UGUI preview.6 和 Outbox preview.2。Editor 和 Player 冒烟均核对队列溢出、写入冲突、淘汰后的旧确认以及重启后的顺序恢复。表中只列本轮结果。
 
-**依赖复核**　[Docs 固定快照](https://github.com/gonglei007/GGFramework-Docs/blob/c43d7f1de2169f71a95d6ac660b39994534ab0d7/architecture/demo-dependencies.json)列出 Demo 安装的 34 个框架包、33 条包间依赖。9 个内嵌内存包可按 `ownerRevision` 追溯维护仓提交。复核时先比对快照的 `revision` 与本轮 Demo 提交，再核对 `lockSha256` 与[运行登记](../../tools/check/runtime_evidence.json)中的 `lock_sha256`。本轮[原始归档](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52517245508/artifacts/18148475467)到期后，仓库仍保留脱敏记录，无法再从这些文件还原原始 ZIP 字节。
+**依赖复核**　[Docs 固定快照](https://github.com/gonglei007/GGFramework-Docs/blob/c43d7f1de2169f71a95d6ac660b39994534ab0d7/architecture/demo-dependencies.json)列出 Demo 安装的 34 个框架包、33 条包间依赖。9 个内嵌内存包可按 `ownerRevision` 追溯维护仓提交。复核时先比对快照的 `revision` 与本轮 Demo 提交，再核对 `lockSha256` 与[运行登记](../../tools/check/runtime_evidence.json)中的 `lock_sha256`。本轮[原始归档](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52517245508/artifacts/18148475467)到期后，仍可从 Git 取回[原始 ZIP](../../tools/check/archives/unity/52517245508-1-18148475467.zip)和[逐文件摘要](../../tools/check/archives/unity/52517245508-1-18148475467.json)。在仓库根目录运行 `python tools/check/unity_archive.py`，可离线核验原包、15 份报告及运行登记。
 
 **特效采样**　[命中火花检查](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/unity_project/Assets/FrameworkShowcase/Effects/ShowcaseSmoke.Effects.cs)在激活时读取粒子。只有系统已开始播放、模拟时间和粒子数仍为零时，才向前推进 1/60 秒。另一次复用让它自然播放，检查到期后的清空与回池。桌面编辑器的[进程配置](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/tools/ci/RegressionProcess.ps1)也已更新，复测使用该提交的启动脚本。
 

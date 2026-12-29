@@ -6,7 +6,8 @@ import math
 from pathlib import Path
 import re
 from statistics import median
-from zipfile import ZipFile
+
+import unity_archive
 
 import receipt_evidence as receipt
 import motion_evidence as motion
@@ -46,12 +47,7 @@ REPORTS = {"results.json": RAW.with_name("Unity-Demo.json"), "android.json": RAW
 
 def check_archive(root, run, archive):
     """Read only the declared reports. Never unpack an artifact into the checkout."""
-    require("sha256:" + sha256(archive.read_bytes()).hexdigest() == run["artifact"]["digest"], "归档摘要错误")
-    with ZipFile(archive) as package:
-        for name, path in REPORTS.items():
-            require(package.namelist().count(name) == 1, f"缺少或重复 {name}")
-            recorded = (root / path).read_bytes().replace(b"\r\n", b"\n")
-            require(package.read(name).replace(b"\r\n", b"\n") == recorded, f"归档文件不同 {name}")
+    unity_archive.inspect_zip(unity_archive.read_zip(archive), run["artifact"]["digest"], REPORTS, root)
 
 
 def validate_transitions(rows):
@@ -275,13 +271,17 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Update the generated measurement tables and SVG")
-    parser.add_argument("--archive", type=Path, help="Check the original GitHub artifact ZIP and all five files")
+    parser.add_argument("--archive", type=Path, help="Check the original GitHub artifact ZIP and all registered reports")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
     run, = [r for r in json.loads((root / REGISTRY).read_text(encoding="utf-8-sig"))
             if r.get("kind") == "ci" and r["repository"] == DEMO]
-    if args.archive:
+    if args.write:
+        unity_archive.register(root, args.archive)
+    elif args.archive:
         check_archive(root, run, args.archive)
+    else:
+        unity_archive.verify(root, run, REPORTS)
     data = read_samples((root / RAW).read_bytes().replace(b"\r\n", b"\n"), run)
     text = (root / GUIDE).read_text(encoding="utf-8-sig")
     block = table(data)

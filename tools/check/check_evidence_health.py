@@ -14,6 +14,8 @@ import middleware_evidence as middleware
 import scope_evidence as scopes
 import retest_plan as plan
 import version_sources
+import unity_archive
+from player_performance import REPORTS
 from evidence import (ANDROID_STEP, ARTIFACT_WARNING_DAYS, DEMO, KB, REGISTRY, RETEST_DAYS,
                       WORKFLOWS, current, digest, environment, historical, job_names, review_dates)
 
@@ -73,7 +75,7 @@ def artifact_state(run, response, now):
     if response.get("total_count", len(response["artifacts"])) != len(response["artifacts"]):
         raise ValueError("产物列表不完整")
     if not matches:
-        return {"state": "missing", "note": "产物不可用，请使用仓内脱敏归档"}
+        return {"state": "missing", "note": "Actions 产物不可用"}
     # A failed attempt can publish diagnostics under the same commit-based name.
     if len(matches) > run["attempt"] or len({m["id"] for m in matches}) != len(matches):
         raise ValueError("Actions 同名产物超过尝试次数或标识重复")
@@ -86,7 +88,7 @@ def artifact_state(run, response, now):
         raise ValueError("Actions 产物缺少明确时区或过期状态")
     remaining = expires - now
     if item["expired"] or remaining <= timedelta(0):
-        state, note = "expired", "产物过期，请使用仓内脱敏归档"
+        state, note = "expired", "Actions 产物已过期"
     elif remaining <= timedelta(days=ARTIFACT_WARNING_DAYS):
         state, note = "warning", "下载即将过期，请核对仓内归档"
     else:
@@ -141,7 +143,14 @@ def demo_health(run, now):
     if snapshot["lockSha256"] != run["lock_sha256"]:
         raise ValueError("Docs 锁快照与回归输入不一致")
     response = api(f"{DEMO}/actions/runs/{run['run_id']}/artifacts?per_page=100")
-    return artifact_state(run, response, now)
+    return archive_health(run, response, now)
+
+
+def archive_health(run, response, now):
+    remote = artifact_state(run, response, now)
+    remote["archive"] = unity_archive.verify(ROOT, run, REPORTS)
+    remote["note"] += "；仓内原始 ZIP 和逐文件摘要校验通过"
+    return remote
 
 
 def inspect(run, now, history):

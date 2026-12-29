@@ -12,6 +12,7 @@ import yaml
 
 import failure_evidence as failures
 import player_performance as perf
+import unity_archive
 
 KB = "gonglei007/GameDevMind"
 DEMO = "gonglei007/GGFramework-Demo"
@@ -328,6 +329,7 @@ def verify_offline(root, run, recorded_date, rows):
             raise ValueError("Unity 运行编号或登记阶段错误")
         raw = (root / "docs/工程实践/验证记录/Unity-Demo.json").read_bytes()
         counts = check_unity(run, raw)
+        unity_archive.verify(root, run, perf.REPORTS)
         for probe in perf.PROBES.values():
             counts.update(dict(probe.TOPICS.values()))
         counts.update({"performance-" + key: "4 对，800 帧" for key in (*perf.CASES, "room")})

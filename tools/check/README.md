@@ -124,6 +124,10 @@ python tools/check/check_quality.py --write
 
 核对 `blocks` 的 32 段共 3,200 帧和 `transitions` 的 8 次进退场共 800 个绘制帧。每轮只取一次最长创建片段，不能将每帧创建量不同的方案混合算分位数。检查透明层回读的像素数和摘要，以及退场采样和最终清理两个时点。性能文件原样存入 `docs/工程实践/验证记录/Windows-Performance.json`。保留每帧数据、测量顺序和工作负载，不用手抄均值替代。
 
+在 Demo 运行登记中填入新产物信息并更新已复核的公开报告后，运行 `python tools/check/player_performance.py --write`。首次登记会通过已登录的 GitHub CLI 获取指定产物，校验来源、原始 ZIP 摘要与全部报告，自动写入 `artifact.archive`。已有本地原包时可加 `--archive 文件路径`。提交登记时一并提交 `tools/check/archives/unity/` 下按运行编号、尝试次数和产物编号命名的 ZIP 和 JSON 清单，保留旧包。只归档已登记的公开报告包，拒绝额外成员。
+
+运行 `python tools/check/unity_archive.py` 可离线检查历次原包和清单，当前批次还会逐项对照仓内报告。清单使用原始字节的 SHA-256，仅在对照检出文本时统一换行。质量检查和日常巡检都会复核仓内原件，Actions 下载过期不影响离线验证。
+
 将性能文件的 SHA-256 登记为 `performance_sha256`，同批更新提交、作业、记录表和案例回链。下载 GitHub 原始 ZIP 并保留原始压缩字节，重新打包会改变摘要。执行 `python tools/check/player_performance.py --archive output/unity.zip --write` 核验原包及十五份文件，刷新 SVG 和专题中两处标记之间的结果。完成下列各专题的复核后，执行 `python tools/check/check_quality.py --write` 和全量检查。文字解读须人工对照当次结果，特别关注反向变化。自动门禁校验步骤、顺序、原始数据、工作量和像素，避免拿开发机的绝对耗时作跨机器门槛。
 
 ### 更新角色与镜头记录
