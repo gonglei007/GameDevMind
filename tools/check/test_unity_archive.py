@@ -80,6 +80,21 @@ class ArchiveTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "缺失"):
             self.verify()
 
+    def test_pre_candidate_archive_uses_its_own_manifest(self):
+        self.save()
+        old = archive.ARCHIVES / "52517245508-1-18148475467.zip"
+        for path in (old, old.with_suffix(".json")):
+            shutil.copyfile(archive.ROOT / path, self.root / path)
+        manifest = self.root / old.with_suffix(".json")
+        record = json.loads(manifest.read_bytes())
+        self.assertNotIn("candidate.json", record["files"])
+        self.assertIn("candidate.json", REPORTS)
+        self.verify()
+        record["files"]["candidate.json"] = "0" * 64
+        manifest.write_text(json.dumps(record))
+        with self.assertRaises(ValueError):
+            self.verify()
+
     def test_manifest_and_path(self):
         self.save()
         manifest = self.target.with_suffix(".json")

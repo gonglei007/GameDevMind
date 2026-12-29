@@ -8,7 +8,7 @@
 
 ## 在什么时候判定回滚成功
 
-2026-12-29 · Windows x64 Editor · Unity 6000.7.0f1 · Win64 · [主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52517245508/job/162487587449) · [原始记录](../工程实践/验证记录/Unity-Import.json) · [Editor 源码](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/unity_project/Assets/FrameworkShowcase/Editor/ImportRecovery.cs) · [双进程校验器](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/tools/ci/import_recovery.py)
+2026-12-30 · Windows x64 Editor · Unity 6000.7.0f1 · Win64 · [主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52584985746/job/162711663184) · [原始记录](../工程实践/验证记录/Unity-Import.json) · [Editor 源码](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/unity_project/Assets/FrameworkShowcase/Editor/ImportRecovery.cs) · [双进程校验器](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/tools/ci/import_recovery.py)
 
 实验在独立目录生成一张 4×4 红图。将它赋给 `RawImage.texture`，保存预制体，销毁临时对象。此后每次都重新导入预制体，核对它绑定的纹理是否等于按目标路径加载的对象。表内只列目标图，摘要取自磁盘，颜色取自 `Texture2D.GetPixel(0, 0)`。
 
@@ -36,7 +36,7 @@
 
 ## 复现和适用范围
 
-按 [Demo 复现说明](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/documents/editor-import.md#复现) 准备一次性检出，先关闭占用该项目的 Editor。在 Demo 根目录执行 `python tools/ci/import_recovery.py --output ./output/import-01`。每次用新目录。先看 `import-private/recover.log` 和 `reopen.log`，两个进程都通过才会生成 `public/import.json`。
+按 [Demo 复现说明](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/documents/editor-import.md#复现) 准备一次性检出，先关闭占用该项目的 Editor。在 Demo 根目录执行 `python tools/ci/import_recovery.py --output ./output/import-01`。每次用新目录。先看 `import-private/recover.log` 和 `reopen.log`，两个进程都通过才会生成 `public/import.json`。
 
 在知识库执行 `python tools/check/import_evidence.py` 重算表格，执行 `python -m unittest discover -s tools/check -p test_import_evidence.py` 复查反例。[登记步骤](../../tools/check/README.md#更新资源导入与错误恢复记录)要求核对同一轮作业与源码。跨轮比较阶段和结果，每次新建的 GUID 会变化。
 

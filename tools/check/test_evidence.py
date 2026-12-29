@@ -260,6 +260,7 @@ class ProvenanceTests(unittest.TestCase):
     def test_each_player_step_requires_one_success_on_android_job(self):
         from journey_evidence import COROUTINE_STEP
         from delivery_evidence import STEP as DELIVERY
+        from candidate_evidence import STEP as CANDIDATE
         from rename_evidence import STEP as RENAME
         from scope_evidence import STEP as SCOPES
         from import_evidence import STEP as IMPORT
@@ -273,7 +274,7 @@ class ProvenanceTests(unittest.TestCase):
         from player_performance import STEP
         probes = {"3.1.3": STEP, "3.2.5": SETTLE, "3.3.1": MOTION, "3.3.4": PURSUIT, "2.1.4": AUDIO,
                   "4.1.3": LIFE, "4.1.4": LEASES, "3.1.7": MIDDLEWARE, "4.2.2": IMPORT, "4.3.1": SCOPES,
-                  "4.2.1": RENAME, "4.1.1": DELIVERY}
+                  "4.2.1": RENAME, "4.1.1": DELIVERY, "4.1.2": CANDIDATE}
         run = dict(self.run_info, repository=DEMO, coroutine_sha256="a"*64, topics={
             topic: {"jobs": [42], "step": name} for topic, name in probes.items()})
         meta = dict(self.meta, repository={"full_name": DEMO}, path=WORKFLOWS[DEMO])

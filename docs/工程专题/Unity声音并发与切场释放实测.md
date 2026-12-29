@@ -17,7 +17,7 @@
 
 ## 两轮实测
 
-2026-12-29 · Windows x64 Mono Development · Unity 6000.7.0f1 · D3D11。使用 Demo 锁定的 [GGAudio preview.2](https://github.com/gonglei007/GGFramework-GGAudio/blob/b9d35f696c182fa3a6f1f41c163b35527d47e766/Runtime/AudioChannels.cs)。[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52517245508/job/162487587449) · [原始记录](../工程实践/验证记录/Unity-Audio.json) · [Player 脚本](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/unity_project/Assets/FrameworkShowcase/AudioProbePlayer.cs) · [校验器](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/tools/ci/audio.py)
+2026-12-30 · Windows x64 Mono Development · Unity 6000.7.0f1 · D3D11。使用 Demo 锁定的 [GGAudio preview.2](https://github.com/gonglei007/GGFramework-GGAudio/blob/b9d35f696c182fa3a6f1f41c163b35527d47e766/Runtime/AudioChannels.cs)。[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52584985746/job/162711663184) · [原始记录](../工程实践/验证记录/Unity-Audio.json) · [Player 脚本](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/unity_project/Assets/FrameworkShowcase/AudioProbePlayer.cs) · [校验器](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/tools/ci/audio.py)
 
 ![两轮背景声播放位置，暂停期间持平，解除全部限制后继续前进](../../images/benchmarks/audio-cursors.svg)
 
@@ -30,8 +30,8 @@
 
 | 轮次 | B 抢占前 → 后 | C 接管后 | 暂停观测窗（秒） | 解除最后条件 → 稍后 | 切场前 → 后 |
 |---|---:|---:|---:|---:|---:|
-| 先暂停 | 8192 → 14336 | 6144 | 0.501 | 14336 → 19968 | 5120 → 10240 |
-| 先失焦 | 8192 → 14336 | 6144 | 0.501 | 14336 → 20480 | 5120 → 10240 |
+| 先暂停 | 8192 → 14336 | 6144 | 0.501 | 14336 → 20480 | 5120 → 10240 |
+| 先失焦 | 8192 → 14848 | 6656 | 0.501 | 14848 → 20480 | 5120 → 10240 |
 
 两轮的临时片段均随播放器销毁，调用方持有的四个片段在旧场景卸载后仍存活。两次切换共卸载四个场景，最终检查的对象引用均已失效。
 <!-- audio:end -->
@@ -47,7 +47,7 @@
 
 开发机第一次运行已写出两个场景切换过程，但进程未在 150 秒内正常退出，启动器按超时拒绝发布。本机在原时限下重新启动，约 27 秒后正常退出。没有定位首次超时的根因。
 
-CI 也有过依赖下载中断、runner 失联，以及 PlayMode 前 Unity Data Store 初始化失败的情况。后一种错误先查 `Logs/Editor-UDS.log`，确认测试是否真正开始。[启动脚本](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/tools/ci/Invoke-UnityRegression.ps1)会等同一工程的服务退出再打开下一阶段。[PR 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51985104924/job/160974532833)和[合并后首次运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52067179073/job/161003684938)都曾在 Editor 冒烟的粒子发射检查超时。两次都没有启动本专题的 Player，不能据此判断声音功能。后续主线改为在激活时检查短促的粒子发射，并单独核对自然回收。见[完整回归](../工程实践/GGFramework工程验证.md#完整回归)。
+CI 也有过依赖下载中断、runner 失联，以及 PlayMode 前 Unity Data Store 初始化失败的情况。后一种错误先查 `Logs/Editor-UDS.log`，确认测试是否真正开始。[启动脚本](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/tools/ci/Invoke-UnityRegression.ps1)会等同一工程的服务退出再打开下一阶段。[PR 作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51985104924/job/160974532833)和[合并后首次运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52067179073/job/161003684938)都曾在 Editor 冒烟的粒子发射检查超时。两次都没有启动本专题的 Player，不能据此判断声音功能。后续主线改为在激活时检查短促的粒子发射，并单独核对自然回收。见[完整回归](../工程实践/GGFramework工程验证.md#完整回归)。
 
 这里的图表只取上方通过的主线作业，未拼入本地两次样本。复核时同时检查进程返回值、运行标识与归档时间，避免把旧文件当成本次成功。
 
@@ -55,7 +55,7 @@ CI 也有过依赖下载中断、runner 失联，以及 PlayMode 前 Unity Data 
 
 - **普通高频反馈**　接受旧声被截断时，固定池轮转成本可控。若警报或对白必须完整播放，先预留独立声部或比较重要性再决定是否接纳。这里没有验证优先级调度，也没有测 Unity 全局声部耗尽。
 - **切换场景时仍需持续播放**　跨场景片段的所有者应活得比借用者久。本例验证两个场景先重叠再分离。它没有测资源包卸载、流式解码、无缝衔接或长期内存趋势。
-- **复跑**　按 [Demo 操作步骤](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/documents/player-audio.md#如何实跑)构建当前提交的 Windows Player，在新的输出目录运行 `python tools/ci/audio.py --output ./output/audio-01`。先看 `public/audio.json`，再按[原始归档核对方法](Unity客户端与服务端结算联调.md#怎样复跑和否决结果)比对同轮十五份报告。
+- **复跑**　按 [Demo 操作步骤](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/documents/player-audio.md#如何实跑)构建当前提交的 Windows Player，在新的输出目录运行 `python tools/ci/audio.py --output ./output/audio-01`。先看 `public/audio.json`，再按[原始归档核对方法](Unity客户端与服务端结算联调.md#怎样复跑和否决结果)比对同轮十六份报告。
 - **故障注入**　在知识库根目录运行 `python -m unittest discover -s tools/check -p test_audio_evidence.py`。测试只改内存副本，模拟抢错声部、暂停漂移、提前销毁共享片段及退出残留。
 
 实验直接调用暂停、焦点接口，使用现场创建的静音 PCM。它验证 Windows Player 中组件和游标的变化，未覆盖系统后台事件投递、耳机切换、移动真机、扬声器输出、听感和端到端延迟。
