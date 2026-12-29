@@ -176,7 +176,9 @@ $results = Join-Path (Split-Path $PWD.Path -Parent) ("demo-results-" + [guid]::N
 
 2026-12-29（北京时间结束），Windows x64 Mono，Unity 6000.7.0f1，系统 Microsoft Windows 10.0.26300。以 [Demo 94c6bdf](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/.github/workflows/unity-regression.yml) 运行[第 1 次尝试](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52517245508/attempts/1)。本机一次性 runner 连续通过 Windows 端的 11 个阶段，另在独立检出中完成[协程回退](验证记录/Unity-Coroutine.json)的 6 个阶段，再完成[性能与渲染对照](#性能与渲染对照)、[结算断线联调](#结算断线联调)、[角色碰撞与镜头恢复](#角色碰撞与镜头恢复)、[游戏 AI 寻路与目标恢复](#寻路与目标恢复)、[声音并发与切场释放](#声音并发与切场释放)、[场景生命周期与状态恢复](#场景生命周期与状态恢复)、[共享资源与异步取消](#共享资源与异步取消)、[插件初始化与回调隔离](#插件初始化与回调隔离)、[资源导入与错误恢复](#资源导入与错误恢复)、[实现替换与作用域隔离](#实现替换与作用域隔离)、[批量改名与引用保持](#批量改名与引用保持)和[资源依赖与交付验收](#资源依赖与交付验收)，随后通过 [Android 构建检查](#android-构建与真机验证)。[契约](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/ci/unity-regression.json) · [依赖锁](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/unity_project/Packages/packages-lock.json) · [脱敏结果](验证记录/Unity-Demo.json)
 
-当前锁定 WebSocket preview.4、资源分组 preview.5、UGUI preview.6 和 Outbox preview.2。Editor 和 Player 冒烟均核对队列溢出、写入冲突、淘汰后的旧确认以及重启后的顺序恢复。依赖版本与 Docs 快照一致。表中只列本轮结果。
+当前锁定 WebSocket preview.4、资源分组 preview.5、UGUI preview.6 和 Outbox preview.2。Editor 和 Player 冒烟均核对队列溢出、写入冲突、淘汰后的旧确认以及重启后的顺序恢复。表中只列本轮结果。
+
+**依赖复核**　[Docs 固定快照](https://github.com/gonglei007/GGFramework-Docs/blob/c43d7f1de2169f71a95d6ac660b39994534ab0d7/architecture/demo-dependencies.json)列出 Demo 安装的 34 个框架包、33 条包间依赖。9 个内嵌内存包可按 `ownerRevision` 追溯维护仓提交。复核时先比对快照的 `revision` 与本轮 Demo 提交，再核对 `lockSha256` 与[运行登记](../../tools/check/runtime_evidence.json)中的 `lock_sha256`。本轮[原始归档](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52517245508/artifacts/18148475467)到期后，仓库仍保留脱敏记录，无法再从这些文件还原原始 ZIP 字节。
 
 **特效采样**　[命中火花检查](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/unity_project/Assets/FrameworkShowcase/Effects/ShowcaseSmoke.Effects.cs)在激活时读取粒子。只有系统已开始播放、模拟时间和粒子数仍为零时，才向前推进 1/60 秒。另一次复用让它自然播放，检查到期后的清空与回池。桌面编辑器的[进程配置](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/tools/ci/RegressionProcess.ps1)也已更新，复测使用该提交的启动脚本。
 
@@ -378,6 +380,8 @@ Edit Mode 包含该宿主解析的测试集合。Editor 关闭 Domain Reload 连
 </details>
 
 ## 本次运行记录
+
+**历史分批复测**　下表仅对应 d20207c。当前主线的 11 个连续阶段与 6 个协程回退阶段见[完整回归](#完整回归)。
 
 2026-12-20，Windows x64（系统版本 10.0.26300），Unity 6000.7.0f1，独立检出 d20207c。首轮完整脚本在第 6 阶段停止。前 5 个阶段通过，随后单独复跑启动并分阶段执行构建和 Player 检查。下表按实际运行批次列出结果，不能作为一次连续通过 11 个阶段的记录。
 
