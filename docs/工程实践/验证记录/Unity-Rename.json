@@ -1,0 +1,99 @@
+{
+  "run": "5a9ac95c035a461eb9d86310d157b4de",
+  "unity": "6000.7.0f1",
+  "folderGuid": "4d65f53e5740265428defcc630c57e85",
+  "prefabGuid": "a33fd720b40a1b64f974f33f0e815492",
+  "left": "08706222e32bc3846a00a6ad0a6e24fa",
+  "right": "bdf8cbb547f9dc6449498ba823720fa4",
+  "reserved": "b13e8f40e15fd894cb318dc7d713b228",
+  "steps": [
+    "A>T0",
+    "B>T1",
+    "T0>B",
+    "B>T0",
+    "T1>B",
+    "T0>A",
+    "A>T0",
+    "B>T1",
+    "T0>B",
+    "T1>A"
+  ],
+  "samples": [
+    {
+      "stage": "initial",
+      "first": "A.mat",
+      "second": "B.mat",
+      "slot0": "08706222e32bc3846a00a6ad0a6e24fa",
+      "slot1": "bdf8cbb547f9dc6449498ba823720fa4",
+      "occupied": "b13e8f40e15fd894cb318dc7d713b228",
+      "moves": 0
+    },
+    {
+      "stage": "duplicate",
+      "first": "A.mat",
+      "second": "B.mat",
+      "slot0": "08706222e32bc3846a00a6ad0a6e24fa",
+      "slot1": "bdf8cbb547f9dc6449498ba823720fa4",
+      "occupied": "b13e8f40e15fd894cb318dc7d713b228",
+      "moves": 0
+    },
+    {
+      "stage": "occupied",
+      "first": "A.mat",
+      "second": "B.mat",
+      "slot0": "08706222e32bc3846a00a6ad0a6e24fa",
+      "slot1": "bdf8cbb547f9dc6449498ba823720fa4",
+      "occupied": "b13e8f40e15fd894cb318dc7d713b228",
+      "moves": 0
+    },
+    {
+      "stage": "partial",
+      "first": "B.mat",
+      "second": "T1.mat",
+      "slot0": "08706222e32bc3846a00a6ad0a6e24fa",
+      "slot1": "bdf8cbb547f9dc6449498ba823720fa4",
+      "occupied": "b13e8f40e15fd894cb318dc7d713b228",
+      "moves": 3
+    },
+    {
+      "stage": "restored",
+      "first": "A.mat",
+      "second": "B.mat",
+      "slot0": "08706222e32bc3846a00a6ad0a6e24fa",
+      "slot1": "bdf8cbb547f9dc6449498ba823720fa4",
+      "occupied": "b13e8f40e15fd894cb318dc7d713b228",
+      "moves": 6
+    },
+    {
+      "stage": "recovered",
+      "first": "A.mat",
+      "second": "B.mat",
+      "slot0": "08706222e32bc3846a00a6ad0a6e24fa",
+      "slot1": "bdf8cbb547f9dc6449498ba823720fa4",
+      "occupied": "b13e8f40e15fd894cb318dc7d713b228",
+      "moves": 6
+    },
+    {
+      "stage": "swapped",
+      "first": "B.mat",
+      "second": "A.mat",
+      "slot0": "08706222e32bc3846a00a6ad0a6e24fa",
+      "slot1": "bdf8cbb547f9dc6449498ba823720fa4",
+      "occupied": "b13e8f40e15fd894cb318dc7d713b228",
+      "moves": 10
+    },
+    {
+      "stage": "reopened",
+      "first": "B.mat",
+      "second": "A.mat",
+      "slot0": "08706222e32bc3846a00a6ad0a6e24fa",
+      "slot1": "bdf8cbb547f9dc6449498ba823720fa4",
+      "occupied": "b13e8f40e15fd894cb318dc7d713b228",
+      "moves": 10
+    }
+  ],
+  "cleaned": true,
+  "revision": "626811a14fff12a709982918d541bb13d22b5555",
+  "startedUtc": "2026-12-29T02:53:53.845173+00:00",
+  "finishedUtc": "2026-12-29T02:54:51.058958+00:00"
+}
