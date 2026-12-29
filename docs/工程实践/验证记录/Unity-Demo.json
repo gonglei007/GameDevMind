@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "repository": "gonglei007/GGFramework-Demo",
-  "commit": "9ca10209afc5823552e29404c2c4fc3217e913cf",
+  "commit": "626811a14fff12a709982918d541bb13d22b5555",
   "unityVersion": "6000.7.0f1",
   "result": "Passed",
   "stages": [
     {
       "name": "sample-bundles",
-      "startedUtc": "2026-12-28T17:16:02.3224240+00:00",
-      "finishedUtc": "2026-12-28T17:16:39.4842723+00:00",
+      "startedUtc": "2026-12-29T02:37:55.9904452+00:00",
+      "finishedUtc": "2026-12-29T02:38:33.6203159+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
@@ -50,8 +50,8 @@
     },
     {
       "name": "core-editmode",
-      "startedUtc": "2026-12-28T17:16:50.5920938+00:00",
-      "finishedUtc": "2026-12-28T17:18:00.2601802+00:00",
+      "startedUtc": "2026-12-29T02:38:44.4445347+00:00",
+      "finishedUtc": "2026-12-29T02:39:40.6140306+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": false,
@@ -1386,7 +1386,7 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "1894e17284a07771c76946a5a6c508286583582e181f349529cc40fb28c15b1f"
+          "rawReportSha256": "f31290135d1397ed5afc1cad7bf758de80c0a95c98116cdce88b7e0de4a901d8"
         },
         {
           "kind": "text",
@@ -1451,28 +1451,28 @@
             "UiBatch rejected writes=4096",
             "UiBatch accepted writes=64"
           ],
-          "rawReportSha256": "f8d64ea1afe2ae3f4697f34141eb4fd38511ca4360daaee0f39a3a7f507ef4e8",
+          "rawReportSha256": "3fa8503dea5bf150fd1e6b44927ba39964f24fe409f82757c2118137a70cc480",
           "timing": {
             "Hz": 10000000,
             "before": [
-              872,
-              880,
-              893,
-              896,
-              896,
-              981,
-              893,
-              900
+              980,
+              891,
+              888,
+              890,
+              889,
+              888,
+              975,
+              897
             ],
             "after": [
-              189,
+              205,
+              207,
+              181,
+              184,
               187,
-              191,
-              192,
               186,
-              201,
-              208,
-              208
+              205,
+              184
             ]
           }
         }
@@ -1481,8 +1481,8 @@
     },
     {
       "name": "optional-audio-playmode",
-      "startedUtc": "2026-12-28T17:18:10.9429541+00:00",
-      "finishedUtc": "2026-12-28T17:18:30.6533502+00:00",
+      "startedUtc": "2026-12-29T02:39:51.1034398+00:00",
+      "finishedUtc": "2026-12-29T02:40:13.7373900+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": true,
@@ -1557,15 +1557,15 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "389104e7ca974a243162800670176023eed0630eef2f5577ecec7651b14106c3"
+          "rawReportSha256": "2aea08692e09cae57ef0962006ea4ef1c55b427ac468a09cd402c5ed88108636"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-smoke",
-      "startedUtc": "2026-12-28T17:18:41.3029941+00:00",
-      "finishedUtc": "2026-12-28T17:20:19.4095918+00:00",
+      "startedUtc": "2026-12-29T02:40:24.2460886+00:00",
+      "finishedUtc": "2026-12-29T02:42:00.5532564+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2100,240 +2100,240 @@
       "smokeTiming": [
         {
           "phase": "play-mode",
-          "totalMs": 1249,
-          "phaseMs": 1249,
-          "gapMs": 1249,
+          "totalMs": 1423,
+          "phaseMs": 1423,
+          "gapMs": 1423,
           "checks": 0,
           "delta": 0,
-          "leftMs": 98751,
+          "leftMs": 98577,
           "hotMs": 0
         },
         {
           "phase": "core",
-          "totalMs": 13607,
-          "phaseMs": 12358,
-          "gapMs": 12255,
+          "totalMs": 3747,
+          "phaseMs": 2323,
+          "gapMs": 2233,
           "checks": 6,
           "delta": 6,
-          "leftMs": 86393,
+          "leftMs": 96253,
           "hotMs": 0
         },
         {
           "phase": "optional-core",
-          "totalMs": 14523,
-          "phaseMs": 916,
-          "gapMs": 78,
+          "totalMs": 4729,
+          "phaseMs": 982,
+          "gapMs": 158,
           "checks": 18,
           "delta": 12,
-          "leftMs": 99084,
+          "leftMs": 99018,
           "hotMs": 0
         },
         {
           "phase": "shop",
-          "totalMs": 23008,
-          "phaseMs": 8484,
-          "gapMs": 78,
+          "totalMs": 13590,
+          "phaseMs": 8861,
+          "gapMs": 88,
           "checks": 37,
           "delta": 19,
-          "leftMs": 91516,
+          "leftMs": 91139,
           "hotMs": 0
         },
         {
           "phase": "effects",
-          "totalMs": 27765,
-          "phaseMs": 4757,
-          "gapMs": 613,
+          "totalMs": 17400,
+          "phaseMs": 3810,
+          "gapMs": 127,
           "checks": 55,
           "delta": 18,
-          "leftMs": 95243,
+          "leftMs": 96190,
           "hotMs": 0
         },
         {
           "phase": "resources",
-          "totalMs": 27808,
-          "phaseMs": 43,
-          "gapMs": 13,
+          "totalMs": 17480,
+          "phaseMs": 80,
+          "gapMs": 24,
           "checks": 64,
           "delta": 9,
-          "leftMs": 99957,
+          "leftMs": 99920,
           "hotMs": 0
         },
         {
           "phase": "bundles",
-          "totalMs": 27924,
-          "phaseMs": 117,
-          "gapMs": 99,
+          "totalMs": 17573,
+          "phaseMs": 93,
+          "gapMs": 60,
           "checks": 66,
           "delta": 2,
-          "leftMs": 99883,
+          "leftMs": 99907,
           "hotMs": 0
         },
         {
           "phase": "groups",
-          "totalMs": 27977,
-          "phaseMs": 52,
-          "gapMs": 12,
+          "totalMs": 17671,
+          "phaseMs": 98,
+          "gapMs": 25,
           "checks": 70,
           "delta": 4,
-          "leftMs": 99948,
+          "leftMs": 99902,
           "hotMs": 0
         },
         {
           "phase": "files",
-          "totalMs": 30045,
-          "phaseMs": 2068,
-          "gapMs": 906,
+          "totalMs": 20464,
+          "phaseMs": 2794,
+          "gapMs": 1521,
           "checks": 78,
           "delta": 8,
-          "leftMs": 97932,
+          "leftMs": 97206,
           "hotMs": 0
         },
         {
           "phase": "dns",
-          "totalMs": 30110,
-          "phaseMs": 65,
-          "gapMs": 17,
+          "totalMs": 20573,
+          "phaseMs": 109,
+          "gapMs": 35,
           "checks": 83,
           "delta": 5,
-          "leftMs": 99935,
+          "leftMs": 99891,
           "hotMs": 0
         },
         {
           "phase": "legacy-http",
-          "totalMs": 31618,
-          "phaseMs": 1508,
-          "gapMs": 369,
+          "totalMs": 22644,
+          "phaseMs": 2071,
+          "gapMs": 809,
           "checks": 91,
           "delta": 8,
-          "leftMs": 98492,
+          "leftMs": 97929,
           "hotMs": 0
         },
         {
           "phase": "legacy-download",
-          "totalMs": 41624,
-          "phaseMs": 10006,
-          "gapMs": 914,
+          "totalMs": 33383,
+          "phaseMs": 10739,
+          "gapMs": 1513,
           "checks": 96,
           "delta": 5,
-          "leftMs": 89994,
+          "leftMs": 89261,
           "hotMs": 0
         },
         {
           "phase": "legacy-package",
-          "totalMs": 54203,
-          "phaseMs": 12580,
-          "gapMs": 21,
+          "totalMs": 46147,
+          "phaseMs": 12764,
+          "gapMs": 39,
           "checks": 101,
           "delta": 5,
-          "leftMs": 87420,
+          "leftMs": 87236,
           "hotMs": 0
         },
         {
           "phase": "hot-update",
-          "totalMs": 79569,
-          "phaseMs": 25365,
-          "gapMs": 1633,
+          "totalMs": 77241,
+          "phaseMs": 31094,
+          "gapMs": 5550,
           "checks": 216,
           "delta": 115,
-          "leftMs": 99802,
-          "hotMs": 25168
+          "leftMs": 99783,
+          "hotMs": 30877
         },
         {
           "phase": "budget",
-          "totalMs": 79623,
-          "phaseMs": 54,
-          "gapMs": 29,
+          "totalMs": 77299,
+          "phaseMs": 58,
+          "gapMs": 30,
           "checks": 227,
           "delta": 11,
-          "leftMs": 99946,
-          "hotMs": 25168
+          "leftMs": 99942,
+          "hotMs": 30877
         },
         {
           "phase": "navigation",
-          "totalMs": 79738,
-          "phaseMs": 116,
-          "gapMs": 42,
+          "totalMs": 77426,
+          "phaseMs": 127,
+          "gapMs": 53,
           "checks": 235,
           "delta": 8,
-          "leftMs": 99884,
-          "hotMs": 25168
+          "leftMs": 99873,
+          "hotMs": 30877
         },
         {
           "phase": "channel",
-          "totalMs": 79768,
-          "phaseMs": 30,
-          "gapMs": 14,
+          "totalMs": 77459,
+          "phaseMs": 33,
+          "gapMs": 15,
           "checks": 242,
           "delta": 7,
-          "leftMs": 99970,
-          "hotMs": 25168
+          "leftMs": 99967,
+          "hotMs": 30877
         },
         {
           "phase": "auth",
-          "totalMs": 80007,
-          "phaseMs": 239,
-          "gapMs": 12,
+          "totalMs": 77713,
+          "phaseMs": 254,
+          "gapMs": 13,
           "checks": 249,
           "delta": 7,
-          "leftMs": 99761,
-          "hotMs": 25168
+          "leftMs": 99746,
+          "hotMs": 30877
         },
         {
           "phase": "ownership",
-          "totalMs": 80200,
-          "phaseMs": 193,
-          "gapMs": 15,
+          "totalMs": 77968,
+          "phaseMs": 255,
+          "gapMs": 38,
           "checks": 254,
           "delta": 5,
-          "leftMs": 99807,
-          "hotMs": 25168
+          "leftMs": 99745,
+          "hotMs": 30877
         },
         {
           "phase": "websocket",
-          "totalMs": 81888,
-          "phaseMs": 1688,
-          "gapMs": 11,
+          "totalMs": 79726,
+          "phaseMs": 1758,
+          "gapMs": 21,
           "checks": 261,
           "delta": 7,
-          "leftMs": 98312,
-          "hotMs": 25168
+          "leftMs": 98242,
+          "hotMs": 30877
         },
         {
           "phase": "http",
-          "totalMs": 82272,
-          "phaseMs": 384,
-          "gapMs": 9,
+          "totalMs": 80126,
+          "phaseMs": 400,
+          "gapMs": 16,
           "checks": 268,
           "delta": 7,
-          "leftMs": 99616,
-          "hotMs": 25168
+          "leftMs": 99600,
+          "hotMs": 30877
         },
         {
           "phase": "lua",
-          "totalMs": 82276,
+          "totalMs": 80130,
           "phaseMs": 4,
           "gapMs": 4,
           "checks": 269,
           "delta": 1,
           "leftMs": 99996,
-          "hotMs": 25168
+          "hotMs": 30877
         },
         {
           "phase": "complete",
-          "totalMs": 82276,
-          "phaseMs": 0,
-          "gapMs": 0,
+          "totalMs": 80130,
+          "phaseMs": 1,
+          "gapMs": 1,
           "checks": 269,
           "delta": 0,
-          "leftMs": 100000,
-          "hotMs": 25168
+          "leftMs": 99999,
+          "hotMs": 30877
         }
       ]
     },
     {
       "name": "editor-lifecycle",
-      "startedUtc": "2026-12-28T17:20:30.0831774+00:00",
-      "finishedUtc": "2026-12-28T17:20:51.7564979+00:00",
+      "startedUtc": "2026-12-29T02:42:11.0374783+00:00",
+      "finishedUtc": "2026-12-29T02:42:44.3537986+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2573,8 +2573,8 @@
     },
     {
       "name": "editor-startup",
-      "startedUtc": "2026-12-28T17:21:02.4119855+00:00",
-      "finishedUtc": "2026-12-28T17:21:37.2289858+00:00",
+      "startedUtc": "2026-12-29T02:42:55.0457991+00:00",
+      "finishedUtc": "2026-12-29T02:43:43.0314005+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2787,8 +2787,8 @@
     },
     {
       "name": "windows-player-build",
-      "startedUtc": "2026-12-28T17:21:47.8769882+00:00",
-      "finishedUtc": "2026-12-28T17:23:06.3405794+00:00",
+      "startedUtc": "2026-12-29T02:43:53.5909836+00:00",
+      "finishedUtc": "2026-12-29T02:47:52.9233989+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
@@ -2802,8 +2802,8 @@
     },
     {
       "name": "player-smoke",
-      "startedUtc": "2026-12-28T17:23:16.9984013+00:00",
-      "finishedUtc": "2026-12-28T17:24:25.2230170+00:00",
+      "startedUtc": "2026-12-29T02:48:03.9139985+00:00",
+      "finishedUtc": "2026-12-29T02:49:29.2057134+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -3337,8 +3337,8 @@
     },
     {
       "name": "player-ugui",
-      "startedUtc": "2026-12-28T17:24:25.2277386+00:00",
-      "finishedUtc": "2026-12-28T17:24:29.9732121+00:00",
+      "startedUtc": "2026-12-29T02:49:29.2126111+00:00",
+      "finishedUtc": "2026-12-29T02:49:36.2970895+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": true,
@@ -3378,8 +3378,8 @@
     },
     {
       "name": "player-lifecycle",
-      "startedUtc": "2026-12-28T17:24:29.9774381+00:00",
-      "finishedUtc": "2026-12-28T17:24:34.7620897+00:00",
+      "startedUtc": "2026-12-29T02:49:36.3052543+00:00",
+      "finishedUtc": "2026-12-29T02:49:41.8351379+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -3461,8 +3461,8 @@
     },
     {
       "name": "player-startup",
-      "startedUtc": "2026-12-28T17:24:34.7664523+00:00",
-      "finishedUtc": "2026-12-28T17:24:48.2144949+00:00",
+      "startedUtc": "2026-12-29T02:49:41.8428060+00:00",
+      "finishedUtc": "2026-12-29T02:50:01.4412067+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -3675,9 +3675,9 @@
     }
   ],
   "environment": {
-    "os": "Microsoft Windows 10.0.26300",
-    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf",
+    "batchmode": true,
     "architecture": "X64",
-    "batchmode": true
+    "editorProductVersion": "6000.7.0f1_ea2b73bb28cf",
+    "os": "Microsoft Windows 10.0.26300"
   }
 }

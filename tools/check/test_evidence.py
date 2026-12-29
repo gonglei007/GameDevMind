@@ -258,6 +258,7 @@ class ProvenanceTests(unittest.TestCase):
                 check_android({**run, "android_sha256": digest(modified)}, modified, done)
 
     def test_each_player_step_requires_one_success_on_android_job(self):
+        from rename_evidence import STEP as RENAME
         from scope_evidence import STEP as SCOPES
         from import_evidence import STEP as IMPORT
         from middleware_evidence import STEP as MIDDLEWARE
@@ -269,7 +270,8 @@ class ProvenanceTests(unittest.TestCase):
         from receipt_evidence import STEP as SETTLE
         from player_performance import STEP
         probes = {"3.1.3": STEP, "3.2.5": SETTLE, "3.3.1": MOTION, "3.3.4": PURSUIT, "2.1.4": AUDIO,
-                  "4.1.3": LIFE, "4.1.4": LEASES, "3.1.7": MIDDLEWARE, "4.2.2": IMPORT, "4.3.1": SCOPES}
+                  "4.1.3": LIFE, "4.1.4": LEASES, "3.1.7": MIDDLEWARE, "4.2.2": IMPORT, "4.3.1": SCOPES,
+                  "4.2.1": RENAME}
         run = dict(self.run_info, repository=DEMO, topics={
             topic: {"jobs": [42], "step": name} for topic, name in probes.items()})
         meta = dict(self.meta, repository={"full_name": DEMO}, path=WORKFLOWS[DEMO])

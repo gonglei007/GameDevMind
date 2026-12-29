@@ -20,6 +20,7 @@ import lease_evidence as leases
 import middleware_evidence as middleware
 import scope_evidence as scopes
 import import_evidence as imports
+import rename_evidence as rename
 import weak_evidence
 import failure_evidence
 import settlement_evidence
@@ -865,6 +866,15 @@ def render(audit: Audit, root: Path = ROOT) -> str:
                           f"Editor 的商店阶段耗时 {timing['phaseMs']} ms，共 {timing['delta']} 条断言，"
                           f"其中 {shop_count} 条验证图标批次，Player 也逐项通过这 {shop_count} 条。"
                           "记录与双向替换实验共用一次 CI。阶段耗时包含测试等待，不能当作加载性能。", ""]
+            if (root / rename.RAW).is_file():
+                observations = rename.replay(json.loads((root / rename.RAW).read_bytes()))
+                lines += ["### Unity 批量改名与引用保持", "",
+                          link("编辑器实测", rename.GUIDE.as_posix()) + " · "
+                          + link("移动与槽位记录", rename.RAW.as_posix()) + " · "
+                          + link("作业与范围", item["source"], rename.SCOPE), "",
+                          f"三次启动 Editor，共 {len(observations)} 次观测。重名和占用均在移动前拦截。"
+                          f"第 {observations[3]['moves']} 步后注入异常，逆序恢复，重开后互换成功。"
+                          "两个材质槽始终保留原 GUID。与其他 Unity 实验共用一轮 CI，未测进程强杀。", ""]
             guide = journey.GUIDE.as_posix()
             phone = item.get("phone")
             status = ("真机两轮冷启动未执行（`NotRun`）。" if not phone else
