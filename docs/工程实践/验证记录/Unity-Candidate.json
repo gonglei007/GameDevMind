@@ -1,0 +1,170 @@
+{
+  "run": "2cbda36612f04f9aba76eda375b22bab",
+  "unity": "6000.7.0f1",
+  "folderGuid": "a0bb3642d760815438f436ce1182cb9f",
+  "cleaned": true,
+  "samples": [
+    {
+      "stage": "draft",
+      "content": "51490b00845ed2df527d71ef2445e506a397091b8eeba76ec0b773275dee315d",
+      "origin": "fe2e88ffb5dbbf6766fbfc6e04084c80e4a0c100693717c03932b49896d0241b",
+      "reviewContent": "51490b00845ed2df527d71ef2445e506a397091b8eeba76ec0b773275dee315d",
+      "reviewOrigin": "fe2e88ffb5dbbf6766fbfc6e04084c80e4a0c100693717c03932b49896d0241b",
+      "state": "pending",
+      "result": "pending",
+      "reviewer": true,
+      "guid": "",
+      "imported": "",
+      "live": "",
+      "pixels": "",
+      "entries": []
+    },
+    {
+      "stage": "first",
+      "content": "51490b00845ed2df527d71ef2445e506a397091b8eeba76ec0b773275dee315d",
+      "origin": "fe2e88ffb5dbbf6766fbfc6e04084c80e4a0c100693717c03932b49896d0241b",
+      "reviewContent": "51490b00845ed2df527d71ef2445e506a397091b8eeba76ec0b773275dee315d",
+      "reviewOrigin": "fe2e88ffb5dbbf6766fbfc6e04084c80e4a0c100693717c03932b49896d0241b",
+      "state": "approved",
+      "result": "published",
+      "reviewer": true,
+      "guid": "27390a6b114204647ac3c7f0d7dc98cd",
+      "imported": "51490b00845ed2df527d71ef2445e506a397091b8eeba76ec0b773275dee315d",
+      "live": "6ee5a4832805a9c68be386c5c0003038c55a34813d375c39b539b80ea3c1066b",
+      "pixels": "d8519e0fb157e1a6bfdb3a6d5b9aab06d3882053bb0a191bac917e99d6670b99",
+      "entries": [
+        "assets/candidateprobe_2cbda36612f04f9aba76eda375b22bab/skill.png"
+      ]
+    },
+    {
+      "stage": "edited",
+      "content": "626afd42bd800efb92fdc1152eb07c9ff88fb9f18cd6b75d07a128f2202ca100",
+      "origin": "fe2e88ffb5dbbf6766fbfc6e04084c80e4a0c100693717c03932b49896d0241b",
+      "reviewContent": "51490b00845ed2df527d71ef2445e506a397091b8eeba76ec0b773275dee315d",
+      "reviewOrigin": "fe2e88ffb5dbbf6766fbfc6e04084c80e4a0c100693717c03932b49896d0241b",
+      "state": "approved",
+      "result": "content-changed",
+      "reviewer": true,
+      "guid": "27390a6b114204647ac3c7f0d7dc98cd",
+      "imported": "51490b00845ed2df527d71ef2445e506a397091b8eeba76ec0b773275dee315d",
+      "live": "6ee5a4832805a9c68be386c5c0003038c55a34813d375c39b539b80ea3c1066b",
+      "pixels": "",
+      "entries": []
+    },
+    {
+      "stage": "reused",
+      "content": "51490b00845ed2df527d71ef2445e506a397091b8eeba76ec0b773275dee315d",
+      "origin": "808555afbf38d434eee22a29c617fdeb6f47061ee5565b7202c5eb92bb5eb64e",
+      "reviewContent": "51490b00845ed2df527d71ef2445e506a397091b8eeba76ec0b773275dee315d",
+      "reviewOrigin": "fe2e88ffb5dbbf6766fbfc6e04084c80e4a0c100693717c03932b49896d0241b",
+      "state": "approved",
+      "result": "source-changed",
+      "reviewer": true,
+      "guid": "27390a6b114204647ac3c7f0d7dc98cd",
+      "imported": "51490b00845ed2df527d71ef2445e506a397091b8eeba76ec0b773275dee315d",
+      "live": "6ee5a4832805a9c68be386c5c0003038c55a34813d375c39b539b80ea3c1066b",
+      "pixels": "",
+      "entries": []
+    },
+    {
+      "stage": "unknown",
+      "content": "51490b00845ed2df527d71ef2445e506a397091b8eeba76ec0b773275dee315d",
+      "origin": "",
+      "reviewContent": "51490b00845ed2df527d71ef2445e506a397091b8eeba76ec0b773275dee315d",
+      "reviewOrigin": "fe2e88ffb5dbbf6766fbfc6e04084c80e4a0c100693717c03932b49896d0241b",
+      "state": "approved",
+      "result": "no-source",
+      "reviewer": true,
+      "guid": "27390a6b114204647ac3c7f0d7dc98cd",
+      "imported": "51490b00845ed2df527d71ef2445e506a397091b8eeba76ec0b773275dee315d",
+      "live": "6ee5a4832805a9c68be386c5c0003038c55a34813d375c39b539b80ea3c1066b",
+      "pixels": "",
+      "entries": []
+    },
+    {
+      "stage": "unsigned",
+      "content": "626afd42bd800efb92fdc1152eb07c9ff88fb9f18cd6b75d07a128f2202ca100",
+      "origin": "808555afbf38d434eee22a29c617fdeb6f47061ee5565b7202c5eb92bb5eb64e",
+      "reviewContent": "626afd42bd800efb92fdc1152eb07c9ff88fb9f18cd6b75d07a128f2202ca100",
+      "reviewOrigin": "808555afbf38d434eee22a29c617fdeb6f47061ee5565b7202c5eb92bb5eb64e",
+      "state": "approved",
+      "result": "no-reviewer",
+      "reviewer": false,
+      "guid": "27390a6b114204647ac3c7f0d7dc98cd",
+      "imported": "51490b00845ed2df527d71ef2445e506a397091b8eeba76ec0b773275dee315d",
+      "live": "6ee5a4832805a9c68be386c5c0003038c55a34813d375c39b539b80ea3c1066b",
+      "pixels": "",
+      "entries": []
+    },
+    {
+      "stage": "waiting",
+      "content": "626afd42bd800efb92fdc1152eb07c9ff88fb9f18cd6b75d07a128f2202ca100",
+      "origin": "808555afbf38d434eee22a29c617fdeb6f47061ee5565b7202c5eb92bb5eb64e",
+      "reviewContent": "626afd42bd800efb92fdc1152eb07c9ff88fb9f18cd6b75d07a128f2202ca100",
+      "reviewOrigin": "808555afbf38d434eee22a29c617fdeb6f47061ee5565b7202c5eb92bb5eb64e",
+      "state": "pending",
+      "result": "pending",
+      "reviewer": true,
+      "guid": "27390a6b114204647ac3c7f0d7dc98cd",
+      "imported": "51490b00845ed2df527d71ef2445e506a397091b8eeba76ec0b773275dee315d",
+      "live": "6ee5a4832805a9c68be386c5c0003038c55a34813d375c39b539b80ea3c1066b",
+      "pixels": "",
+      "entries": []
+    },
+    {
+      "stage": "leak",
+      "content": "626afd42bd800efb92fdc1152eb07c9ff88fb9f18cd6b75d07a128f2202ca100",
+      "origin": "808555afbf38d434eee22a29c617fdeb6f47061ee5565b7202c5eb92bb5eb64e",
+      "reviewContent": "626afd42bd800efb92fdc1152eb07c9ff88fb9f18cd6b75d07a128f2202ca100",
+      "reviewOrigin": "808555afbf38d434eee22a29c617fdeb6f47061ee5565b7202c5eb92bb5eb64e",
+      "state": "approved",
+      "result": "blocked",
+      "reviewer": true,
+      "guid": "27390a6b114204647ac3c7f0d7dc98cd",
+      "imported": "626afd42bd800efb92fdc1152eb07c9ff88fb9f18cd6b75d07a128f2202ca100",
+      "live": "6ee5a4832805a9c68be386c5c0003038c55a34813d375c39b539b80ea3c1066b",
+      "pixels": "67b31f2c6ccb2fa8c8ef788376cd6cb4793098f954dbb6caa5d3ee626ead3476",
+      "entries": [
+        "assets/candidateprobe_2cbda36612f04f9aba76eda375b22bab/review.txt",
+        "assets/candidateprobe_2cbda36612f04f9aba76eda375b22bab/skill.png"
+      ]
+    },
+    {
+      "stage": "fixed",
+      "content": "626afd42bd800efb92fdc1152eb07c9ff88fb9f18cd6b75d07a128f2202ca100",
+      "origin": "808555afbf38d434eee22a29c617fdeb6f47061ee5565b7202c5eb92bb5eb64e",
+      "reviewContent": "626afd42bd800efb92fdc1152eb07c9ff88fb9f18cd6b75d07a128f2202ca100",
+      "reviewOrigin": "808555afbf38d434eee22a29c617fdeb6f47061ee5565b7202c5eb92bb5eb64e",
+      "state": "approved",
+      "result": "published",
+      "reviewer": true,
+      "guid": "27390a6b114204647ac3c7f0d7dc98cd",
+      "imported": "626afd42bd800efb92fdc1152eb07c9ff88fb9f18cd6b75d07a128f2202ca100",
+      "live": "366bce157853cdb9159108fa0b036c2b9ed65fdfdf2ba1f42851a7a8e3ff53b2",
+      "pixels": "67b31f2c6ccb2fa8c8ef788376cd6cb4793098f954dbb6caa5d3ee626ead3476",
+      "entries": [
+        "assets/candidateprobe_2cbda36612f04f9aba76eda375b22bab/skill.png"
+      ]
+    },
+    {
+      "stage": "reopen",
+      "content": "626afd42bd800efb92fdc1152eb07c9ff88fb9f18cd6b75d07a128f2202ca100",
+      "origin": "808555afbf38d434eee22a29c617fdeb6f47061ee5565b7202c5eb92bb5eb64e",
+      "reviewContent": "626afd42bd800efb92fdc1152eb07c9ff88fb9f18cd6b75d07a128f2202ca100",
+      "reviewOrigin": "808555afbf38d434eee22a29c617fdeb6f47061ee5565b7202c5eb92bb5eb64e",
+      "state": "approved",
+      "result": "reopened",
+      "reviewer": true,
+      "guid": "27390a6b114204647ac3c7f0d7dc98cd",
+      "imported": "626afd42bd800efb92fdc1152eb07c9ff88fb9f18cd6b75d07a128f2202ca100",
+      "live": "366bce157853cdb9159108fa0b036c2b9ed65fdfdf2ba1f42851a7a8e3ff53b2",
+      "pixels": "67b31f2c6ccb2fa8c8ef788376cd6cb4793098f954dbb6caa5d3ee626ead3476",
+      "entries": [
+        "assets/candidateprobe_2cbda36612f04f9aba76eda375b22bab/skill.png"
+      ]
+    }
+  ],
+  "revision": "c5bf0b0c9a2aed2222c46fe258596bbf1c923364",
+  "startedUtc": "2026-12-29T18:55:27.132541+00:00",
+  "finishedUtc": "2026-12-29T18:56:45.039538+00:00"
+}
