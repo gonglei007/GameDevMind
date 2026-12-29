@@ -1,0 +1,28 @@
+{
+  "artifact": {
+    "digest": "sha256:75c7380599bdb99a21608655c315e5ce4fbc68c2605e719c6e1a0e8b2845a6ec",
+    "id": 18160698177
+  },
+  "attempt": 1,
+  "files": {
+    "android.json": "bbb17915a391d93ccba0ab3505bcca08b609ae7e511f7f48259551a5688ad462",
+    "audio.json": "a00e7c5a4c19599de8ebfe9a3180aa1377a13eca378fc1088a034933d01b536e",
+    "coroutine-results.json": "f29941dbdd97fbf95c9978a5b2b9805fd869a666d3a5cfa46363163aa82e8775",
+    "delivery.json": "af8bab38b7a8f642eded295ad70b59a2ad9ee8a32326ce7a2176c84e59c31a15",
+    "import.json": "6c0a010158b8e90e0d77582de21b1cda95c582a35f55a18de8cfe2e0182df46c",
+    "leases.json": "cab4dc89b8bc35c0229155f660393f84d1803932f42a3b1d5877ad0c7aa4fc9a",
+    "lifecycle.json": "314e28c3ffc74c9ea3f06768c55dc6c33085834e4d6098e55c5004c84979a01e",
+    "middleware.json": "6f1f1dd1e4f1a310ad7210b06cf53e2e67e34284df2693c3bf6102ddbe950b1a",
+    "motion.json": "61a138005f2cbc8f681dde86ec8129c4e6bd3fff5019d055fdb186ee57083db6",
+    "performance.json": "2a399d0984ec0936d5e9c805409f5fc965234dabae8244ad4bd71482c9201fa1",
+    "pursuit.json": "32a410243c50c356c6fffeb0aaefa65b069501df8b0d53bf0828bd01284449df",
+    "rename.json": "83d8dfe907861c21dde3e915fd0483652f76a90e5a58197dda74955f6a22ec85",
+    "results.json": "e962fb85de985ea83c6b1cc61ffc64fce9fce45db8c4291f01ceb7e64cf81ed4",
+    "scopes.json": "8475b13d1dd3ee890e9a716e4e7f5c4e625a7230fbef76cffd9bb4f891d27387",
+    "settlement.json": "03aaa9659207e09f16758b4754f789327c2d0ec8b2f2b78814076a23d664fc62"
+  },
+  "repository": "gonglei007/GGFramework-Demo",
+  "revision": "ae276be642656d422e6a85f956dfc37b4954e959",
+  "run_id": 52540374255,
+  "size": 93412
+}

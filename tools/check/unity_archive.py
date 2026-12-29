@@ -48,13 +48,15 @@ def download(run):
     return data
 
 
-def inspect_zip(data, digest, reports, root=None):
+def inspect_zip(data, digest, reports, root=None, *, revision=None):
     if len(data) > LIMIT or "sha256:" + sha256(data).hexdigest() != digest:
         raise ValueError("归档摘要错误")
     hashes = {}
     try:
         with ZipFile(BytesIO(data)) as package:
             names = package.namelist()
+            if revision is not None and "results.json" not in reports:
+                raise ValueError("归档清单缺少主报告")
             for name in reports:
                 if names.count(name) != 1:
                     raise ValueError("缺少或重复 " + name)
@@ -67,6 +69,11 @@ def inspect_zip(data, digest, reports, root=None):
                         or info.flag_bits & 1):
                     raise ValueError("归档成员无效 " + name)
                 raw = package.read(info)
+                if revision is not None and name == "results.json":
+                    result = json.loads(raw)
+                    if (not isinstance(result, dict) or result.get("repository") != REPO
+                            or result.get("commit") != revision or result.get("result") != "Passed"):
+                        raise ValueError("归档主报告与来源、提交或通过状态不符")
                 if root is not None and raw.replace(b"\r\n", b"\n") != (root / path).read_bytes().replace(b"\r\n", b"\n"):
                     raise ValueError("归档文件不同 " + name)
                 hashes[name] = sha256(raw).hexdigest()
@@ -109,7 +116,7 @@ def preserve(root, run, reports, source=None):
         data = read_zip(target)
     else:
         data = download(run)
-    hashes = inspect_zip(data, run["artifact"]["digest"], reports, root)
+    hashes = inspect_zip(data, run["artifact"]["digest"], reports, root, revision=run["revision"])
     record = json.dumps(metadata(run, data, hashes), indent=2, sort_keys=True) + "\n"
     target.parent.mkdir(parents=True, exist_ok=True)
     store_new(target, data)
@@ -139,7 +146,8 @@ def verify(root, run, reports):
         current = path == active
         expected = run if current else record
         hashes = inspect_zip(data, expected["artifact"]["digest"],
-                             reports if current else record["files"], root if current else None)
+                             reports if current else record["files"], root if current else None,
+                             revision=expected["revision"])
         if record != metadata(expected, data, hashes):
             raise ValueError("归档清单或成员哈希不符 " + manifest.name)
     return relative.as_posix()
