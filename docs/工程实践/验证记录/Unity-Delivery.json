@@ -1,0 +1,403 @@
+{
+  "run": "34210fcf55954bbb82f00d145eaba3e3",
+  "unity": "6000.7.0f1",
+  "folderGuid": "999daa24063ca6f419c00c6716bee5c8",
+  "stamps": [
+    {
+      "name": "A.prefab",
+      "guid": "82cf704051439f94e9b5e37f98b8232e",
+      "source": "194a0fae19e4ede83e6667f7937c518d038b0a2aa04994e53f83008cac4133b1",
+      "meta": "a96c233acd80e0b27ac9e1c35b607ccd3f9505015ad1240b5fb3dfd9831c6c8d"
+    },
+    {
+      "name": "B.prefab",
+      "guid": "12e7fa3bd8817b24cafd12de86b59980",
+      "source": "26f90ee796eb967c1c8cd00ae4ab72564879c253ffe52f14c93de5067581bc74",
+      "meta": "7b2f9093241169b8aafdabd12410abd2083c591f75c93e59171b2026d9025d9d"
+    },
+    {
+      "name": "C.prefab",
+      "guid": "6808068dfa616a3418eb80c6ca6e3d39",
+      "source": "ac1799fcb26d1f820d660263803e5b104a0310d66af87a636f453203aba07823",
+      "meta": "e95f7a6343ea2394ba3a60ba9caa9259dff1212c1ec83d84132b7c35b244b754"
+    },
+    {
+      "name": "A.mat",
+      "guid": "e20d82f1b2461054580c689cb66af275",
+      "source": "6c80d6d3bd4e03c7dcdf6c26408835099fe9c9099e0fb8a4cda195162e6ea2a6",
+      "meta": "9c40eb445e16585585fc6639f88139fe9ecf779ff83110958be533055be34995"
+    },
+    {
+      "name": "B.mat",
+      "guid": "523baebb0c2bbfd4c9577d8170a329d8",
+      "source": "cdaef781afee46ae66ea6042254e57d54cb5b83986ba249f0318c30ed3190e67",
+      "meta": "4bf9a297ee088cef8ae429e7359b030d9a90f04f16dafec32b05a4f7f42081a5"
+    },
+    {
+      "name": "C.mat",
+      "guid": "2bde9baebb5accb4184b3d5e9c461419",
+      "source": "8a64808b0ebc4d0431e7d85570c7f2a7f0b9d460e15fe1461b2c301de9d14ede",
+      "meta": "e9ddce32cdb3aff3e4492209cac3a922b766eb250ff53f8764493e8b369eaf0d"
+    },
+    {
+      "name": "Shared.png",
+      "guid": "45d00d2a960c1984a88b1b182ae66382",
+      "source": "d0c71ce843d27eb5e3c629e45f1e9ba52ac6c9ef18e9643445b874c9c9340c9a",
+      "meta": "02871c06ea42b022ff8abbcbf10e8d7a92b72b16eabeabb6978637f5eab89784"
+    },
+    {
+      "name": "Solo.png",
+      "guid": "404bb7c4f6be4cc47b81842116eb598b",
+      "source": "5cd9b0d2e826354d8b0c91d2a14a40f63e2b84c7e020ffad228b7ced4c38c1e2",
+      "meta": "79d264d67f1c9f9923eb8fe8a68efefb7b7a5d50b674135491a214325d95efef"
+    },
+    {
+      "name": "Draft.png",
+      "guid": "b59634c25cf3da846a7cec71d44df252",
+      "source": "088604a9d18d88671602033e75cce062a142d81aba340b9d8148bdce43971272",
+      "meta": "65fdac48fe76b23a3b13fb15bd120f143cea215ddd281c5d159f71cca46f0c2d"
+    },
+    {
+      "name": "Draft.png",
+      "guid": "b59634c25cf3da846a7cec71d44df252",
+      "source": "82e8394a3122deb48992b7c6df384cba4b04bc389b776f3d26100c390815e091",
+      "meta": "65fdac48fe76b23a3b13fb15bd120f143cea215ddd281c5d159f71cca46f0c2d"
+    },
+    {
+      "name": "A.mat",
+      "guid": "e20d82f1b2461054580c689cb66af275",
+      "source": "60dbed0520cd24e2aa5026a242a084e67cea82c2abd1913bb0a771b11ad2d953",
+      "meta": "9c40eb445e16585585fc6639f88139fe9ecf779ff83110958be533055be34995"
+    },
+    {
+      "name": "Shared.png",
+      "guid": "45d00d2a960c1984a88b1b182ae66382",
+      "source": "d288ef5f9ae448f26382891a71fc3c17922d8b3c19dad0288338da45dee526b9",
+      "meta": "02871c06ea42b022ff8abbcbf10e8d7a92b72b16eabeabb6978637f5eab89784"
+    },
+    {
+      "name": "Shared.png",
+      "guid": "45d00d2a960c1984a88b1b182ae66382",
+      "source": "d288ef5f9ae448f26382891a71fc3c17922d8b3c19dad0288338da45dee526b9",
+      "meta": "6bda8bd4fedac7877e7609f61d6e8476dfdc78cd3f7d4defa456b64c45fcb44d"
+    },
+    {
+      "name": "B.mat",
+      "guid": "523baebb0c2bbfd4c9577d8170a329d8",
+      "source": "d5972088396a7f4e24bf3cb9bc3789954fc4ba4689f2f6b4b3453666418fb842",
+      "meta": "4bf9a297ee088cef8ae429e7359b030d9a90f04f16dafec32b05a4f7f42081a5"
+    }
+  ],
+  "samples": [
+    {
+      "stage": "baseline",
+      "changed": "ABC",
+      "missing": "",
+      "verdict": "accepted",
+      "live": "3cb0a36d2afb0a65f7cd111ded7e5a45812735cb563ba5f46c0faa5ecd606b23",
+      "pixel": "FF0000FF",
+      "paths": [
+        "A.mat,A.prefab,Shared.png",
+        "B.mat,B.prefab,Shared.png",
+        "C.mat,C.prefab,Solo.png"
+      ],
+      "slots": [
+        "45d00d2a960c1984a88b1b182ae66382",
+        "45d00d2a960c1984a88b1b182ae66382",
+        "404bb7c4f6be4cc47b81842116eb598b"
+      ],
+      "fingerprints": [
+        "9ea9db801c0b841b24ca476bafee3b33278fad73436dc8bcd3b83066152deceb",
+        "204baef23fcc4d0fff0c598703b89d8b24dadb8330e1a3544461d63cd2f7307c",
+        "493b9dbfe276c0dc10553f27ff5e4504d79977eb184d551da5e857e023210e76"
+      ],
+      "versions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "stage": "outside",
+      "changed": "",
+      "missing": "",
+      "verdict": "review",
+      "live": "3cb0a36d2afb0a65f7cd111ded7e5a45812735cb563ba5f46c0faa5ecd606b23",
+      "pixel": "FF0000FF",
+      "paths": [
+        "A.mat,A.prefab,Shared.png",
+        "B.mat,B.prefab,Shared.png",
+        "C.mat,C.prefab,Solo.png"
+      ],
+      "slots": [
+        "45d00d2a960c1984a88b1b182ae66382",
+        "45d00d2a960c1984a88b1b182ae66382",
+        "404bb7c4f6be4cc47b81842116eb598b"
+      ],
+      "fingerprints": [
+        "9ea9db801c0b841b24ca476bafee3b33278fad73436dc8bcd3b83066152deceb",
+        "204baef23fcc4d0fff0c598703b89d8b24dadb8330e1a3544461d63cd2f7307c",
+        "493b9dbfe276c0dc10553f27ff5e4504d79977eb184d551da5e857e023210e76"
+      ],
+      "versions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9
+      ]
+    },
+    {
+      "stage": "private",
+      "changed": "A",
+      "missing": "",
+      "verdict": "review",
+      "live": "3cb0a36d2afb0a65f7cd111ded7e5a45812735cb563ba5f46c0faa5ecd606b23",
+      "pixel": "FF0000FF",
+      "paths": [
+        "A.mat,A.prefab,Shared.png",
+        "B.mat,B.prefab,Shared.png",
+        "C.mat,C.prefab,Solo.png"
+      ],
+      "slots": [
+        "45d00d2a960c1984a88b1b182ae66382",
+        "45d00d2a960c1984a88b1b182ae66382",
+        "404bb7c4f6be4cc47b81842116eb598b"
+      ],
+      "fingerprints": [
+        "400b2cd7811e4e2be8eee903ea5268809254a6b7afb914274d4d5161c6e9d224",
+        "204baef23fcc4d0fff0c598703b89d8b24dadb8330e1a3544461d63cd2f7307c",
+        "493b9dbfe276c0dc10553f27ff5e4504d79977eb184d551da5e857e023210e76"
+      ],
+      "versions": [
+        0,
+        1,
+        2,
+        10,
+        4,
+        5,
+        6,
+        7,
+        9
+      ]
+    },
+    {
+      "stage": "shared",
+      "changed": "AB",
+      "missing": "",
+      "verdict": "review",
+      "live": "3cb0a36d2afb0a65f7cd111ded7e5a45812735cb563ba5f46c0faa5ecd606b23",
+      "pixel": "00FF00FF",
+      "paths": [
+        "A.mat,A.prefab,Shared.png",
+        "B.mat,B.prefab,Shared.png",
+        "C.mat,C.prefab,Solo.png"
+      ],
+      "slots": [
+        "45d00d2a960c1984a88b1b182ae66382",
+        "45d00d2a960c1984a88b1b182ae66382",
+        "404bb7c4f6be4cc47b81842116eb598b"
+      ],
+      "fingerprints": [
+        "4b410b0797eea9afe22c54bb5299e57f471d41cd4d97f3640c51daad2bc1f40f",
+        "f81e66b90387909ae973382803ba7a975a1f86431e3151984aeb312459cdb466",
+        "493b9dbfe276c0dc10553f27ff5e4504d79977eb184d551da5e857e023210e76"
+      ],
+      "versions": [
+        0,
+        1,
+        2,
+        10,
+        4,
+        5,
+        11,
+        7,
+        9
+      ]
+    },
+    {
+      "stage": "settings",
+      "changed": "AB",
+      "missing": "",
+      "verdict": "review",
+      "live": "3cb0a36d2afb0a65f7cd111ded7e5a45812735cb563ba5f46c0faa5ecd606b23",
+      "pixel": "00FF00FF",
+      "paths": [
+        "A.mat,A.prefab,Shared.png",
+        "B.mat,B.prefab,Shared.png",
+        "C.mat,C.prefab,Solo.png"
+      ],
+      "slots": [
+        "45d00d2a960c1984a88b1b182ae66382",
+        "45d00d2a960c1984a88b1b182ae66382",
+        "404bb7c4f6be4cc47b81842116eb598b"
+      ],
+      "fingerprints": [
+        "917602d614b8ebdfd559dcd3236df8f3600a5d05e1e3443c3237a9ec28f69dcc",
+        "589a842c24a170ee9f026868a11e777178633614c14fb266e07e887546201daf",
+        "493b9dbfe276c0dc10553f27ff5e4504d79977eb184d551da5e857e023210e76"
+      ],
+      "versions": [
+        0,
+        1,
+        2,
+        10,
+        4,
+        5,
+        12,
+        7,
+        9
+      ]
+    },
+    {
+      "stage": "omitted",
+      "changed": "",
+      "missing": "Shared.png",
+      "verdict": "missing",
+      "live": "3cb0a36d2afb0a65f7cd111ded7e5a45812735cb563ba5f46c0faa5ecd606b23",
+      "pixel": "00FF00FF",
+      "paths": [
+        "A.mat,A.prefab,Shared.png",
+        "B.mat,B.prefab,Shared.png",
+        "C.mat,C.prefab,Solo.png"
+      ],
+      "slots": [
+        "45d00d2a960c1984a88b1b182ae66382",
+        "45d00d2a960c1984a88b1b182ae66382",
+        "404bb7c4f6be4cc47b81842116eb598b"
+      ],
+      "fingerprints": [
+        "917602d614b8ebdfd559dcd3236df8f3600a5d05e1e3443c3237a9ec28f69dcc",
+        "589a842c24a170ee9f026868a11e777178633614c14fb266e07e887546201daf",
+        "493b9dbfe276c0dc10553f27ff5e4504d79977eb184d551da5e857e023210e76"
+      ],
+      "versions": [
+        0,
+        1,
+        2,
+        10,
+        4,
+        5,
+        12,
+        7,
+        9
+      ]
+    },
+    {
+      "stage": "misbound",
+      "changed": "B",
+      "missing": "",
+      "verdict": "binding",
+      "live": "3cb0a36d2afb0a65f7cd111ded7e5a45812735cb563ba5f46c0faa5ecd606b23",
+      "pixel": "00FF00FF",
+      "paths": [
+        "A.mat,A.prefab,Shared.png",
+        "B.mat,B.prefab,Solo.png",
+        "C.mat,C.prefab,Solo.png"
+      ],
+      "slots": [
+        "45d00d2a960c1984a88b1b182ae66382",
+        "404bb7c4f6be4cc47b81842116eb598b",
+        "404bb7c4f6be4cc47b81842116eb598b"
+      ],
+      "fingerprints": [
+        "917602d614b8ebdfd559dcd3236df8f3600a5d05e1e3443c3237a9ec28f69dcc",
+        "534930a8280c247b2c2687f8ebd62fff61944756af61b59dbf4337a3242bbcf3",
+        "493b9dbfe276c0dc10553f27ff5e4504d79977eb184d551da5e857e023210e76"
+      ],
+      "versions": [
+        0,
+        1,
+        2,
+        10,
+        13,
+        5,
+        12,
+        7,
+        9
+      ]
+    },
+    {
+      "stage": "fixed",
+      "changed": "B",
+      "missing": "",
+      "verdict": "accepted",
+      "live": "3363748a2ae81d58d9d2e1f73ddb1b669198d85fe23d1c53bbbc1ac5a7cdde23",
+      "pixel": "00FF00FF",
+      "paths": [
+        "A.mat,A.prefab,Shared.png",
+        "B.mat,B.prefab,Shared.png",
+        "C.mat,C.prefab,Solo.png"
+      ],
+      "slots": [
+        "45d00d2a960c1984a88b1b182ae66382",
+        "45d00d2a960c1984a88b1b182ae66382",
+        "404bb7c4f6be4cc47b81842116eb598b"
+      ],
+      "fingerprints": [
+        "917602d614b8ebdfd559dcd3236df8f3600a5d05e1e3443c3237a9ec28f69dcc",
+        "589a842c24a170ee9f026868a11e777178633614c14fb266e07e887546201daf",
+        "493b9dbfe276c0dc10553f27ff5e4504d79977eb184d551da5e857e023210e76"
+      ],
+      "versions": [
+        0,
+        1,
+        2,
+        10,
+        4,
+        5,
+        12,
+        7,
+        9
+      ]
+    },
+    {
+      "stage": "reopened",
+      "changed": "",
+      "missing": "",
+      "verdict": "review",
+      "live": "3363748a2ae81d58d9d2e1f73ddb1b669198d85fe23d1c53bbbc1ac5a7cdde23",
+      "pixel": "00FF00FF",
+      "paths": [
+        "A.mat,A.prefab,Shared.png",
+        "B.mat,B.prefab,Shared.png",
+        "C.mat,C.prefab,Solo.png"
+      ],
+      "slots": [
+        "45d00d2a960c1984a88b1b182ae66382",
+        "45d00d2a960c1984a88b1b182ae66382",
+        "404bb7c4f6be4cc47b81842116eb598b"
+      ],
+      "fingerprints": [
+        "917602d614b8ebdfd559dcd3236df8f3600a5d05e1e3443c3237a9ec28f69dcc",
+        "589a842c24a170ee9f026868a11e777178633614c14fb266e07e887546201daf",
+        "493b9dbfe276c0dc10553f27ff5e4504d79977eb184d551da5e857e023210e76"
+      ],
+      "versions": [
+        0,
+        1,
+        2,
+        10,
+        4,
+        5,
+        12,
+        7,
+        9
+      ]
+    }
+  ],
+  "cleaned": true,
+  "revision": "94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
+  "startedUtc": "2026-12-29T12:56:52.010993+00:00",
+  "finishedUtc": "2026-12-29T12:57:55.815266+00:00"
+}

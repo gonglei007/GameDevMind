@@ -71,6 +71,21 @@ class EngineeringRouteTests(TestCase):
                 self.assertIn((guide, ""), self.destinations(page))
                 self.assertIn(page, {p for p, _ in links})
 
+    def test_editor_delivery_route_and_dependency_case(self):
+        guide = self.root / "docs/工程专题/Unity资源依赖与交付验收实测.md"
+        topic = self.root / "mds/4.生产能力/4.1.1.数字内容生产.md"
+        record = (self.root / "docs/工程实践/GGFramework工程验证.md", "资源依赖与交付验收")
+        links = self.destinations(guide)
+        self.assertIn(record, links)
+        self.assertIn(record, self.destinations(topic))
+        report = (self.root / "docs/内容成熟度.md").read_text(encoding="utf-8")
+        self.assertIn("[CI 资源依赖与交付验收](工程实践/GGFramework工程验证.md#资源依赖与交付验收)", report)
+        for page in (topic, guide.parent / "README.md", guide.parent / "技能资源生产与交付.md",
+                     self.root / "cases/asset-dependency.md"):
+            with self.subTest(page=page.name):
+                self.assertIn((guide, ""), self.destinations(page))
+                self.assertIn(page, {p for p, _ in links})
+
     def test_editor_rename_route_and_collision_case(self):
         guide = self.root / "docs/工程专题/Unity批量改名与引用保持实测.md"
         topic = self.root / "mds/4.生产能力/4.2.1.编辑器开发.md"

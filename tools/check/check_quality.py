@@ -21,6 +21,7 @@ import middleware_evidence as middleware
 import scope_evidence as scopes
 import import_evidence as imports
 import rename_evidence as rename
+import delivery_evidence as delivery
 import weak_evidence
 import failure_evidence
 import settlement_evidence
@@ -875,6 +876,15 @@ def render(audit: Audit, root: Path = ROOT) -> str:
                           f"三次启动 Editor，共 {len(observations)} 次观测。重名和占用均在移动前拦截。"
                           f"第 {observations[3]['moves']} 步后注入异常，逆序恢复，重开后互换成功。"
                           "两个材质槽始终保留原 GUID。与其他 Unity 实验共用一轮 CI，未测进程强杀。", ""]
+            if (root / delivery.RAW).is_file():
+                checks = delivery.replay(json.loads((root / delivery.RAW).read_bytes()))
+                lines += ["### Unity 资源依赖与交付验收", "",
+                          link("数字内容生产实测", delivery.GUIDE.as_posix()) + " · "
+                          + link("依赖与验收记录", delivery.RAW.as_posix()) + " · "
+                          + link("作业与范围", item["source"], delivery.SCOPE), "",
+                          f"两个 Editor 进程共 {len(checks)} 次观测。改动共享贴图或其导入设置均影响 A 和 B，C 保持不变。"
+                          "漏交贴图与错绑均未覆盖初版，修复后重开仍匹配新版。只验临时目录内的静态依赖和清单，"
+                          "与其他 Unity 实验共用一轮 CI。", ""]
             guide = journey.GUIDE.as_posix()
             phone = item.get("phone")
             status = ("真机两轮冷启动未执行（`NotRun`）。" if not phone else
@@ -884,6 +894,8 @@ def render(audit: Audit, root: Path = ROOT) -> str:
                       link("从登录到连续重玩", guide) + " · " + link("逐条断言", journey.DESKTOP.as_posix()), "",
                       f"Editor 与 Windows Player 各 {journey.STARTUP_COUNT} 条启动断言"
                       f"（含 {len(journey.ORDER)} 条顺序检查）和 {journey.HOT_COUNT} 条热更相关断言。"
+                      + link("协程回退", journey.COROUTINE.as_posix())
+                      + f"在另一份检出中移除可选依赖，两端各 {journey.FALLBACK_COUNT} 条启动断言。"
                       "五条路径共用同一轮 CI，后台事件由测试触发，三局训练使用回环积分。", "",
                       " · ".join(link(t, guide, t) for t in journey.PATHS), "",
                       "### Android ARM64 IL2CPP 构建", "",

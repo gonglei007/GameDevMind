@@ -1,5 +1,5 @@
 {
-  "run": "debf21d73eed4af29dae2d32b3110ba6",
+  "run": "576a8f954e5e4d519b1d4f4ee40b0cf9",
   "unity": "6000.7.0f1",
   "graphics": "Direct3D11",
   "trials": [
@@ -114,7 +114,7 @@
       ]
     }
   ],
-  "revision": "626811a14fff12a709982918d541bb13d22b5555",
-  "startedUtc": "2026-12-29T02:53:46.184313+00:00",
-  "finishedUtc": "2026-12-29T02:53:52.400116+00:00"
+  "revision": "94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
+  "startedUtc": "2026-12-29T12:56:00.234278+00:00",
+  "finishedUtc": "2026-12-29T12:56:04.129790+00:00"
 }

@@ -26,7 +26,7 @@
 
 ## 主线观测
 
-2026-12-29 · Windows x64 Mono Development · Unity 6000.7.0f1 · Python 3.13.3 · SQLite 3.49.1。[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52433274530/job/162198159174) · [原始记录](../工程实践/验证记录/Unity-Settlement.json) · [客户端](https://github.com/gonglei007/GGFramework-Demo/blob/626811a14fff12a709982918d541bb13d22b5555/unity_project/Assets/FrameworkShowcase/SettlementPlayer.cs) · [服务端与控制器](https://github.com/gonglei007/GGFramework-Demo/blob/626811a14fff12a709982918d541bb13d22b5555/tools/ci/settlement.py)
+2026-12-29 · Windows x64 Mono Development · Unity 6000.7.0f1 · Python 3.13.3 · SQLite 3.49.1。[主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52517245508/job/162487587449) · [原始记录](../工程实践/验证记录/Unity-Settlement.json) · [客户端](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/unity_project/Assets/FrameworkShowcase/SettlementPlayer.cs) · [服务端与控制器](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/tools/ci/settlement.py)
 
 `unknown` 表示请求发出后未读到回执。回执列中斜线左边是版本，右边是该次回执里的余额。重投 m1 时，回执中的 10 和显示的 17 应同时成立。
 
@@ -48,15 +48,15 @@
 
 ## 怎样复跑和否决结果
 
-1. 按[固定提交的构建说明](https://github.com/gonglei007/GGFramework-Demo/blob/626811a14fff12a709982918d541bb13d22b5555/documents/settlement-recovery.md)重建 Windows Mono Development Player。用全新输出目录执行 `python tools/ci/settlement.py --output output/settlement-01`。只跑 Python 客户端可检查故障脚本，不能算 Unity 实跑。
-2. 同一提交重跑时，失败诊断和成功归档可能同名。用 `gh api repos/gonglei007/GGFramework-Demo/actions/artifacts/18110836040/zip > output/unity.zip` 下载本轮原始 ZIP（使用 Bash 或 PowerShell 7.4 以上，事先创建 output 目录）。在知识库运行 `python tools/check/player_performance.py --archive output/unity.zip`，比对压缩包与十三份记录。安装仓库检查依赖后运行 `python tools/check/check_quality.py --check`，核对提交、作业步骤和时间顺序。
+1. 按[固定提交的构建说明](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/documents/settlement-recovery.md)重建 Windows Mono Development Player。用全新输出目录执行 `python tools/ci/settlement.py --output output/settlement-01`。只跑 Python 客户端可检查故障脚本，不能算 Unity 实跑。
+2. 同一提交重跑时，失败诊断和成功归档可能同名。用 `gh api repos/gonglei007/GGFramework-Demo/actions/artifacts/18148475467/zip > output/unity.zip` 下载本轮原始 ZIP（使用 Bash 或 PowerShell 7.4 以上，事先创建 output 目录）。在知识库运行 `python tools/check/player_performance.py --archive output/unity.zip`，比对压缩包与十五份记录。安装仓库检查依赖后运行 `python tools/check/check_quality.py --check`，核对提交、作业步骤和时间顺序。
 3. 在知识库运行 `python -m unittest discover -s tools/check -p test_receipt_evidence.py`。测试只改内存副本，分别模拟中途回退、账本少一行、错误退出码、错用其他作业和观测顺序错乱。即使更新文件摘要，仍须拒绝这些结果。
 
 ## 运行中断与复测
 
-使用一次性 runner 时，慢盘可指定 `-JobTimeoutMinutes 110`，给 100 分钟的完整作业留出收尾时间。首次接入时，[完整作业超时](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51855275472/attempts/1)和[冷导入超时](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51855275472/attempts/2)分别中断了两次运行。调整时间上限后从头复跑。
+本轮 Demo 的一次性 runner 默认等待 120 分钟，给 GitHub 上限为 115 分钟的 Unity 作业留出收尾时间。首次接入时，[完整作业超时](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51855275472/attempts/1)和[冷导入超时](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51855275472/attempts/2)分别中断了两次运行。调整时间上限后从头复跑。
 
-合并后的[第 1 次](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/attempts/1)和[第 3 次](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/attempts/3)触发 Editor 冒烟测试 100 秒上限，[第 2 次](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/attempts/2)在 Git 拉取重试后冷导入超时。这三次都没有执行结算步骤。[合并提交的第 4 次](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144)在原冒烟阈值下通过。当前观测表和十三份运行记录统一取自上方主线作业，包含角色、镜头、NPC 追击、声音、场景回访、共享资源、插件回调、资源导入、作用域隔离与批量改名实验。
+合并后的[第 1 次](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/attempts/1)和[第 3 次](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/attempts/3)触发 Editor 冒烟测试 100 秒上限，[第 2 次](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/attempts/2)在 Git 拉取重试后冷导入超时。这三次都没有执行结算步骤。[合并提交的第 4 次](https://github.com/gonglei007/GGFramework-Demo/actions/runs/51869150169/job/160414264144)在原冒烟阈值下通过。当前观测表和十五份运行记录统一取自上方主线作业，包含角色、镜头、NPC 追击、声音、场景回访、共享资源、插件回调、资源导入、作用域隔离、批量改名、数字内容交付与协程回退实验。
 
 ## 适用条件与限制
 

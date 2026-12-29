@@ -2,7 +2,7 @@
 
 按问题查找　[热更新后无法进入游戏](../docs/按遇到的问题查找.md#热更新后无法进入游戏)
 
-[失败案例与反向验证](../docs/工程专题/失败案例与反向验证.md) · [Unity 测试](https://github.com/gonglei007/GGFramework-Demo/blob/626811a14fff12a709982918d541bb13d22b5555/unity_project/Assets/FrameworkShowcase/Tests/Editor/FailureControlTests.cs) · `MixedRelease`
+[失败案例与反向验证](../docs/工程专题/失败案例与反向验证.md) · [Unity 测试](https://github.com/gonglei007/GGFramework-Demo/blob/94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d/unity_project/Assets/FrameworkShowcase/Tests/Editor/FailureControlTests.cs) · `MixedRelease`
 
 ## 故障现象
 

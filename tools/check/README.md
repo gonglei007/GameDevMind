@@ -120,11 +120,11 @@ python tools/check/check_quality.py --write
 
 ### 更新 Windows Player 对照样本
 
-[实测专题](../../docs/工程专题/Unity客户端性能与渲染实测.md)和[成熟度摘要](../../docs/内容成熟度.md#windows-player-性能实测)共用 Demo 的同一次主线运行。重跑时，失败诊断和成功结果可能同名。按成功作业的产物 ID 下载，核对尝试次数和 ZIP 摘要，再取同一包的 `results.json`、`performance.json`、`settlement.json`、`motion.json`、`pursuit.json`、`audio.json`、`lifecycle.json`、`leases.json`、`middleware.json`、`import.json`、`scopes.json`、`rename.json` 和 `android.json`。每份报告在包内应恰好出现一次。
+[实测专题](../../docs/工程专题/Unity客户端性能与渲染实测.md)和[成熟度摘要](../../docs/内容成熟度.md#windows-player-性能实测)共用 Demo 的同一次主线运行。重跑时，失败诊断和成功结果可能同名。按成功作业的产物 ID 下载，核对尝试次数和 ZIP 摘要，再取同一包的 `results.json`、`performance.json`、`settlement.json`、`motion.json`、`pursuit.json`、`audio.json`、`lifecycle.json`、`leases.json`、`middleware.json`、`import.json`、`scopes.json`、`rename.json`、`delivery.json`、`coroutine-results.json` 和 `android.json`。每份报告在包内应恰好出现一次。
 
 核对 `blocks` 的 32 段共 3,200 帧和 `transitions` 的 8 次进退场共 800 个绘制帧。每轮只取一次最长创建片段，不能将每帧创建量不同的方案混合算分位数。检查透明层回读的像素数和摘要，以及退场采样和最终清理两个时点。性能文件原样存入 `docs/工程实践/验证记录/Windows-Performance.json`。保留每帧数据、测量顺序和工作负载，不用手抄均值替代。
 
-将性能文件的 SHA-256 登记为 `performance_sha256`，同批更新提交、作业、记录表和案例回链。下载 GitHub 原始 ZIP 并保留原始压缩字节，重新打包会改变摘要。执行 `python tools/check/player_performance.py --archive output/unity.zip --write` 核验原包及十三份文件，刷新 SVG 和专题中两处标记之间的结果。完成下列各专题的复核后，执行 `python tools/check/check_quality.py --write` 和全量检查。文字解读须人工对照当次结果，特别关注反向变化。自动门禁校验步骤、顺序、原始数据、工作量和像素，避免拿开发机的绝对耗时作跨机器门槛。
+将性能文件的 SHA-256 登记为 `performance_sha256`，同批更新提交、作业、记录表和案例回链。下载 GitHub 原始 ZIP 并保留原始压缩字节，重新打包会改变摘要。执行 `python tools/check/player_performance.py --archive output/unity.zip --write` 核验原包及十五份文件，刷新 SVG 和专题中两处标记之间的结果。完成下列各专题的复核后，执行 `python tools/check/check_quality.py --write` 和全量检查。文字解读须人工对照当次结果，特别关注反向变化。自动门禁校验步骤、顺序、原始数据、工作量和像素，避免拿开发机的绝对耗时作跨机器门槛。
 
 ### 更新角色与镜头记录
 
@@ -177,6 +177,16 @@ python tools/check/check_quality.py --write
 保存同轮 `rename.json` 为 [Unity-Rename.json](../../docs/工程实践/验证记录/Unity-Rename.json)，按 LF 字节登记 `rename_sha256`。在 Demo 的 `4.2.1` 下登记 `editor-rename`、同一作业号和 `Verify Editor batch rename, GUID bindings and recovery across restarts`。实验在作用域检查之后、Android 构建之前执行。
 
 运行 `python tools/check/rename_evidence.py` 重算[改名实验表格](../../docs/工程专题/Unity批量改名与引用保持实测.md)。检查两个冲突均零移动，第三步中断后逐步逆向恢复，第一次重开后再互换，第二次重开后清理。逐槽比较原 GUID，不能只核对 GUID 集合。三次启动共享一个作业和同一实验目录，按一轮 CI 登记。
+
+### 更新数字内容交付记录
+
+从同一主线作业保存 `delivery.json` 为 [Unity-Delivery.json](../../docs/工程实践/验证记录/Unity-Delivery.json)，按 LF 字节登记 `delivery_sha256`。在 Demo 的 `4.1.1` 下登记 `editor-delivery`、同一作业号和 `Verify content dependencies, change impact and delivery acceptance after Editor restart`。在批量改名之后、Android 构建之前运行。
+
+执行 `python tools/check/delivery_evidence.py` 重算[验收表](../../docs/工程专题/Unity资源依赖与交付验收实测.md)。从每一行的版本索引取回三个预制体、三个材质和三张图的摘要，按入口逐个比较。拒收时保留初版清单，修复后必须与重开结果一致。交付集合漏项不改变本机资源，仍需单独验收。
+
+### 更新协程回退记录
+
+用 `coroutine-results.json` 更新 [Unity-Coroutine.json](../../docs/工程实践/验证记录/Unity-Coroutine.json) 和 `coroutine_sha256`。核对 `Verify lobby preload and shop without CsAsync in a fresh clone`，同一提交独立检出，完整依赖回归结束后再运行六个阶段。对照[启动与交接](../../docs/工程专题/GGFramework完整业务流程与真机验证.md#实测与复现)检查 136 条完整启动断言和 130 条回退启动断言，不合计为两轮 CI。
 
 ### 更新结算联调记录
 

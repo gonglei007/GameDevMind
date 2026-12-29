@@ -18,6 +18,7 @@ import middleware_evidence as middleware
 import scope_evidence as scopes
 import import_evidence as imports
 import rename_evidence as rename
+import delivery_evidence as delivery
 
 RAW = Path("docs/工程实践/验证记录/Windows-Performance.json")
 GUIDE = Path("docs/工程专题/Unity客户端性能与渲染实测.md")
@@ -35,11 +36,12 @@ def require(test, message):
 PROBES = {"settlement.json": receipt, "motion.json": motion, "pursuit.json": pursuit,
           "audio.json": audio, "lifecycle.json": life, "leases.json": leases,
           "middleware.json": middleware, "import.json": imports, "scopes.json": scopes,
-          "rename.json": rename}
+          "rename.json": rename, "delivery.json": delivery}
 PROBE_TOPICS = {(ident, stage): probe for probe in PROBES.values()
                 for ident, (stage, _) in probe.TOPICS.items()}
 REPORTS = {"results.json": RAW.with_name("Unity-Demo.json"), "android.json": RAW.with_name("Android-Demo.json"),
-           "performance.json": RAW, **{name: probe.RAW for name, probe in PROBES.items()}}
+           "performance.json": RAW, "coroutine-results.json": RAW.with_name("Unity-Coroutine.json"),
+           **{name: probe.RAW for name, probe in PROBES.items()}}
 
 
 def check_archive(root, run, archive):

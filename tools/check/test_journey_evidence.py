@@ -81,6 +81,35 @@ class JourneyTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "缺少下载"):
                 j.desktop(data)
 
+    def test_room_and_lobby_evidence_cannot_be_exchanged_for_counts(self):
+        for witness in ("Room Last owner drops shared holds without destroying imported assets",
+                        "Preload Two late callbacks cannot publish or advance the retry"):
+            data = deepcopy(self.data)
+            for stage in data["stages"]:
+                if not stage["name"].endswith("-startup"):
+                    continue
+                report = stage["reports"][0]
+                for key, prefix in (("requiredEvidence", ""), ("assertions", "PASS: ")):
+                    items = report[key]
+                    items[items.index(prefix + witness)] = prefix + witness.split()[0] + " unrelated"
+            with self.subTest(witness=witness), self.assertRaisesRegex(ValueError, "预加载"):
+                j.desktop(data)
+
+    def test_fallback_requires_matching_identity_and_paths(self):
+        actual = json.loads((j.ROOT / j.COROUTINE).read_bytes())
+        j.check_coroutine(self.data, actual)
+        for key, value in dict(commit="0"*40, result="Failed", stages=actual["stages"][:-1]).items():
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                j.check_coroutine(self.data, dict(actual, **{key: value}))
+        for i in (1, 2, 4, 5):
+            bad = deepcopy(actual)
+            report = bad["stages"][i]["reports"][0]
+            name = next(x for x in report["requiredEvidence"] if "oroutine" in x)
+            report["assertions"].remove("PASS: " + name)
+            report["passedAssertions"] -= 1
+            with self.subTest(index=i), self.assertRaises(ValueError):
+                j.check_coroutine(self.data, bad)
+
     def test_pinned_contract(self):
         stages = [{"name": s["name"], "reports": [{"required": list(s["reports"][0]["requiredEvidence"])}]}
                   for s in self.data["stages"] if s["name"].endswith(("-smoke", "-startup"))]
@@ -121,7 +150,7 @@ class JourneyTests(unittest.TestCase):
     def test_pair_registration(self):
         with TemporaryDirectory() as tmp:
             root = j.Path(tmp)
-            for p in (j.GUIDE, j.DESKTOP, j.ANDROID_REPORT):
+            for p in (j.GUIDE, j.DESKTOP, j.COROUTINE, j.ANDROID_REPORT, j.DESKTOP.with_name("Windows-Performance.json")):
                 (root / p).parent.mkdir(parents=True, exist_ok=True)
                 (root / p).write_bytes((j.ROOT / p).read_bytes())
             self.run.pop("device_pair", None)

@@ -55,6 +55,9 @@ def validate_jobs(run, attempt, jobs):
                     or job["status"] != "completed" or job["name"] != name):
                 raise ValueError(f"{ident} 作业 {number} 缺失、失败或与提交不符")
             if run["repository"] == DEMO:
+                if "coroutine_sha256" in run and [s["conclusion"] for s in job["steps"]
+                                                  if s["name"] == journey.COROUTINE_STEP] != ["success"]:
+                    raise ValueError("缺少通过的协程回退测试步骤")
                 matches = [s for s in job["steps"] if s["name"] == ANDROID_STEP]
                 if len(matches) != 1 or matches[0]["conclusion"] != "success":
                     raise ValueError("缺少通过的 Android 构建检查")
