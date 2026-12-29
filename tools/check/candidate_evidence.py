@@ -97,7 +97,7 @@ def verify(root, run, after, before):
     source = f"{base}/blob/{run['revision']}"
     for token in (table(data), f"](../工程实践/验证记录/{RAW.name})",
                   f"]({base}/actions/runs/{run['run_id']}/job/{jobs[0]})",
-                  f"]({source}/unity_project/Assets/FrameworkShowcase/Editor/CandidateProbe.cs)",
+                  f"]({source}/unity_project/Assets/FrameworkShowcase/Editor/CandidateArtReviewProbe.cs)",
                   f"]({source}/tools/ci/candidate_probe.py)", f"]({source}/documents/editor-candidate.md#复现)"):
         require(token in guide, "专题或回链")
     return data["samples"]

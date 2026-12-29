@@ -66,7 +66,7 @@ class CandidateEvidence(unittest.TestCase):
                 (root / path).parent.mkdir(parents=True, exist_ok=True)
                 (root / path).write_bytes((ROOT / path).read_bytes())
             guide = (root / probe.GUIDE).read_text(encoding="utf-8")
-            for token in ("| 重开工程 |", "CandidateProbe.cs", str(self.info["run_id"]), self.info["revision"]):
+            for token in ("| 重开工程 |", "CandidateArtReviewProbe.cs", str(self.info["run_id"]), self.info["revision"]):
                 (root / probe.GUIDE).write_bytes(guide.replace(token, "stale").encode())
                 with self.subTest(token=token), self.assertRaisesRegex(ValueError, "专题"):
                     probe.verify(root, self.info, self.after, self.before)
