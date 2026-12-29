@@ -23,7 +23,9 @@ ORDER = [
     "Journey Three rounds keep one live subscription and the lobby baseline",
 ]
 PATHS = ("登录进入大厅", "切换帐号", "连续三局", "更新回退", "后台断线恢复")
-STARTUP_COUNT, HOT_COUNT = 97, 115
+STARTUP_COUNT, HOT_COUNT, FALLBACK_COUNT = 136, 115, 130
+COROUTINE = DESKTOP.with_name("Unity-Coroutine.json")
+COROUTINE_STEP = "Verify lobby preload and shop without CsAsync in a fresh clone"
 LOGIN_MODES = ("Online", "RejectAuthentication", "RejectAuthentication", "OnlineHeld", "OnlineHeld", "Online")
 HOT = ("PASS: Native HTTP loader ", "PASS: Hot update ", "PASS: Release ")
 
@@ -52,6 +54,26 @@ def desktop(data):
     expected = None
     for side in ("editor", "player"):
         startup = rows(side + "-startup")
+        tasks = [r for r in startup if r.startswith("PASS: Tasks ")]
+        require(len(tasks) == 15 and all("PASS: Tasks " + x in tasks for x in (
+            "Three live resource batches share four global slots",
+            "Timeout invalidates the old callback before retry",
+            "Shop timeout returns partial group holds and pending leases",
+            "Destroying a host releases its active and queued work")), "业务路径缺少调度与回收断言")
+        room = [r for r in startup if r.startswith("PASS: Room ")]
+        require(len(room) == 12 and all("PASS: Room " + x in room for x in (
+            "CsAsync loads all five assets in serial mode",
+            "Required miss stops queued reads and releases partial holds",
+            "Rollback keeps the previous view and shared template",
+            "Late deliveries cannot change the same-name retry",
+            "Last owner drops shared holds without destroying imported assets")), "业务路径缺少房间预加载或释放断言")
+        preload = [r for r in startup if r.startswith("PASS: Preload ")]
+        require(len(preload) == 12 and all("PASS: Preload " + x in preload for x in (
+            "CsAsync delivers all five lobby resources",
+            "Required failure stops serial startup and releases partial data",
+            "Cancel drops all holds and leaves queued work unstarted",
+            "Two late callbacks cannot publish or advance the retry",
+            "Lobby unload releases all transferred copies")), "业务路径缺少预加载断言")
         hot = [r for r in rows(side + "-smoke") if r.startswith(HOT)]
         require(len(set(startup)) == len(startup) == STARTUP_COUNT
                 and len(set(hot)) == len(hot) == HOT_COUNT,
@@ -163,15 +185,65 @@ def pair(run, build, phone, expected):
     return result, {"build_sha256": digest(reports[0]), "phone_sha256": digest(reports[1])}
 
 
+def check_coroutine(data, fallback):
+    """Compare the second build against the same job's installed profile."""
+    require(all(fallback[k] == data[k] for k in ("repository", "commit", "unityVersion", "environment"))
+            and fallback["result"] == "Passed", "协程回退环境或来源")
+    stages = fallback["stages"]
+    require([s["name"] for s in stages] == [
+        "sample-bundles", "editor-smoke", "editor-startup", "windows-player-build", "player-smoke", "player-startup"
+    ], "协程回退阶段")
+    baseline = {s["name"]: s for s in data["stages"]}
+    previous = data["stages"][-1]["finishedUtc"]
+    replacements = {
+        "Room CsAsync loads all five assets in serial mode": "Room Coroutine loads all five assets in serial mode",
+        "Preload CsAsync delivers all five lobby resources": "Preload Coroutine delivers all five lobby resources",
+        "Shop batch uses CsAsync for limited icon dispatch": "Shop batch uses coroutine fallback for limited icon dispatch",
+    }
+    for stage in stages:
+        name = stage["name"]
+        require(stage["exitCode"] == 0 and not stage.get("timedOut") and
+                datetime.fromisoformat(previous) <= datetime.fromisoformat(stage["startedUtc"])
+                <= datetime.fromisoformat(stage["finishedUtc"]), "协程回退未完整执行")
+        previous = stage["finishedUtc"]
+        if name in ("sample-bundles", "windows-player-build"):
+            require(not stage["reports"] and stage["producedFiles"] and
+                    all(re.fullmatch("[a-f0-9]{64}", x["sha256"]) for x in stage["producedFiles"]), "协程构建产物")
+            continue
+        report, = stage["reports"]
+        installed = baseline[name]["reports"][0]["requiredEvidence"]
+        startup = name.endswith("-startup")
+        required = [replacements.get(x, x) for x in installed if not (startup and x.startswith("CsAsync "))]
+        passed = report["assertions"]
+        require(report["requiredEvidence"] == required and report["passedAssertions"] == len(passed)
+                and re.fullmatch("[a-f0-9]{64}", report["rawReportSha256"])
+                and all(x.startswith("PASS: ") for x in passed)
+                and all(passed.count("PASS: " + key) == 1 for key in required)
+                and not any("PASS: " + key in passed for key in replacements), "协程回退断言")
+        if startup:
+            require(len(passed) == FALLBACK_COUNT and
+                    [x for x in passed if x.startswith("PASS: Journey ")] == ["PASS: " + x for x in ORDER],
+                    "协程回退启动或顺序")
+    return previous
+
+
 def check(root, run):
     raw = (root / DESKTOP).read_bytes().replace(b"\r\n", b"\n")
     data = json.loads(raw)
     require(data["result"] == "Passed" and data["commit"] == run["revision"] and digest(raw) == run["results_sha256"],
             "流程来源不符")
     expected = desktop(data)
+    extra = (root / COROUTINE).read_bytes().replace(b"\r\n", b"\n")
+    require(digest(extra) == run["coroutine_sha256"], "协程报告摘要")
+    finished = check_coroutine(data, json.loads(extra))
+    perf = json.loads((root / DESKTOP.with_name("Windows-Performance.json")).read_bytes())
+    require(datetime.fromisoformat(finished) <= datetime.fromisoformat(perf["startedUtc"].replace("Z", "+00:00")), "协程回退与性能采样重叠")
     text = (root / GUIDE).read_text(encoding="utf-8")
     job, = run["topics"]["4.3.3"]["jobs"]
     base = "https://github.com/" + DEMO
+    require("验证记录/Unity-Coroutine.json" in text and
+            f"| 启动与运行时协作 | {STARTUP_COUNT} | {STARTUP_COUNT} |" in text and
+            f"| 协程回退启动 | {FALLBACK_COUNT} | {FALLBACK_COUNT} |" in text, "启动与回退统计")
     require(f"{base}/actions/runs/{run['run_id']}/job/{job}" in text
             and f"{base}/blob/{run['revision']}/documents/cross-module-regression.md#从登录到连续重玩" in text
             and all(f"## {title}\n" in text for title in (*PATHS, "真机复测")), "专题缺流程或版本链接")

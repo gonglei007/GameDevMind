@@ -1,7 +1,7 @@
 {
-  "run": "8267bb2eb6cb47c5ad19fd8a538dbfea",
+  "run": "a68560a2452b4785b3faa8e4360b7999",
   "unity": "6000.7.0f1",
-  "folderGuid": "4fbca4538acc0524e969293ff9ead9ec",
+  "folderGuid": "608771e92e2dfcc43a80128c58541143",
   "rejectedWidth": 8,
   "rejectedHeight": 4,
   "writes": 2,
@@ -10,7 +10,7 @@
   "samples": [
     {
       "stage": "original",
-      "guid": "75557a5a927ba1f489af3b3e01884221",
+      "guid": "accf648dd8951be43a21643cd9887acd",
       "sha256": "d0c71ce843d27eb5e3c629e45f1e9ba52ac6c9ef18e9643445b874c9c9340c9a",
       "pixel": "FF0000FF",
       "width": 4,
@@ -19,7 +19,7 @@
     },
     {
       "stage": "rejected",
-      "guid": "75557a5a927ba1f489af3b3e01884221",
+      "guid": "accf648dd8951be43a21643cd9887acd",
       "sha256": "d0c71ce843d27eb5e3c629e45f1e9ba52ac6c9ef18e9643445b874c9c9340c9a",
       "pixel": "FF0000FF",
       "width": 4,
@@ -28,7 +28,7 @@
     },
     {
       "stage": "replaced",
-      "guid": "75557a5a927ba1f489af3b3e01884221",
+      "guid": "accf648dd8951be43a21643cd9887acd",
       "sha256": "d288ef5f9ae448f26382891a71fc3c17922d8b3c19dad0288338da45dee526b9",
       "pixel": "00FF00FF",
       "width": 4,
@@ -37,7 +37,7 @@
     },
     {
       "stage": "restored",
-      "guid": "75557a5a927ba1f489af3b3e01884221",
+      "guid": "accf648dd8951be43a21643cd9887acd",
       "sha256": "d0c71ce843d27eb5e3c629e45f1e9ba52ac6c9ef18e9643445b874c9c9340c9a",
       "pixel": "FF0000FF",
       "width": 4,
@@ -46,7 +46,7 @@
     },
     {
       "stage": "reopened",
-      "guid": "75557a5a927ba1f489af3b3e01884221",
+      "guid": "accf648dd8951be43a21643cd9887acd",
       "sha256": "d0c71ce843d27eb5e3c629e45f1e9ba52ac6c9ef18e9643445b874c9c9340c9a",
       "pixel": "FF0000FF",
       "width": 4,
@@ -55,7 +55,7 @@
     },
     {
       "stage": "published",
-      "guid": "75557a5a927ba1f489af3b3e01884221",
+      "guid": "accf648dd8951be43a21643cd9887acd",
       "sha256": "d288ef5f9ae448f26382891a71fc3c17922d8b3c19dad0288338da45dee526b9",
       "pixel": "00FF00FF",
       "width": 4,
@@ -63,7 +63,7 @@
       "linked": true
     }
   ],
-  "revision": "626811a14fff12a709982918d541bb13d22b5555",
-  "startedUtc": "2026-12-29T02:51:16.407368+00:00",
-  "finishedUtc": "2026-12-29T02:53:44.843522+00:00"
+  "revision": "94c6bdf4f0f4c517fdfc3a7ef045370ddbae7a6d",
+  "startedUtc": "2026-12-29T12:52:07.104075+00:00",
+  "finishedUtc": "2026-12-29T12:55:59.656905+00:00"
 }
