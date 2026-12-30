@@ -2,7 +2,7 @@
 
 按问题查找　[背包重开后显示旧数据](../docs/按遇到的问题查找.md#背包重开后显示旧数据)
 
-[失败案例与反向验证](../docs/工程专题/失败案例与反向验证.md) · [Unity 测试](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/unity_project/Assets/FrameworkShowcase/Tests/Editor/FailureControlTests.cs) · `ClosedPage`
+[失败案例与反向验证](../docs/工程专题/失败案例与反向验证.md) · [Unity 测试](https://github.com/gonglei007/GGFramework-Demo/blob/3bbbda9668a1ab2d7ac0aa769851d5afb8083b42/unity_project/Assets/FrameworkShowcase/Tests/Editor/FailureControlTests.cs) · `ClosedPage`
 
 ## 故障现象
 
@@ -43,6 +43,8 @@
 ## 剩余风险
 
 用受控完成顺序代替随机等待。测试使用编辑器独占对象和 `DestroyImmediate`，没有测网络时延、共享缓存或运行时帧末销毁。
+
+如果页面已重新打开，比较回调所属的启动尝试和当前订阅者。另见 [Unity 客户端启动与退出恢复实测](../docs/工程专题/Unity客户端启动与退出恢复实测.md)，在 Windows Player 里放行旧请求，跨帧检查宿主销毁和迟到结果。
 
 ## 图谱知识点映射
 

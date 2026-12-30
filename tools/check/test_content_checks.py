@@ -1,6 +1,7 @@
 """Regression tests for the blocking gates and deterministic content generation."""
 from contextlib import redirect_stdout
 from io import StringIO
+import json
 from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
@@ -70,6 +71,20 @@ class EngineeringRouteTests(TestCase):
             with self.subTest(page=page.name):
                 self.assertIn((guide, ""), self.destinations(page))
                 self.assertIn(page, {p for p, _ in links})
+
+    def test_boot_recovery_route(self):
+        guide = self.root / "docs/工程专题/Unity客户端启动与退出恢复实测.md"
+        topic = self.root / "mds/3.研发能力/3.1.1.客户端底层通用系统.md"
+        record = (self.root / "docs/工程实践/GGFramework工程验证.md", "启动依赖与退出恢复")
+        self.assertIn(record, self.destinations(guide))
+        self.assertIn((record[0], "启动与退出"), self.destinations(topic))
+        self.assertIn(record, self.destinations(topic))
+        for page in (topic, guide.parent / "README.md", self.root / "cases/closed-page-load.md",
+                     self.root / "tools/check/README.md", record[0]):
+            self.assertIn((guide, ""), self.destinations(page))
+        self.assertIn((topic, "为什么取消后仍有对象返回"), self.destinations(guide))
+        report = (self.root / "docs/内容成熟度.md").read_text(encoding="utf-8-sig")
+        self.assertIn("[作业与范围](工程实践/GGFramework工程验证.md#启动依赖与退出恢复)", report)
 
     def test_candidate_case_and_ai_index_point_to_observations(self):
         guide = self.root / "docs/工程专题/Unity候选资源复核与交付隔离实测.md"
@@ -230,16 +245,22 @@ class EngineeringRouteTests(TestCase):
         sections_by_heading = dict(re.findall(r"^### (.+?)\n(.*?)(?=^##+ |\Z)", text, re.M | re.S))
         topics = {p for p, anchor in targets if anchor == "延伸实践"}
         self.assertGreaterEqual(len(topics), 9)
+        registry = json.loads((self.root / "tools/check/runtime_evidence.json").read_bytes())
+        runs = [r for r in registry if self.root / r["source"] == guide]
         exercises = set()
         for topic in topics:
             with self.subTest(topic=topic.name):
                 sections = {anchor for p, anchor in self.destinations(topic) if p == guide and anchor}
-                self.assertEqual(len(sections), 1)
+                ident = ".".join(topic.name.split(".", 3)[:3])
+                expected = {t["scope"] for r in runs for key, t in r["topics"].items()
+                            if key == ident}
+                self.assertTrue(expected)
+                self.assertEqual(sections, expected)
                 self.assertTrue(exercises.isdisjoint(sections))
-                anchor = next(iter(sections))
-                section = sections_by_heading[anchor]
-                backlinks = [local_target(guide, link.target, self.root) for link in links_in(section)]
-                self.assertIn((topic, "延伸实践"), backlinks)
+                for anchor in sections:
+                    section = sections_by_heading[anchor]
+                    backlinks = [local_target(guide, link.target, self.root) for link in links_in(section)]
+                    self.assertIn((topic, "延伸实践"), backlinks)
                 exercises.update(sections)
 
 

@@ -17,3 +17,7 @@ Demo 88323bb 的[首次作业](https://github.com/gonglei007/GGFramework-Demo/ac
 ## 候选资源复核
 
 Demo 7fe58d2 在[主线运行 52559539096 / 1](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52559539096/job/162653236359)中增加了 `candidate.json`。[94,244 字节原包](unity/52559539096-1-18167353424.zip)和[16 份报告的摘要](unity/52559539096-1-18167353424.json)保留了这次变更。前述三个包按各自的 15 份报告清单验证，不补写新文件。
+
+## 客户端启动恢复
+
+[Demo c5bf0b0 的主线运行](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52584985746/job/162711663184)保留了增加独立启动恢复实验之前的[原始包](unity/52584985746-1-18175193067.zip)和[16 份报告清单](unity/52584985746-1-18175193067.json)。后续的 [Windows Player 启动恢复实验](../../../docs/工程专题/Unity客户端启动与退出恢复实测.md)另存 `boot.json`，当前报告随[完整回归](../../../docs/工程实践/GGFramework工程验证.md#完整回归)登记。历史包只核对当时的报告，不能把旧的正常启动检查当作新增故障实验。

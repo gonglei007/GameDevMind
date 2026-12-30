@@ -19,7 +19,7 @@
 
 ## 如何判断事件交给了谁
 
-2026-12-30 · Windows x64 Mono Development · Unity 6000.7.0f1 · D3D11 · [主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52584985746/job/162711663184) · [原始记录](../工程实践/验证记录/Unity-Scopes.json) · [Player 源码](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/unity_project/Assets/FrameworkShowcase/ScopesPlayer.cs) · [校验器](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/tools/ci/scopes.py)
+2026-12-30 · Windows x64 Mono Development · Unity 6000.7.0f1 · D3D11 · [主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52651229398/job/162958950378) · [原始记录](../工程实践/验证记录/Unity-Scopes.json) · [Player 源码](https://github.com/gonglei007/GGFramework-Demo/blob/3bbbda9668a1ab2d7ac0aa769851d5afb8083b42/unity_project/Assets/FrameworkShowcase/ScopesPlayer.cs) · [校验器](https://github.com/gonglei007/GGFramework-Demo/blob/3bbbda9668a1ab2d7ac0aa769851d5afb8083b42/tools/ci/scopes.py)
 
 旧会话打开左右两页。每到一个观测点就广播一次，右列记录三个页面各自累计响应的次数。销毁操作后等一帧再数测试对象。两轮各自核对，结果相同。
 
@@ -46,9 +46,9 @@
 
 ## 用商店异步加载交叉检查
 
-[商店图标批次](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/unity_project/Assets/FrameworkShowcase/FrameworkShowcase.Shop.cs)用另一种方式隔离过期结果。取消时先清空当前批次，再取消等待并清理持有的图标。回调要验证批次身份。这里使用 Demo 自己的批次对象，不能把它算成 `ClientScope` 的第二份独立实现。
+[商店图标批次](https://github.com/gonglei007/GGFramework-Demo/blob/3bbbda9668a1ab2d7ac0aa769851d5afb8083b42/unity_project/Assets/FrameworkShowcase/FrameworkShowcase.Shop.cs)用另一种方式隔离过期结果。取消时先清空当前批次，再取消等待并清理持有的图标。回调要验证批次身份。这里使用 Demo 自己的批次对象，不能把它算成 `ClientScope` 的第二份独立实现。
 
-在[双端冒烟源码](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/unity_project/Assets/FrameworkShowcase/ShowcaseSmoke.Shop.cs)和[逐项记录](../工程实践/验证记录/Unity-Demo.json)中查找 `Shop batch `。Editor 和 Windows Player 各核对 8 条断言。重点看两个时点。
+在[双端冒烟源码](https://github.com/gonglei007/GGFramework-Demo/blob/3bbbda9668a1ab2d7ac0aa769851d5afb8083b42/unity_project/Assets/FrameworkShowcase/ShowcaseSmoke.Shop.cs)和[逐项记录](../工程实践/验证记录/Unity-Demo.json)中查找 `Shop batch `。Editor 和 Windows Player 各核对 8 条断言。重点看两个时点。
 
 - **部分成功后取消**　前两个图标已到，另两个正在等待。取消后已交付的副本销毁，两个迟到结果被忽略，排队项没有继续启动，持有数回到 0。
 - **退出后立刻重开**　旧批次还有两项在途。新目录应完成自己的加载，旧结果不能混入，重开后的有效图标仍由新批次持有。
@@ -59,7 +59,7 @@
 
 ## 复现和边界
 
-按 [Demo 复现说明](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/documents/player-scopes.md#复现) 构建对应提交的 Windows Player。在 Demo 根目录执行 `python tools/ci/scopes.py --output ./output/scopes-01`，每次选新目录。先看 `scopes-private/player.log`，两轮都通过才发布 `public/scopes.json`。
+按 [Demo 复现说明](https://github.com/gonglei007/GGFramework-Demo/blob/3bbbda9668a1ab2d7ac0aa769851d5afb8083b42/documents/player-scopes.md#复现) 构建对应提交的 Windows Player。在 Demo 根目录执行 `python tools/ci/scopes.py --output ./output/scopes-01`，每次选新目录。先看 `scopes-private/player.log`，两轮都通过才发布 `public/scopes.json`。
 
 在知识库执行 `python tools/check/scope_evidence.py` 重算表格。执行 `python -m unittest discover -s tools/check -p test_scope_evidence.py` 验证错误页面响应、资源残留和顺序错误都能被拦截。更换运行记录时按[登记说明](../../tools/check/README.md#更新实现替换与作用域隔离记录)同步版本、作业和原始报告。
 

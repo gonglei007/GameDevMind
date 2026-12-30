@@ -22,7 +22,7 @@
 2. **检查交付集合。** 按入口计算所需依赖的并集，扣除候选清单包含的文件。先报告缺件，再追到使用它的入口。这里从候选集合移除 Shared.png，磁盘文件保留，模拟开发机缓存掩盖漏交。
 3. **核对正确性。** 把 B 的贴图改为有效的 Solo.png。候选集合仍完整，按预期关系核对却应拒绝。修正后再批准写入，用新文件替换上次验收清单，最后重开工程复查。
 
-2026-12-30 · Windows Editor · Unity 6000.7.0f1 · [主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52584985746/job/162711663184) · [原始记录](../工程实践/验证记录/Unity-Delivery.json)
+2026-12-30 · Windows Editor · Unity 6000.7.0f1 · [主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52651229398/job/162958950378) · [原始记录](../工程实践/验证记录/Unity-Delivery.json)
 
 | 观测 | 变化入口 | 验收动作 | 生效清单 |
 | --- | --- | --- | --- |
@@ -42,7 +42,7 @@
 
 ## 怎样复跑和否决结果
 
-按 [Demo 复现说明](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/documents/editor-delivery.md#复现)启动两次 Editor。[实验源码](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/unity_project/Assets/FrameworkShowcase/Editor/DeliveryProbe.cs)在随机临时目录里生成素材，[校验器](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/tools/ci/delivery_probe.py)逐次读取实验记录和磁盘清单。第二次启动必须沿用原目录、原 GUID 和前八次记录，重读后清理临时资源。
+按 [Demo 复现说明](https://github.com/gonglei007/GGFramework-Demo/blob/3bbbda9668a1ab2d7ac0aa769851d5afb8083b42/documents/editor-delivery.md#复现)启动两次 Editor。[实验源码](https://github.com/gonglei007/GGFramework-Demo/blob/3bbbda9668a1ab2d7ac0aa769851d5afb8083b42/unity_project/Assets/FrameworkShowcase/Editor/DeliveryProbe.cs)在随机临时目录里生成素材，[校验器](https://github.com/gonglei007/GGFramework-Demo/blob/3bbbda9668a1ab2d7ac0aa769851d5afb8083b42/tools/ci/delivery_probe.py)逐次读取实验记录和磁盘清单。第二次启动必须沿用原目录、原 GUID 和前八次记录，重读后清理临时资源。
 
 - 先查 `versions` 对应的 `stamps`。如果改草稿影响了 C，查是否把整目录都加入了每个入口。若改导入设置没有影响 A、B，查是否遗漏 .meta。
 - 若漏交时 `missing` 为空，查验收输入是否误用了本机全部文件。若错绑时仍能通过，查 `slots` 中 B 的实际 GUID 是否与预期一致。

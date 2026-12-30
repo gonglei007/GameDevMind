@@ -20,7 +20,7 @@
 
 把故障放在 T0 → B 完成之后。此时原 A 已占用 B 的位置，原 B 还在 T1。若先把 T1 放回 B，就会再次遇到占用。实际恢复顺序是 **B → T0、T1 → B、T0 → A**。如果逆向目标被其他人占用，停止并保留现场，不强行覆盖。
 
-2026-12-30 · Windows Editor · Unity 6000.7.0f1 · [主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52584985746/job/162711663184) · [原始记录](../工程实践/验证记录/Unity-Rename.json)
+2026-12-30 · Windows Editor · Unity 6000.7.0f1 · [主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52651229398/job/162958950378) · [原始记录](../工程实践/验证记录/Unity-Rename.json)
 
 | 进程 | 观测 | 原 A / 原 B | 累计移动 |
 | --- | --- | --- | --- |
@@ -37,7 +37,7 @@
 
 ## 复现与排查
 
-1. 按 [Demo 复现说明](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/documents/editor-rename.md#复现)在独立检出运行三个进程。[实验源码](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/unity_project/Assets/FrameworkShowcase/Editor/RenameProbe.cs)只操作新建的随机目录。[运行校验器](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/tools/ci/rename_probe.py)逐次比对运行标识、目录 GUID 和前一进程已保存的记录。
+1. 按 [Demo 复现说明](https://github.com/gonglei007/GGFramework-Demo/blob/3bbbda9668a1ab2d7ac0aa769851d5afb8083b42/documents/editor-rename.md#复现)在独立检出运行三个进程。[实验源码](https://github.com/gonglei007/GGFramework-Demo/blob/3bbbda9668a1ab2d7ac0aa769851d5afb8083b42/unity_project/Assets/FrameworkShowcase/Editor/RenameProbe.cs)只操作新建的随机目录。[运行校验器](https://github.com/gonglei007/GGFramework-Demo/blob/3bbbda9668a1ab2d7ac0aa769851d5afb8083b42/tools/ci/rename_probe.py)逐次比对运行标识、目录 GUID 和前一进程已保存的记录。
 2. 若冲突后移动数增加，先查整批预检是否在写入前结束。若中断后路径不对，按 `steps` 倒查最后一次成功移动。若路径正确但画面不对，逐行比对 `slot0 == left`、`slot1 == right` 和 `occupied == reserved`。不要先手工重绑，这会掩盖原始故障。
 3. 在知识库运行 `python tools/check/rename_evidence.py` 从原始记录复算表格，再用 `python -m unittest discover -s tools/check -p test_rename_evidence.py` 验证错绑、漏回滚和串用作业会被拒绝。更新归档见[维护说明](../../tools/check/README.md#更新批量改名记录)。
 

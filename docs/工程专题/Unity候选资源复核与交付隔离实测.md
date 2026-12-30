@@ -16,7 +16,7 @@
 
 ## 十次观测
 
-2026-12-30 · Windows Editor · Unity 6000.7.0f1 · [主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52584985746/job/162711663184) · [脱敏报告](../工程实践/验证记录/Unity-Candidate.json)
+2026-12-30 · Windows Editor · Unity 6000.7.0f1 · [主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52651229398/job/162958950378) · [脱敏报告](../工程实践/验证记录/Unity-Candidate.json)
 
 | 观测 | 入库图 | 本次读到的包内资源 | 生效包 |
 | --- | --- | --- | --- |
@@ -45,8 +45,8 @@
 
 ## 复现与反例
 
-1. 按 [Demo 复现说明](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/documents/editor-candidate.md#复现)从新输出目录启动两次 Editor。[实验源码](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/unity_project/Assets/FrameworkShowcase/Editor/CandidateArtReviewProbe.cs)只对通过复核的字节执行导入，使用显式资产清单构建 Win64 包。
-2. [校验脚本](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/tools/ci/candidate_probe.py)检查三次构建的文件。先确认坏包能检出模拟备注，再查生效包没有这些测试标记。若坏包也查不到备注，不能据此证明隔离有效。
+1. 按 [Demo 复现说明](https://github.com/gonglei007/GGFramework-Demo/blob/3bbbda9668a1ab2d7ac0aa769851d5afb8083b42/documents/editor-candidate.md#复现)从新输出目录启动两次 Editor。[实验源码](https://github.com/gonglei007/GGFramework-Demo/blob/3bbbda9668a1ab2d7ac0aa769851d5afb8083b42/unity_project/Assets/FrameworkShowcase/Editor/CandidateArtReviewProbe.cs)只对通过复核的字节执行导入，使用显式资产清单构建 Win64 包。
+2. [校验脚本](https://github.com/gonglei007/GGFramework-Demo/blob/3bbbda9668a1ab2d7ac0aa769851d5afb8083b42/tools/ci/candidate_probe.py)检查三次构建的文件。先确认坏包能检出模拟备注，再查生效包没有这些测试标记。若坏包也查不到备注，不能据此证明隔离有效。
 3. 在知识库执行 `python tools/check/candidate_evidence.py` 重算表格，再运行 `python -m unittest discover -s tools/check -p test_candidate_evidence.py`。反例会在副本里伪造来源、调换包摘要、夹带复核人字段或改掉重开后的像素。复核原始归档见[维护说明](../../tools/check/README.md#更新候选图复核记录)。
 
 ## 适用条件与验证边界

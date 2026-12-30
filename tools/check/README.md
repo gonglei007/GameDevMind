@@ -128,7 +128,7 @@ python tools/check/check_quality.py --write
 
 运行 `python tools/check/unity_archive.py` 可离线检查历次原包和清单，当前批次还会逐项对照仓内报告。清单使用原始字节的 SHA-256，仅在对照检出文本时统一换行。质量检查和日常巡检都会复核仓内原件，Actions 下载过期不影响离线验证。
 
-将性能文件的 SHA-256 登记为 `performance_sha256`，同批更新提交、作业、记录表和案例回链。下载 GitHub 原始 ZIP 并保留原始压缩字节，重新打包会改变摘要。执行 `python tools/check/player_performance.py --archive output/unity.zip --write` 核验原包及十六份文件，刷新 SVG 和专题中两处标记之间的结果。完成下列各专题的复核后，执行 `python tools/check/check_quality.py --write` 和全量检查。文字解读须人工对照当次结果，特别关注反向变化。自动门禁校验步骤、顺序、原始数据、工作量和像素，避免拿开发机的绝对耗时作跨机器门槛。
+将性能文件的 SHA-256 登记为 `performance_sha256`，同批更新提交、作业、记录表和案例回链。下载 GitHub 原始 ZIP 并保留原始压缩字节，重新打包会改变摘要。执行 `python tools/check/player_performance.py --archive output/unity.zip --write` 核验原包及十七份文件，刷新 SVG 和专题中两处标记之间的结果。完成下列各专题的复核后，执行 `python tools/check/check_quality.py --write` 和全量检查。文字解读须人工对照当次结果，特别关注反向变化。自动门禁校验步骤、顺序、原始数据、工作量和像素，避免拿开发机的绝对耗时作跨机器门槛。
 
 ### 更新角色与镜头记录
 
@@ -188,6 +188,10 @@ python tools/check/check_quality.py --write
 
 执行 `python tools/check/delivery_evidence.py` 重算[验收表](../../docs/工程专题/Unity资源依赖与交付验收实测.md)。从每一行的版本索引取回三个预制体、三个材质和三张图的摘要，按入口逐个比较。拒收时保留初版清单，修复后必须与重开结果一致。交付集合漏项不改变本机资源，仍需单独验收。
 
+### 更新客户端启动恢复记录
+
+同一主线作业在候选图复核后、Android 构建前启动 Windows Player。把 `boot.json` 归入 [Unity-Boot.json](../../docs/工程实践/验证记录/Unity-Boot.json)，登记 `boot_sha256` 和 `3.1.1` 的 `player-boot` 作业步骤。保留现有 Editor 启动断言。用 `python tools/check/boot_evidence.py` 复核五轮尝试的取得与释放顺序，更新[启动恢复专题](../../docs/工程专题/Unity客户端启动与退出恢复实测.md)及工程验证表，再运行 `python -m unittest discover -s tools/check -p test_boot_evidence.py`。旧归档仍按原清单核对，不能向历史包追加新文件。
+
 ### 更新候选图复核记录
 
 从同一主线作业取 `candidate.json` 保存为 [Unity-Candidate.json](../../docs/工程实践/验证记录/Unity-Candidate.json)，按 LF 字节登记 `candidate_sha256`。在 Demo 的 `4.1.2` 下登记 `editor-candidate`、同一作业号和 `Verify candidate approval, Unity admission and isolated bundle delivery`。执行时间应在数字内容交付与 Android 检查之间。
@@ -196,7 +200,7 @@ python tools/check/check_quality.py --write
 
 ### 更新协程回退记录
 
-用 `coroutine-results.json` 更新 [Unity-Coroutine.json](../../docs/工程实践/验证记录/Unity-Coroutine.json) 和 `coroutine_sha256`。核对 `Verify lobby preload and shop without CsAsync in a fresh clone`，同一提交独立检出，完整依赖回归结束后再运行六个阶段。对照[启动与交接](../../docs/工程专题/GGFramework完整业务流程与真机验证.md#实测与复现)检查 136 条完整启动断言和 130 条回退启动断言，不合计为两轮 CI。
+用 `coroutine-results.json` 更新 [Unity-Coroutine.json](../../docs/工程实践/验证记录/Unity-Coroutine.json) 和 `coroutine_sha256`。核对 `Verify lobby preload and shop without CsAsync in a fresh clone`，同一提交独立检出，完整依赖回归结束后再运行六个阶段。对照[启动与交接](../../docs/工程专题/GGFramework完整业务流程与真机验证.md#实测与复现)检查 148 条完整启动断言和 142 条回退启动断言，两种配置均含 12 条启动更新检查，不合计为两轮 CI。
 
 ### 更新结算联调记录
 

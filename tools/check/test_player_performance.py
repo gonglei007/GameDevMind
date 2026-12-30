@@ -94,7 +94,7 @@ class PlayerPerformanceTest(unittest.TestCase):
     def test_zip_provenance(self):
         names = {"results.json", "android.json", "performance.json", "settlement.json", "motion.json",
                  "pursuit.json", "audio.json", "lifecycle.json", "leases.json", "middleware.json", "import.json", "scopes.json",
-                 "rename.json", "delivery.json", "candidate.json", "coroutine-results.json"}
+                 "rename.json", "delivery.json", "candidate.json", "boot.json", "coroutine-results.json"}
         self.assertEqual(names, set(perf.REPORTS))
         reports = {name: (ROOT / path).read_bytes() for name, path in perf.REPORTS.items()}
         with tempfile.TemporaryDirectory() as folder:
