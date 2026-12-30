@@ -119,6 +119,11 @@ jobs:
         run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery' -p 'test_network.py' -v
       - name: Verify consumer backlog and recovery alarms
         run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery' -p 'test_operations.py' -v
+      - name: Verify campaign rollout and recovery
+        working-directory: code/gamedevmind/6.运营能力/6.2.7.LiveOps/campaign_release
+        run: |
+          python -m unittest test_rollout -v
+          python rollout.py
       - name: Verify party matchmaking and guild ranking
         working-directory: code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/party_match
         run: |
