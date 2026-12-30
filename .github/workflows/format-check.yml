@@ -119,6 +119,11 @@ jobs:
         run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery' -p 'test_network.py' -v
       - name: Verify consumer backlog and recovery alarms
         run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery' -p 'test_operations.py' -v
+      - name: Verify party matchmaking and guild ranking
+        working-directory: code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/party_match
+        run: |
+          python -m unittest test_social -v
+          python social.py
       - name: Verify quest growth and equipment ledger
         working-directory: code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/quest_growth
         run: |
