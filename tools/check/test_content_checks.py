@@ -29,7 +29,7 @@ class EngineeringRouteTests(TestCase):
         for name in ("客户端框架", "可靠热更新", "登录与支付", "性能排查", "上线准备",
                      "游戏服务器架构与故障恢复", "战斗交互与回放", "技能资源生产与交付",
                      "活动热修与发布决策", "跨区活动运营与复盘", "小地图点选与切场验收",
-                     "房间结算与退场排障", "游戏经济与成长", "游戏社交与多人协作"):
+                     "房间结算与退场排障", "游戏经济与成长", "游戏社交与多人协作", "活动投放与效果分析"):
             with self.subTest(name=name):
                 page = folder / f"{name}.md"
                 self.assertIn((page, ""), entries)
@@ -39,6 +39,8 @@ class EngineeringRouteTests(TestCase):
                 self.assertGreaterEqual(len({p.parent for p in topics}), 2)
                 self.assertTrue(any((page, "") in self.destinations(p) for p in topics))
                 expected = {
+                    "活动投放与效果分析": {"3.3.3", "4.2.3", "5.2.2", "5.3.2", "6.2.1", "6.2.2",
+                                      "6.2.3", "6.2.5", "6.2.7"},
                     "游戏社交与多人协作": {"2.2.3", "3.1.4", "3.2.3", "3.2.4", "3.2.5", "3.3.3", "3.3.5", "6.2.2"},
                     "游戏经济与成长": {"2.2.2", "3.2.4", "3.3.2", "3.3.3", "4.2.3", "6.2.1", "6.2.2", "6.2.7"},
                     "游戏服务器架构与故障恢复": {"2.2.2", "2.2.3", "3.1.4", "3.2.1", "3.2.3", "3.2.4",
@@ -60,6 +62,20 @@ class EngineeringRouteTests(TestCase):
                     self.assertEqual(expected, {".".join(p.name.split(".")[:3]) for p in topics})
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
+
+    def test_campaign_rollout_round_trip(self):
+        guide = self.root / "docs/工程专题/活动投放与效果分析.md"
+        steps = self.destinations(guide)
+        for path, anchor in steps:
+            if path.parent.parent == self.root / "mds":
+                self.assertTrue(anchor, path.name)
+        lab = self.root / "code/gamedevmind/6.运营能力/6.2.7.LiveOps/campaign_release"
+        for name in ("rollout.py", "test_rollout.py"):
+            self.assertIn((lab / name, ""), steps)
+        for page in ("cases/event-stop.md", "cases/late-retention.md", "mds/阅读说明.md"):
+            self.assertIn((guide, "重放首胜活动"), self.destinations(self.root / page))
+        for page in ("docs/工程专题/活动热修与发布决策.md", "docs/工程专题/跨区活动运营与复盘.md", "mds/阅读说明.md"):
+            self.assertIn((guide, "从配置到回滚"), self.destinations(self.root / page))
 
     def test_party_match_round_trip(self):
         guide = self.root / "docs/工程专题/游戏社交与多人协作.md"
