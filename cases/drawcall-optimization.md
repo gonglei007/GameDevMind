@@ -18,12 +18,10 @@
 
 ### 2. 关键发现必须有证据
 
-| 线索 | 旧稿推断的问题 | 应如何验证 |
-|------|------|------|
-| WaitForPresent 占比高 | 直接认定 GPU 算力瓶颈 | 对齐 CPU/渲染线程与 GPU 时间线，检查垂直同步、限帧和等待 |
-| Saved by Batching 较低 | 直接认定合批几乎失效 | 分别检查 SRP Batcher、实例化和静态路径，不能用一个计数覆盖所有机制 |
-| SetPass 较高 | 当成材质数量 | 查看 Shader 变体、Pass、相机与阴影；一次切换不是简单的一材质一 SetPass |
-| 运行后掉帧发热 | 直接认定特定 CPU 降频比例 | 保存平台热状态、频率及帧时间记录，排除网络、后台任务和环境差异 |
+- **WaitForPresent 占比高。** 对齐主线程、渲染线程与 GPU 时间线，先排除限帧和垂直同步等待。
+- **Saved by Batching 较低。** 分别确认 SRP Batcher、实例化和静态批处理走了哪条路径，单个计数无法覆盖所有机制。
+- **SetPass 较高。** 按相机和阴影通道展开 Shader 变体与 Pass。同一材质也可能经过多次切换，不能用它反推材质数量。
+- **运行一段时间后发热掉帧。** 同时记录热状态、频率和帧时间，再排除网络、后台任务和环境差异。仅凭发热无法估算降频比例。
 
 等待标记解释依据 [Unity Profiler 标记](https://docs.unity3d.com/2022.3/Documentation/Manual/profiler-markers.html)。没有 GPU 采样能力时写“缺失”，不能用 Wait 时间补作 GPU 执行时间。
 
@@ -56,13 +54,10 @@ LOD 按屏幕相对高度阈值工作，受物体尺寸、摄像机投影/FOV �
 
 ### 第四步：UI 脏标记与重建分开计量
 
-| 操作 | 修正后的解释 | 实作要求 |
-|------|------|------|
-| 反复 SetActive(true) | 不能按调用次数推导同样次数的 OnEnable 或 Canvas rebuild；实际状态转换才是关键 | 数据/显隐变化时更新，测实际生命周期和重建标记 |
-| Image.fillAmount 改变 | 会调用 SetVerticesDirty，不是零重建成本 | Image.Type.Filled，值变化才写，测 Graphic rebuild；不要每帧重复算无变化值 |
-| CanvasGroup.alpha = 0 | 隐藏外观不等于禁用脚本/布局，也不自动关闭交互 | 按需求设置 interactable/blocksRaycasts；测隐藏状态负载 |
-| 禁用 Canvas 或 GameObject | 两者生命周期、保留状态与重启成本不同 | 按面板生命周期选型，用 Profiler 检查恢复时峰值 |
-| 动静 UI 拆分 Canvas | 可隔离变化，也可能增加绘制与管理开销 | 用重建耗时和绘制数一起验收 |
+1. **先查显隐是否真的改变。** 反复调用 `SetActive(true)` 时，记录实际状态转换、`OnEnable` 和 Canvas 重建次数。仅在数据或显隐变化时更新。
+2. **再查几何。** 对填充型 Image，只在数值变化时写 `fillAmount`。变化会触发 `SetVerticesDirty`，另测 Graphic 实际重建次数和耗时。
+3. **把面板隐藏再恢复。** `CanvasGroup.alpha = 0` 时脚本和布局仍可能运行，按交互需求设置 `interactable` 和 `blocksRaycasts`。分别试禁用 Canvas 和 GameObject，比较隐藏期间负载、保留状态、生命周期与恢复峰值。
+4. **最后试拆分。** 将动态 UI 从静态 Canvas 分出，比较重建耗时、绘制数和管理开销。若频繁更新已经消除，重新评估保留额外 Canvas 的必要性。
 
 依据 [Unity UI 优化建议](https://unity.com/how-to/unity-ui-optimization-tips) 和 [uGUI Image 源码](https://github.com/Unity-Technologies/uGUI/blob/main/com.unity.ugui/Runtime/UGUI/UI/Core/Image.cs)，项目还需对照实际安装包版本。旧稿中包含未声明 `prefab`、`fillImage` 的池化血条片段已移除；它不能直接编译，也未处理容量、重置和重复归还，不应作为完整实现。
 
@@ -85,11 +80,9 @@ LOD 按屏幕相对高度阈值工作，受物体尺寸、摄像机投影/FOV �
 
 ### 2. 按对象选择合批路线
 
-| 路线 | 适用条件 | 不适用或需额外评估 |
-|------|------|------|
-| SRP Batcher | 兼容 Shader、没有 MPB 的 URP 对象，CPU 状态准备昂贵 | 不保证 Draw Call 变少；变体切换仍需检查 |
-| GPU Instancing | 重复 Mesh、同 Material，Shader 与实例属性支持 | Unity 2022.3 的 SRP Batcher 优先；勾 Enable GPU Instancing 并非已合批证据 |
-| Static Batching | 静态变换、满足静态批处理约束且内存允许 | 增加几何内存，不能给所有建筑/植被无条件标记；顶点动画需结合实际 Shader/网格约束验证 |
+- **SRP Batcher**　若 CPU 主要忙于准备状态，先检查 URP 对象的 Shader 兼容性和材质属性块（MPB）。核对变体切换和 CPU 时间，即使绘制次数没变也可能受益。
+- **GPU Instancing**　适合重复的 Mesh 和共享的 Material。核对 Shader 与实例属性。Unity 2022.3 的 SRP Batcher 在兼容时优先，仅勾选 Enable GPU Instancing 无法证明实际发生了实例化。
+- **Static Batching**　静态变换满足批处理条件后，先量几何内存增量。建筑和植被分开测，使用顶点动画时再核对 Shader 与网格约束。
 
 MPB 在 SRP Batcher 中有兼容性代价，也不会自动把 `_BaseColor` 或自定义参数变成实例属性。不要同时“全场标 Static + 写 MPB”当作统一修复。[SRP Batcher](https://docs.unity3d.com/2022.3/Documentation/Manual/SRPBatcher.html)、[GPU Instancing](https://docs.unity3d.com/2022.3/Documentation/Manual/GPUInstancing.html)、[Static Batching](https://docs.unity3d.com/2022.3/Documentation/Manual/static-batching.html)
 
@@ -107,13 +100,13 @@ MPB 在 SRP Batcher 中有兼容性代价，也不会自动把 `_BaseColor` 或�
 
 ### 真机复测记录（待执行）
 
-| 单项改动 | 必须提交的基线/候选证据 | 当前状态 |
-|------|------|------|
-| 材质复用 | 资源映射、属性与各 Pass 画面对照、提交耗时和显存 | 待验证 |
-| SRP/实例化/静态路线 | 实际事件、CPU/GPU 毫秒、几何内存与加载时间 | 待验证 |
-| LOD/遮挡 | 同镜头开关对照、GPU 时间、过渡/阴影、剔除 CPU 与烘焙数据 | 待验证 |
-| UI | 更新路径、Layout/Graphic/Canvas 时间、交互与恢复峰值 | 待验证 |
-| 完整方案 | 最低机型固定路线、帧时间分位数与超预算比例、热稳态、峰值内存 | 待验证 |
+以下各项均待真机验证。每项保留同一场景下的基线和候选记录。
+
+- [ ] **材质复用**　提交资源映射、各 Pass 的属性与画面对照、提交耗时和显存。
+- [ ] **合批路线**　分别记录 SRP、实例化或静态批处理的实际事件、CPU 和 GPU 毫秒数、几何内存与加载时间。
+- [ ] **LOD 与遮挡**　同镜头开关对照，查 GPU 时间、过渡与阴影、剔除的 CPU 成本和烘焙数据量。
+- [ ] **UI**　核对更新路径、Layout、Graphic 与 Canvas 耗时、交互及恢复峰值。
+- [ ] **完整方案**　在最低支持机型沿固定路线复跑，提交帧时间分位数、超预算比例、热稳态表现和峰值内存。
 
 每轮保留构建哈希、配置、原始记录和窗口，交替 A/B，多轮观察波动；项目先定义预算与可接受回退量。不得把不同路线的计数拼成同一效果表，也不能把多项合并收益归给某个批处理脚本。完整方法见 [客户端优化：验证方法](../mds/3.研发能力/3.1.3.客户端优化.md#验证方法)。
 
