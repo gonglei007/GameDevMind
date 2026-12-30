@@ -29,6 +29,7 @@ import failure_evidence
 import settlement_evidence
 import version_evidence as versions
 import management_evidence as management
+import readability
 import journey_evidence as journey
 from evidence import (ANDROID_REPORT, ARTIFACT_WARNING_DAYS, KB, DEMO, LEVELS, RETEST_DAYS,
                       STAGES, WARNING_DAYS, WORKFLOWS, review_dates, verify_offline)
@@ -648,6 +649,7 @@ def render(audit: Audit, root: Path = ROOT) -> str:
               "- **实践配套**　正文直接关联具体案例、AI 协作记录、示例代码或工程实践。同一代码目录与 README 合并，有子项目时只计具体入口。",
               "- **运行验证**　仅限[已登记的实验](#运行证据)。记录包括失败与复测，不等于全部通过。"
               "未登记、只有操作步骤或待执行计划均不计入。", "",
+              *readability.overview(root, audit.articles, link),
               *management.summary(audit.management, link),
               "## 运行证据", "",
               f"本地实跑关联 {by_kind['local']} 篇，仓库 CI 关联 {by_kind['ci']} 篇，"

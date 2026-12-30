@@ -373,3 +373,62 @@ test('the problem index reaches a case and returns to the same symptom',async({p
   await expect.poll(()=>decodeURIComponent(new URL(page.url()).hash)).toBe('#'+issue);
   await expect(heading).toBeInViewport({timeout:20000});
 });
+
+// Measure real GitHub layout. Keep article-specific height and table width advisory.
+test('article contents navigate on desktop and narrow screens', async ({page}, testInfo) => {
+  test.setTimeout(180000);
+  const paths = [
+    '2.技术能力/2.1.3.UI.md',
+    '3.研发能力/3.3.1.摄像机控制.md',
+    '3.研发能力/3.2.2.网游网络同步.md',
+    '3.研发能力/3.1.1.客户端底层通用系统.md',
+    '2.技术能力/2.1.1.图形与渲染.md',
+    '3.研发能力/3.1.3.客户端优化.md',
+  ];
+  const rows = [];
+  for (const file of paths) {
+    const url = repo + '/blob/' + ref + '/mds/' + file;
+    await page.goto(url, {waitUntil:'domcontentloaded'});
+    const article = page.locator('article.markdown-body').first();
+    const toc = article.getByRole('heading', {name:'目录', exact:true});
+    await expect(toc, file).toBeVisible({timeout:20000});
+    const first = toc.locator('xpath=following::ul[1]').locator('a[href^="#"]').first();
+    await expect(first, file).toBeVisible();
+    const id = decodeURIComponent((await first.getAttribute('href')).slice(1));
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({width, height:844});
+      await toc.scrollIntoViewIfNeeded();
+      const sizes = await article.evaluate(async node => {
+        await document.fonts.ready;
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const tables = [...node.querySelectorAll('table')];
+        return {
+          tables:tables.length,
+          overflow:tables.filter(t => t.scrollWidth > t.clientWidth + 2).length,
+          tallest:Math.round(Math.max(0, ...tables.map(t => t.getBoundingClientRect().height))),
+          pageWidth:document.documentElement.scrollWidth,
+        };
+      });
+      rows.push({file, width, ...sizes});
+      expect(sizes.pageWidth, file + ' at ' + width).toBeLessThanOrEqual(width + 2);
+      await first.click();
+      await expect.poll(() => decodeURIComponent(new URL(page.url()).hash.slice(1))).toBe(id);
+      await expect.poll(() => article.evaluate((node, anchor) => {
+        const target = document.getElementById('user-content-' + anchor) || document.getElementById(anchor);
+        if (!target || !node.contains(target)) return false;
+        const box = (target.closest('.markdown-heading') || target).getBoundingClientRect();
+        return box.bottom >= 0 && box.top < innerHeight;
+      }, id), {message:file + ' #' + id}).toBe(true);
+      await page.goBack({waitUntil:'domcontentloaded'});
+      await expect(toc).toBeVisible();
+    }
+  }
+  await testInfo.attach('article-layout.json', {body:JSON.stringify(rows, null, 2), contentType:'application/json'});
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, [
+      '### 正文阅读抽查', '', '| 正文 | 视口 px | 表格 | 需横滑 | 最高表格 px |', '|---|---:|---:|---:|---:|',
+      ...rows.map(r => ['|', r.file.split('/').pop(), '|', r.width, '|', r.tables, '|', r.overflow, '|', r.tallest, '|'].join(' ')),
+      '',
+    ].join('\n'));
+  }
+});
