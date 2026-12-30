@@ -58,6 +58,23 @@ class EngineeringRouteTests(TestCase):
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
 
+    def test_frame_review_round_trip(self):
+        guide = self.root / "docs/工程专题/性能排查.md"
+        steps = self.destinations(guide)
+        for number in ("3.1.3", "2.3.2", "1.3.3", "2.1.1", "3.1.5",
+                       "4.1.4", "3.1.2", "1.1.6", "5.2.2"):
+            with self.subTest(topic=number):
+                topic, = (self.root / "mds").glob(f"*/{number}.*.md")
+                self.assertTrue(any(path == topic and anchor for path, anchor in steps))
+                self.assertIn((guide, "从慢帧追到原因"), self.destinations(topic))
+        lab = self.root / "code/gamedevmind/3.研发能力/3.1.3.客户端优化/frame_review"
+        for name in ("review.py", "test_review.py"):
+            self.assertIn((lab / name, ""), steps)
+        reading = self.destinations(self.root / "mds/阅读说明.md")
+        self.assertIn((guide, "从慢帧追到原因"), reading)
+        for links in (reading, self.destinations(self.root / "cases/drawcall-optimization.md")):
+            self.assertIn((guide, "复算一次看似成功的优化"), links)
+
     def test_checkout_round_trip(self):
         guide = self.root / "docs/工程专题/登录与支付.md"
         steps = self.destinations(guide)
