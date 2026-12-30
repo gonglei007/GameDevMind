@@ -41,7 +41,8 @@ class EngineeringRouteTests(TestCase):
                 expected = {
                     "游戏服务器架构与故障恢复": {"2.2.2", "2.2.3", "3.1.4", "3.2.1", "3.2.3", "3.2.4",
                                            "3.2.5", "6.1.1", "6.1.2", "6.1.5"},
-                    "战斗交互与回放": {"3.1.7", "3.1.2", "3.3.1", "3.3.4", "3.3.2", "2.1.5", "2.1.2", "3.3.3"},
+                    "战斗交互与回放": {"3.1.7", "3.1.2", "3.3.1", "3.3.4", "3.3.2", "2.1.5",
+                                      "2.1.2", "3.3.3", "1.2.1", "2.1.6", "3.1.4", "3.2.2"},
                     "技能资源生产与交付": {"4.1.1", "4.1.2", "4.2.1", "4.2.2", "4.3.1", "4.3.2",
                                       "5.1.1", "5.1.2", "5.1.3"},
                     "活动热修与发布决策": {"5.2.1", "5.2.3", "5.3.1", "5.3.2", "5.3.3", "5.3.4",
@@ -57,6 +58,23 @@ class EngineeringRouteTests(TestCase):
                     self.assertEqual(expected, {".".join(p.name.split(".")[:3]) for p in topics})
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
+
+    def test_skill_timeline_round_trip(self):
+        guide = self.root / "docs/工程专题/战斗交互与回放.md"
+        steps = self.destinations(guide)
+        for number in ("1.2.1", "2.1.2", "2.1.5", "2.1.6", "3.1.4",
+                       "3.2.2", "3.3.2", "3.3.3", "3.3.4"):
+            with self.subTest(topic=number):
+                topic, = (self.root / "mds").glob(f"*/{number}.*.md")
+                self.assertTrue(any(path == topic and anchor for path, anchor in steps))
+                self.assertIn((guide, "从按键追到扣血"), self.destinations(topic))
+        lab = self.root / "code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/skill_timeline"
+        for name in ("timeline.py", "test_timeline.py"):
+            self.assertIn((lab / name, ""), steps)
+        reading = self.destinations(self.root / "mds/阅读说明.md")
+        self.assertIn((guide, "从按键追到扣血"), reading)
+        for links in (reading, self.destinations(self.root / "cases/cast-interrupt.md")):
+            self.assertIn((guide, "重放两次施法"), links)
 
     def test_frame_review_round_trip(self):
         guide = self.root / "docs/工程专题/性能排查.md"
