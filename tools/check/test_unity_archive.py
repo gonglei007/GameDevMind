@@ -95,6 +95,16 @@ class ArchiveTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.verify()
 
+    def test_before_boot_probe(self):
+        self.save()
+        previous = archive.ARCHIVES / "52584985746-1-18175193067.zip"
+        for path in (previous, previous.with_suffix(".json")):
+            shutil.copyfile(archive.ROOT / path, self.root / path)
+        record = json.loads((self.root / previous.with_suffix(".json")).read_bytes())
+        self.assertNotIn("boot.json", record["files"])
+        self.assertIn("boot.json", REPORTS)
+        self.verify()
+
     def test_manifest_and_path(self):
         self.save()
         manifest = self.target.with_suffix(".json")

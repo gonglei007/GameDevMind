@@ -23,7 +23,7 @@ ORDER = [
     "Journey Three rounds keep one live subscription and the lobby baseline",
 ]
 PATHS = ("登录进入大厅", "切换帐号", "连续三局", "更新回退", "后台断线恢复")
-STARTUP_COUNT, HOT_COUNT, FALLBACK_COUNT = 136, 115, 130
+STARTUP_COUNT, HOT_COUNT, FALLBACK_COUNT = 148, 115, 142
 COROUTINE = DESKTOP.with_name("Unity-Coroutine.json")
 COROUTINE_STEP = "Verify lobby preload and shop without CsAsync in a fresh clone"
 LOGIN_MODES = ("Online", "RejectAuthentication", "RejectAuthentication", "OnlineHeld", "OnlineHeld", "Online")
@@ -54,6 +54,15 @@ def desktop(data):
     expected = None
     for side in ("editor", "player"):
         startup = rows(side + "-startup")
+        updates = [r for r in startup if r.startswith("PASS: Update ")]
+        require(len(updates) == 12 and all("PASS: Update " + x in updates for x in (
+            "Interrupted transfer leaves a half file without publishing",
+            "CsAsync runs restore upgrade and read in order",
+            "Retry receives only the remaining bytes over HTTP Range",
+            "Committed release clears the partial and hands off one coherent runtime",
+            "Changed digest starts a fresh file without an old prefix",
+            "Explicit cancellation never falls back or publishes",
+            "Immediate retry drains the previous writer and ignores late callbacks")), "业务路径缺少启动更新断言")
         tasks = [r for r in startup if r.startswith("PASS: Tasks ")]
         require(len(tasks) == 15 and all("PASS: Tasks " + x in tasks for x in (
             "Three live resource batches share four global slots",
@@ -196,6 +205,7 @@ def check_coroutine(data, fallback):
     baseline = {s["name"]: s for s in data["stages"]}
     previous = data["stages"][-1]["finishedUtc"]
     replacements = {
+        "Update CsAsync runs restore upgrade and read in order": "Update Coroutine runs restore upgrade and read in order",
         "Room CsAsync loads all five assets in serial mode": "Room Coroutine loads all five assets in serial mode",
         "Preload CsAsync delivers all five lobby resources": "Preload Coroutine delivers all five lobby resources",
         "Shop batch uses CsAsync for limited icon dispatch": "Shop batch uses coroutine fallback for limited icon dispatch",

@@ -29,6 +29,7 @@ class JourneyTests(unittest.TestCase):
     def test_witness_replacement_with_equal_totals(self):
         for prefix, message in [("Lobby detaches", "业务路径"), ("Lobby still clears", "业务路径"),
                                 ("CsAsync ", "业务路径"),
+                                ("Update Explicit cancellation", "启动更新断言"),
                                 ("Release protected login 5", "单次到达")]:
             data = deepcopy(self.data)
             for stage in data["stages"]:

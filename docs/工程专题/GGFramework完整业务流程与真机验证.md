@@ -2,21 +2,23 @@
 
 按问题查找　[切换帐号后数据串了](../按遇到的问题查找.md#切换帐号后数据串了) · [热更新后无法进入游戏](../按遇到的问题查找.md#热更新后无法进入游戏)
 
-[工程专题](README.md) · [工程验证](../工程实践/GGFramework工程验证.md#完整回归) · [五条路径的操作入口](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/documents/cross-module-regression.md#从登录到连续重玩) · [真机复测](#真机复测)
+[工程专题](README.md) · [工程验证](../工程实践/GGFramework工程验证.md#完整回归) · [五条路径的操作入口](https://github.com/gonglei007/GGFramework-Demo/blob/3bbbda9668a1ab2d7ac0aa769851d5afb8083b42/documents/cross-module-regression.md#从登录到连续重玩) · [真机复测](#真机复测)
 
 玩家断线时换了帐号，重新进入大厅后连打三局。即使每一局都能打开，旧帐号的积分也可能落到新帐号上，或者每退出一局就多留一个订阅。判断恢复成功，要同时看**谁还可以写、哪些数据能读、哪些对象应该已经消失**。
 
 ## 实测与复现
 
-Unity 6000.7.0f1，Windows x64 Mono，GGHotUpdate preview.10、Transport preview.6。[Demo 主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52584985746/job/162711663184) · [逐阶段断言](../工程实践/验证记录/Unity-Demo.json) · [检查契约](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/ci/unity-regression.json)
+Unity 6000.7.0f1，Windows x64 Mono，GGHotUpdate preview.10、Transport preview.6。[Demo 主线作业](https://github.com/gonglei007/GGFramework-Demo/actions/runs/52651229398/job/162958950378) · [逐阶段断言](../工程实践/验证记录/Unity-Demo.json) · [检查契约](https://github.com/gonglei007/GGFramework-Demo/blob/3bbbda9668a1ab2d7ac0aa769851d5afb8083b42/ci/unity-regression.json)
 
 | 同一作业中的检查 | Editor | Windows Player | 怎样查原始记录 |
 |---|---:|---:|---|
-| 启动与运行时协作 | 136 | 136 | 搜索 `-startup`，其中 8 行以 `PASS: Journey ` 开头 |
-| 协程回退启动 | 130 | 130 | [独立检出](../工程实践/验证记录/Unity-Coroutine.json)中核对 Preload Coroutine、Room Coroutine 与商店协程 |
+| 启动与运行时协作 | 148 | 148 | 搜索 `-startup`，其中 8 行以 `PASS: Journey ` 开头 |
+| 协程回退启动 | 142 | 142 | [独立检出](../工程实践/验证记录/Unity-Coroutine.json)中核对 Update Coroutine、Preload Coroutine、Room Coroutine 与商店协程 |
 | 回环加载、热更与发布 | 115 | 115 | 在 `-smoke` 中筛选 Native HTTP loader、Hot update、Release 三组前缀 |
 
-完整依赖下，12 条 `Preload` 断言核对五份大厅资源交接、必需项失败、可选项延迟获取、取消和迟到回调隔离。另有 12 条 `Room` 断言检查房间加载和资源归属。15 条 `Tasks` 断言覆盖共享并发上限、取消、超时重试和回收。独立检出去掉 CsAsync 后，保留这三组检查，改用协程调度，并复核商店图片批次。少掉的 6 条是 CsAsync 专项检查。两种配置来自同一作业。
+启动阶段的 12 条 `Update` 断言覆盖中断续传、摘要变化、显式取消、重试与交接，计入启动行。表中 115 条来自冒烟阶段，单独统计。
+
+完整依赖下，12 条 `Preload` 断言核对五份大厅资源交接、必需项失败、可选项延迟获取、取消和迟到回调隔离。另有 12 条 `Room` 断言检查房间加载和资源归属。15 条 `Tasks` 断言覆盖共享并发上限、取消、超时重试和回收。独立检出去掉 CsAsync 后，保留启动更新与这三组检查，改用协程调度，并复核商店图片批次。少掉的 6 条是 CsAsync 专项检查。两种配置来自同一作业。
 
 完整依赖下另有 6 条以 `PASS: CsAsync ` 开头，检查串行启动、并发上限、按输入顺序交付、主线程单次发布、切页和离开页签时的取消。
 
@@ -73,8 +75,8 @@ Unity 6000.7.0f1，Windows x64 Mono，GGHotUpdate preview.10、Transport preview
 
 本轮 ADB 未发现可用设备。[CI 开发包](../工程实践/验证记录/Android-Demo.json)只验证 ARM64 IL2CPP 打包和内容，设备状态为 `NotRun`。以下步骤供拿到授权测试机后执行。
 
-1. 在同一提交按 [Demo Android 说明](https://github.com/gonglei007/GGFramework-Demo/blob/c5bf0b0c9a2aed2222c46fe258596bbf1c923364/documents/android-regression.md)构建本地开发包。只连一台已授权、未装同名包的单用户 ARM64 实体机。使用文中的 `--physical-usb` 命令，保留本地构建和本次手机报告。
-2. 核对安装摘要，两次进程号与启动标识均须不同。保留应用数据，每轮检查 136 条启动和 115 条热更断言、强停后进程消失，最后核对卸载。任一轮失败都不能只重跑另一轮拼接结果。
+1. 在同一提交按 [Demo Android 说明](https://github.com/gonglei007/GGFramework-Demo/blob/3bbbda9668a1ab2d7ac0aa769851d5afb8083b42/documents/android-regression.md)构建本地开发包。只连一台已授权、未装同名包的单用户 ARM64 实体机。使用文中的 `--physical-usb` 命令，保留本地构建和本次手机报告。
+2. 核对安装摘要，两次进程号与启动标识均须不同。保留应用数据，每轮检查 148 条启动和 115 条热更断言、强停后进程消失，最后核对卸载。任一轮失败都不能只重跑另一轮拼接结果。
 3. 在知识库按[证据登记](../../tools/check/README.md#登记真机复测)预检。CI 构建与本机签名可能不同，登记时使用同机同包的两份记录，需人工复核来源。参见 [DevOps](../../mds/4.生产能力/4.3.3.DevOps.md)。
 
 | 另行验收的情形 | 需要保留的证据 |

@@ -1,5 +1,5 @@
 {
-  "run": "f33f09c4ae6944bd8347c222445636a1",
+  "run": "ce47c2b1a929496e84c2a89d1ad72b5e",
   "unity": "6000.7.0f1",
   "graphics": "Direct3D11",
   "frequency": 24000,
@@ -10,9 +10,9 @@
     {
       "round": 1,
       "capacity": 2,
-      "aStart": 8192,
-      "bStart": 8192,
-      "cAfter": 6144,
+      "aStart": 8704,
+      "bStart": 8704,
+      "cAfter": 5632,
       "bAfter": 14336,
       "active": 2,
       "before": 14336,
@@ -20,7 +20,7 @@
       "held": 14336,
       "partial": 14336,
       "unpaused": 14336,
-      "resumed": 20480,
+      "resumed": 19968,
       "firstGate": "pause",
       "pair": "AB",
       "replaced": "CB",
@@ -49,14 +49,14 @@
       "oldUnloaded": true,
       "nextUnloaded": true,
       "newPlaying": true,
-      "holdSeconds": 0.5009101999999999
+      "holdSeconds": 0.500651
     },
     {
       "round": 2,
       "capacity": 2,
-      "aStart": 8192,
-      "bStart": 8192,
-      "cAfter": 6656,
+      "aStart": 8704,
+      "bStart": 8704,
+      "cAfter": 6144,
       "bAfter": 14848,
       "active": 2,
       "before": 14848,
@@ -64,7 +64,7 @@
       "held": 14848,
       "partial": 14848,
       "unpaused": 14848,
-      "resumed": 20480,
+      "resumed": 19968,
       "firstGate": "focus",
       "pair": "AB",
       "replaced": "CB",
@@ -93,10 +93,10 @@
       "oldUnloaded": true,
       "nextUnloaded": true,
       "newPlaying": true,
-      "holdSeconds": 0.5007650000000003
+      "holdSeconds": 0.5013323000000005
     }
   ],
-  "revision": "c5bf0b0c9a2aed2222c46fe258596bbf1c923364",
-  "startedUtc": "2026-12-29T18:51:34.447888+00:00",
-  "finishedUtc": "2026-12-29T18:51:41.918686+00:00"
+  "revision": "3bbbda9668a1ab2d7ac0aa769851d5afb8083b42",
+  "startedUtc": "2026-12-30T02:21:24.928906+00:00",
+  "finishedUtc": "2026-12-30T02:21:32.500973+00:00"
 }

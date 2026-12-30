@@ -23,6 +23,7 @@ import import_evidence as imports
 import rename_evidence as rename
 import delivery_evidence as delivery
 import candidate_evidence as candidate
+import boot_evidence as boot
 import weak_evidence
 import failure_evidence
 import settlement_evidence
@@ -895,6 +896,15 @@ def render(audit: Audit, root: Path = ROOT) -> str:
                           f"两个 Editor 进程共 {len(checks)} 次观测。换图或只换来源时拦截旧审批。"
                           "新版入库后，含模拟备注的包未替换旧版。重建后只读到一张图。"
                           "使用固定图样和模拟复核记录，未验证模型或授权。与其他 Unity 实验共用一轮 CI。", ""]
+            if (root / boot.RAW).is_file():
+                rows = boot.replay(json.loads((root / boot.RAW).read_bytes()))
+                lines += ["### Unity 客户端启动与退出恢复", "",
+                          link("启动与恢复实测", boot.GUIDE.as_posix()) + " · "
+                          + link("九次观测", boot.RAW.as_posix()) + " · "
+                          + link("作业与范围", item["source"], boot.SCOPE), "",
+                          f"五次启动共 {len(rows)} 个检查点。取消后及退出后共拒收 {rows[-1]['staleRejected']} 次迟到会话。"
+                          f"销毁 {rows[-1]['ownersDestroyed']} 个宿主后，实验对象与订阅均归零。"
+                          "使用受控会话，与完整启动断言共用一轮 CI。", ""]
             guide = journey.GUIDE.as_posix()
             phone = item.get("phone")
             status = ("真机两轮冷启动未执行（`NotRun`）。" if not phone else

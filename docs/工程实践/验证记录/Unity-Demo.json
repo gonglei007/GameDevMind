@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "repository": "gonglei007/GGFramework-Demo",
-  "commit": "c5bf0b0c9a2aed2222c46fe258596bbf1c923364",
+  "commit": "3bbbda9668a1ab2d7ac0aa769851d5afb8083b42",
   "unityVersion": "6000.7.0f1",
   "result": "Passed",
   "stages": [
     {
       "name": "sample-bundles",
-      "startedUtc": "2026-12-29T18:27:59.5161596+00:00",
-      "finishedUtc": "2026-12-29T18:28:40.4460942+00:00",
+      "startedUtc": "2026-12-30T01:57:22.3422849+00:00",
+      "finishedUtc": "2026-12-30T01:58:04.5614330+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
@@ -50,8 +50,8 @@
     },
     {
       "name": "core-editmode",
-      "startedUtc": "2026-12-29T18:29:14.8873594+00:00",
-      "finishedUtc": "2026-12-29T18:30:12.0233610+00:00",
+      "startedUtc": "2026-12-30T01:58:39.7544251+00:00",
+      "finishedUtc": "2026-12-30T01:59:41.8760987+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": true,
@@ -59,8 +59,8 @@
       "reports": [
         {
           "kind": "nunit",
-          "total": 337,
-          "passed": 337,
+          "total": 338,
+          "passed": 338,
           "failed": 0,
           "skipped": 0,
           "inconclusive": 0,
@@ -898,6 +898,10 @@
               "result": "Passed"
             },
             {
+              "name": "GGFramework.Demo.Tests.UguiShowcaseTests.MergedRecoveryRequiresProgressAndHasAHardLimit",
+              "result": "Passed"
+            },
+            {
               "name": "GGFramework.Demo.Tests.UguiShowcaseTests.PageGenerationDropsLateLoadsAfterSwitchingInBothDirections",
               "result": "Passed"
             },
@@ -1414,7 +1418,7 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "76d7867c41ca8669f96db06a6de397908d9529a12662aefa094f391e361bc13e"
+          "rawReportSha256": "1b2df36933846cfa0266a864bbc4f94c89c03acdd517b3241573572a56764d02"
         },
         {
           "kind": "text",
@@ -1479,28 +1483,28 @@
             "UiBatch rejected writes=4096",
             "UiBatch accepted writes=64"
           ],
-          "rawReportSha256": "02d8142d1b43b3806439a4e20f18e737dee7035986cb3b736d691dae7e2a94fe",
+          "rawReportSha256": "7926acfdbf96b49162761568b82b3ae339b699fef12320d5ccdfaa3fdf85859b",
           "timing": {
             "Hz": 10000000,
             "before": [
-              904,
-              1014,
-              1019,
-              1013,
+              978,
               982,
-              985,
-              981,
-              990
+              986,
+              1099,
+              982,
+              986,
+              987,
+              975
             ],
             "after": [
-              193,
-              191,
-              193,
-              194,
-              214,
+              247,
+              202,
+              206,
+              206,
+              205,
+              206,
               208,
-              212,
-              208
+              205
             ]
           }
         }
@@ -1509,8 +1513,8 @@
     },
     {
       "name": "optional-audio-playmode",
-      "startedUtc": "2026-12-29T18:30:46.2424952+00:00",
-      "finishedUtc": "2026-12-29T18:31:05.8007565+00:00",
+      "startedUtc": "2026-12-30T02:00:17.6470203+00:00",
+      "finishedUtc": "2026-12-30T02:00:36.9815470+00:00",
       "exitCode": 0,
       "mode": "nunit",
       "graphicsEnabled": true,
@@ -1585,15 +1589,15 @@
               "result": "Passed"
             }
           ],
-          "rawReportSha256": "b9a3de7db578add66eb017148ecabd91ef970cd85ed4de32367ce2e68efabb2a"
+          "rawReportSha256": "cac8b90ecd05394f78a5b3288e4d76126133dfd37851eca180d6e97b8e21bae8"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "editor-smoke",
-      "startedUtc": "2026-12-29T18:31:39.8409398+00:00",
-      "finishedUtc": "2026-12-29T18:33:07.7750737+00:00",
+      "startedUtc": "2026-12-30T02:01:11.8834048+00:00",
+      "finishedUtc": "2026-12-30T02:02:50.2858397+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2134,240 +2138,240 @@
       "smokeTiming": [
         {
           "phase": "play-mode",
-          "totalMs": 1303,
-          "phaseMs": 1303,
-          "gapMs": 1303,
+          "totalMs": 1515,
+          "phaseMs": 1515,
+          "gapMs": 1515,
           "checks": 0,
           "delta": 0,
-          "leftMs": 98697,
+          "leftMs": 98485,
           "hotMs": 0
         },
         {
           "phase": "core",
-          "totalMs": 2693,
-          "phaseMs": 1389,
-          "gapMs": 1303,
+          "totalMs": 4362,
+          "phaseMs": 2846,
+          "gapMs": 2755,
           "checks": 9,
           "delta": 9,
-          "leftMs": 97307,
+          "leftMs": 95638,
           "hotMs": 0
         },
         {
           "phase": "optional-core",
-          "totalMs": 3616,
-          "phaseMs": 923,
-          "gapMs": 67,
+          "totalMs": 5308,
+          "phaseMs": 947,
+          "gapMs": 119,
           "checks": 21,
           "delta": 12,
-          "leftMs": 99077,
+          "leftMs": 99053,
           "hotMs": 0
         },
         {
           "phase": "shop",
-          "totalMs": 12113,
-          "phaseMs": 8498,
-          "gapMs": 83,
+          "totalMs": 13993,
+          "phaseMs": 8685,
+          "gapMs": 106,
           "checks": 40,
           "delta": 19,
-          "leftMs": 91502,
+          "leftMs": 91315,
           "hotMs": 0
         },
         {
           "phase": "effects",
-          "totalMs": 15798,
-          "phaseMs": 3685,
-          "gapMs": 81,
+          "totalMs": 17794,
+          "phaseMs": 3800,
+          "gapMs": 136,
           "checks": 58,
           "delta": 18,
-          "leftMs": 96315,
+          "leftMs": 96200,
           "hotMs": 0
         },
         {
           "phase": "resources",
-          "totalMs": 15846,
-          "phaseMs": 47,
-          "gapMs": 16,
+          "totalMs": 17846,
+          "phaseMs": 53,
+          "gapMs": 18,
           "checks": 67,
           "delta": 9,
-          "leftMs": 99953,
-          "hotMs": 0
-        },
-        {
-          "phase": "bundles",
-          "totalMs": 15898,
-          "phaseMs": 53,
-          "gapMs": 34,
-          "checks": 69,
-          "delta": 2,
           "leftMs": 99947,
           "hotMs": 0
         },
         {
+          "phase": "bundles",
+          "totalMs": 17948,
+          "phaseMs": 102,
+          "gapMs": 68,
+          "checks": 69,
+          "delta": 2,
+          "leftMs": 99898,
+          "hotMs": 0
+        },
+        {
           "phase": "groups",
-          "totalMs": 15953,
-          "phaseMs": 55,
-          "gapMs": 13,
+          "totalMs": 18014,
+          "phaseMs": 66,
+          "gapMs": 16,
           "checks": 73,
           "delta": 4,
-          "leftMs": 99945,
-          "hotMs": 0
-        },
-        {
-          "phase": "files",
-          "totalMs": 17982,
-          "phaseMs": 2029,
-          "gapMs": 889,
-          "checks": 81,
-          "delta": 8,
-          "leftMs": 97971,
-          "hotMs": 0
-        },
-        {
-          "phase": "dns",
-          "totalMs": 18048,
-          "phaseMs": 66,
-          "gapMs": 18,
-          "checks": 86,
-          "delta": 5,
           "leftMs": 99934,
           "hotMs": 0
         },
         {
+          "phase": "files",
+          "totalMs": 20195,
+          "phaseMs": 2181,
+          "gapMs": 1018,
+          "checks": 81,
+          "delta": 8,
+          "leftMs": 97819,
+          "hotMs": 0
+        },
+        {
+          "phase": "dns",
+          "totalMs": 20274,
+          "phaseMs": 79,
+          "gapMs": 28,
+          "checks": 86,
+          "delta": 5,
+          "leftMs": 99921,
+          "hotMs": 0
+        },
+        {
           "phase": "legacy-http",
-          "totalMs": 19579,
-          "phaseMs": 1531,
-          "gapMs": 397,
+          "totalMs": 21892,
+          "phaseMs": 1618,
+          "gapMs": 459,
           "checks": 94,
           "delta": 8,
-          "leftMs": 98469,
+          "leftMs": 98382,
           "hotMs": 0
         },
         {
           "phase": "legacy-download",
-          "totalMs": 29578,
-          "phaseMs": 9999,
-          "gapMs": 888,
+          "totalMs": 32037,
+          "phaseMs": 10145,
+          "gapMs": 1034,
           "checks": 99,
           "delta": 5,
-          "leftMs": 90001,
+          "leftMs": 89855,
           "hotMs": 0
         },
         {
           "phase": "legacy-package",
-          "totalMs": 42167,
-          "phaseMs": 12589,
-          "gapMs": 18,
+          "totalMs": 44666,
+          "phaseMs": 12629,
+          "gapMs": 24,
           "checks": 104,
           "delta": 5,
-          "leftMs": 87411,
+          "leftMs": 87371,
           "hotMs": 0
         },
         {
           "phase": "hot-update",
-          "totalMs": 68907,
-          "phaseMs": 26740,
-          "gapMs": 3891,
+          "totalMs": 75456,
+          "phaseMs": 30790,
+          "gapMs": 4746,
           "checks": 219,
           "delta": 115,
-          "leftMs": 99807,
-          "hotMs": 26546
+          "leftMs": 99774,
+          "hotMs": 30564
         },
         {
           "phase": "budget",
-          "totalMs": 68953,
-          "phaseMs": 46,
-          "gapMs": 22,
+          "totalMs": 75510,
+          "phaseMs": 53,
+          "gapMs": 27,
           "checks": 230,
           "delta": 11,
-          "leftMs": 99954,
-          "hotMs": 26546
+          "leftMs": 99947,
+          "hotMs": 30564
         },
         {
           "phase": "navigation",
-          "totalMs": 69058,
-          "phaseMs": 105,
-          "gapMs": 40,
+          "totalMs": 75651,
+          "phaseMs": 141,
+          "gapMs": 62,
           "checks": 238,
           "delta": 8,
-          "leftMs": 99895,
-          "hotMs": 26546
+          "leftMs": 99859,
+          "hotMs": 30564
         },
         {
           "phase": "channel",
-          "totalMs": 69089,
-          "phaseMs": 31,
-          "gapMs": 14,
+          "totalMs": 75687,
+          "phaseMs": 36,
+          "gapMs": 18,
           "checks": 245,
           "delta": 7,
-          "leftMs": 99969,
-          "hotMs": 26546
+          "leftMs": 99964,
+          "hotMs": 30564
         },
         {
           "phase": "auth",
-          "totalMs": 69339,
-          "phaseMs": 250,
-          "gapMs": 12,
+          "totalMs": 75996,
+          "phaseMs": 309,
+          "gapMs": 16,
           "checks": 252,
           "delta": 7,
-          "leftMs": 99750,
-          "hotMs": 26546
+          "leftMs": 99691,
+          "hotMs": 30564
         },
         {
           "phase": "ownership",
-          "totalMs": 69524,
-          "phaseMs": 185,
-          "gapMs": 17,
+          "totalMs": 76198,
+          "phaseMs": 203,
+          "gapMs": 18,
           "checks": 257,
           "delta": 5,
-          "leftMs": 99815,
-          "hotMs": 26546
+          "leftMs": 99797,
+          "hotMs": 30564
         },
         {
           "phase": "websocket",
-          "totalMs": 71215,
-          "phaseMs": 1691,
-          "gapMs": 15,
+          "totalMs": 77903,
+          "phaseMs": 1704,
+          "gapMs": 14,
           "checks": 264,
           "delta": 7,
-          "leftMs": 98309,
-          "hotMs": 26546
+          "leftMs": 98296,
+          "hotMs": 30564
         },
         {
           "phase": "http",
-          "totalMs": 71608,
-          "phaseMs": 393,
-          "gapMs": 10,
+          "totalMs": 78305,
+          "phaseMs": 403,
+          "gapMs": 16,
           "checks": 271,
           "delta": 7,
-          "leftMs": 99607,
-          "hotMs": 26546
+          "leftMs": 99597,
+          "hotMs": 30564
         },
         {
           "phase": "lua",
-          "totalMs": 71612,
+          "totalMs": 78310,
           "phaseMs": 4,
           "gapMs": 4,
           "checks": 272,
           "delta": 1,
           "leftMs": 99996,
-          "hotMs": 26546
+          "hotMs": 30564
         },
         {
           "phase": "complete",
-          "totalMs": 71612,
+          "totalMs": 78310,
           "phaseMs": 1,
           "gapMs": 1,
           "checks": 272,
           "delta": 0,
           "leftMs": 99999,
-          "hotMs": 26546
+          "hotMs": 30564
         }
       ]
     },
     {
       "name": "editor-lifecycle",
-      "startedUtc": "2026-12-29T18:33:41.9369877+00:00",
-      "finishedUtc": "2026-12-29T18:34:03.7706253+00:00",
+      "startedUtc": "2026-12-30T02:03:25.3847437+00:00",
+      "finishedUtc": "2026-12-30T02:03:48.6569458+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
@@ -2607,17 +2611,29 @@
     },
     {
       "name": "editor-startup",
-      "startedUtc": "2026-12-29T18:34:37.6177046+00:00",
-      "finishedUtc": "2026-12-29T18:35:22.0058807+00:00",
+      "startedUtc": "2026-12-30T02:04:23.8665397+00:00",
+      "finishedUtc": "2026-12-30T02:05:16.3946778+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": true,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 136,
+          "passedAssertions": 148,
           "assertions": [
             "PASS: Default entry opens ClientStartup alone before choosing a mode",
+            "PASS: Update Interrupted transfer leaves a half file without publishing",
+            "PASS: Update CsAsync runs restore upgrade and read in order",
+            "PASS: Update Retry receives only the remaining bytes over HTTP Range",
+            "PASS: Update Verified table is reused without another payload request",
+            "PASS: Update Committed release clears the partial and hands off one coherent runtime",
+            "PASS: Update Reopening a current release downloads no payload",
+            "PASS: Update Changed digest starts a fresh file without an old prefix",
+            "PASS: Update Origin ignoring Range safely replaces the partial",
+            "PASS: Update One transient 503 uses one transport retry",
+            "PASS: Update Live byte progress is visible before activation",
+            "PASS: Update Explicit cancellation never falls back or publishes",
+            "PASS: Update Immediate retry drains the previous writer and ignores late callbacks",
             "PASS: Startup activates and reads v2",
             "PASS: Normal startup enters the lobby",
             "PASS: Offline startup skips game-server authentication",
@@ -2757,6 +2773,18 @@
           "requiredEvidence": [
             "Default entry opens ClientStartup alone before choosing a mode",
             "Startup activates and reads v2",
+            "Update Interrupted transfer leaves a half file without publishing",
+            "Update CsAsync runs restore upgrade and read in order",
+            "Update Retry receives only the remaining bytes over HTTP Range",
+            "Update Verified table is reused without another payload request",
+            "Update Committed release clears the partial and hands off one coherent runtime",
+            "Update Reopening a current release downloads no payload",
+            "Update Changed digest starts a fresh file without an old prefix",
+            "Update Origin ignoring Range safely replaces the partial",
+            "Update One transient 503 uses one transport retry",
+            "Update Live byte progress is visible before activation",
+            "Update Explicit cancellation never falls back or publishes",
+            "Update Immediate retry drains the previous writer and ignores late callbacks",
             "Preload CsAsync delivers all five lobby resources",
             "Preload Lobby reuses home shop and effect data without a second read",
             "Preload Inventory borrows the handed off page",
@@ -2892,15 +2920,15 @@
             "Journey Battle 3 ends once and returns all round resources",
             "Journey Three rounds keep one live subscription and the lobby baseline"
           ],
-          "rawReportSha256": "29291bf1b86f3b87fbefaeef2adbe5d7513d3739396989da43c798fcb4c5e244"
+          "rawReportSha256": "e862e8c6143edd8f0bd632dbaa928f99ebf3771558fd7c6373b85389735f5a25"
         }
       ],
       "producedFiles": []
     },
     {
       "name": "windows-player-build",
-      "startedUtc": "2026-12-29T18:35:56.1868608+00:00",
-      "finishedUtc": "2026-12-29T18:37:15.4677164+00:00",
+      "startedUtc": "2026-12-30T02:05:51.6850410+00:00",
+      "finishedUtc": "2026-12-30T02:07:17.9833064+00:00",
       "exitCode": 0,
       "mode": "method",
       "graphicsEnabled": false,
@@ -2914,8 +2942,8 @@
     },
     {
       "name": "player-smoke",
-      "startedUtc": "2026-12-29T18:37:49.3666631+00:00",
-      "finishedUtc": "2026-12-29T18:39:15.0167959+00:00",
+      "startedUtc": "2026-12-30T02:07:52.5666368+00:00",
+      "finishedUtc": "2026-12-30T02:09:19.2313320+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": true,
@@ -3455,8 +3483,8 @@
     },
     {
       "name": "player-ugui",
-      "startedUtc": "2026-12-29T18:39:15.0211287+00:00",
-      "finishedUtc": "2026-12-29T18:39:19.5494505+00:00",
+      "startedUtc": "2026-12-30T02:09:19.2356294+00:00",
+      "finishedUtc": "2026-12-30T02:09:23.7172915+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": true,
@@ -3496,8 +3524,8 @@
     },
     {
       "name": "player-lifecycle",
-      "startedUtc": "2026-12-29T18:39:19.5539763+00:00",
-      "finishedUtc": "2026-12-29T18:39:24.3287272+00:00",
+      "startedUtc": "2026-12-30T02:09:23.7213133+00:00",
+      "finishedUtc": "2026-12-30T02:09:28.4584182+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
@@ -3579,17 +3607,29 @@
     },
     {
       "name": "player-startup",
-      "startedUtc": "2026-12-29T18:39:24.3349726+00:00",
-      "finishedUtc": "2026-12-29T18:39:41.9882191+00:00",
+      "startedUtc": "2026-12-30T02:09:28.4627389+00:00",
+      "finishedUtc": "2026-12-30T02:09:48.1309895+00:00",
       "exitCode": 0,
       "mode": "player",
       "graphicsEnabled": false,
       "reports": [
         {
           "kind": "text",
-          "passedAssertions": 136,
+          "passedAssertions": 148,
           "assertions": [
             "PASS: Default entry opens ClientStartup alone before choosing a mode",
+            "PASS: Update Interrupted transfer leaves a half file without publishing",
+            "PASS: Update CsAsync runs restore upgrade and read in order",
+            "PASS: Update Retry receives only the remaining bytes over HTTP Range",
+            "PASS: Update Verified table is reused without another payload request",
+            "PASS: Update Committed release clears the partial and hands off one coherent runtime",
+            "PASS: Update Reopening a current release downloads no payload",
+            "PASS: Update Changed digest starts a fresh file without an old prefix",
+            "PASS: Update Origin ignoring Range safely replaces the partial",
+            "PASS: Update One transient 503 uses one transport retry",
+            "PASS: Update Live byte progress is visible before activation",
+            "PASS: Update Explicit cancellation never falls back or publishes",
+            "PASS: Update Immediate retry drains the previous writer and ignores late callbacks",
             "PASS: Startup activates and reads v2",
             "PASS: Normal startup enters the lobby",
             "PASS: Offline startup skips game-server authentication",
@@ -3729,6 +3769,18 @@
           "requiredEvidence": [
             "Default entry opens ClientStartup alone before choosing a mode",
             "Startup activates and reads v2",
+            "Update Interrupted transfer leaves a half file without publishing",
+            "Update CsAsync runs restore upgrade and read in order",
+            "Update Retry receives only the remaining bytes over HTTP Range",
+            "Update Verified table is reused without another payload request",
+            "Update Committed release clears the partial and hands off one coherent runtime",
+            "Update Reopening a current release downloads no payload",
+            "Update Changed digest starts a fresh file without an old prefix",
+            "Update Origin ignoring Range safely replaces the partial",
+            "Update One transient 503 uses one transport retry",
+            "Update Live byte progress is visible before activation",
+            "Update Explicit cancellation never falls back or publishes",
+            "Update Immediate retry drains the previous writer and ignores late callbacks",
             "Preload CsAsync delivers all five lobby resources",
             "Preload Lobby reuses home shop and effect data without a second read",
             "Preload Inventory borrows the handed off page",
@@ -3864,16 +3916,16 @@
             "Journey Battle 3 ends once and returns all round resources",
             "Journey Three rounds keep one live subscription and the lobby baseline"
           ],
-          "rawReportSha256": "29291bf1b86f3b87fbefaeef2adbe5d7513d3739396989da43c798fcb4c5e244"
+          "rawReportSha256": "e862e8c6143edd8f0bd632dbaa928f99ebf3771558fd7c6373b85389735f5a25"
         }
       ],
       "producedFiles": []
     }
   ],
   "environment": {
+    "architecture": "X64",
     "batchmode": true,
-    "os": "Microsoft Windows 10.0.26300",
     "editorProductVersion": "6000.7.0f1_ea2b73bb28cf",
-    "architecture": "X64"
+    "os": "Microsoft Windows 10.0.26300"
   }
 }
