@@ -136,6 +136,8 @@ jobs:
         run: python -m unittest discover -s 'code/gamedevmind/4.生产能力/4.2.2.工具开发与应用/asset_delivery' -p 'test_build.py' -v
       - name: Verify resource loader contract
         run: python -m unittest discover -s 'code/gamedevmind/4.生产能力/4.2.2.工具开发与应用/asset_delivery' -p 'test_loader.py' -v
+      - name: Verify local update fixtures, activation and rollback
+        run: python -m unittest discover -s 'code/gamedevmind/6.运营能力/6.2.3.产品热更新/hotupdate_client' -p 'test_release.py' -v
       - name: Verify support reproducer
         run: python -m unittest discover -s 'code/gamedevmind/4.生产能力/4.2.2.工具开发与应用/asset_delivery' -p 'test_support.py' -v
       - name: Verify skill acceptance matrix

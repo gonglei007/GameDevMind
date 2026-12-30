@@ -58,6 +58,22 @@ class EngineeringRouteTests(TestCase):
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
 
+    def test_asset_delivery_round_trip(self):
+        guide = self.root / "docs/工程专题/可靠热更新.md"
+        steps = self.destinations(guide)
+        for number in ("4.1.1", "5.1.3", "4.2.2", "4.3.1", "4.1.4",
+                       "1.1.6", "4.3.3", "5.3.2", "6.2.3"):
+            with self.subTest(topic=number):
+                topic, = (self.root / "mds").glob(f"*/{number}.*.md")
+                self.assertTrue(any(path == topic and anchor for path, anchor in steps))
+                self.assertIn(guide, {path for path, _ in self.destinations(topic)})
+        lab = self.root / "code/gamedevmind/6.运营能力/6.2.3.产品热更新/hotupdate_client"
+        for name in ("release_drill.py", "test_release.py"):
+            self.assertIn((lab / name, ""), steps)
+        entries = self.destinations(self.root / "mds/阅读说明.md")
+        for section in ("从源文件追到旧窗口", "亲手切换一次商店版本"):
+            self.assertIn((guide, section), entries)
+
     def test_client_scope_route_and_loader_case(self):
         guide = self.root / "docs/工程专题/Unity实现替换与作用域隔离实测.md"
         topic = self.root / "mds/4.生产能力/4.3.1.快速开发框架.md"

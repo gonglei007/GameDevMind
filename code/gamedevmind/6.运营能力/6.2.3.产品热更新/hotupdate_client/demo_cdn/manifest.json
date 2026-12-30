@@ -3,13 +3,13 @@
   "files": [
     {
       "path": "config/game.json",
-      "md5": "af5597c29467a96523a70787c319f4db",
-      "size": 7
+      "md5": "b1946ac92492d2347c6235b4d2611184",
+      "size": 6
     },
     {
       "path": "lua/main.lua",
-      "md5": "af5597c29467a96523a70787c319f4db",
-      "size": 7
+      "md5": "b1946ac92492d2347c6235b4d2611184",
+      "size": 6
     }
   ]
 }
