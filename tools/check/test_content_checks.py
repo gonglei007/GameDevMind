@@ -39,7 +39,7 @@ class EngineeringRouteTests(TestCase):
                 self.assertGreaterEqual(len({p.parent for p in topics}), 2)
                 self.assertTrue(any((page, "") in self.destinations(p) for p in topics))
                 expected = {
-                    "游戏服务器架构与故障恢复": {"2.2.2", "2.2.3", "3.1.4", "3.2.1", "3.2.4",
+                    "游戏服务器架构与故障恢复": {"2.2.2", "2.2.3", "3.1.4", "3.2.1", "3.2.3", "3.2.4",
                                            "3.2.5", "6.1.1", "6.1.2", "6.1.5"},
                     "战斗交互与回放": {"3.1.7", "3.1.2", "3.3.1", "3.3.4", "3.3.2", "2.1.5", "2.1.2", "3.3.3"},
                     "技能资源生产与交付": {"4.1.1", "4.1.2", "4.2.1", "4.2.2", "4.3.1", "4.3.2",
@@ -57,6 +57,22 @@ class EngineeringRouteTests(TestCase):
                     self.assertEqual(expected, {".".join(p.name.split(".")[:3]) for p in topics})
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
+
+    def test_cross_region_restore_round_trip(self):
+        guide = self.root / "docs/工程专题/游戏服务器架构与故障恢复.md"
+        steps = self.destinations(guide)
+        for number in ("2.2.2", "2.2.3", "3.2.1", "3.2.3", "3.2.4", "3.2.5", "6.1.2", "6.1.5"):
+            with self.subTest(topic=number):
+                topic, = (self.root / "mds").glob(f"*/{number}.*.md")
+                self.assertTrue(any(path == topic and anchor for path, anchor in steps))
+                self.assertIn((guide, "从应发查到实收"), self.destinations(topic))
+        lab = self.root / "code/gamedevmind/3.研发能力/3.2.5.服务端业务架构/reconcile"
+        for name in ("drill.py", "test_drill.py"):
+            self.assertIn((lab / name, ""), steps)
+        reading = self.destinations(self.root / "mds/阅读说明.md")
+        self.assertIn((guide, "从应发查到实收"), reading)
+        for links in (reading, self.destinations(self.root / "cases/cross-region-rewards.md")):
+            self.assertIn((guide, "亲手恢复一份落后的角色库"), links)
 
     def test_asset_delivery_round_trip(self):
         guide = self.root / "docs/工程专题/可靠热更新.md"

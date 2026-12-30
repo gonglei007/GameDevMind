@@ -98,6 +98,8 @@ jobs:
         run: python -m unittest discover -s 'code/gamedevmind/6.运营能力/6.1.2.数据存储/recovery' -p 'test_*.py' -v
       - name: Verify cross-region reward delivery
         run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.5.服务端业务架构/settlement' -p 'test_*.py' -v
+      - name: Verify cross-region restore and receipt audit
+        run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.5.服务端业务架构/reconcile' -p 'test_*.py' -v
       - name: Verify release acceptance decisions
         run: python -m unittest discover -s 'code/artile-sample-code/05-management/06-qa' -p 'test_*.py' -v
       - name: Verify room admission and recovery
