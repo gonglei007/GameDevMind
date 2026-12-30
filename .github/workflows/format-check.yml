@@ -94,6 +94,8 @@ jobs:
         run: python -m unittest discover -s 'code/gamedevmind/4.生产能力/4.2.3.游戏数据文件/excel_to_json' -p 'test_*.py' -v
       - name: Verify payment fulfillment and reconciliation
         run: python -m unittest discover -s 'code/artile-sample-code/06-operations/06-payment' -p 'test_*.py' -v
+      - name: Verify login switch, order retries and payment recovery
+        run: python -m unittest discover -s 'code/gamedevmind/6.运营能力/6.3.2.帐号与支付/checkout' -p 'test_*.py' -v
       - name: Verify backup restore and compensation
         run: python -m unittest discover -s 'code/gamedevmind/6.运营能力/6.1.2.数据存储/recovery' -p 'test_*.py' -v
       - name: Verify cross-region reward delivery

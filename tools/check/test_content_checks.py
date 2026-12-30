@@ -58,6 +58,21 @@ class EngineeringRouteTests(TestCase):
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
 
+    def test_checkout_round_trip(self):
+        guide = self.root / "docs/工程专题/登录与支付.md"
+        steps = self.destinations(guide)
+        for number in ("3.3.5", "3.1.7", "3.1.4", "3.2.5", "6.3.3", "6.3.2", "2.2.2", "6.2.1"):
+            with self.subTest(topic=number):
+                topic, = (self.root / "mds").glob(f"*/{number}.*.md")
+                self.assertTrue(any(path == topic and anchor for path, anchor in steps))
+                self.assertIn((guide, "从登录追到到账"), self.destinations(topic))
+        lab = self.root / "code/gamedevmind/6.运营能力/6.3.2.帐号与支付/checkout"
+        for name in ("checkout.py", "test_checkout.py"):
+            self.assertIn((lab / name, ""), steps)
+        self.assertIn((guide, "从登录追到到账"), self.destinations(self.root / "mds/阅读说明.md"))
+        for entry in ("mds/阅读说明.md", "cases/payment-duplicate-delivery.md"):
+            self.assertIn((guide, "换号后补查一笔订单"), self.destinations(self.root / entry))
+
     def test_cross_region_restore_round_trip(self):
         guide = self.root / "docs/工程专题/游戏服务器架构与故障恢复.md"
         steps = self.destinations(guide)
