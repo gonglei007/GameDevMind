@@ -33,7 +33,7 @@ class EngineeringRouteTests(TestCase):
                      "游戏商业化与变现", "游戏安全与合规", "游戏测试与质量保障", "游戏项目管理与团队协作",
                      "游戏研发工具链与自动化交付", "游戏运维与故障应急", "游戏数据分析与用户增长",
                      "游戏发行与市场推广", "游戏出海与全球化运营", "游戏社区运营与玩家服务",
-                     "游戏产品全生命周期管理"):
+                     "游戏产品全生命周期管理", "游戏策划与核心玩法设计"):
             with self.subTest(name=name):
                 page = folder / f"{name}.md"
                 self.assertIn((page, ""), entries)
@@ -43,6 +43,8 @@ class EngineeringRouteTests(TestCase):
                 self.assertGreaterEqual(len({p.parent for p in topics}), 2)
                 self.assertTrue(any((page, "") in self.destinations(p) for p in topics))
                 expected = {
+                    "游戏策划与核心玩法设计": {"1.3.1", "2.1.3", "2.3.4", "3.3.3",
+                                             "4.2.1", "4.2.3", "5.3.1", "6.2.2"},
                     "游戏产品全生命周期管理": {"5.1.1", "5.2.2", "5.3.1", "5.3.2", "5.3.6",
                                               "6.1.2", "6.2.7", "6.3.4"},
                     "游戏社区运营与玩家服务": {"3.2.5", "3.3.3", "4.3.2", "5.2.2", "5.3.4",
@@ -87,6 +89,23 @@ class EngineeringRouteTests(TestCase):
                     self.assertEqual(expected, {".".join(p.name.split(".")[:3]) for p in topics})
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
+
+    def test_core_gameplay_round_trip(self):
+        guide = self.root / "docs/工程专题/游戏策划与核心玩法设计.md"
+        steps = self.destinations(guide)
+        for path, anchor in steps:
+            if path.parent.parent == self.root / "mds":
+                self.assertTrue(anchor, path.name)
+                self.assertIn((guide, ""), self.destinations(path))
+        lab = self.root / "code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/beacon_design"
+        for name in ("beacon.py", "test_beacon.py"):
+            self.assertIn((lab / name, ""), steps)
+        for page in ("cases/weighted-detour.md", "cases/config-duplicate-id.md", "cases/modal-tap.md",
+                     "docs/工程专题/游戏产品全生命周期管理.md", "mds/阅读说明.md"):
+            self.assertIn((guide, "试玩雾港点灯"), self.destinations(self.root / page))
+        for page in ("docs/工程专题/战斗交互与回放.md", "docs/工程专题/游戏数据分析与用户增长.md", "mds/阅读说明.md"):
+            self.assertIn((guide, "从创意到迭代验证"), self.destinations(self.root / page))
+        self.assertIn((guide, ""), self.destinations(self.root / "mds/3.研发能力/3.3.业务层功能.md"))
 
     def test_product_lifecycle_round_trip(self):
         guide = self.root / "docs/工程专题/游戏产品全生命周期管理.md"
