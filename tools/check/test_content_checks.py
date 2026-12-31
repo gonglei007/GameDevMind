@@ -33,7 +33,7 @@ class EngineeringRouteTests(TestCase):
                      "游戏商业化与变现", "游戏安全与合规", "游戏测试与质量保障", "游戏项目管理与团队协作",
                      "游戏研发工具链与自动化交付", "游戏运维与故障应急", "游戏数据分析与用户增长",
                      "游戏发行与市场推广", "游戏出海与全球化运营", "游戏社区运营与玩家服务",
-                     "游戏产品全生命周期管理", "游戏策划与核心玩法设计"):
+                     "游戏产品全生命周期管理", "游戏策划与核心玩法设计", "游戏美术设计与资源制作"):
             with self.subTest(name=name):
                 page = folder / f"{name}.md"
                 self.assertIn((page, ""), entries)
@@ -43,6 +43,8 @@ class EngineeringRouteTests(TestCase):
                 self.assertGreaterEqual(len({p.parent for p in topics}), 2)
                 self.assertTrue(any((page, "") in self.destinations(p) for p in topics))
                 expected = {
+                    "游戏美术设计与资源制作": {"2.1.1", "2.1.5", "3.1.2", "3.1.5",
+                                             "3.3.2", "4.1.1", "5.1.1", "5.1.3"},
                     "游戏策划与核心玩法设计": {"1.3.1", "2.1.3", "2.3.4", "3.3.3",
                                              "4.2.1", "4.2.3", "5.3.1", "6.2.2"},
                     "游戏产品全生命周期管理": {"5.1.1", "5.2.2", "5.3.1", "5.3.2", "5.3.6",
@@ -89,6 +91,27 @@ class EngineeringRouteTests(TestCase):
                     self.assertEqual(expected, {".".join(p.name.split(".")[:3]) for p in topics})
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
+
+    def test_harbor_art_round_trip(self):
+        guide = self.root / "docs/工程专题/游戏美术设计与资源制作.md"
+        steps = self.destinations(guide)
+        for path, anchor in steps:
+            if path.parent.parent == self.root / "mds":
+                self.assertTrue(anchor, path.name)
+                self.assertIn((guide, ""), self.destinations(path))
+        lab = self.root / "code/gamedevmind/4.生产能力/4.1.1.数字内容生产/harbor_art"
+        for name in ("render.py", "verify.py", "test_harbor.py", "HarborCapture.cs",
+                     "Facets.shader", "capture.json", "concept-prompt.txt"):
+            self.assertIn((lab / name, ""), steps)
+        for name in ("concept.png", "frames/unlit.png", "frames/busy.png", "frames/lit.png", "frames/low.png"):
+            self.assertIn(f"](../../{(lab / name).relative_to(self.root).as_posix()})",
+                          guide.read_text(encoding="utf-8"))
+        for page in ("cases/dark-edge.md", "cases/rig-impact.md", "cases/effect-replay.md",
+                     "cases/asset-dependency.md", "docs/工程专题/Unity客户端性能与渲染实测.md", "mds/阅读说明.md"):
+            self.assertIn((guide, "复现雾港画面"), self.destinations(self.root / page))
+        for page in ("docs/工程专题/游戏策划与核心玩法设计.md", "docs/工程专题/技能资源生产与交付.md", "mds/阅读说明.md"):
+            self.assertIn((guide, "从风格定位到引擎落地"), self.destinations(self.root / page))
+        self.assertIn((guide, ""), self.destinations(self.root / "mds/4.生产能力/4.1.游戏生产.md"))
 
     def test_core_gameplay_round_trip(self):
         guide = self.root / "docs/工程专题/游戏策划与核心玩法设计.md"

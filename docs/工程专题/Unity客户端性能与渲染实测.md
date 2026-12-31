@@ -4,6 +4,8 @@
 
 [工程专题](README.md) · [性能排查](性能排查.md) · [Demo 复现步骤](https://github.com/gonglei007/GGFramework-Demo/blob/3bbbda9668a1ab2d7ac0aa769851d5afb8083b42/documents/player-performance.md) · [运行证据](../工程实践/GGFramework工程验证.md#性能与渲染对照)
 
+若要验证降级后还能否看清玩法状态，可[复现雾港画面](游戏美术设计与资源制作.md#复现雾港画面)，比较两档灯室轮廓。
+
 把由 384 个静态方块组成的网格从 384 次绘制合到 1 次，玩家能看出更流畅吗？先对照两张图。上图测量主线程做完指定工作花了多久，下图测量从本次工作开始到下一次协程恢复的时间。两者重叠，不能相加。
 
 ![同一 Player 内四组工作段中位数与帧间隔 P95 对照，两图各自从零起算](../../images/benchmarks/player-comparison.svg)

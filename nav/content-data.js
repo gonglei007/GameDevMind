@@ -535,7 +535,8 @@ const DOCS = [
     "c": 4,
     "l": 2,
     "r": "客户端",
-    "parent": "mds/4.生产能力/4.1.游戏生产.md"
+    "parent": "mds/4.生产能力/4.1.游戏生产.md",
+    "code": "code/gamedevmind/4.生产能力/4.1.1.数字内容生产/"
   },
   {
     "t": "AI助力游戏生产",
