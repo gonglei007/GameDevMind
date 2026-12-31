@@ -30,7 +30,7 @@ class EngineeringRouteTests(TestCase):
                      "游戏服务器架构与故障恢复", "战斗交互与回放", "技能资源生产与交付",
                      "活动热修与发布决策", "跨区活动运营与复盘", "小地图点选与切场验收",
                      "房间结算与退场排障", "游戏经济与成长", "游戏社交与多人协作", "活动投放与效果分析",
-                     "游戏商业化与变现", "游戏安全与合规"):
+                     "游戏商业化与变现", "游戏安全与合规", "游戏测试与质量保障"):
             with self.subTest(name=name):
                 page = folder / f"{name}.md"
                 self.assertIn((page, ""), entries)
@@ -40,6 +40,8 @@ class EngineeringRouteTests(TestCase):
                 self.assertGreaterEqual(len({p.parent for p in topics}), 2)
                 self.assertTrue(any((page, "") in self.destinations(p) for p in topics))
                 expected = {
+                    "游戏测试与质量保障": {"3.1.3", "3.1.6", "3.2.3", "4.3.3", "5.1.1", "5.2.1",
+                                        "5.2.2", "5.3.2", "6.3.3"},
                     "游戏安全与合规": {"3.3.5", "5.2.2", "6.1.2", "6.2.1", "6.3.1", "6.3.2", "6.3.3", "6.3.4"},
                     "游戏商业化与变现": {"3.1.6", "3.1.7", "4.2.3", "5.2.2", "6.2.1", "6.2.2",
                                       "6.2.7", "6.3.2", "6.3.3"},
@@ -66,6 +68,21 @@ class EngineeringRouteTests(TestCase):
                     self.assertEqual(expected, {".".join(p.name.split(".")[:3]) for p in topics})
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
+
+    def test_game_quality_round_trip(self):
+        guide = self.root / "docs/工程专题/游戏测试与质量保障.md"
+        steps = self.destinations(guide)
+        for path, anchor in steps:
+            if path.parent.parent == self.root / "mds":
+                self.assertTrue(anchor, path.name)
+        lab = self.root / "code/gamedevmind/5.管理能力/5.2.2.产品质量管理/quality_gate"
+        for name in ("inventory_gate.py", "test_inventory_gate.py"):
+            self.assertIn((lab / name, ""), steps)
+        for page in ("cases/release-acceptance.md", "docs/工程专题/性能排查.md", "mds/阅读说明.md"):
+            self.assertIn((guide, "重放三个候选版本"), self.destinations(self.root / page))
+        for page in ("docs/工程专题/上线准备.md", "mds/阅读说明.md"):
+            self.assertIn((guide, "从需求到发布验收"), self.destinations(self.root / page))
+        self.assertIn((guide, ""), self.destinations(self.root / "mds/5.管理能力/5.2.质量保障.md"))
 
     def test_safety_round_trip(self):
         guide = self.root / "docs/工程专题/游戏安全与合规.md"

@@ -119,6 +119,12 @@ jobs:
         run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery' -p 'test_network.py' -v
       - name: Verify consumer backlog and recovery alarms
         run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery' -p 'test_operations.py' -v
+      - name: Verify game QA and inventory migration
+        working-directory: code/gamedevmind/5.管理能力/5.2.2.产品质量管理/quality_gate
+        run: |
+          python -m unittest test_inventory_gate -v
+          python inventory_gate.py
+
       - name: Verify game safety and compliance review
         working-directory: code/gamedevmind/6.运营能力/6.3.1.游戏安全/safety_review
         run: |
