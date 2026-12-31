@@ -1,0 +1,54 @@
+{
+  "trials": [
+    {
+      "id": "discrete",
+      "ms": 20,
+      "count": 1
+    },
+    {
+      "id": "continuous",
+      "ms": 20,
+      "count": 1
+    },
+    {
+      "id": "substeps",
+      "ms": 2,
+      "count": 10
+    },
+    {
+      "id": "slide",
+      "ms": 20,
+      "count": 1
+    },
+    {
+      "id": "bounce",
+      "ms": 20,
+      "count": 1
+    },
+    {
+      "id": "light",
+      "ms": 20,
+      "count": 1
+    },
+    {
+      "id": "heavy",
+      "ms": 20,
+      "count": 1
+    },
+    {
+      "id": "push",
+      "ms": 20,
+      "count": 10
+    },
+    {
+      "id": "fine",
+      "ms": 10,
+      "count": 20
+    },
+    {
+      "id": "controller",
+      "ms": 0,
+      "count": 1
+    }
+  ]
+}
