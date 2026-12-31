@@ -30,7 +30,8 @@ class EngineeringRouteTests(TestCase):
                      "游戏服务器架构与故障恢复", "战斗交互与回放", "技能资源生产与交付",
                      "活动热修与发布决策", "跨区活动运营与复盘", "小地图点选与切场验收",
                      "房间结算与退场排障", "游戏经济与成长", "游戏社交与多人协作", "活动投放与效果分析",
-                     "游戏商业化与变现", "游戏安全与合规", "游戏测试与质量保障", "游戏项目管理与团队协作"):
+                     "游戏商业化与变现", "游戏安全与合规", "游戏测试与质量保障", "游戏项目管理与团队协作",
+                     "游戏研发工具链与自动化交付"):
             with self.subTest(name=name):
                 page = folder / f"{name}.md"
                 self.assertIn((page, ""), entries)
@@ -40,6 +41,8 @@ class EngineeringRouteTests(TestCase):
                 self.assertGreaterEqual(len({p.parent for p in topics}), 2)
                 self.assertTrue(any((page, "") in self.destinations(p) for p in topics))
                 expected = {
+                    "游戏研发工具链与自动化交付": {"2.3.1", "2.3.2", "4.1.1", "4.2.2", "4.2.3",
+                                                "4.3.3", "5.1.3", "5.3.2", "6.2.3"},
                     "游戏项目管理与团队协作": {"3.1.4", "5.1.1", "5.2.3", "5.3.1", "5.3.2", "5.3.3",
                                             "5.3.4", "5.3.5", "5.3.6"},
                     "游戏测试与质量保障": {"3.1.3", "3.1.6", "3.2.3", "4.3.3", "5.1.1", "5.2.1",
@@ -70,6 +73,22 @@ class EngineeringRouteTests(TestCase):
                     self.assertEqual(expected, {".".join(p.name.split(".")[:3]) for p in topics})
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
+
+    def test_channel_delivery_round_trip(self):
+        guide = self.root / "docs/工程专题/游戏研发工具链与自动化交付.md"
+        steps = self.destinations(guide)
+        for path, anchor in steps:
+            if path.parent.parent == self.root / "mds":
+                self.assertTrue(anchor, path.name)
+        lab = self.root / "code/gamedevmind/4.生产能力/4.3.3.DevOps/channel_delivery"
+        for name in ("deliver.py", "test_deliver.py"):
+            self.assertIn((lab / name, ""), steps)
+        for page in ("cases/asset-dependency.md", "cases/build-preserve.md", "cases/hot-release-fallback.md",
+                     "docs/工程专题/可靠热更新.md", "mds/阅读说明.md"):
+            self.assertIn((guide, "重放双渠道交付"), self.destinations(self.root / page))
+        for page in ("docs/工程专题/技能资源生产与交付.md", "mds/阅读说明.md"):
+            self.assertIn((guide, "从开发工具到发布部署"), self.destinations(self.root / page))
+        self.assertIn((guide, ""), self.destinations(self.root / "mds/4.生产能力/4.3.技术中台.md"))
 
     def test_project_collaboration_round_trip(self):
         guide = self.root / "docs/工程专题/游戏项目管理与团队协作.md"
