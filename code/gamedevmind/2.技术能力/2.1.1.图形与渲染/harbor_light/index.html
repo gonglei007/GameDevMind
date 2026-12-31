@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雾港 · 逐像素看渲染</title>
+<link rel="stylesheet" href="light.css">
+<main>
+  <header><div><small>雾港　/　灯塔观测站</small><h1>逐像素看渲染</h1></div><button id="reset">重置</button></header>
+  <p>同一机位的七张 Unity 实测图。拖动分界线，点图读取两侧同一位置的 RGB。</p>
+  <nav aria-label="对照实验">
+    <button>底色与法线</button><button>投影</button><button>阴影条纹</button><button>色调映射</button><button>半分辨率</button>
+  </nav>
+  <section id="viewer" hidden>
+    <div class="labels"><span id="left"></span><span id="right"></span></div>
+    <div class="stage" id="stage">
+      <img id="b" alt=""><img id="a" alt="">
+      <div id="split"></div><div id="cursor"></div>
+    </div>
+    <input id="range" aria-label="左图占比" type="range" min="0" max="100" value="50">
+    <div class="tools">
+      <label>取样点 <select id="point" aria-label="取样点"></select></label>
+      <button id="flip">左右互换</button>
+    </div>
+    <div class="pair">
+      <article><canvas width="33" height="33" aria-label="左图局部"></canvas><div><b id="rgbA"></b><small id="xyA"></small></div></article>
+      <article><canvas width="33" height="33" aria-label="右图局部"></canvas><div><b id="rgbB"></b><small id="xyB"></small></div></article>
+    </div>
+    <p id="note"></p>
+    <small>坐标从左上角的 (0, 0) 开始。放大框各取原图 33 × 33 像素。聚焦滑块用方向键移动分界，Home / End 查看单图。</small>
+  </section>
+  <p id="status" role="status">正在载入实测图…</p>
+</main>
+<script src="light.js"></script>
+</html>

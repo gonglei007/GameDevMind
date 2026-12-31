@@ -1,0 +1,40 @@
+const {test,expect,screenshot}=require('../helpers.cjs');
+const url='/code/gamedevmind/2.技术能力/2.1.1.图形与渲染/harbor_light/index.html';
+test('shadow bias preserves cast shadow and clears stripes',async({page},info)=>{
+  await page.goto(url);
+  await expect(page.locator('#rgbA')).toHaveText('109, 44, 39');
+  await expect(page.locator('#rgbB')).toHaveText('147, 54, 44');
+  await screenshot(page,info,'light-stripe',page.locator('main'));
+  await page.selectOption('#point','1');
+  for(const id of ['#rgbA','#rgbB']) await expect(page.locator(id)).toHaveText('113, 112, 108');
+  await page.getByRole('button',{name:'投影',exact:true}).click();
+  await expect(page.locator('#rgbA')).toHaveText('255, 254, 188');
+  await expect(page.locator('#rgbB')).toHaveText('113, 112, 108');
+  await page.selectOption('#point','2');
+  await expect(page.locator('#rgbB')).toHaveText('255, 254, 188');
+});
+test('keyboard split, material diagnostics, tone mapping and reset',async({page})=>{
+  await page.goto(url);
+  await page.locator('#viewer').waitFor();
+  await page.getByRole('button',{name:'底色与法线'}).press('Enter');
+  await expect(page.locator('#rgbA')).toHaveText('202, 117, 56');
+  await expect(page.locator('#rgbB')).toHaveText('127, 127, 0');
+  await page.press('#range','Home');
+  await expect(page.locator('#range')).toHaveValue('0');
+  await page.press('#range','End');
+  await expect(page.locator('#range')).toHaveValue('100');
+  await page.getByRole('button',{name:'色调映射'}).click();
+  await expect(page.locator('#rgbB')).toHaveText('235, 214, 140');
+  await page.click('#flip');
+  await expect(page.locator('#rgbA')).toHaveText('235, 214, 140');
+  await expect(page.locator('#rgbB')).toHaveText('255, 255, 161');
+  await page.click('#reset');
+  await expect(page.locator('#range')).toHaveValue('50');
+  await expect(page.locator('#rgbA')).toHaveText('109, 44, 39');
+});
+test('missing diagnostic cannot silently replace the reference',async({page})=>{
+  await page.route('**/stripe.png',r=>r.abort());
+  await page.goto(url);
+  await expect(page.locator('#status')).toContainText('实测图缺失');
+  await expect(page.locator('#viewer')).toBeHidden();
+});

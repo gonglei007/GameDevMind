@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-31",
+  "os": "Windows 11 x64",
+  "pipeline": "Built-in",
+  "identicalRuns": 2,
+  "log": [
+    "QUAY 2022.3.62f3 NVIDIA GeForce RTX 4060 Ti Direct3D11 Gamma triangles=9440",
+    "QUAY base 960x540",
+    "QUAY normals 960x540",
+    "QUAY sun 960x540",
+    "QUAY stripe 960x540",
+    "QUAY shadow 960x540",
+    "QUAY mapped 960x540",
+    "QUAY half 480x270"
+  ],
+  "sourceSHA256": {
+    "Quay.cs": "89042eaaff004ef5b88d4aa9958b2ce2257658d16b88787fe7acf4ca1cb33bb6",
+    "Quay.shader": "851ca9682ba656262c8605e2c1dfca79e806189df934dc480168149a07abe189",
+    "Display.shader": "7f65fdec3bf15702668f34726a275fcd49eaa75f31d1cf5b990074b0dddc753a",
+    "capture.py": "a0dbd50bebcc4015b5e6522e11a73f5c8e4d895c707c4e8612368e85155115db"
+  },
+  "pixelSHA256": {
+    "base": "4c535a6a24f0f38c1fd5cb854bab6a669535ebce53cd4ace776dc9f40713c62c",
+    "normals": "ba52adaa0eeaa648276d0887ba905337a18160af4a72b47093e239a5c440ecf3",
+    "sun": "65a8c3a8bb183fc80ea5a15aecbd76e08b12ae7ecc079813bc2a3bc95e65a60a",
+    "stripe": "b6d4208fae8a19eb62d9272cca8d8f7e8c1b73100934539babef4147f30d8b91",
+    "shadow": "9c41db41492f05aa6eb8c97164aa767bd5419b5e9c09d31110ed2a66598cf6f8",
+    "mapped": "6663290a9347a86a58dc327a2d5404f425a70b54a45ff59a81b0d0d834681fca",
+    "half": "dc4d128db4919afd968d57265e27d89405820c0c72c5b13d2b96fadcf7b9b039"
+  }
+}

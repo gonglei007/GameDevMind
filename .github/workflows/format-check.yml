@@ -145,6 +145,19 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Verify harbor light
+        working-directory: code/gamedevmind/2.技术能力/2.1.1.图形与渲染/harbor_light
+        run: |
+          python -m unittest test_light -v
+          python -X utf8 check_light.py --out "$RUNNER_TEMP/light.json"
+      - name: Archive harbor light
+        uses: actions/upload-artifact@v6
+        with:
+          name: harbor-light
+          path: ${{ runner.temp }}/light.json
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Verify harbor impact
         working-directory: code/gamedevmind/2.技术能力/2.1.2.物理/harbor_impact
         run: |
