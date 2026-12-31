@@ -119,6 +119,20 @@ jobs:
         run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery' -p 'test_network.py' -v
       - name: Verify consumer backlog and recovery alarms
         run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery' -p 'test_operations.py' -v
+      - name: Build and verify channel delivery samples
+        working-directory: code/gamedevmind/4.生产能力/4.3.3.DevOps/channel_delivery
+        run: |
+          python -m unittest test_deliver -v
+          python deliver.py build "$RUNNER_TEMP/channel-delivery" --revision "$GITHUB_SHA"
+          python deliver.py verify "$RUNNER_TEMP/channel-delivery" --revision "$GITHUB_SHA"
+      - name: Archive verified channel delivery samples
+        uses: actions/upload-artifact@v6
+        with:
+          name: channel-delivery
+          path: ${{ runner.temp }}/channel-delivery/
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Verify co-op scheduling and milestone evidence
         working-directory: code/gamedevmind/5.管理能力/5.3.6.项目管理综合/project_plan
         run: |

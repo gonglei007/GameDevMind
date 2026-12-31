@@ -609,7 +609,8 @@ const DOCS = [
     "c": 4,
     "l": 2,
     "r": "客户端,服务端",
-    "parent": "mds/4.生产能力/4.3.技术中台.md"
+    "parent": "mds/4.生产能力/4.3.技术中台.md",
+    "code": "code/gamedevmind/4.生产能力/4.3.3.DevOps/"
   },
   {
     "t": "管理能力",
