@@ -1,0 +1,71 @@
+:root {
+  color-scheme: dark;
+  background: #10232c;
+  color: #f7eedb;
+  font: 100%/1.65 "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top right, #274b54, transparent 70%);
+  padding: 1rem;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+}
+main { width: min(60rem, 100%); min-width: 0; }
+header, footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  color: #c7ded9;
+  padding: .7rem 0;
+}
+footer, small { font-size: .875rem; }
+article {
+  display: grid;
+  grid-template-columns: 42% minmax(0, 1fr);
+  background: #142f39;
+  border: 1px solid #57747b;
+}
+.map { background: #ecdfbe; color: #283638; }
+.art { aspect-ratio: 16/9; }
+img { display: block; width: 100%; }
+.ledger, .log { padding: clamp(1rem, 3.2vw, 2.35rem); }
+h1, h2, p { margin: 0; }
+h1, h2 { font-family: "STSong","SimSun",serif; }
+h1 { font-size: 2rem; letter-spacing: .12em; }
+h2 { font-size: 1.65rem; margin: .4rem 0; }
+#record:not(:empty) { margin-top: 1rem; padding-top: .8rem; border-top: 1px dashed #8d7c56; }
+#stats, strong { color: #ffd087; }
+#task { color: #b3dad6; }
+#speech, #beat:not(:empty) { margin: 1.25rem 0; }
+#line { margin-top: .4rem; font-size: 1.17rem; }
+button {
+  border: 1px solid #689098;
+  border-radius: .3rem;
+  background: #214451;
+  padding: .6rem 1rem;
+  min-height: 44px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+button:hover { background: #315566; }
+button:focus-visible { outline: solid 3px #ffd087; outline-offset: 3px; }
+h2:focus { outline: none; }
+button small { display: block; color: #bddcda; }
+#options { display: grid; gap: .65rem; margin-top: 1rem; }
+#book { color: #ffd087; background: none; border-style: dashed; }
+#book:hover { background: #213943; }
+@media (max-width: 44rem) {
+  body { padding: .6rem; }
+  article { grid-template-columns: minmax(0,1fr); }
+  .art { display: none; }
+  h1 { font-size: 1.55rem; }
+  .log, .ledger { padding: .95rem; }
+  #speech { margin: .75rem 0; }
+}
