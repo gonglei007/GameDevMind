@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-31",
+  "platform": "Windows 11 x64",
+  "unity_log": "GUARD Unity 2022.3.62f3 runs=9 ticks=71",
+  "matching_runs": 2,
+  "sha256": {
+    "encounters.json": "eaf0fdcc5638e68f252bff35511c0b14307f655b02df887176c4febee9da36d4",
+    "capture.py": "87c47485817a45ac2e6993209300347fb91857be8c630ef045b5073f358a6565",
+    "HarborGuard.cs": "234a7a4a255ffc919a7906d738a5dd719ebf4c7930f17bb76f9f7c1f2f78bdb6",
+    "results.csv": "30d988f82e4cca95c8bef343626784e79be18095ace1db96f803f18c4e9e03fb"
+  }
+}
