@@ -1,0 +1,34 @@
+{
+  "grid": [
+    "###########",
+    "####B...###",
+    "####X##.###",
+    "#S..F....G#",
+    "##.###.####",
+    "##.....####",
+    "###########"
+  ],
+  "radius": 0.36,
+  "profiles": [
+    {
+      "id": "open",
+      "gap": 0.9,
+      "curtain": false
+    },
+    {
+      "id": "screen",
+      "gap": 0.9,
+      "curtain": true
+    },
+    {
+      "id": "narrow",
+      "gap": 0.6,
+      "curtain": false
+    },
+    {
+      "id": "both",
+      "gap": 0.6,
+      "curtain": true
+    }
+  ]
+}

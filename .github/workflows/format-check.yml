@@ -145,6 +145,19 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Verify harbor level
+        working-directory: code/gamedevmind/4.生产能力/4.2.1.编辑器开发/harbor_level
+        run: |
+          python -m unittest test_level -v
+          python -X utf8 check_level.py --out "$RUNNER_TEMP/level.json"
+      - name: Archive harbor level
+        uses: actions/upload-artifact@v6
+        with:
+          name: harbor-level
+          path: ${{ runner.temp }}/level.json
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Verify harbor narrative
         working-directory: code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/harbor_story
         run: |

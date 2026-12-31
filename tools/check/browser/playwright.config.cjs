@@ -36,7 +36,7 @@ module.exports = defineConfig({
     timeout:15000,
   },
   projects: [
-    {name:'desktop', testMatch:/(navigation|panorama|keyboard|harbor|story)\.spec\.cjs/},
+    {name:'desktop', testMatch:/(navigation|panorama|keyboard|harbor|story|tide)\.spec\.cjs/},
     {name:'mobile', testMatch:/mobile\.spec\.cjs/,
       use:{viewport:{width:390,height:844}, isMobile:true, hasTouch:true, deviceScaleFactor:1}},
     {name:'github-readme', testMatch:/readme\.spec\.cjs/},

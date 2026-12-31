@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雾港 · 潮门取灯</title>
+<link rel="stylesheet" href="level.css">
+<main>
+  <header><div><small>雾 港　 /　 航 道 练 习</small><h1>潮门取灯</h1></div>
+    <button type="button" id="reset">重新出航</button>
+  </header>
+  <div class="layout">
+    <section aria-label="航道">
+      <div class="strip"><b id="task">先取灯，再回港</b><span id="remaining"></span></div>
+      <div id="chart" role="img" aria-label="航道图"></div>
+      <div class="key"><span>▲ 船</span><span>灯　取灯点</span><span>港　终点</span><span>闸　潮门</span></div>
+      <p role="status" id="message">正在读取航道…</p>
+      <div class="keys" aria-label="航行方向">
+        <button data-dir="L" aria-label="向左">←</button>
+        <button data-dir="U" aria-label="向上">↑</button>
+        <button data-dir="D" aria-label="向下">↓</button>
+        <button data-dir="R" aria-label="向右">→</button>
+      </div>
+      <p id="trail"></p>
+    </section>
+    <aside>
+      <h2>选择航段</h2>
+      <div id="lessons">
+        <button data-id="0">初航 <small>16 步</small></button>
+        <button data-id="1">潮紧 <small>12 步</small></button>
+        <button data-id="2">绕行 <small>18 步</small></button>
+      </div>
+      <p id="active"></p>
+      <details>
+        <summary>编辑关卡</summary>
+        <label>闸宽<select id="gate"><option value="0.9">0.90 米</option><option value="0.6">0.60 米</option></select></label>
+        <label>岔口挂帆布<input id="screen" type="checkbox"></label>
+        <label>步数上限<input id="budget" type="number" min="10" max="22" value="16"></label>
+        <p id="preview" role="status"></p>
+        <button id="apply">应用并出航</button>
+        <button id="discard">撤销草稿</button>
+      </details>
+      <p class="help">用方向键或图下按钮移动。每走一格用一步，撞墙不扣步。提前进港可以折返。</p>
+    </aside>
+  </div>
+</main>
+<script src="level.js"></script>
+</html>
