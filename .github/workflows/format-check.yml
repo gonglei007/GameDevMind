@@ -119,6 +119,19 @@ jobs:
         run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery' -p 'test_network.py' -v
       - name: Verify consumer backlog and recovery alarms
         run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery' -p 'test_operations.py' -v
+      - name: Verify harbor audio levels
+        working-directory: code/gamedevmind/2.技术能力/2.1.4.声音/harbor_audio
+        run: |
+          python -m unittest test_audio -v
+          python -X utf8 check_audio.py --out "$RUNNER_TEMP/audio.json"
+      - name: Archive harbor audio report
+        uses: actions/upload-artifact@v6
+        with:
+          name: harbor-audio
+          path: ${{ runner.temp }}/audio.json
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Verify harbor art captures
         working-directory: code/gamedevmind/4.生产能力/4.1.1.数字内容生产/harbor_art
         run: |
