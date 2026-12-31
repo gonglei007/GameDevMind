@@ -383,6 +383,7 @@ test('article contents navigate on desktop and narrow screens', async ({page}, t
     '3.研发能力/3.2.2.网游网络同步.md',
     '3.研发能力/3.1.1.客户端底层通用系统.md',
     '2.技术能力/2.1.1.图形与渲染.md',
+    '3.研发能力/3.1.5.渲染与特效.md',
     '3.研发能力/3.1.3.客户端优化.md',
   ];
   const rows = [];
@@ -397,7 +398,12 @@ test('article contents navigate on desktop and narrow screens', async ({page}, t
     const id = decodeURIComponent((await first.getAttribute('href')).slice(1));
     for (const width of [1440, 390, 320]) {
       await page.setViewportSize({width, height:844});
-      await toc.scrollIntoViewIfNeeded();
+      // GitHub can replace the Markdown tree during a responsive layout change.
+      // Resolve the locator again until the current heading is actually on screen.
+      await expect(async () => {
+        await toc.scrollIntoViewIfNeeded({timeout:2500});
+        await expect(toc, file).toBeInViewport({timeout:2000});
+      }).toPass({timeout:12000});
       const sizes = await article.evaluate(async node => {
         await document.fonts.ready;
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
