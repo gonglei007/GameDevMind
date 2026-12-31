@@ -1,0 +1,49 @@
+{
+  "runs": [
+    {
+      "id": "normal",
+      "delay": 2,
+      "keys": "......"
+    },
+    {
+      "id": "quick",
+      "delay": 1,
+      "keys": "....."
+    },
+    {
+      "id": "break",
+      "delay": 2,
+      "keys": "...H.UH...."
+    },
+    {
+      "id": "blind",
+      "delay": 2,
+      "keys": ".HU..H....."
+    },
+    {
+      "id": "detour",
+      "delay": 2,
+      "keys": ".B......."
+    },
+    {
+      "id": "clear",
+      "delay": 2,
+      "keys": ".BB......"
+    },
+    {
+      "id": "dodge",
+      "delay": 2,
+      "keys": "....U....."
+    },
+    {
+      "id": "unseen",
+      "delay": 1,
+      "keys": "HU..H..."
+    },
+    {
+      "id": "last",
+      "delay": 2,
+      "keys": "....H.H..."
+    }
+  ]
+}

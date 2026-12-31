@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+body{margin:0;background:#eaf1ef;color:#14373d;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:940px;margin:auto;padding:clamp(12px,3vw,32px)}
+header,.bar,label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+small,dt,.key{color:#44636a;font-size:14px}
+h1,h2,p{margin:4px 0 14px}
+h1{font-size:clamp(25px,4vw,34px);letter-spacing:.04em}
+h2{font-size:18px;margin-top:20px}
+.layout{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
+section,aside{background:white;border-radius:14px;padding:clamp(10px,2vw,20px);min-width:0}
+button,select,summary{min-height:44px;border:1px solid #96b5b5;color:#14373d;background:white;font:inherit;border-radius:9px;cursor:pointer;padding:6px 10px;max-width:100%}
+summary{border:none;padding:8px 0;font-weight:bold}
+button:hover:not(:disabled){background:#e0f6ec;color:#0a4142}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ba4b15;outline-offset:1px}
+button:disabled{opacity:.5;cursor:default}
+#grid{display:grid;grid-template-columns:repeat(6,1fr);background:#123840;padding:6px;border-radius:10px;gap:3px;margin:12px 0;color:white}
+.cell{display:grid;place-items:center;aspect-ratio:1;border-radius:5px;background:#214c54;font-size:clamp(14px,2vw,18px);font-weight:bold}
+.cell:nth-child(6n){border-left:2px dashed #8cbac3}
+.cover .cell:nth-child(6n){border-left:6px solid #df9772}
+.cell.guard{background:#ffce78;color:#3e2e15}
+.cell.player{background:#83ead4;color:#103a3f}
+.cell.box{background:#955034}
+.cell.mark{color:#ffce78}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+[data-key="."]{grid-column:1/-1;background:#11645e;color:white}
+dl{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px 8px}
+dd{margin:0;text-align:right;font-weight:bold}
+#reason{background:#ffefcf;padding:12px;border-radius:8px;color:#664018}
+#run{width:100%;margin-bottom:10px}
+ol{padding:0;list-style:none;font-size:14px}
+li{border-top:1px solid #bed3d1;padding:6px 0}
+@media(max-width:700px){.layout{grid-template-columns:1fr}dl{gap:6px}.key{font-size:13px}button,select{padding:6px}}
