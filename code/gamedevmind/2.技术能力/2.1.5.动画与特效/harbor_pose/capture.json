@@ -1,0 +1,56 @@
+{
+  "date": "2027-01-01",
+  "zone": "UTC+08:00",
+  "os": "Windows 11 x64",
+  "log": [
+    "POSE 2022.3.62f3 WindowsEditor",
+    "POSE blend 61",
+    "POSE ik 61",
+    "POSE slow 61",
+    "POSE short 61",
+    "POSE cancel 61"
+  ],
+  "identicalRuns": 2,
+  "sha256": {
+    "Keeper.cs": "41cfd25d7b7d8bdde9149f104a078664f6e1a65c14baa92f70d929f38112185a",
+    "capture.py": "a2c9f25fd880035ea7ba198f25bbd32b7356b76e104d3188d5b6f1b433446aeb",
+    "poses.csv": "0a9e2595907c425427bccf1b92879002dadabe6e3849467faad9d57e758c20e0"
+  },
+  "summary": {
+    "blend": {
+      "contact": 31,
+      "solves": 0,
+      "endMarkers": 1,
+      "over10mm": 29,
+      "maxMM": 93.0418
+    },
+    "ik": {
+      "contact": 31,
+      "solves": 31,
+      "endMarkers": 1,
+      "over10mm": 0,
+      "maxMM": 0.0001
+    },
+    "slow": {
+      "contact": 31,
+      "solves": 7,
+      "endMarkers": 1,
+      "over10mm": 24,
+      "maxMM": 43.6615
+    },
+    "short": {
+      "contact": 31,
+      "solves": 31,
+      "endMarkers": 1,
+      "over10mm": 25,
+      "maxMM": 80.0
+    },
+    "cancel": {
+      "contact": 15,
+      "solves": 15,
+      "endMarkers": 0,
+      "over10mm": 0,
+      "maxMM": 0.0001
+    }
+  }
+}

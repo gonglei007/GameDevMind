@@ -383,6 +383,7 @@ test('article contents navigate on desktop and narrow screens', async ({page}, t
     '3.研发能力/3.2.2.网游网络同步.md',
     '3.研发能力/3.1.1.客户端底层通用系统.md',
     '2.技术能力/2.1.1.图形与渲染.md',
+    '2.技术能力/2.1.5.动画与特效.md',
     '3.研发能力/3.1.5.渲染与特效.md',
     '3.研发能力/3.1.3.客户端优化.md',
   ];

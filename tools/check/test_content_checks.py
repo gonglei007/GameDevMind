@@ -36,7 +36,7 @@ class EngineeringRouteTests(TestCase):
                      "游戏产品全生命周期管理", "游戏策划与核心玩法设计", "游戏美术设计与资源制作",
                      "游戏音频设计与声音系统", "游戏UI设计与用户体验",
                      "游戏世界观与剧情设计", "游戏关卡设计与场景体验", "游戏AI设计与行为实现",
-                     "游戏物理与碰撞系统", "游戏图形与渲染系统"):
+                     "游戏物理与碰撞系统", "游戏图形与渲染系统", "游戏动画与角色表现"):
             with self.subTest(name=name):
                 page = folder / f"{name}.md"
                 self.assertIn((page, ""), entries)
@@ -46,6 +46,8 @@ class EngineeringRouteTests(TestCase):
                 self.assertGreaterEqual(len({p.parent for p in topics}), 2)
                 self.assertTrue(any((page, "") in self.destinations(p) for p in topics))
                 expected = {
+                    "游戏动画与角色表现": {"1.3.1", "2.1.5", "2.1.6", "3.1.1",
+                                           "3.1.3", "3.3.2", "4.1.1", "4.1.3"},
                     "游戏图形与渲染系统": {"1.3.1", "2.1.1", "2.1.6", "3.1.2",
                                            "3.1.3", "3.1.5", "4.1.1", "4.1.3"},
                     "游戏物理与碰撞系统": {"1.2.3", "1.3.1", "2.1.2", "2.1.6",
@@ -108,6 +110,24 @@ class EngineeringRouteTests(TestCase):
                     self.assertEqual(expected, {".".join(p.name.split(".")[:3]) for p in topics})
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
+
+    def test_harbor_pose_round_trip(self):
+        guide = self.root / "docs/工程专题/游戏动画与角色表现.md"
+        steps = self.destinations(guide)
+        lab = self.root / "code/gamedevmind/2.技术能力/2.1.5.动画与特效/harbor_pose"
+        for name in ("index.html", "pose.css", "pose.js", "Keeper.cs", "poses.csv",
+                     "capture.py", "capture.json", "check_pose.py", "test_pose.py"):
+            self.assertIn((lab / name, ""), steps)
+        for name in ("pose-blend.png", "pose-320.png"):
+            self.assertIn(f"](../../{(lab / name).relative_to(self.root).as_posix()})",
+                          guide.read_text(encoding="utf-8"))
+        for page in ("cases/mixed-frame.md", "cases/skill-closure.md", "cases/skill-acceptance.md",
+                     "cases/frame-probe.md", "docs/工程专题/游戏美术设计与资源制作.md",
+                     "docs/工程专题/战斗交互与回放.md", "mds/阅读说明.md", "tools/check/browser/README.md"):
+            self.assertIn((guide, "复测雾港动作"), self.destinations(self.root / page))
+        for page in ("docs/工程专题/游戏图形与渲染系统.md", "mds/阅读说明.md"):
+            self.assertIn((guide, "从骨骼到握点"), self.destinations(self.root / page))
+        self.assertIn((guide, ""), self.destinations(self.root / "mds/2.技术能力/2.1.客户端技术.md"))
 
     def test_harbor_light_round_trip(self):
         guide = self.root / "docs/工程专题/游戏图形与渲染系统.md"
@@ -203,7 +223,7 @@ class EngineeringRouteTests(TestCase):
         self.assertIn((guide, ""), self.destinations(self.root / "mds/3.研发能力/3.3.业务层功能.md"))
 
     def test_harbor_article_link_titles(self):
-        for name in ("游戏图形与渲染系统", "游戏物理与碰撞系统", "游戏 AI 设计与行为实现", "游戏关卡设计与场景体验", "游戏世界观与剧情设计",
+        for name in ("游戏动画与角色表现", "游戏图形与渲染系统", "游戏物理与碰撞系统", "游戏 AI 设计与行为实现", "游戏关卡设计与场景体验", "游戏世界观与剧情设计",
                      "游戏 UI 设计与用户体验"):
             filename = name.replace(" ", "") + ".md"
             guide = self.root / "docs/工程专题" / filename
