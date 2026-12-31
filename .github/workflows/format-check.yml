@@ -145,6 +145,19 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Verify harbor signal
+        working-directory: code/gamedevmind/2.技术能力/2.1.5.动画与特效/harbor_signal
+        run: |
+          python -m unittest test_signal -v
+          python -X utf8 check_signal.py --out "$RUNNER_TEMP/signal.json"
+      - name: Archive harbor signal
+        uses: actions/upload-artifact@v6
+        with:
+          name: harbor-signal
+          path: ${{ runner.temp }}/signal.json
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Verify harbor pose
         working-directory: code/gamedevmind/2.技术能力/2.1.5.动画与特效/harbor_pose
         run: |

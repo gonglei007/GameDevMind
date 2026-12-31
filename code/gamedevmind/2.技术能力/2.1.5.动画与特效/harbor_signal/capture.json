@@ -1,0 +1,88 @@
+{
+  "date": "2027-01-01",
+  "environment": "Windows 11 x64, Unity Editor Built-in",
+  "identicalRuns": 2,
+  "log": [
+    "SIGNAL 2022.3.62f3 NVIDIA GeForce RTX 4060 Ti Direct3D11 Gamma",
+    "SIGNAL clear count=0 queue=3000",
+    "SIGNAL crowd count=96 queue=3000",
+    "SIGNAL small count=96 queue=3000",
+    "SIGNAL few count=24 queue=3000",
+    "SIGNAL front count=96 queue=3200",
+    "SIGNAL mist count=96 queue=3200",
+    "SIGNAL close count=96 queue=3200",
+    "SIGNAL stopped=96 drained=0 replay=identical cleared=0"
+  ],
+  "sources": {
+    "Signal.cs": "61f62669ce9348c50efd23b3d364be9dc52a900e348e662e7d35bbb8d44e616c",
+    "Signal.shader": "e018d568f2b0cfae135e49506c038743982359c8c71a1ecdd0d478ba71f6ec94",
+    "capture.py": "8756934e6ca9d0de4f0dd67ff9799d6f61e2d6add2c6836e617bb1bfb9441545"
+  },
+  "pixelSHA256": {
+    "clear-on.png": "1ff551423d536107f7bd2616cb1632a472d5e6c387b78dd8b9a1acca0e2d4b68",
+    "clear-off.png": "393a5b1e57fcf561f52d554737cae9b162e3a04caa78a4f8e8049437555babf7",
+    "crowd-on.png": "af183b241a28d44144c3399b7c5146586112d22bbffe6ccbc963bbc21c4da9e7",
+    "crowd-off.png": "349055d18d8f5a3f6075dbb0e073ff05deb2a9ff4c04de82167b90152776721c",
+    "small-on.png": "4f5daae4b853568a0ba13025ffa661f9eac6f486c39a7b9171df2d33a55214f2",
+    "small-off.png": "1ccb216d1da6b8e09c4048a03a3521c5ee3e19c4ff1c6d46a1d5f4b202e68154",
+    "few-on.png": "36388015d6471c2a128f139c932ddef8e939b036c416b2d6dff0f3c69ce338bd",
+    "few-off.png": "d8298c0a13d8bd18aec384dd959ed1b7d9ac50d8e9aea708e890fbb758edc80d",
+    "front-on.png": "53d98ab37c173b0c630fdf1b6be2ff8f78cbdcdc3cae5b467d860f9bee28a821",
+    "front-off.png": "349055d18d8f5a3f6075dbb0e073ff05deb2a9ff4c04de82167b90152776721c",
+    "mist-on.png": "ba667f27d21e87e07fe9f5fa5a91fe0c027e5ceef804b4087341e22c3f5c7500",
+    "mist-off.png": "c07386accf5e1b49b84035309805da5f1de87de07132de9b87497eb1b294313f",
+    "close-on.png": "053009cef3752a48360d515e66fb81ccd924d25956783f46849b99fc42556bc6",
+    "close-off.png": "bf5ea984ef24c45c75dd85353eb8f3d060a95745214e327ee765ef14f539ad3e"
+  },
+  "summary": {
+    "clear": {
+      "inFrame": 360,
+      "outside": 0,
+      "at64": 360,
+      "at96": 360,
+      "peak": 245
+    },
+    "crowd": {
+      "inFrame": 360,
+      "outside": 0,
+      "at64": 0,
+      "at96": 0,
+      "peak": 30
+    },
+    "small": {
+      "inFrame": 360,
+      "outside": 0,
+      "at64": 144,
+      "at96": 128,
+      "peak": 242
+    },
+    "few": {
+      "inFrame": 360,
+      "outside": 0,
+      "at64": 101,
+      "at96": 59,
+      "peak": 187
+    },
+    "front": {
+      "inFrame": 360,
+      "outside": 0,
+      "at64": 360,
+      "at96": 359,
+      "peak": 233
+    },
+    "mist": {
+      "inFrame": 360,
+      "outside": 0,
+      "at64": 303,
+      "at96": 0,
+      "peak": 84
+    },
+    "close": {
+      "inFrame": 224,
+      "outside": 136,
+      "at64": 224,
+      "at96": 224,
+      "peak": 233
+    }
+  }
+}
