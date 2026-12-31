@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>雾港点灯 · 暗礁航段</title>
+<link rel="stylesheet" href="harbor.css">
+<main>
+  <header>
+    <span>雾 港 点 灯</span>
+    <span>航程　02 / 03</span>
+  </header>
+  <section class="voyage" aria-labelledby="reef">
+    <div class="scene">
+      <img id="tower" src="../../../4.生产能力/4.1.1.数字内容生产/harbor_art/frames/unlit.png" alt="">
+      <p>西堤　 ──　 <strong>暗礁</strong>　 ──　 东堤</p>
+      <h1 id="reef">暗礁航段</h1>
+      <span>下一段直航至少需要 1 格油</span>
+    </div>
+    <div class="chart">
+      <h2>选择航线</h2>
+      <p class="meter">船上余油 <strong id="fuel"></strong></p>
+      <div class="choices">
+        <button id="sail">直航<span id="direct"></span></button>
+        <button id="light" aria-describedby="hint">点灯 · 暂存 4 分<span id="cost"></span></button>
+      </div>
+      <p id="hint"></p>
+      <p id="status" role="status" tabindex="-1"></p>
+      <button id="lookup" hidden>查询本次结果</button>
+      <button id="again" hidden>重演本段</button>
+    </div>
+  </section>
+  <footer>
+    <label>演练起点
+      <select id="start">
+        <option value="2">余 2 格</option>
+        <option value="3" selected>余 3 格</option>
+        <option value="4">余 4 格</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="delay">模拟回执超时</label>
+    <output id="count"></output>
+  </footer>
+</main>
+<dialog aria-labelledby="title" aria-describedby="risk">
+  <h2 id="title">确定在暗礁点灯？</h2>
+  <p id="risk">将用尽 3 格油，无法返港。船会搁浅，本局得 0 分。</p>
+  <div class="choices">
+    <button id="cancel" autofocus>返回选路</button>
+    <button id="accept">仍要点灯</button>
+  </div>
+</dialog>
+<script src="harbor.js"></script>
+</html>

@@ -202,7 +202,8 @@ const DOCS = [
     "c": 2,
     "l": 1,
     "r": "客户端",
-    "parent": "mds/2.技术能力/2.1.客户端技术.md"
+    "parent": "mds/2.技术能力/2.1.客户端技术.md",
+    "code": "code/gamedevmind/2.技术能力/2.1.3.UI/"
   },
   {
     "t": "声音",
