@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雾港 · 绞盘动作台</title>
+<link rel="stylesheet" href="pose.css">
+<main>
+  <header><div><small>雾港　/　角色动画实验</small><h1>手为什么滑开了？</h1></div><button id="reset">重置</button></header>
+  <nav aria-label="对照模式">
+    <button>只混合</button><button>逐帧 IK</button><button>每五帧 IK</button><button>短臂</button><button>中途打断</button>
+  </nav>
+  <p role="status" id="status">正在读取 Unity 骨骼记录…</p>
+  <section hidden id="lab">
+    <div class="grid">
+      <div class="scene">
+        <svg viewBox="0 0 720 448" role="img" aria-label="侧视示意图，虚线连接腕点和绞盘握点">
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#83c6cd"/><stop offset="1" stop-color="#fff1ce"/></linearGradient>
+            <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#44959e"/><stop offset="1" stop-color="#145060"/></linearGradient>
+            <pattern id="planks" width="88" height="28" patternUnits="userSpaceOnUse"><rect width="88" height="28" fill="#a96948"/><path d="M0 2H88 M22 10H50" stroke="#d8935c" stroke-width="3"/></pattern>
+            <path id="spoke" d="M0 -77V77" stroke="#875337" stroke-width="12"/>
+          </defs>
+          <path fill="url(#sky)" d="M0 0H720V265H0z"/>
+          <circle cx="598" cy="86" r="45" fill="#ffe8ac"/>
+          <path d="M0 132h150m196-89h89m155 107h157M21 85h43" stroke="#fff8db" opacity=".65" stroke-width="8" stroke-linecap="round"/>
+          <path fill="#71a6a5" d="M0 206l78-46 107 40 88 15 58-15 98 24 100-46 66 24 77-45 48 14v100H0"/>
+          <path fill="#387c83" d="M0 208l58 8 62-24 87 30 215 30 136-15 54-32 62-6 46 15v55H0"/>
+          <path fill="#f5dcaf" d="M55 218l13-105h22l12 105"/><path fill="#cb6848" d="M63 148h31l3 24H60zM57 115v-8l22-19 21 19v8"/>
+          <path d="M78 88V68" stroke="#255661" stroke-width="3"/>
+          <path d="M78 67l-30 6 30 5" fill="#dd6137"/>
+          <path d="M0 246h720v202H0" fill="url(#sea)"/>
+          <path d="M0 259h70m537 20h131M56 333h76m415-9h54M0 354h43m294-87h21m195-14h100" stroke="#92d0c4" stroke-width="4"/>
+          <g fill="#634635"><path d="M0 308h720v12H0zM52 277h28v171H52zM644 277h28v171h-28z"/><path d="M0 368h720v80H0z" fill="url(#planks)"/></g>
+          <path fill="#18394b" d="M421 153h104l45 232H380z"/>
+          <path fill="#31616c" d="M445 201h50l30 166H413z"/>
+          <rect x="368" y="375" width="215" height="18" rx="4" fill="#122e3b"/>
+          <g transform="translate(472.475 157)">
+            <g id="wheel">
+              <circle r="89" fill="#193e4a" stroke="#553723" stroke-width="12"/>
+              <use href="#spoke"/><use href="#spoke" transform="rotate(60)"/><use href="#spoke" transform="rotate(120)"/>
+              <circle r="82" fill="none" stroke="#f3ae4e" stroke-width="11"/>
+              <path d="M0 0V-46.725" stroke="#f3ae4e" stroke-width="12"/>
+              <circle r="16" fill="#ffd889" stroke="#703f28" stroke-width="5"/>
+            </g>
+            <path d="M0 -46.725a46.725 46.725 0 0 1 0 93.45" fill="none" stroke="#fff9cc" stroke-width="3" stroke-dasharray="4 5"/>
+          </g>
+          <g fill="#163748">
+            <path d="M172 333h140l29 115H187l-21-56z"/>
+            <path fill="#d47a27" d="M187 134q-51 5-66 63l-16 143 55 11 55-183z"/>
+            <path d="M111 337l40 3-5 40-24 14-20-19z"/>
+            <path fill="#f5ab32" d="M185 116l91 8 25 41 15 173-150 11-10-120z"/>
+            <path d="M207 102l46-7 11 45-60 3z" fill="#c47951"/>
+            <path d="M188 63l89-12 12 33 16 11-12 5-2 28-30 9-31-24-31-5z" fill="#edac75"/>
+            <path d="M184 61l68-12-11 36-15 13-3 32-26-16-17-29z"/>
+            <path d="M248 87l20 17 26-4-3 34-25 10-35-36 4-24z"/>
+            <circle cx="235" cy="91" r="10" fill="#e49a6a"/><circle cx="272" cy="81" r="4"/>
+            <path d="M175 69q-5-54 51-54 47 0 56 41l29 6-9 8-79-8z"/>
+            <path fill="#f2a22c" d="M176 53l101-9 6 12-108 9z"/>
+            <path d="M159 109l101 28-10 23-96-26z" fill="#ae4627"/>
+            <path fill="#ffdc76" d="M160 244l145-5 2 18-146 7z"/>
+            <path d="M155 327l163-10 2 27-160 9z"/>
+          </g>
+          <g stroke-linecap="round" fill="none" stroke-linejoin="round">
+            <path id="edge" stroke="#6c402a" stroke-width="60"/>
+            <path id="sleeve" stroke="#ffc246" stroke-width="50"/>
+            <path id="glove" stroke="#19394a" stroke-width="46"/>
+            <path id="bones" stroke="#184a54" stroke-width="4"/>
+            <path id="gap" stroke="#ff4b36" stroke-width="6" stroke-dasharray="6 7"/>
+          </g>
+          <g stroke="#14384a" stroke-width="4" fill="#fff8e2"><circle cx="270" cy="157" r="9"/><circle id="elbow" r="9"/><circle id="wrist" r="10"/></g>
+          <circle id="target" r="14" fill="none" stroke="#69ffe1" stroke-width="6"/>
+        </svg>
+        <div class="legend"><span>○ 腕点</span><span>◎ 握点</span><span>┄ 距离</span></div>
+      </div>
+      <aside>
+        <small id="state"></small>
+        <h2>腕点到握点</h2>
+        <strong id="mm"></strong> <span>mm</span>
+        <div id="note"></div>
+        <p id="hint"></p>
+        <button id="worst">跳到最大偏差</button>
+      </aside>
+    </div>
+    <div class="line"><button id="prev" aria-label="上一帧">−</button><button id="play">播放</button><button id="next" aria-label="下一帧">＋</button><b id="frame"></b></div>
+    <input id="scrub" type="range" min="0" max="60" value="30" aria-label="采样帧">
+    <div class="labels"><span>0 起手</span><span>15 握住</span><span id="middle">30 中点</span><span id="end">45 终点</span><span>60 收手</span></div>
+    <p class="foot">Unity 2022.3 · 30 Hz · 侧视图按实测关节重绘。仅在转动段统计偏差，非真人动捕。用方向键逐帧查看。</p>
+  </section>
+</main>
+<script src="pose.js"></script>
+</html>
