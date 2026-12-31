@@ -119,6 +119,12 @@ jobs:
         run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery' -p 'test_network.py' -v
       - name: Verify consumer backlog and recovery alarms
         run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery' -p 'test_operations.py' -v
+      - name: Verify game safety and compliance review
+        working-directory: code/gamedevmind/6.运营能力/6.3.1.游戏安全/safety_review
+        run: |
+          python -m unittest test_review -v
+          python review.py
+
       - name: Verify monetization and revenue metrics
         working-directory: code/gamedevmind/6.运营能力/6.3.2.帐号与支付/monetization
         run: |

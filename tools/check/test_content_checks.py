@@ -30,7 +30,7 @@ class EngineeringRouteTests(TestCase):
                      "游戏服务器架构与故障恢复", "战斗交互与回放", "技能资源生产与交付",
                      "活动热修与发布决策", "跨区活动运营与复盘", "小地图点选与切场验收",
                      "房间结算与退场排障", "游戏经济与成长", "游戏社交与多人协作", "活动投放与效果分析",
-                     "游戏商业化与变现"):
+                     "游戏商业化与变现", "游戏安全与合规"):
             with self.subTest(name=name):
                 page = folder / f"{name}.md"
                 self.assertIn((page, ""), entries)
@@ -40,6 +40,7 @@ class EngineeringRouteTests(TestCase):
                 self.assertGreaterEqual(len({p.parent for p in topics}), 2)
                 self.assertTrue(any((page, "") in self.destinations(p) for p in topics))
                 expected = {
+                    "游戏安全与合规": {"3.3.5", "5.2.2", "6.1.2", "6.2.1", "6.3.1", "6.3.2", "6.3.3", "6.3.4"},
                     "游戏商业化与变现": {"3.1.6", "3.1.7", "4.2.3", "5.2.2", "6.2.1", "6.2.2",
                                       "6.2.7", "6.3.2", "6.3.3"},
                     "活动投放与效果分析": {"3.3.3", "4.2.3", "5.2.2", "5.3.2", "6.2.1", "6.2.2",
@@ -65,6 +66,21 @@ class EngineeringRouteTests(TestCase):
                     self.assertEqual(expected, {".".join(p.name.split(".")[:3]) for p in topics})
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
+
+    def test_safety_round_trip(self):
+        guide = self.root / "docs/工程专题/游戏安全与合规.md"
+        steps = self.destinations(guide)
+        for path, anchor in steps:
+            if path.parent.parent == self.root / "mds":
+                self.assertTrue(anchor, path.name)
+        lab = self.root / "code/gamedevmind/6.运营能力/6.3.1.游戏安全/safety_review"
+        for name in ("review.py", "test_review.py"):
+            self.assertIn((lab / name, ""), steps)
+        for page in ("cases/score-review.md", "cases/sdk-inventory.md", "mds/阅读说明.md"):
+            self.assertIn((guide, "重放一次周末复核"), self.destinations(self.root / page))
+        for page in ("docs/工程专题/登录与支付.md", "mds/阅读说明.md"):
+            self.assertIn((guide, "从登录到放行"), self.destinations(self.root / page))
+        self.assertIn((guide, ""), self.destinations(self.root / "mds/6.运营能力/6.4.产品安全与合规.md"))
 
     def test_monetization_round_trip(self):
         guide = self.root / "docs/工程专题/游戏商业化与变现.md"
