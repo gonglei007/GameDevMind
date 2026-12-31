@@ -798,7 +798,8 @@ const DOCS = [
     "c": 6,
     "l": 2,
     "r": "服务端",
-    "parent": "mds/6.运营能力/6.1.运维技术.md"
+    "parent": "mds/6.运营能力/6.1.运维技术.md",
+    "code": "code/gamedevmind/6.运营能力/6.1.5.中间件运维/"
   },
   {
     "t": "网络安全",

@@ -119,6 +119,19 @@ jobs:
         run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery' -p 'test_network.py' -v
       - name: Verify consumer backlog and recovery alarms
         run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery' -p 'test_operations.py' -v
+      - name: Verify incident response replay
+        working-directory: code/gamedevmind/6.运营能力/6.1.5.中间件运维/incident_replay
+        run: |
+          python -m unittest test_incident -v
+          python incident.py --out "$RUNNER_TEMP/incident.json"
+      - name: Archive incident response timeline
+        uses: actions/upload-artifact@v6
+        with:
+          name: incident-replay
+          path: ${{ runner.temp }}/incident.json
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Build and verify channel delivery samples
         working-directory: code/gamedevmind/4.生产能力/4.3.3.DevOps/channel_delivery
         run: |
