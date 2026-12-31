@@ -145,6 +145,19 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Verify harbor narrative
+        working-directory: code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/harbor_story
+        run: |
+          python -m unittest test_story -v
+          python -X utf8 check_story.py --out "$RUNNER_TEMP/story.json"
+      - name: Archive harbor narrative
+        uses: actions/upload-artifact@v6
+        with:
+          name: harbor-story
+          path: ${{ runner.temp }}/story.json
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Verify core gameplay replay
         working-directory: code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/beacon_design
         run: |

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雾港 · 两声短哨</title>
+<link rel="stylesheet" href="story.css">
+<main>
+  <header>雾港　/　值夜记事 <button id="restart" disabled>重新演练</button></header>
+  <article>
+    <section class="map">
+      <div class="art"><img id="tower" alt=""></div>
+      <div class="ledger">
+        <small>雾港点灯　·　剧情短篇</small>
+        <h1>两声短哨</h1>
+        <p id="opening"></p>
+        <p id="record"></p>
+      </div>
+    </section>
+    <section class="log" aria-live="polite">
+      <p id="stats"></p>
+      <h2 id="place" tabindex="-1">正在翻开值夜簿…</h2>
+      <p id="task"></p>
+      <p id="beat"></p>
+      <div id="speech">
+        <strong id="speaker"></strong>
+        <p id="line"></p>
+      </div>
+      <div id="options"></div>
+    </section>
+  </article>
+  <footer><span id="progress"></span><span id="storage"></span></footer>
+</main>
+<script src="story.js"></script>
+</html>
