@@ -1,0 +1,5 @@
+stage,hit,focus,launches,cancels
+base,Launch,Launch,1,0
+open,Cancel,Cancel,1,1
+fading,Cancel,Cancel,1,1
+returned,Launch,Launch,2,1
