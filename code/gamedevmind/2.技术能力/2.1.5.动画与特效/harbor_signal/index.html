@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雾港 · 技能预警观察台</title>
+<link rel="stylesheet" href="signal.css">
+<main>
+  <header><div><small>雾港　/　特效实验</small><h1>危险圈去哪了？</h1></div><button id="reset">重置</button></header>
+  <p>切换 Unity 实测帧，比较同一时刻的技能边界。先看原图，再开取样点检查。</p>
+  <nav aria-label="实验条件">
+    <button>无水花</button><button>密集水花</button><button>边长减半</button><button>数量减至 24</button>
+    <button>晚画预警</button><button>加雾幕</button><button>镜头推近</button>
+  </nav>
+  <p id="status" role="status">正在读取七组实测图…</p>
+  <section hidden id="viewer">
+    <canvas width="960" height="540" id="view" role="img" aria-label="码头上环绕危险圈的水花"></canvas>
+    <div class="controls">
+      <button id="layer" aria-pressed="true">预警层</button>
+      <button id="dots" aria-pressed="false">取样点</button>
+      <span id="config"></span>
+    </div>
+    <div class="metrics">
+      <div><span>达线</span><strong id="hit"></strong></div>
+      <div><span>未达线</span><strong id="miss"></strong></div>
+      <div><span>画外</span><strong id="out"></strong></div>
+      <label>差值参考线 <b id="cut"></b><input type="range" id="threshold" min="1" max="255" value="64" aria-label="差值参考线"></label>
+    </div>
+    <p id="tip"></p>
+    <p class="foot">360 个方向各取一点，比较预警开关前后 RGB 三通道的最大绝对差。按钮只切换预览，统计始终使用两张原图。差值不代表玩家辨认率。</p>
+  </section>
+</main>
+<script src="signal.js"></script>
+</html>
