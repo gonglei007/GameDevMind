@@ -119,6 +119,19 @@ jobs:
         run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery' -p 'test_network.py' -v
       - name: Verify consumer backlog and recovery alarms
         run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery' -p 'test_operations.py' -v
+      - name: Verify global operations replay
+        working-directory: code/gamedevmind/6.运营能力/6.2.4.产品本地化/global_replay
+        run: |
+          python -m unittest test_regions -v
+          python -X utf8 regions.py --out "$RUNNER_TEMP/regions.json"
+      - name: Archive global operations replay
+        uses: actions/upload-artifact@v6
+        with:
+          name: global-replay
+          path: ${{ runner.temp }}/regions.json
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Verify publishing campaign replay
         working-directory: code/gamedevmind/6.运营能力/6.2.2.数据统计分析/publishing_replay
         run: |

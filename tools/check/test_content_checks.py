@@ -32,7 +32,7 @@ class EngineeringRouteTests(TestCase):
                      "房间结算与退场排障", "游戏经济与成长", "游戏社交与多人协作", "活动投放与效果分析",
                      "游戏商业化与变现", "游戏安全与合规", "游戏测试与质量保障", "游戏项目管理与团队协作",
                      "游戏研发工具链与自动化交付", "游戏运维与故障应急", "游戏数据分析与用户增长",
-                     "游戏发行与市场推广"):
+                     "游戏发行与市场推广", "游戏出海与全球化运营"):
             with self.subTest(name=name):
                 page = folder / f"{name}.md"
                 self.assertIn((page, ""), entries)
@@ -42,6 +42,8 @@ class EngineeringRouteTests(TestCase):
                 self.assertGreaterEqual(len({p.parent for p in topics}), 2)
                 self.assertTrue(any((page, "") in self.destinations(p) for p in topics))
                 expected = {
+                    "游戏出海与全球化运营": {"2.1.3", "3.3.5", "5.3.1", "5.3.2", "6.2.4",
+                                          "6.2.7", "6.3.2", "6.3.3", "6.3.4"},
                     "游戏发行与市场推广": {"4.1.1", "5.1.1", "5.3.1", "5.3.6", "6.2.2",
                                          "6.2.4", "6.2.5", "6.2.7", "6.3.3"},
                     "游戏数据分析与用户增长": {"2.2.2", "3.1.6", "3.2.4", "5.2.2", "6.2.2",
@@ -80,6 +82,23 @@ class EngineeringRouteTests(TestCase):
                     self.assertEqual(expected, {".".join(p.name.split(".")[:3]) for p in topics})
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
+
+    def test_global_operations_round_trip(self):
+        guide = self.root / "docs/工程专题/游戏出海与全球化运营.md"
+        steps = self.destinations(guide)
+        for path, anchor in steps:
+            if path.parent.parent == self.root / "mds":
+                self.assertTrue(anchor, path.name)
+                self.assertIn((guide, ""), self.destinations(path))
+        lab = self.root / "code/gamedevmind/6.运营能力/6.2.4.产品本地化/global_replay"
+        for name in ("regions.py", "test_regions.py"):
+            self.assertIn((lab / name, ""), steps)
+        for page in ("cases/daily-claim.md", "cases/locale-placeholder.md", "cases/sdk-inventory.md",
+                     "cases/payment-duplicate-delivery.md", "docs/工程专题/跨区活动运营与复盘.md", "mds/阅读说明.md"):
+            self.assertIn((guide, "重放德国和日本的活动日"), self.destinations(self.root / page))
+        for page in ("docs/工程专题/游戏发行与市场推广.md", "docs/工程专题/游戏安全与合规.md", "mds/阅读说明.md"):
+            self.assertIn((guide, "从市场选择到跨区值守"), self.destinations(self.root / page))
+        self.assertIn((guide, ""), self.destinations(self.root / "mds/6.运营能力/6.2.产品运营支持.md"))
 
     def test_publishing_marketing_round_trip(self):
         guide = self.root / "docs/工程专题/游戏发行与市场推广.md"
