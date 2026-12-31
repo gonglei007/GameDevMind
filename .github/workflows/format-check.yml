@@ -119,6 +119,19 @@ jobs:
         run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery' -p 'test_network.py' -v
       - name: Verify consumer backlog and recovery alarms
         run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery' -p 'test_operations.py' -v
+      - name: Verify growth analysis replay
+        working-directory: code/gamedevmind/6.运营能力/6.2.2.数据统计分析/growth_replay
+        run: |
+          python -m unittest test_growth -v
+          python growth.py --out "$RUNNER_TEMP/growth.json"
+      - name: Archive growth analysis replay
+        uses: actions/upload-artifact@v6
+        with:
+          name: growth-replay
+          path: ${{ runner.temp }}/growth.json
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Verify incident response replay
         working-directory: code/gamedevmind/6.运营能力/6.1.5.中间件运维/incident_replay
         run: |

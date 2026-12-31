@@ -31,7 +31,7 @@ class EngineeringRouteTests(TestCase):
                      "活动热修与发布决策", "跨区活动运营与复盘", "小地图点选与切场验收",
                      "房间结算与退场排障", "游戏经济与成长", "游戏社交与多人协作", "活动投放与效果分析",
                      "游戏商业化与变现", "游戏安全与合规", "游戏测试与质量保障", "游戏项目管理与团队协作",
-                     "游戏研发工具链与自动化交付", "游戏运维与故障应急"):
+                     "游戏研发工具链与自动化交付", "游戏运维与故障应急", "游戏数据分析与用户增长"):
             with self.subTest(name=name):
                 page = folder / f"{name}.md"
                 self.assertIn((page, ""), entries)
@@ -41,6 +41,8 @@ class EngineeringRouteTests(TestCase):
                 self.assertGreaterEqual(len({p.parent for p in topics}), 2)
                 self.assertTrue(any((page, "") in self.destinations(p) for p in topics))
                 expected = {
+                    "游戏数据分析与用户增长": {"2.2.2", "3.1.6", "3.2.4", "5.2.2", "6.2.2",
+                                            "6.2.5", "6.2.7", "6.3.2", "6.3.3"},
                     "游戏运维与故障应急": {"3.2.1", "3.2.3", "3.2.4", "4.3.2", "5.3.5",
                                           "6.1.1", "6.1.2", "6.1.4", "6.1.5", "6.2.5"},
                     "游戏研发工具链与自动化交付": {"2.3.1", "2.3.2", "4.1.1", "4.2.2", "4.2.3",
@@ -75,6 +77,25 @@ class EngineeringRouteTests(TestCase):
                     self.assertEqual(expected, {".".join(p.name.split(".")[:3]) for p in topics})
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
+
+    def test_analytics_growth_round_trip(self):
+        guide = self.root / "docs/工程专题/游戏数据分析与用户增长.md"
+        steps = self.destinations(guide)
+        topics = [(path, anchor) for path, anchor in steps if path.parent.parent == self.root / "mds"]
+        self.assertEqual(len(topics), 10)
+        for path, anchor in topics:
+            self.assertTrue(anchor, path.name)
+            self.assertIn((guide, ""), self.destinations(path))
+        lab = self.root / "code/gamedevmind/6.运营能力/6.2.2.数据统计分析/growth_replay"
+        for name in ("growth.py", "test_growth.py"):
+            self.assertIn((lab / name, ""), steps)
+        for page in ("cases/late-retention.md", "cases/modal-tap.md", "cases/payment-duplicate-delivery.md",
+                     "docs/工程专题/游戏商业化与变现.md", "mds/阅读说明.md",
+                     "code/artile-sample-code/06-operations/03-analytics/README.md"):
+            self.assertIn((guide, "重放两版新手引导"), self.destinations(self.root / page))
+        for page in ("docs/工程专题/活动投放与效果分析.md", "mds/阅读说明.md"):
+            self.assertIn((guide, "从埋点到扩量决策"), self.destinations(self.root / page))
+        self.assertIn((guide, ""), self.destinations(self.root / "mds/6.运营能力/6.2.产品运营支持.md"))
 
     def test_incident_round_trip(self):
         guide = self.root / "docs/工程专题/游戏运维与故障应急.md"
