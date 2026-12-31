@@ -119,6 +119,19 @@ jobs:
         run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery' -p 'test_network.py' -v
       - name: Verify consumer backlog and recovery alarms
         run: python -m unittest discover -s 'code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery' -p 'test_operations.py' -v
+      - name: Verify publishing campaign replay
+        working-directory: code/gamedevmind/6.运营能力/6.2.2.数据统计分析/publishing_replay
+        run: |
+          python -m unittest test_publishing -v
+          python publishing.py --out "$RUNNER_TEMP/publishing.json"
+      - name: Archive publishing campaign replay
+        uses: actions/upload-artifact@v6
+        with:
+          name: publishing-replay
+          path: ${{ runner.temp }}/publishing.json
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Verify growth analysis replay
         working-directory: code/gamedevmind/6.运营能力/6.2.2.数据统计分析/growth_replay
         run: |
