@@ -117,6 +117,19 @@ class EngineeringRouteTests(TestCase):
                     for topic in topics:
                         self.assertIn((page, ""), self.destinations(topic), topic.name)
 
+    def test_control_lab_links(self):
+        lab = self.root / "code/gamedevmind/3.研发能力/3.1.1.客户端底层通用系统/harbor_input"
+        article = self.root / "mds/3.研发能力/3.1.1.客户端底层通用系统.md"
+        guide = self.root / "docs/工程专题/游戏输入与操作控制.md"
+        for page in (article, guide, lab / "README.md", self.root / "mds/3.研发能力/3.3.2.角色.md",
+                     self.root / "mds/2.技术能力/2.1.6.游戏引擎概念与应用.md"):
+            self.assertIn("https://gonglei007.github.io/GameDevMind/code/gamedevmind/3.研发能力/3.1.1.客户端底层通用系统/harbor_input/timing.html", page.read_text(encoding="utf-8"))
+        for diagram in ("input-early", "input-pair", "input-half"):
+            self.assertIn(f"/{diagram}.svg)", article.read_text(encoding="utf-8"))
+        self.assertIn((article, "按下的那一刻属于哪一步"), self.destinations(lab / "README.md"))
+        for page in (guide, article):
+            self.assertIn((lab / "README.md", ""), self.destinations(page))
+
     def test_harbor_input_round_trip(self):
         guide = self.root / "docs/工程专题/游戏输入与操作控制.md"
         steps = self.destinations(guide)

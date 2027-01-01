@@ -47,3 +47,63 @@ for(const bad of [lines.slice(1),lines.map(l=>l.replace('800@40','800@41'))]){
     await expect(page.locator('#viewer')).toBeHidden();
   });
 }
+
+const timing=url.replace('index.html','timing.html');
+test('recompute Unity rows, movement probes, step boundaries and diagrams',()=>{
+  require(path.join(root,url,'../check_controls.cjs'))();
+});
+test('compare wrong steps at equal counts, pending pairs, and inclusive cutoffs',async({page},info)=>{
+  await page.goto(timing);
+  const at=id=>page.locator('#'+id);
+  await expect(at('result')).toContainText('按帧复制到第 11 步');
+  await expect(at('result')).toContainText('第 8 次更新消费');
+  await screenshot(page,info,'timing-desktop',page.locator('main'));
+  await at('rates-47').click();
+  await expect(at('copies')).toHaveText('8');
+  await expect(at('assigned')).toHaveText('8');
+  await expect(at('note')).toContainText('只有模型');
+  await expect(at('result')).toContainText('按帧复制到第 11 步');
+  await at('rates-60').click();
+  await at('cases-3').click();
+  await expect(at('note')).toContainText('剩 2 条');
+  await at('archive').click();
+  await expect(at('frame')).toHaveValue('25');
+  await expect(at('pressed')).toHaveText('404、413 ms');
+  await at('next').click();
+  await expect(at('note')).toContainText('413 ms → 第 21 步');
+  await at('experiment').click();
+  await expect(at('t')).toHaveValue('404');
+  await at('rates-30').click();
+  await at('cases-6').click();
+  await expect(at('result')).toContainText('复制到第 39、40 步');
+  await at('t').press('ArrowRight');
+  await expect(at('result')).toContainText('801 ms 属于 (800, 820]，第 41 步');
+  await expect(at('note')).toContainText('只有模型');
+  await at('step').selectOption('10');
+  await expect(at('result')).toContainText('第 81 步');
+  await at('reset').click();
+  await at('cases-1').click();
+  await expect(at('rise')).toHaveText('5');
+  await at('duration').fill('35');
+  await expect(at('rise')).toHaveText('6');
+  await expect(at('archive')).toContainText('另看原按键');
+});
+test('stick keeps strength, limits diagonals, and separates estimates',async({page})=>{
+  const at=id=>page.locator('#'+id);
+  await page.goto(timing+'#stick');
+  await expect(at('movement')).toContainText('2.000 米');
+  await at('modes-twice').click();
+  await expect(at('movement')).toContainText('1.500 米');
+  await expect(at('match')).toContainText('只有模型');
+  await at('modes-unit').click();
+  await expect(at('movement')).toContainText('4.000 米');
+  await expect(at('dead')).toBeDisabled();
+  await at('samples-Diagonal').click();
+  await expect(at('movement')).toContainText('5.657 米');
+  await at('modes-cap').click();
+  await expect(at('match')).toContainText('Clamped');
+  await at('samples-Drift').click();
+  await expect(at('movement')).toContainText('0.000 米');
+  await at('dead').press('Home');
+  await expect(at('movement')).toContainText('0.600 米');
+});

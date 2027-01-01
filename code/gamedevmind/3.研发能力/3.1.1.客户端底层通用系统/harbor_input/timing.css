@@ -1,0 +1,35 @@
+*{box-sizing:border-box}
+body{margin:0;background:#eef3ef;color:#133747;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:18px}
+header,.row,label,nav{display:flex;align-items:center;gap:6px}
+header,.row,label{justify-content:space-between}
+nav{gap:24px}
+h1{font-size:clamp(21px,4vw,32px);margin:10px 0 0}
+h2{font-size:clamp(17px,3vw,21px);margin:0 0 12px}
+h3{font-size:16px;margin:10px 0 5px}
+p{margin:6px 0 10px}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}
+.grid>div{min-width:0}
+section{background:white;padding:18px;border:1px solid #ccddd9;border-radius:18px;margin:10px 0 18px}
+a{color:#006961;font-weight:650;text-underline-offset:4px;display:block;padding:9px 0}
+button,select{border:1px solid #abc6c1;min-height:44px;background:#f7fbfa;padding:4px 10px;cursor:pointer;color:#133747;border-radius:9px;font:600 15px system-ui,sans-serif;white-space:nowrap}
+button:hover{border-color:#007268}
+button[aria-pressed=true]{background:#006961;color:white}
+:focus-visible{outline:3px solid #b34b0b;outline-offset:2px}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#samples,#modes{grid-template-columns:repeat(5,1fr)}
+.choices button{padding:3px}
+.scene{position:relative;margin:10px 0}
+svg{display:block;width:100%;height:auto}
+.drag{transform:translate(-50%,-50%);position:absolute;border-radius:50%;cursor:grab;touch-action:none;width:44px;height:44px}
+.drag:hover,.drag:active{border:2px dotted #ffc962}
+#movement,#result{padding:9px 12px;background:#fff5de;border-left:4px solid #eab043;margin:10px 0}
+input{width:100%;height:36px;min-width:0;margin:0;accent-color:#006961}
+label{flex-wrap:wrap;gap:0}
+select{margin:0 6px 0 auto;min-width:100px}
+output,b{color:#006961;font-weight:650}
+.scores{display:grid;grid-template-columns:repeat(3,1fr);background:#e7f3ee;border-radius:8px;text-align:center;font-size:14px;padding:6px}
+b{display:block;font-size:24px}
+.fine,footer{font-size:14px;color:#476466}
+.row,.choices{margin-bottom:10px}
+@media(max-width:760px){main{max-width:530px;padding:10px}.grid{grid-template-columns:100%;gap:8px}section{padding:10px}button{font-size:14px;padding:3px 6px}body{font-size:15px}.choices button{font-size:13px}.choices{gap:3px}#modes{grid-template-columns:repeat(3,1fr)}.scores,nav{font-size:13px}nav{gap:10px}}

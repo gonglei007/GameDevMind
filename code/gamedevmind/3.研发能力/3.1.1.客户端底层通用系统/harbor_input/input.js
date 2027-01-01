@@ -43,6 +43,10 @@ function draw() {
   const f = +slider.value;
   const rows = groups.get(hz);
   const r = rows[f-1];
+  const hint=new URLSearchParams(location.search).get('id');
+  const focus=r.pressed.length||r.assigned.length;
+  $('#experiment').href=focus?'timing.html?hz='+hz+'&frame='+f+(hint&&/^[0-7]$/.test(hint)?'&id='+hint:''):'timing.html';
+  $('#experiment').textContent=focus?'调整这批输入的时刻 →':'打开初始点按实验 →';
   const tracks = [
     rows.flatMap(v=>v.pressed),
     rows.filter(v=>v.rise).map(v=>1000*v.frame/hz),
@@ -111,7 +115,11 @@ async function start() {
   $('#prev').onclick=()=>{slider.stepDown();draw()};
   $('#next').onclick=()=>{slider.stepUp();draw()};
   window.addEventListener('resize',draw);
-  jump(404);
+  const q=new URLSearchParams(location.search);
+  const rate=Number(q.get('hz')),f=Number(q.get('frame'));
+  if(hzList.includes(rate)&&Number.isInteger(f)&&f>=1&&f<=rate){
+    hz=rate;slider.max=hz;slider.value=f;draw();
+  }else jump(404);
   $('#status').hidden=true;
   $('#viewer').hidden=false;
 }
