@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f8f6ec;color:#123645;font:16px/1.68 system-ui,sans-serif}
+main{max-width:1030px;margin:auto;padding:14px clamp(12px,3vw,30px) 40px}
+header,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header{justify-content:space-between}
+h1{font-size:clamp(25px,5vw,40px);margin:.5em 0 .12em}
+h2{font-size:clamp(20px,3.2vw,25px);margin:.6em 0}
+p{margin:.6em 0}
+a,summary{color:#006665;text-underline-offset:4px}
+section{border-top:1px solid #adc5bb;margin:20px 0}
+button,select,.check{cursor:pointer;min-height:44px;background:#fffef9;border:1px solid #738f92;border-radius:7px;color:inherit;padding:5px 10px;font:inherit}
+button[aria-pressed=true]{background:#126362;color:white;border-color:#126362}
+button:hover,select:hover{box-shadow:0 0 0 2px #437d80}
+:focus-visible{outline:3px solid #ad4315;outline-offset:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-top:12px}
+.grid>*{min-width:0}
+svg,img{width:100%;display:block;border-radius:10px}
+input{accent-color:#006665}
+input[type=range]{width:100%;margin:0;height:32px;display:block;cursor:pointer}
+label[for]{display:block;font-weight:600}
+output{float:right;font-variant-numeric:tabular-nums}
+.card{background:#fffef9;border-left:4px solid #d58c18;padding:12px 14px;margin-bottom:10px}
+.card strong{font-size:1.1em}
+.card div{margin-top:5px}
+summary{cursor:pointer;min-height:44px;text-decoration:underline}
+#scene{position:relative;aspect-ratio:16/9}
+#boxes{position:absolute;inset:0;pointer-events:none}
+#boxes i{position:absolute;border:1px solid white;box-shadow:0 0 0 1px #11334280}
+#boxes #lamp{left:66.6667%;width:12.5%;top:20.3704%;height:12.963%}
+#boxes #village{left:7.2917%;width:43.75%;top:25.9259%;height:13.8889%}
+#boxes #column{top:20.3704%;height:12.963%;border:0;width:2px;background:#ce3920;box-shadow:none}
+footer{border-top:1px solid #adc5bb;padding-top:18px}
+@media(max-width:700px){.grid{grid-template-columns:1fr;gap:10px}.row{gap:6px}button,select,.check{padding:5px 7px}.frame img{border-radius:5px}}

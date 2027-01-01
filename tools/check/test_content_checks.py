@@ -476,6 +476,21 @@ class EngineeringRouteTests(TestCase):
             self.assertIn((guide, "从风格定位到引擎验收"), self.destinations(self.root / page))
         self.assertIn((guide, ""), self.destinations(self.root / "mds/2.技术能力/2.1.客户端技术.md"))
 
+    def test_lantern_focus_lab(self):
+        lab = self.root / "code/gamedevmind/4.生产能力/4.1.1.数字内容生产/harbor_art"
+        article = self.root / "mds/4.生产能力/4.1.1.数字内容生产.md"
+        guide = self.root / "docs/工程专题/游戏美术设计与资源制作.md"
+        for page in (article, guide, lab / "README.md", self.root / "mds/2.技术能力/2.1.1.图形与渲染.md",
+                     self.root / "mds/3.研发能力/3.1.5.渲染与特效.md"):
+            self.assertIn("https://gonglei007.github.io/GameDevMind/code/gamedevmind/4.生产能力/4.1.1.数字内容生产/harbor_art/focus.html", page.read_text(encoding="utf-8"))
+        for page, names in ((article, ("section", "front")), (guide, ("wide", "trim"))):
+            for name in names:
+                self.assertIn(f"/focus-{name}.svg)", page.read_text(encoding="utf-8"))
+            self.assertIn((lab / "README.md", ""), self.destinations(page))
+        links = self.destinations(lab / "README.md")
+        self.assertIn((article, "屋檐吃掉了多少光"), links)
+        self.assertIn((guide, "复现雾港画面"), links)
+
     def test_harbor_art_round_trip(self):
         guide = self.root / "docs/工程专题/游戏美术设计与资源制作.md"
         steps = self.destinations(guide)

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雾港美术实验 · 屋檐吃掉了多少光</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="focus.css">
+<main>
+<header><a href="https://github.com/gonglei007/GameDevMind/blob/main/mds/4.生产能力/4.1.1.数字内容生产.md#屋檐吃掉了多少光">← 回到美术图解</a><button id="reset">恢复初始值</button></header>
+<h1>屋檐吃掉了多少光？</h1>
+<p>美术想加宽灯塔的屋檐，策划想让镜头再俯一点。先猜猜，哪两处改动放在一起，会让一盏亮着的灯看起来像灭了？</p>
+<section id="geometry">
+<h2>01　沿着檐口看过去</h2>
+<div class="row" role="group" aria-label="方案">
+<button data-design="high">原稿</button><button data-design="wide">高俯角宽檐</button><button data-design="trim">只收短檐口</button><button data-design="low">低档几何</button>
+</div>
+<div class="grid">
+<div id="slice"></div><div id="projection"></div>
+</div>
+<div class="grid controls">
+<div>
+<label for="angle">镜头俯角 <output id="degrees" for="angle"></output></label>
+<input type="range" id="angle" min="0" max="60" step="1" value="21">
+<label for="extra">屋檐与灯室的半径差 <output id="delta" for="extra"></output></label>
+<input type="range" id="extra" min="0" max="60" step="1" value="24">
+<label for="height">灯室高度 <output id="units" for="height"></output></label>
+<input type="range" id="height" min="38" max="92" step="1" value="68">
+<div class="row">
+<label>棱数 <select id="sides"><option>8</option><option>6</option></select></label>
+<label>画面高 <select id="rows"><option>540</option><option>270</option></select> px</label>
+</div>
+</div>
+<div>
+<div class="card" role="status"><strong id="answer"></strong><div id="math"></div><div id="advice"></div></div>
+<p>虚线擦过檐口，红色是挡住的灯面。塔身图沿中心列量高度，单位为输出像素。图形为放大示意，省略栏杆和倒影。</p>
+<details><summary>半径差为什么要再乘一次？</summary><p id="depth"></p><p>把俯角调到 0°，前伸就没有竖直投影。再慢慢俯下镜头，灯面投影缩短，檐口向下盖住更多灯面。</p></details>
+</div>
+</div>
+</section>
+<section id="archive">
+<h2>02　拿 Unity 原图来量</h2>
+<p>先看“暖窗”，再换“冷窗”。村屋退回雾里，灯室本身会增加几个暖黄像素？</p>
+<div class="row" role="group" aria-label="原图">
+<button data-frame="busy">暖窗</button><button data-frame="lit">冷窗</button><button data-frame="unlit">熄灯</button><button data-frame="low">低档</button>
+<label class="check"><input type="checkbox" id="marks" checked>显示取样框</label>
+</div>
+<div class="grid frame">
+<div>
+<div id="scene"><img id="still" alt="雾港引航员、村屋和灯塔"><div id="boxes" aria-hidden="true"><i id="lamp"></i><i id="village"></i><i id="column"></i></div></div>
+<a id="original">单独打开原图</a>
+</div>
+<div>
+<div class="card" role="status"><strong id="source"></strong><div id="values"></div><div id="match"></div></div>
+<button id="align">把上方参数对齐这张图 ↑</button>
+</div>
+</div>
+<p>白框取村窗和灯室，红线取灯室中心一列。换图只换留档。网页按原始尺寸计数，画面缩放不影响读数。颜色命中不等于有人注意到了灯。</p>
+</section>
+<footer><a href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏美术设计与资源制作.md#同机位的四张引擎画面">四张引擎画面</a> · <a href="https://github.com/gonglei007/GameDevMind/blob/main/code/gamedevmind/4.生产能力/4.1.1.数字内容生产/harbor_art/README.md">公式与复测</a> · <a href="capture.json">采集清单</a></footer>
+</main>
+<script src="focus-model.js"></script>
+<script src="focus-art.js"></script>
+<script src="focus.js"></script>
+</html>
