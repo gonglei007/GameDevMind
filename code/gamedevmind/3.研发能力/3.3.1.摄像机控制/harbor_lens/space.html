@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>换肩时，镜头放在哪里？ · 雾港空间实验</title>
+<link rel="stylesheet" href="space.css">
+<main>
+<header><div><small>GAMEDEVMIND　/　雾港空间实验</small><h1>换肩时，镜头放在哪里？</h1></div>
+<a href="https://github.com/gonglei007/GameDevMind/blob/main/mds/3.研发能力/3.3.1.摄像机控制.md">回到摄像机控制 ↗</a></header>
+<p id="status" role="status">正在读取 Unity 轨迹…</p>
+<section id="lab" hidden>
+<nav aria-label="回到原场景并选择关键帧"><button>12　漏挡</button><button>16　收臂</button><button>25　恢复</button><button>40　硬切</button></nav>
+<div class="rail"><label for="frame">第 <output id="number"></output> 帧</label><input id="frame" type="range" min="0" max="48" value="12"><button id="reset">恢复参数</button></div>
+<div class="columns">
+<div class="panel">
+  <h2>俯视推算 <span id="state"></span></h2>
+  <div id="plan"><div id="drawing"></div><div data-wall aria-hidden="true"></div></div>
+  <p>横拖挡板。每格 1 米，红虚线是保护球心的禁入边界。浅绿三角形是眼点到目标深度处画面左右中点的俯视投影。</p>
+  <div class="modes" role="group" aria-label="约束方式"><button>直接混合</button><button>中心射线</button><button>球扫收放</button></div>
+  <div class="stats"><div>射线命中<b id="ray"></b></div><div>球扫命中<b id="ball"></b></div><div>推算臂长<b id="arm"></b></div></div>
+</div>
+<div class="panel">
+  <h2>改变一个条件 <span>整条轨迹重算</span></h2>
+  <div class="controls">
+    <label for="wall">挡板横移</label><input id="wall" type="range" min="-2" max="2" step=".05" value="0"><output for="wall"></output>
+    <label for="fov">垂直视场角</label><input id="fov" type="range" min="30" max="90" step="1" value="60"><output for="fov"></output>
+    <label for="near">近裁距离</label><input id="near" type="range" min=".15" max=".5" step=".01" value=".30"><output for="near"></output>
+    <label for="wait">回弹等待</label><input id="wait" type="range" min="0" max=".3" step=".01" value=".1"><output for="wait"></output>
+  </div>
+  <p id="hint" aria-live="polite"></p>
+  <h2>Unity 原帧 <span id="take"></span></h2>
+  <canvas width="480" height="270" role="img"></canvas>
+  <div class="baseline"><b id="ref"></b><b id="visible"></b></div>
+  <p>始终显示原场景同帧记录。滑块只改变几何推算，不生成新画面或可见率。<a id="record" href="index.html">看四组回放 →</a></p>
+</div>
+<div class="panel">
+  <h2>保护球为什么这么大？</h2>
+  <div id="triangle"></div>
+  <p>从眼点沿光轴剖到近裁面的一角。球心在眼点，还要算入近裁距离。试着把视场角调到 90°，观察半径与收臂时机。</p>
+</div>
+<div class="panel">
+  <h2>挡板让开后为何还没拉远？</h2>
+  <div id="history"></div>
+  <p>点「25　恢复」，把等待改为 0.30 秒。比较同一帧两条线之间的距离。第 40 帧换位硬切，旧的等待与臂长一起清空。</p>
+</div>
+</div>
+<footer>几何模型只计算一块竖直挡板，使用原轨迹的观察点、肩偏与冲击。第 0 至 48 帧，每步 1/30 秒。快捷帧会恢复原参数和球扫方案。</footer>
+</section>
+</main>
+<script src="geometry.js"></script>
+<script src="figures.js"></script>
+<script src="space.js"></script>
+</html>
