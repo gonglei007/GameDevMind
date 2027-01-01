@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 312" role="img" font-family="sans-serif" aria-label="海湾 LL 搁浅，余油 0，结算 0 分"><title>海湾 LL 搁浅，余油 0，结算 0 分</title><rect x="0" y="0" width="432" height="312" rx="0" fill="#123445"/><rect x="0" y="0" width="432" height="39" rx="0" fill="#092737"/><text x="14" y="26" fill="#7be3c9" font-size="18" text-anchor="start">海湾  /  目标 5 分</text><text x="416" y="26" fill="#f2f8f0" font-size="16" text-anchor="end">直航每段 1 格</text><text x="88" y="63" fill="#ffda7e" font-size="19" text-anchor="middle">西堤</text><text x="88" y="85" fill="#ffda7e" font-size="16" text-anchor="middle">2 格 · 2 分</text><g transform="translate(88 127)">
+        <path d="M-29 5l12-9 12 4 16-6 18 11Z" fill="#598191"/>
+        <path d="M-11 1l4-23H7l4 23Z" fill="#e7dfc9"/>
+        <path d="M-9-11H9l1 6h-20Z" fill="#cb6743"/>
+        <path d="M-10-24L0-35L10-24Z" fill="#ffda7e"/>
+        <rect x="-7" y="-24" width="14" height="7" fill="#ffda7e"/>
+<path d="M-12-21h-15M12-21h15" stroke="#ffda7e" stroke-width="3"/>
+      </g><path d="M24 190L73 143H103L152 190" fill="none" stroke="#ffda7e" stroke-width="5" stroke-dasharray="none" stroke-linejoin="round"/><path d="M24 190H152" fill="none" stroke="#688b9b" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round"/><text x="88" y="171" fill="#ffda7e" font-size="15" text-anchor="middle">多花 1</text><circle cx="24" cy="190" r="5" fill="#7be3c9"/><text x="216" y="63" fill="#ffda7e" font-size="19" text-anchor="middle">暗礁</text><text x="216" y="85" fill="#ffda7e" font-size="16" text-anchor="middle">3 格 · 4 分</text><g transform="translate(216 127)">
+        <path d="M-29 5l12-9 12 4 16-6 18 11Z" fill="#598191"/>
+        <path d="M-11 1l4-23H7l4 23Z" fill="#e7dfc9"/>
+        <path d="M-9-11H9l1 6h-20Z" fill="#cb6743"/>
+        <path d="M-10-24L0-35L10-24Z" fill="#ffda7e"/>
+        <rect x="-7" y="-24" width="14" height="7" fill="#ffda7e"/>
+<path d="M-12-21h-15M12-21h15" stroke="#ffda7e" stroke-width="3"/>
+      </g><path d="M152 190L201 143H231L280 190" fill="none" stroke="#ffda7e" stroke-width="5" stroke-dasharray="none" stroke-linejoin="round"/><path d="M152 190H280" fill="none" stroke="#688b9b" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round"/><text x="216" y="171" fill="#ffda7e" font-size="15" text-anchor="middle">多花 2</text><circle cx="152" cy="190" r="5" fill="#7be3c9"/><text x="344" y="63" fill="#f2f8f0" font-size="19" text-anchor="middle">东堤</text><text x="344" y="85" fill="#ffda7e" font-size="16" text-anchor="middle">2 格 · 3 分</text><g transform="translate(344 127)">
+        <path d="M-29 5l12-9 12 4 16-6 18 11Z" fill="#598191"/>
+        <path d="M-11 1l4-23H7l4 23Z" fill="#e7dfc9"/>
+        <path d="M-9-11H9l1 6h-20Z" fill="#cb6743"/>
+        <path d="M-10-24L0-35L10-24Z" fill="#adc6d2"/>
+        <rect x="-7" y="-24" width="14" height="7" fill="#436573"/>
+
+      </g><path d="M280 190L329 143H359L408 190" fill="none" stroke="#688b9b" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round"/><path d="M280 190H408" fill="none" stroke="#688b9b" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round"/><text x="344" y="171" fill="#adc6d2" font-size="15" text-anchor="middle">多花 1</text><circle cx="280" cy="190" r="5" fill="#7be3c9"/><path d="M402 181v-22l18 6-18 6" stroke="#f4f8ee" fill="#e47950" stroke-width="2"/><g transform="translate(280 190)"><path d="M-18-5H18L9 7H-10Z" fill="#ffad91" stroke="#092737" stroke-width="2"/><path d="M-1-7v-21l13 18Z" fill="#fff6d6"/></g><text x="24" y="216" fill="#adc6d2" font-size="15" text-anchor="middle">起点</text><text x="408" y="216" fill="#adc6d2" font-size="15" text-anchor="middle">港口</text><text x="216" y="217" fill="#ffad91" font-size="17" text-anchor="middle">搁浅 · 暂存 6 · 结算 0</text><rect x="0" y="230" width="432" height="82" rx="0" fill="#092737"/><rect x="18" y="244" width="34" height="20" rx="4" fill="#365463"/><rect x="58" y="244" width="34" height="20" rx="4" fill="#365463"/><rect x="98" y="244" width="34" height="20" rx="4" fill="#365463"/><rect x="138" y="244" width="34" height="20" rx="4" fill="#365463"/><rect x="178" y="244" width="34" height="20" rx="4" fill="#365463"/><text x="414" y="261" fill="#f2f8f0" font-size="18" text-anchor="end">余 0 格</text><text x="18" y="294" fill="#7be3c9" font-size="17" text-anchor="start">直航至少 1 格</text><text x="414" y="294" fill="#ffad91" font-size="17" text-anchor="end">还差 1 格</text></svg>

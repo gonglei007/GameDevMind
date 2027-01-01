@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雾港点灯 · 五格油有几格能拿来绕路</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="budget.css">
+<main>
+<header><a href="https://github.com/gonglei007/GameDevMind/blob/main/mds/3.研发能力/3.3.3.综合业务层功能.md#五格油能拿几格绕路">← 回到核心循环图解</a><button id="reset">恢复初始值</button></header>
+<h1>五格油，能拿几格绕路？</h1>
+<p>船从左向右走，每段选一次。绕路点灯能攒分，抵港才结算。第一次先别翻答案，试着带回五分。</p>
+<section id="play">
+<h2>01　先走一局</h2>
+<div class="row" role="group" aria-label="关卡"><button data-map="dock">码头</button><button data-map="bay">海湾</button><button data-map="cape">岬角</button></div>
+<div class="grid">
+<div>
+<div id="route"></div>
+<p class="note">折线点灯，标价含航行。直线每段一格。下方油量表中，青色预留直航，金色可以绕路，暗格已经用掉。</p>
+</div>
+<div>
+<div class="card" role="status"><strong id="where"></strong><div id="result"></div><div id="trail"></div></div>
+<div class="row"><button id="direct">直航 · 1 格</button><button id="light">点灯</button></div>
+<div class="row"><button id="undo">退一步</button><button id="again">重走本关</button><label><input type="checkbox" id="hint">看点灯后果</label></div>
+<p id="preview"></p>
+</div>
+</div>
+</section>
+<section id="tune">
+<h2>02　改一处规则，重放同一串选择</h2>
+<p>保留海湾的操作，<a href="#play">切到岬角</a>。按钮顺序没变，点亮的还是同一座塔吗？码头只有两段，进出码头会清空操作。</p>
+<div class="grid">
+<div>
+<label for="fuel">出发油量 <output id="tank" for="fuel"></output></label>
+<input id="fuel" type="range" min="3" max="7" value="5">
+<label for="reef">暗礁灯分 <output id="reward" for="reef"></output></label>
+<input id="reef" type="range" min="2" max="7" value="4">
+<label for="goal">过关线 <output id="target" for="goal"></output></label>
+<input id="goal" type="range" min="1" max="9" value="5">
+<button id="base">只恢复本关数值</button>
+</div>
+<div>
+<p id="echo" aria-live="polite"></p>
+<details id="solutions"><summary>展开所有路线与最高分</summary>
+<div id="chart"></div><p id="summary"></p>
+<div class="row" id="plans" role="group" aria-label="选一条计划回放"></div>
+<p class="note">点按字母计划回放，再<a href="#play">看航线</a>。油不够时停在第一次搁浅或被拒的地方。达标数按路线计，不代表玩家通关率。</p>
+</details>
+</div>
+</div>
+</section>
+<section id="proof">
+<h2>03　这一步在 Unity 里怎样结算</h2>
+<div class="card" role="status"><strong id="origin"></strong><div id="record"></div></div>
+<p>Unity 2022.3.62f3 Editor 在两个新工程中各跑了 54 次操作。对照范围为三关原值，以及海湾暗礁改为 5、6 分。只核对规则状态，不测玩家理解、手感或设备性能。</p>
+<a href="#play">回到船上 ↑</a> · <a href="beacon.csv">原始记录</a> · <a href="https://github.com/gonglei007/GameDevMind/blob/main/code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/beacon_design/README.md">复测说明</a> · <a href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏策划与核心玩法设计.md#同一条规则怎样做出三关">策划取舍</a>
+</section>
+</main>
+<script src="budget-model.js"></script>
+<script src="budget-art.js"></script>
+<script src="budget.js"></script>
+</html>

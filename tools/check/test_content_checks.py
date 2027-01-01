@@ -512,6 +512,23 @@ class EngineeringRouteTests(TestCase):
             self.assertIn((guide, "从风格定位到引擎落地"), self.destinations(self.root / page))
         self.assertIn((guide, ""), self.destinations(self.root / "mds/4.生产能力/4.1.游戏生产.md"))
 
+    def test_beacon_budget_lab(self):
+        lab = self.root / "code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/beacon_design"
+        article = self.root / "mds/3.研发能力/3.3.3.综合业务层功能.md"
+        guide = self.root / "docs/工程专题/游戏策划与核心玩法设计.md"
+        for page in (article, guide, lab / "README.md", self.root / "mds/1.基础能力/1.3.1.数学.md",
+                     self.root / "mds/2.技术能力/2.3.4.设计工具.md"):
+            self.assertIn("https://gonglei007.github.io/GameDevMind/code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/beacon_design/budget.html", page.read_text(encoding="utf-8"))
+        for page, names in ((article, ("sunk", "home")), (guide, ("choice", "tie"))):
+            for name in names:
+                self.assertIn(f"/budget-{name}.svg)", page.read_text(encoding="utf-8"))
+            self.assertIn((lab / "README.md", ""), self.destinations(page))
+        links = self.destinations(lab / "README.md")
+        self.assertIn((article, "五格油能拿几格绕路"), links)
+        self.assertIn((guide, "返港和搁浅怎样核对"), links)
+        for name in ("BeaconProbe.cs", "beacon-capture.json", "beacon.csv", "capture_beacon.py", "test_capture.py"):
+            self.assertIn((lab / name, ""), links)
+
     def test_core_gameplay_round_trip(self):
         guide = self.root / "docs/工程专题/游戏策划与核心玩法设计.md"
         steps = self.destinations(guide)

@@ -48,6 +48,8 @@ npm run test:readme
 
 [航迹实验](../../../code/gamedevmind/4.生产能力/4.2.1.编辑器开发/harbor_level/README.md)也随 tide 用例检查。比较 968 组状态、四行 Unity 记录与五张图解，核对复位、异常数据和从同一格接续试玩的结果。
 
+[雾港点灯实验](../../../code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/beacon_design/README.md)随导航检查运行。用 `npm run test:local -- budget` 核对三关、调参、换序、触控与 Unity 结算记录。
+
 [雾港美术实验](../../../code/gamedevmind/4.生产能力/4.1.1.数字内容生产/harbor_art/README.md)随导航检查运行。用 `npm run test:local -- focus` 核对中心投影、四张 Unity 原图、摘要与计数失配、键盘和手机取样框。
 
 [潮门关卡](../../../docs/工程专题/游戏关卡设计与场景体验.md#复测潮门关卡)随导航检查运行。用 `npm run test:local -- tide` 核对携灯返港、绕行、闸宽编辑、撤销和窄屏触控。
