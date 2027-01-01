@@ -165,8 +165,13 @@ def replay():
             handle(db, 4, 7, "reply", "answer4")
             handle(db, 2, 8, "reply", "answer2")
             handle(db, 3, 10, "assign", "engineering")
+            report["routing"] = [list(row) for row in db.execute("""
+                SELECT c.ref,t.role,t.subject,c.channel,c.minute,t.id
+                FROM contact c JOIN ticket t ON t.id=c.ticket ORDER BY c.minute""")]
+            report["at14"] = queue(db, 14)
             report["at15"] = queue(db, 15)
             handle(db, 3, 16, "reply", "answer3")
+            report["at16"] = queue(db, 16)
             report["checkpoints"].append(audit(db, expected, ledger, visible, True))
         with closing(connect(path)) as db:
             # 注入外部核账后的快照。客服脚本没有发放能力。
@@ -177,6 +182,9 @@ def replay():
             report["checkpoints"].append(audit(db, expected, ledger, visible, True))
             if report["checkpoints"][-1]["status"] != "review":
                 raise ValueError("not ready for review")
+            # 两个独立反例，保留原账本与三次正常核对。
+            report["offset"] = audit(db, expected, dict(ledger, r2=5, r4=15), visible, True)
+            report["incomplete"] = audit(db, expected, ledger, visible, False)
             for ticket in (1, 2, 3):
                 handle(db, ticket, 25, "close", f"verified-{ticket}")
             report["at25"] = queue(db, 25)
@@ -192,8 +200,11 @@ def replay():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--check", type=Path, help="对照交互实验的固定回放")
     args = parser.parse_args()
     text = json.dumps(replay(), ensure_ascii=False, indent=2)
+    if args.check and args.check.read_text(encoding="utf-8") != text + "\n":
+        parser.error("SQLite replay differs from " + str(args.check))
     if args.out:
         with args.out.open("x", encoding="utf-8") as f:
             f.write(text + "\n")

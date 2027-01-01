@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>八条帖子，该给谁补徽章？ · GameDevMind</title>
+<link rel="stylesheet" href="badge.css">
+<main>
+  <header><a href="https://github.com/gonglei007/GameDevMind/blob/main/mds/6.运营能力/6.2.5.开发配合.md#只查工单会漏掉谁">← 返回开发配合</a><button id="reset">重置实验</button></header>
+  <p class="stamp">玩家服务实验　/　公会远征 G7</p>
+  <h1>八条帖子，<span>该给谁补徽章？</span></h1>
+  <p>先猜一猜，群里再多五次转发，客服要多建几张单？沿着一次虚构争议，从公开讨论查到每个人的入账记录。</p>
+  <nav aria-label="选择观察角度">
+    <a href="#route">01 归单</a><a href="#clock">02 首答</a><a href="#audit">03 核账</a>
+  </nav>
+  <section id="route">
+    <h2>五次求助，哪些该放在一起？</h2>
+    <div class="spread">
+      <div id="links"></div>
+      <div>
+        <p>G7 是远征奖励，P9 是扣款争议。试着改变建单规则，沿线找出谁要解释两次，谁的扣款会被埋掉。</p>
+        <div class="choices" role="group" aria-label="建单规则">
+          <button data-mode="contact">每次一单</button><button data-mode="role">按角色</button><button data-mode="issue">角色＋事项</button>
+        </div>
+        <label>公开转发 <output id="sharesNum" for="shares"></output><input type="range" id="shares" min="0" max="10" value="5"></label>
+        <p class="result" id="routeText" aria-live="polite"></p>
+        <small id="routeProof"></small>
+      </div>
+    </div>
+  </section>
+  <section id="clock" hidden>
+    <h2>转交研发，首答时钟要重置吗？</h2>
+    <div class="spread">
+      <div id="timeline"></div>
+      <div>
+        <p>固定按角色和事项建单。横条从首次联系画到人工首答，空心点表示还在等。试试跨过单 3 的虚线。</p>
+        <label>观察时刻 <output id="minuteNum" for="minute"></output><input type="range" id="minute" min="5" max="30" value="15"></label>
+        <div class="choices" id="jumps" role="group" aria-label="跳到回放时刻"></div>
+        <label>首答时限 <output id="limitNum" for="limit"></output><input type="range" id="limit" min="5" max="15" value="10"></label>
+        <p class="result" id="clockText" aria-live="polite"></p>
+        <small id="clockProof"></small>
+      </div>
+    </div>
+  </section>
+  <section id="audit" hidden>
+    <h2>只查工单会漏掉谁？</h2>
+    <div class="spread">
+      <div id="ledger"></div>
+      <div>
+        <p>先只看报单角色，再展开整批应得名单。换到总数相等的反例，还能找到发错的人吗？</p>
+        <div class="choices" role="group" aria-label="核对范围">
+          <button data-scope="tickets">只看报单</button><button data-scope="all">全部应得</button>
+        </div>
+        <div class="choices" role="group" aria-label="选择账本">
+          <button data-step="0">首次</button><button data-step="1">补齐记录</button><button data-step="2">确认可见</button><button data-step="3">总数相等</button>
+        </div>
+        <label class="toggle"><input id="incomplete" type="checkbox">模拟快照不完整</label>
+        <p class="result" id="auditText" aria-live="polite"></p>
+        <p id="notice"></p>
+        <small id="auditProof"></small>
+      </div>
+    </div>
+  </section>
+  <footer>三幅图各自调参。浏览器读取<a href="badge-replay.json">固定回放</a>，不连接正式客服系统，也不执行补发。<a href="https://github.com/gonglei007/GameDevMind/blob/main/code/gamedevmind/6.运营能力/6.2.5.开发配合/community_replay/README.md">本地复现与边界 ↗</a></footer>
+  <noscript>请启用 JavaScript 或返回正文查看静态图解。</noscript>
+</main>
+<script src="badge-model.js"></script>
+<script src="badge-art.js"></script>
+<script src="badge.js"></script>
+</html>

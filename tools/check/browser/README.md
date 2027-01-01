@@ -50,6 +50,8 @@ npm run test:readme
 
 [双人修桥实验](../../../code/gamedevmind/5.管理能力/5.3.6.项目管理综合/lifecycle_replay/README.md)随导航检查运行。用 `npm run test:local -- bridge` 核对七次评审、库存缺口、回放失配、键盘与窄屏触控。
 
+[公会远征实验](../../../code/gamedevmind/6.运营能力/6.2.5.开发配合/community_replay/README.md)随导航检查运行。用 `npm run test:local -- badge` 核对归单、首答时钟、权益差集、SQLite 对照失配、键盘与窄屏触控。
+
 [雾港点灯实验](../../../code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/beacon_design/README.md)随导航检查运行。用 `npm run test:local -- budget` 核对三关、调参、换序、触控与 Unity 结算记录。
 
 [雾港美术实验](../../../code/gamedevmind/4.生产能力/4.1.1.数字内容生产/harbor_art/README.md)随导航检查运行。用 `npm run test:local -- focus` 核对中心投影、四张 Unity 原图、摘要与计数失配、键盘和手机取样框。

@@ -584,6 +584,24 @@ class EngineeringRouteTests(TestCase):
             self.assertIn((guide, "从立项到停服收尾"), self.destinations(self.root / page))
         self.assertIn((guide, ""), self.destinations(self.root / "mds/5.管理能力/5.3.项目管理.md"))
 
+    def test_badge_lab(self):
+        lab = self.root / "code/gamedevmind/6.运营能力/6.2.5.开发配合/community_replay"
+        article = self.root / "mds/6.运营能力/6.2.5.开发配合.md"
+        guide = self.root / "docs/工程专题/游戏社区运营与玩家服务.md"
+        url = "https://gonglei007.github.io/GameDevMind/code/gamedevmind/6.运营能力/6.2.5.开发配合/community_replay/badge.html"
+        for page in (article, guide, lab / "README.md", self.root / "mds/4.生产能力/4.3.2.技术支持.md",
+                     self.root / "mds/6.运营能力/6.2.1.GM后台.md", self.root / "mds/6.运营能力/6.2.2.数据统计分析.md"):
+            self.assertIn(url, page.read_text(encoding="utf-8"))
+        for page, names in ((article, ("missing", "offset")), (guide, ("contacts", "clock"))):
+            for name in names:
+                self.assertIn(f"/badge-{name}.svg)", page.read_text(encoding="utf-8"))
+            self.assertIn((lab / "README.md", ""), self.destinations(page))
+        links = self.destinations(lab / "README.md")
+        self.assertIn((article, "只查工单会漏掉谁"), links)
+        self.assertIn((guide, "重放公会远征争议"), links)
+        for name in ("service.py", "badge-replay.json", "check_badge.cjs"):
+            self.assertIn((lab / name, ""), links)
+
     def test_community_service_round_trip(self):
         guide = self.root / "docs/工程专题/游戏社区运营与玩家服务.md"
         steps = self.destinations(guide)
