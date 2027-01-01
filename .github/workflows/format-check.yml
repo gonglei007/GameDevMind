@@ -145,6 +145,19 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Verify harbor lens
+        working-directory: code/gamedevmind/3.研发能力/3.3.1.摄像机控制/harbor_lens
+        run: |
+          python -m unittest test_lens -v
+          python -X utf8 check_lens.py --out "$RUNNER_TEMP/lens.json"
+      - name: Archive harbor lens
+        uses: actions/upload-artifact@v6
+        with:
+          name: harbor-lens
+          path: ${{ runner.temp }}/lens.json
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Verify harbor signal
         working-directory: code/gamedevmind/2.技术能力/2.1.5.动画与特效/harbor_signal
         run: |
