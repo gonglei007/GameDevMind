@@ -225,6 +225,18 @@ class EngineeringRouteTests(TestCase):
             self.assertIn((guide, "从三角形到屏幕像素"), self.destinations(self.root / page))
         self.assertIn((guide, ""), self.destinations(self.root / "mds/2.技术能力/2.1.客户端技术.md"))
 
+    def test_pier_experiment_links(self):
+        lab = self.root / "code/gamedevmind/2.技术能力/2.1.2.物理/harbor_impact"
+        article = self.root / "mds/2.技术能力/2.1.2.物理.md"
+        guide = self.root / "docs/工程专题/游戏物理与碰撞系统.md"
+        for page in (article, guide, lab / "README.md", self.root / "cases/fast-projectile.md"):
+            self.assertIn("https://gonglei007.github.io/GameDevMind/code/gamedevmind/2.技术能力/2.1.2.物理/harbor_impact/sweep.html", page.read_text(encoding="utf-8"))
+        for diagram in ("two", "three", "normal"):
+            self.assertIn(f"/{diagram}.svg)", article.read_text(encoding="utf-8"))
+        self.assertIn((article, "为什么多采一次反而漏掉了墙"), self.destinations(lab / "README.md"))
+        for page in (guide, article):
+            self.assertIn((lab / "README.md", ""), self.destinations(page))
+
     def test_harbor_impact_round_trip(self):
         guide = self.root / "docs/工程专题/游戏物理与碰撞系统.md"
         steps = self.destinations(guide)

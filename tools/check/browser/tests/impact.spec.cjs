@@ -63,3 +63,51 @@ test('incomplete records cannot be displayed as measurements',async({page})=>{
   await expect(page.locator('#headline')).toContainText('未能读取');
   await expect(page.locator('#trial')).toBeDisabled();
 });
+
+test('wall sampling, response, diagrams and archived controls',()=>{
+  expect(require(path.join(root,base,'check_sweep.cjs'))()).toEqual({count:10800,rows:47});
+});
+
+test('two subdivisions catch the wall and three miss it',async({page},info)=>{
+  await page.goto('/'+base+'/sweep.html');
+  const report=page.locator('#report');
+  await expect(report).toContainText('漏掉');
+  await screenshot(page,info,'sweep-desktop',page.locator('main'));
+  await page.click('[data-n="2"]');
+  await expect(report).toContainText('时刻 10 ms');
+  await page.locator('#parts').press('ArrowRight');
+  await expect(report).toContainText('漏掉');
+  await page.fill('#wall','1050');
+  await expect(report).toContainText('时刻 13.333 ms');
+  await page.click('#jump');
+  await expect(page.locator('#time')).toHaveAttribute('aria-valuetext','8.5 ms');
+  await page.fill('#speed','0');
+  await expect(page.locator('#jump')).toBeDisabled();
+  await expect(report).toContainText('未接触');
+  await page.click('#reset');
+  await page.fill('#duration','8');
+  await expect(report).toContainText('时刻 8 ms');
+  await page.fill('#radius','50');
+  await expect(report).toContainText('未接触');
+  await page.click('#reset');
+  await page.fill('#width','150');
+  await expect(report).toContainText('时刻 13.333 ms');
+  await expect(page.locator('#post')).toContainText('(-2, 3)');
+  await page.fill('#e','0');
+  await page.fill('#tangent','2');
+  await expect(page.locator('#post')).toContainText('(0, 2)');
+  await page.fill('#e','1');
+  await expect(page.locator('#energy')).toContainText('20 J 变为 20 J');
+});
+
+test('changed inputs never replace recorded Unity samples',async({page})=>{
+  await page.goto('/'+base+'/sweep.html');
+  for(const [q,expected] of [['substeps&step=4','速度 (100, 0)'],['substeps&step=5','速度 (0, 0)'],
+      ['bounce','速度 (-2, 3)'],['slide','速度 (0, 3)'],['discrete','位置 (2, 0)'],['continuous','位置 (0.8, 0)']]){
+    await page.fill('#e','1');
+    await page.fill('#speed','0');
+    await page.click('a[href$="'+q+'"]');
+    await expect(page.locator('#reading')).toContainText(expected);
+    await page.click('a[href="sweep.html"]');
+  }
+});

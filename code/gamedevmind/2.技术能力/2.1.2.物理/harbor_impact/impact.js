@@ -98,7 +98,19 @@ async function start(){
   $('prev').onclick=()=>{$('seek').stepDown();paint();};
   $('next').onclick=()=>{$('seek').stepUp();paint();};
   $('reset').onclick=()=>choose(0);
-  choose(0);
+  const query=new URLSearchParams(location.search);
+  const id=query.get('trial');
+  const index=groups.findIndex(g=>Object.hasOwn(g,id));
+  choose(index<0?0:index);
+  if(index>=0){
+    $('trial').value=id;
+    pick();
+    const step=Number(query.get('step'));
+    if(Number.isInteger(step) && step>0 && step<=records[id].length){
+      $('seek').value=step;
+      paint();
+    }
+  }
 }
 start().catch(error=>{
   console.error(error);
