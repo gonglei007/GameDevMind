@@ -429,8 +429,8 @@ test('article contents navigate on desktop and narrow screens', async ({page}, t
       // GitHub can finish restoring the document scroll after the TOC appears.
       // Stabilize the link before clicking, without moving the target heading.
       await expect(async () => {
-        await first.scrollIntoViewIfNeeded({timeout:2500});
-        await expect(first).toBeInViewport({ratio:1,timeout:2000});
+        await first.evaluate(link => link.scrollIntoView({block:'center',behavior:'instant'}));
+        await first.click({trial:true,timeout:2500});
         const stable = await first.evaluate(async link => {
           const top = link.getBoundingClientRect().top;
           const start = performance.now();
