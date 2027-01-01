@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雾港镜头台 · GameDevMind</title>
+<link rel="stylesheet" href="lens.css">
+<main>
+<header><div><small>GAMEDEVMIND　/　镜头实验</small><h1>雾港换肩</h1></div>
+<a href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏摄像机与镜头表现.md">返回专题 ↗</a></header>
+<p role="status" id="status">正在核对四组 Unity 实拍帧…</p>
+<section id="viewer" hidden>
+<nav aria-label="选择主镜头"><button>直接混合</button><button>中心射线</button><button>球扫收放</button><button>震动后加</button></nav>
+<div class="pair"></div>
+<template>
+<article>
+<h2></h2>
+<canvas width="480" height="270" role="img"></canvas>
+<div class="metrics">
+<div>角色可见 <strong></strong></div>
+<div class="count"></div>
+<div class="bar"></div>
+<div>求解臂长 <b></b></div><div>目标横坐标 <b></b></div>
+<div>保护球 <b></b></div><div>近裁面薄盒 <b></b></div>
+</div>
+</article>
+</template>
+<div class="rail"><button id="back" aria-label="上一帧">−</button>
+<label for="frame">帧 <output id="index"></output></label>
+<input type="range" min="0" max="48" value="16" id="frame" aria-label="帧编号">
+<button id="next" aria-label="下一帧">＋</button>
+<button id="play">慢放</button></div>
+<div class="keys" aria-label="典型帧"><button>12　漏挡</button><button>16　换肩</button><button>27　冲击</button><button>40　硬切</button></div>
+<p id="note" aria-live="polite"></p>
+<footer>Unity 2022.3 · 480 × 270 · 每步 1/30 秒 · 慢放 6 帧/秒<br>
+角色可见比例按同机位开关挡板的角色像素计算。横坐标从画面左边的 0 到右边的 1。震动后加时，臂长取加震前的值。</footer>
+</section>
+</main>
+<script src="lens.js"></script>
+</html>

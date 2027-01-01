@@ -380,6 +380,7 @@ test('article contents navigate on desktop and narrow screens', async ({page}, t
   const paths = [
     '2.技术能力/2.1.3.UI.md',
     '3.研发能力/3.3.1.摄像机控制.md',
+    '2.技术能力/2.1.2.物理.md',
     '3.研发能力/3.2.2.网游网络同步.md',
     '3.研发能力/3.1.1.客户端底层通用系统.md',
     '2.技术能力/2.1.1.图形与渲染.md',

@@ -483,7 +483,8 @@ const DOCS = [
     "c": 3,
     "l": 2,
     "r": "客户端",
-    "parent": "mds/3.研发能力/3.3.业务层功能.md"
+    "parent": "mds/3.研发能力/3.3.业务层功能.md",
+    "code": "code/gamedevmind/3.研发能力/3.3.1.摄像机控制/"
   },
   {
     "t": "角色",
