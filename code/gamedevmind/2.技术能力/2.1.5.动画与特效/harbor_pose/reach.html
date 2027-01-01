@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>绞盘上的手为什么滑开了 · 雾港动作实验</title>
+<link rel="stylesheet" href="reach.css">
+<main>
+<header><a href="https://github.com/gonglei007/GameDevMind/blob/main/mds/2.技术能力/2.1.5.动画与特效.md#两个姿势都对为什么中间会滑">← 动画与特效</a><button id="reset">恢复初始值</button></header>
+<h1>绞盘上的手为什么滑开了？</h1>
+<p>拖动金色把手，看绿色手腕走哪条路。保持同一帧切换方案，再检查整段动作。</p>
+<div class="spread">
+<section>
+<div class="modes" aria-label="动作方案" role="group">
+<button data-mode="blend">只混合</button><button data-mode="key">补中帧</button><button data-mode="ik">逐帧 IK</button><button data-mode="hold">间隔 IK</button>
+</div>
+<div id="scene"><div id="plan" role="img"></div><span id="handle" aria-hidden="true"></span></div>
+<div class="row"><button id="prev" aria-label="上一帧">−</button><input id="frame" type="range" min="15" max="45" value="30" aria-label="转动帧"><button id="next" aria-label="下一帧">＋</button><button id="play">慢放</button></div>
+<p id="explain" aria-live="polite"></p>
+<div id="chart" role="img"></div>
+<div class="row"><b id="over"></b><button id="worst">定位峰值</button></div>
+<p class="fine">曲线表示手腕到把手的距离，绿点标出求解帧。橙色虚线是本例的 10 mm 检查线。</p>
+</section>
+<section>
+<h2>先猜，再试</h2>
+<div class="row"><button id="short">短臂够得着吗</button><button id="lag">每五帧算一次</button></div>
+<p>短臂角色向右移多少才能刚好碰到？把手转得一样快，增大半径会怎样？</p>
+<div id="sliders"></div>
+<p id="budget"></p>
+<p class="fine">灰色虚线弧表示伸直极限，向前站可能超出图右侧。各段长度固定，肘向下弯。慢放按原速的四分之一播放。</p>
+<h2>和 Unity 对照</h2>
+<p id="match"></p>
+<a id="archive" href="index.html">查看原记录</a>
+<a href="index.html?mode=cancel&amp;f=30">看第 30 帧中断后如何松手 →</a>
+<p class="fine">本页按平面骨骼计算。原记录来自 Unity 2022.3，按 30 Hz 采样。求解次数只统计转动时执行的 IK，不能直接换算耗时。</p>
+</section>
+</div>
+</main>
+<script src="arm.js"></script>
+<script src="arm-art.js"></script>
+<script src="reach.js"></script>
+</html>

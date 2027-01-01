@@ -19,6 +19,9 @@ function dot(id,[x,y]){
 }
 function show(f){
   frame=Math.max(0,Math.min(60,f));
+  const turning=frame>=15&&frame<=45&&modes[mode]!=='cancel';
+  $('experiment').href=turning?'reach.html?mode='+modes[mode]+'&f='+frame:'reach.html';
+  $('experiment').textContent=turning?'在这一帧调整臂长和站位 →':'回到握点实验初始状态 →';
   const series=rows[modes[mode]], p=series[frame];
   const e=xy(p.ex,p.ey), w=xy(p.wx,p.wy), t=xy(p.tx,p.ty);
   dot('elbow',e);dot('wrist',w);dot('target',t);
@@ -77,6 +80,10 @@ async function init(){
     const grip=series.filter(x=>x.state==='turn');
     move(series.indexOf(grip.reduce((a,b)=>distance(a)>=distance(b)?a:b)));
   };
+  const query=new URLSearchParams(location.search);
+  if(modes.includes(query.get('mode'))) mode=modes.indexOf(query.get('mode'));
+  const n=query.get('f');
+  if(n && Number.isInteger(+n) && +n>=0 && +n<=60) frame=+n;
   show(frame);
   $('lab').hidden=false;
   $('status').hidden=true;
