@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雾港输入实验 · 什么时候点灯，往哪儿走</title>
+<link rel="stylesheet" href="timing.css">
+<main>
+<header><a href="https://github.com/gonglei007/GameDevMind/blob/main/mds/3.研发能力/3.1.1.客户端底层通用系统.md#按下的那一刻属于哪一步">← 客户端输入</a><button id="reset">恢复初始值</button></header>
+<h1>什么时候点灯，往哪儿走？</h1>
+<p>按下要记时刻，转向要留力度。拖动黄点，看看两种输入各会丢掉什么。</p>
+<nav><a href="#clock">01　点按与分步 ↓</a><a href="#stick">02　方向与力度 ↓</a></nav>
+<section id="clock">
+<h2>01　按键到了，可以点灯了吗？</h2>
+<div class="grid"><div>
+<div class="choices" id="cases" role="group" aria-label="恢复原始八次点按"></div>
+<div class="scene"><div id="timeArt" role="img"></div><span class="drag" id="pin" aria-hidden="true"></span></div>
+<p id="result" aria-live="polite"></p>
+<p class="fine">横轴为毫秒，松手后重新居中。拖动黄点改按下时刻，横条延伸到松开。更新行黄点表示收到，绿点表示消费，两点可重合。步截止行标步号，末两行分别画收到这批输入时的复制结果、目标步接纳的全部点按。</p>
+</div><div>
+<div class="row" id="rates" role="group" aria-label="输入更新频率"></div>
+<div id="times"></div>
+<label>逻辑步长<select aria-label="逻辑步长（毫秒）" id="step"><option>10</option><option selected>20</option><option>25</option><option>40</option><option>50</option></select> ms</label>
+<h3>整秒内的八次按下</h3>
+<div class="scores"><span>帧末上升沿<b id="rise"></b></span><span>按帧复制<b id="copies"></b></span><span>按时分步<b id="assigned"></b></span></div>
+<p id="note"></p>
+<a id="archive" href="index.html">看 Unity 记录 →</a>
+<p class="fine">点选短按等案例会还原八次按键，保留频率与步长。自调时只移动选中的一对按下和松开，不能跨过相邻按键。</p>
+</div></div>
+</section>
+<section id="stick">
+<h2>02　把方向拉成单位长度会怎样？</h2>
+<div class="grid"><div>
+<div class="choices" id="samples" role="group" aria-label="移动样本"></div>
+<div class="scene"><div id="stickArt" role="img"></div><span class="drag" id="knob" aria-hidden="true"></span></div>
+<p class="fine">拖黄圈改原始输入。每格 0.25，白圈半径为 1，红区过滤漂移，绿点是处理后的向量终点。坐标向右、向上为正。</p>
+</div><div>
+<div class="choices" id="modes" role="group" aria-label="处理方式"></div>
+<div id="axes"></div>
+<p id="movement" aria-live="polite"></p>
+<p id="match"></p>
+<a href="https://github.com/gonglei007/GameDevMind/blob/main/code/gamedevmind/3.研发能力/3.1.1.客户端底层通用系统/harbor_input/records/devices.csv">核对 Unity 设备记录 →</a>
+<p class="fine">半推、漂移和满推使用虚拟摇杆。斜走直接提交二维向量。空场满速按 4 m/s 计算。这里用移动代码限制斜走速度。</p>
+</div></div>
+</section>
+<footer>两个实验分别对照独立的虚拟输入记录。页面不读取你的设备事件流。输入更新频率由脚本指定，不能推断显示刷新率、网络延迟或控制器手感。</footer>
+</main>
+<script src="controls.js"></script><script src="control-art.js"></script><script src="timing.js"></script>
+</html>
