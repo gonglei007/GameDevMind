@@ -69,3 +69,6 @@ button small { display: block; color: #bddcda; }
   .log, .ledger { padding: .95rem; }
   #speech { margin: .75rem 0; }
 }
+nav { display:flex; justify-content:space-between; gap:.7rem; flex-wrap:wrap; }
+nav a { color:#ffd087; padding-block:.5rem; text-underline-offset:4px; }
+nav a:focus-visible { outline:3px solid #ffd087; }

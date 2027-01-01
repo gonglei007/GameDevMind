@@ -16,7 +16,14 @@ async function start() {
   const nodes = new Map(story.nodes.map(n => [n.path, n]));
   const initial = () => ({version: story.version, path: 'L', read: false});
   let save = initial(), notice = '', generation = 0;
-  try {
+  const params = new URLSearchParams(location.search);
+  const preview = nodes.has(params.get('rehearse')) && ['0','1'].includes(params.get('read'));
+  if (preview) {
+    save.path = params.get('rehearse');
+    save.read = params.get('read') === '1';
+    notice = '独立试演 · 不覆盖原进度';
+    $('original').hidden = false;
+  } else try {
     const data = JSON.parse(sessionStorage.getItem(slot));
     if (data && data.version === story.version && nodes.has(data.path) && typeof data.read === 'boolean') {
       save = data;
@@ -25,6 +32,11 @@ async function start() {
   } catch { notice = '无法读档，从暗礁开始'; }
 
   function persist() {
+    if (preview) {
+      // Preserve a rehearsal on refresh without touching the regular save slot.
+      history.replaceState(null, '', '?rehearse=' + save.path + '&read=' + Number(save.read));
+      return;
+    }
     try {
       sessionStorage.setItem(slot, JSON.stringify(save));
       notice = '已保存到本标签页';
@@ -43,6 +55,11 @@ async function start() {
     $('task').textContent = '任务 · ' + node.task;
     $('progress').textContent = '航迹　' + [...save.path].map(k => k === 'L' ? '点灯' : '直航').join(' → ');
     $('storage').textContent = notice;
+    const path = node.choices.length ? 'LDL' : save.path;
+    $('review').href = 'clue.html?' + new URLSearchParams({
+      path, book:save.read ? '0' : '3', step:save.path.length-1
+    });
+    $('review').textContent = node.choices.length ? '试排线索与结局（含剧透） →' : '用这条航线试排线索 →';
     $('beat').textContent = stage === 'beat' ? node.beat : '';
     $('speech').hidden = stage !== 'line';
     $('speaker').textContent = node.speaker;

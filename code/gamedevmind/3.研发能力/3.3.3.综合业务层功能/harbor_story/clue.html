@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>值夜簿放在哪里 · 雾港剧情实验</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="clue.css">
+<main>
+<header><a href="https://github.com/gonglei007/GameDevMind/blob/main/mds/2.技术能力/2.3.4.设计工具.md#值夜簿放在哪里才来得及">← 回到剧情图解</a><button id="reset">恢复初始值</button></header>
+<h1>把值夜簿推迟一幕</h1>
+<p>雾里响了两声短哨。阿禾想把最后三格油给灯塔。先猜猜，把簿子移到东堤，她在暗礁还能说出哪句话？</p>
+<p id="loading" role="alert">正在翻开剧本…</p>
+<div id="lab" hidden>
+<section>
+<h2>01　这条船会经过线索吗</h2>
+<div id="routes" class="row" role="group" aria-label="航迹"></div>
+<div class="grid">
+<div>
+<div id="map" role="img"></div>
+<label for="book">查簿时机<output id="when"></output></label>
+<input id="book" type="range" min="0" max="3" value="0">
+<div id="locations" class="row" role="group" aria-label="放置值夜簿"></div>
+<p class="note">在海图上点地点，或拖动滑块。「暗礁」与「不查簿」对应原剧本。东堤与港口是假设改稿，经过时自动查簿。</p>
+</div>
+<div>
+<div class="row" id="steps" role="group" aria-label="当前一幕"></div>
+<div aria-live="polite" class="paper">
+<strong id="where"></strong>
+<p id="fact"></p>
+<blockquote id="speech"></blockquote>
+<p id="why"></p>
+</div>
+<p id="task"></p>
+<a id="try" class="action">到原剧本试这一幕 →</a>
+<p class="note" id="scope"></p>
+</div>
+</div>
+</section>
+<section id="structure"><h2>02　航线没变，哪几句台词要换</h2>
+<div class="grid">
+<div id="graph" role="img"></div>
+<div>
+<p>白点是当前一幕。金框标出每条路上已经查过簿的节点。选不同放置点，找出第一个会改变对白的节点。</p>
+<div id="compare" class="row" role="group" aria-label="比较分支"></div>
+<p id="coverage" aria-live="polite"></p>
+<p class="note">按三条结局路线逐条计数。到东堤的只有两条。这里没有玩家选择概率。</p>
+<a href="#lab">回看阿禾的台词 ↑</a>
+</div>
+</div></section>
+<section id="archive"><h2>03　结尾还能对上 Unity 吗</h2>
+<p>这里始终核对所选航线的终点。改变演出方式，试着预测哪一个数会变。</p>
+<div id="modes" class="row" role="group" aria-label="演出方式"></div>
+<div class="paper" aria-live="polite">
+<strong id="source"></strong>
+<p id="ending"></p>
+<p id="cue"></p>
+</div>
+<p class="note">Unity 2022.3.62f3 Editor 的 18 条记录只含航迹、查簿标记、演出方式、任务、末句和有效通知次数。海图、前文台词与改稿推演没有在引擎中逐幕采样。</p>
+<a href="results.csv">原始 CSV</a> · <a href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏世界观与剧情设计.md#复测雾港剧情">复测步骤</a> · <a href="index.html">回到原试玩</a>
+</section>
+</div></main>
+<script src="clue-model.js"></script>
+<script src="clue-art.js"></script>
+<script src="clue.js"></script>
+</html>
