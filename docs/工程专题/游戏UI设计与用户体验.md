@@ -43,6 +43,8 @@ flowchart TD
 
 ### 让玩家能读懂，也能改主意
 
+**先压到临界宽度。** 打开[选路布局与弹窗实验](https://gonglei007.github.io/GameDevMind/code/gamedevmind/2.技术能力/2.1.3.UI/harbor_ui/targets.html)，点「366 px」再点「365 px」。屏幕只窄了一个像素，每枚按钮却从 144 变成 299 像素。回到「390 px」，把根字号调到 24，试着算出为什么这次也要换行。[并排条件](../../mds/2.技术能力/2.1.3.UI.md#为什么只差一个像素就要换行)给出推导，[本地复查](../../code/gamedevmind/2.技术能力/2.1.3.UI/harbor_ui/README.md)说明怎样与实际选路页比较。
+
 **[界面布局](../../mds/2.技术能力/2.1.3.UI.md#两枚按钮什么时候改成上下排)。** 先保证两枚按钮都能显示动作和余油。默认字号下并排需要 300 个 CSS 像素。390 宽时面板内容区还有 324，可以并排。320 宽时只剩 254，改为先直航、后点灯，上下排列。若强行并排，每枚只有 121，少于样例预留的 144。缩小字体会让最需要看清的“余 0”更难读。
 
 ![320 像素触控视口，直航与点灯上下排，点灯后余零格](../../code/gamedevmind/2.技术能力/2.1.3.UI/harbor_ui/route-320.png)
@@ -81,7 +83,7 @@ flowchart TD
 2. 勾选模拟回执超时，确认“仍要点灯”。等待提示出现后，两条航线都不可再次提交。超时后查询本次结果。灯亮、余油为零、搁浅，提交数仍为一。
 3. 改为余四格，连续点击点灯。只提交一次，余一格，本段暂存四分。重演后恢复暗图。改为余两格，点灯不可用，直航仍能通过。
 
-本机 Chrome 通过 [4 项桌面测试](../../tools/check/browser/tests/harbor.spec.cjs)和 [3 项移动视口测试](../../tools/check/browser/tests/harbor-mobile.spec.cjs)。移动视口分别为 320 × 740、390 × 844、844 × 390，包含 150% 根字号与加长的英文费用说明。CI 的导航浏览器检查会一并运行，截图保存在 `navigation-browser-report`。在仓库根目录执行以下命令可单独复查。
+本机 Chrome 通过 [8 项桌面测试](../../tools/check/browser/tests/harbor.spec.cjs)和 [5 项移动视口测试](../../tools/check/browser/tests/harbor-mobile.spec.cjs)。移动视口分别为 320 × 740、390 × 844、844 × 390，包含 150% 根字号与加长的英文费用说明。CI 的导航浏览器检查会一并运行，截图保存在 `navigation-browser-report`。在仓库根目录执行以下命令可单独复查。
 
 ```powershell
 cd tools/check/browser
@@ -102,6 +104,8 @@ Windows 11 x64、Unity 2022.3.62f3 Editor、UGUI 1.0.0。两次独立新建工�
 | 开窗 | 取消 | 1 / 1 |
 | 透明且禁用 | 取消 | 1 / 1 |
 | 关窗后 | 出发 | 2 / 1 |
+
+在[命中分层图](https://gonglei007.github.io/GameDevMind/code/gamedevmind/2.技术能力/2.1.3.UI/harbor_ui/targets.html#layers)选「透明」，先读上表对应的累计数，再单独开关「上层拦截射线」。改变开关后的读数只来自教学模型。
 
 第三行最容易误判。上层透明度为零，交互关闭，仍阻挡射线。命中了取消按钮，两层计数都没有增加。第四行先停用弹窗、恢复底层交互，再显式设置焦点。焦点归还是脚本的责任。
 

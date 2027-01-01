@@ -37,3 +37,31 @@ for (const [width,height] of [[320,740],[390,844],[844,390]]) {
     await expect(page.locator('#count')).toHaveText('本次提交 1');
   });
 }
+
+for(const width of [320,390]){
+  test('drag the virtual edge, probe a transparent modal and return at '+width,async({page},info)=>{
+    await page.setViewportSize({width,height:844});
+    await page.goto(url.replace('index.html','targets.html'));
+    const at=id=>page.locator('#'+id);
+    await expect(at('answer')).toContainText('对应留档 fading');
+    await screenshot(page,info,'targets-'+width,page.locator('main'));
+    const b=await at('handle').boundingBox(),x=b.x+b.width/2,y=b.y+b.height/2;
+    const cdp=await page.context().newCDPSession(page);
+    const touch=(type,dx=0)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:x+dx,y}]});
+    await touch('touchStart');await touch('touchMove',-41);await touch('touchEnd');
+    await expect(at('calc')).toContainText('换行后');
+    await at('reset').tap();
+    await expect(at('width')).toHaveValue('390');
+    await at('block').tap();
+    await expect(at('answer')).toContainText('命中「出发」，焦点在「取消」');
+    await at('stages-returned').tap();
+    await expect(at('answer')).toContainText('对应留档 returned');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+    await at('voyage').tap();
+    await at('light').tap();
+    await expect(at('cancel')).toBeFocused();
+    await at('cancel').tap();
+    await expect(at('light')).toBeFocused();
+    await expect(at('count')).toContainText('提交 0');
+  });
+}

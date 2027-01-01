@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>选路按钮放得下吗 · 雾港界面实验</title>
+<link rel="stylesheet" href="targets.css">
+<main>
+<header><a href="https://github.com/gonglei007/GameDevMind/blob/main/mds/2.技术能力/2.1.3.UI.md#两枚按钮什么时候改成上下排">← 回到 UI 正文</a><button id="reset">恢复初始值</button></header>
+<h1>按钮挪了，点击交给谁？</h1>
+<p>船上有三格油。先让人看清点灯的代价，再看取消时谁收到了点击。</p>
+<nav><a href="#layout">01　选路布局 ↓</a><a href="#layers">02　弹窗命中 ↓</a></nav>
+<section id="layout">
+<h2>01　再少一个像素，还能并排吗？</h2>
+<div class="grid"><div>
+<div class="row" id="widths" role="group" aria-label="视口宽度"></div>
+<div class="diagram"><div id="plan" role="img"></div><span id="handle" aria-hidden="true"></span></div>
+<p id="calc" aria-live="polite"></p>
+<p class="fine">拖右侧金色把手，或用宽度滑块的方向键。示意图按 CSS 像素比例画横向尺寸，纵向和文字简化。宽度不足时标橙色。</p>
+</div><div>
+<div class="row" id="policies" role="group" aria-label="两枚按钮的排列"></div>
+<div id="controls"></div>
+<p id="math"></p>
+<p class="fine">左右各取一倍根字号与安全边距中的较大值。面板每边另留 1 px 边框和一倍根字号的内边距。选路页使用自动换行，只带入余油，按浏览器真实宽度排版。</p>
+</div><div class="fuelBlock">
+<div class="row" id="fuels" role="group" aria-label="余油"></div>
+<p id="decision"></p>
+<a id="voyage" href="index.html">去实际选路页 →</a>
+</div></div>
+</section>
+<section id="layers">
+<h2>02　透明弹窗会放过点击吗？</h2>
+<div class="grid"><div>
+<div class="row" id="stages" role="group" aria-label="反复比较同一位置"></div>
+<div id="stack" role="img"></div>
+<p class="fine">这是两个全屏按钮的分层示意。黄线止于首个命中，绿框为脚本选中的焦点。虚线表示透明或已停用。图中保留文字，方便检查不可见的上层。</p>
+<p id="answer" aria-live="polite"></p>
+</div><div>
+<div id="switches"></div>
+<h3>Unity 四次中心点击</h3>
+<div id="records" role="status">正在读取 hits.csv…</div>
+<p class="fine">每行只探测一次，计数按阶段累计。上方开关仅在模型里推演，焦点保持所选阶段的脚本设置。</p>
+<a href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏UI设计与用户体验.md#再检查-unity-的点击归属">核对 Unity 探针和复测条件 →</a>
+</div></div>
+</section>
+<footer>布局使用网页演练的窄屏规则。Unity 探针独立检查命中与回调，未采集真实手指从按下到抬起的过程。</footer>
+</main>
+<script src="targets-model.js"></script><script src="targets-art.js"></script><script src="targets.js"></script>
+</html>
