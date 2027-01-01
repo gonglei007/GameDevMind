@@ -13,6 +13,9 @@ function stop() {
 }
 function draw() {
   const f = +slider.value;
+  const target=modes[selected];
+  $('#experiment').href='space.html?frame='+f+'&mode='+(target==='late'?'safe':target);
+  $('#experiment').textContent=target==='late'?'用球扫收放推算同一帧 →':'拖动挡板，推算同一帧的机位 →';
   $('#index').textContent = String(f).padStart(2,'0');
   $('#back').disabled = !f;
   $('#next').disabled = f===48;
@@ -85,6 +88,9 @@ async function start() {
     },1000/6);
   };
   document.addEventListener('visibilitychange',()=>{if(document.hidden) stop()});
+  const query=new URLSearchParams(location.search);
+  if(/^([0-9]|[1-3][0-9]|4[0-8])$/.test(query.get('frame'))) slider.value=query.get('frame');
+  if(modes.includes(query.get('mode'))) selected=modes.indexOf(query.get('mode'));
   draw();
   $('#status').hidden=true;
   $('#viewer').hidden=false;

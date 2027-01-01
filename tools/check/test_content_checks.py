@@ -135,6 +135,18 @@ class EngineeringRouteTests(TestCase):
             self.assertIn((guide, "从设备到玩家反馈"), self.destinations(self.root / page))
         self.assertIn((guide, ""), self.destinations(self.root / "mds/3.研发能力/3.1.客户端产品研发.md"))
 
+    def test_camera_space_lesson(self):
+        article = self.root / "mds/3.研发能力/3.3.1.摄像机控制.md"
+        guide = self.root / "docs/工程专题/游戏摄像机与镜头表现.md"
+        lab = self.root / "code/gamedevmind/3.研发能力/3.3.1.摄像机控制/harbor_lens"
+        for page in (guide, article):
+            self.assertIn("https://gonglei007.github.io/GameDevMind/code/gamedevmind/3.研发能力/3.3.1.摄像机控制/harbor_lens/space.html", page.read_text(encoding="utf-8"))
+            self.assertIn((lab / "README.md", ""), self.destinations(page))
+        for name in ("shoulder.svg", "corner.svg", "recovery.svg"):
+            self.assertIn(f"](../../{(lab / name).relative_to(self.root).as_posix()})",
+                          article.read_text(encoding="utf-8"))
+        self.assertIn((article, "第一步先把机位画在地图上"), self.destinations(guide))
+
     def test_harbor_lens_round_trip(self):
         guide = self.root / "docs/工程专题/游戏摄像机与镜头表现.md"
         steps = self.destinations(guide)

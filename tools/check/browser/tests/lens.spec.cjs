@@ -46,3 +46,57 @@ for(const file of ['late.png','track.csv']){
     await expect(page.locator('#viewer')).toBeHidden();
   });
 }
+
+const space=url.replace('index.html','space.html');
+test('reconstruct the archived camera poses and regenerate the article diagrams in memory',()=>{
+  const check=require(path.join(root,url,'../check_space.cjs'));
+  expect(check()).toBeLessThan(.00001);
+});
+test('change geometry without changing the Unity frame',async({page},info)=>{
+  await page.goto(space);
+  await expect(page.locator('#arm')).toHaveText('3.112 m');
+  await screenshot(page,info,'space-full',page.locator('main'));
+  const pixels=()=>page.locator('canvas').evaluate(el=>el.toDataURL());
+  const original=await pixels();
+  await page.press('#fov','End');
+  await expect(page.locator('#arm')).toHaveText('2.885 m');
+  await expect(page.locator('#ref')).toHaveText('原臂长 3.112 m');
+  await expect(page.locator('#state')).toContainText('参数已改');
+  await page.press('#near','Home');
+  await expect(page.locator('#triangle')).toContainText('0.150');
+  expect(await pixels()===original).toBeTruthy();
+  await page.click('#reset');
+  const box=await page.locator('[data-wall]').boundingBox();
+  const x=box.x+box.width/2,y=box.y+box.height/2;
+  await page.mouse.move(x,y);
+  await page.mouse.down();
+  await page.mouse.move(x+47,y,{steps:5});
+  await page.mouse.up();
+  await expect(page.locator('#arm')).toHaveText('5.207 m');
+  await page.click('#reset');
+  await expect(page.locator('#wall')).toHaveValue('0');
+  await expect(page.locator('#arm')).toHaveText('3.112 m');
+});
+test('forward and backward through the recovery and hard cut',async({page})=>{
+  await page.goto(space+'?frame=25');
+  await expect(page.locator('#arm')).toHaveText('3.674 m');
+  await page.press('#wait','End');
+  await expect(page.locator('#arm')).toHaveText('3.084 m');
+  await page.fill('#frame','40');
+  await expect(page.locator('#arm')).toHaveText('5.779 m');
+  await page.fill('#frame','25');
+  await expect(page.locator('#arm')).toHaveText('3.084 m');
+  await page.getByRole('button',{name:'中心射线'}).click();
+  await page.click('#record');
+  await expect(page.locator('#index')).toHaveText('25');
+  await expect(page.locator('article h2').first()).toHaveText('中心射线');
+  await page.click('#experiment');
+  await expect(page.locator('#number')).toHaveText('25');
+  await expect(page.getByRole('button',{name:'中心射线'})).toHaveAttribute('aria-pressed','true');
+});
+test('no predictions with a truncated input',async({page})=>{
+  await page.route('**/track.csv',r=>r.fulfill({body:'mode,frame'}));
+  await page.goto(space);
+  await expect(page.locator('#status')).toContainText('缺失');
+  await expect(page.locator('#lab')).toBeHidden();
+});

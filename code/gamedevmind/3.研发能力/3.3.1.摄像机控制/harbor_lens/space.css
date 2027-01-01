@@ -1,0 +1,49 @@
+*{box-sizing:border-box}
+body{margin:0;background:#eaf2f2;color:#173449;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1140px;padding:24px;margin:auto}
+header,h2,.rail,.baseline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+small,a,b{color:#00665c}
+small,a{font-size:14px;font-weight:700}
+h1{font-size:30px;margin:2px 0 14px}
+h2{font-size:19px;margin:0 0 10px}
+h2 span,footer,p{font-size:14px;font-weight:400;color:#415d71}
+nav,.modes,.columns,.controls,.stats{display:grid;gap:10px}
+nav{grid-template-columns:repeat(4,1fr)}
+.modes,.stats{grid-template-columns:repeat(3,1fr)}
+.columns{grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:white;border-radius:16px;padding:16px;min-width:0}
+button,input{font:inherit;min-width:0;cursor:pointer;accent-color:#007365;min-height:44px}
+button{touch-action:manipulation;background:white;border:1px solid #b8cdce;border-radius:9px;color:#143849;padding:5px 10px;font-weight:600}
+button:hover{border-color:#087164}
+[aria-pressed=true],#reset{color:white;background:#08695f;border-color:transparent}
+:focus-visible{outline:3px solid #c54d14;outline-offset:2px}
+.rail{margin:12px 0}
+input{margin:0;width:100%}
+#frame{flex:1;width:0}
+#plan{position:relative;user-select:none}
+[data-wall]{position:absolute;top:59%;width:16%;height:44px;transform:translate(-50%,-50%);cursor:ew-resize;touch-action:none}
+svg,canvas{display:block;width:100%;height:auto}
+canvas{border-radius:9px}
+.controls{grid-template-columns:auto 1fr 76px;gap:1px 14px;align-items:center;font-size:15px}
+output{font-weight:700;color:#00665c;text-align:right}
+#hint{background:#fff4dc;color:#583509;padding:9px 12px;border-left:4px solid #eb9d41}
+#state{color:#a13d22}
+.baseline{margin-top:9px;flex-wrap:wrap}
+.stats{margin:14px 0 0;text-align:center;font-size:14px;color:#466178}
+.stats b{display:block;font-size:18px}
+p{margin:10px 0}
+footer{margin-top:14px}
+@media(max-width:850px){
+main{max-width:610px;padding:12px}
+.columns{grid-template-columns:1fr;gap:12px}
+h1{font-size:21px}
+header{display:block;margin-bottom:12px}
+header a{font-size:13px}
+h1{margin-bottom:0}
+nav,.modes,.stats{gap:4px}
+button{padding:3px;font-size:13px}
+h2,.stats b{font-size:16px}
+.panel{padding:10px}
+.controls{font-size:14px;gap:2px 8px;grid-template-columns:auto 1fr 62px}
+.baseline,.stats,h2 span{font-size:13px}
+}
