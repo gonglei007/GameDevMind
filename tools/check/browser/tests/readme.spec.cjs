@@ -391,19 +391,20 @@ test('article contents navigate on desktop and narrow screens', async ({page}, t
     '3.研发能力/3.1.3.客户端优化.md',
   ];
   const rows = [];
-  for (const file of paths) {
-    const url = repo + '/blob/' + ref + '/mds/' + file;
-    await page.goto(url, {waitUntil:'domcontentloaded'});
-    const article = page.locator('article.markdown-body').first();
-    const toc = article.getByRole('heading', {name:'目录', exact:true});
-    await expect(toc, file).toBeVisible({timeout:20000});
-    const first = toc.locator('xpath=following::ul[1]').locator('a[href^="#"]').first();
-    await expect(first, file).toBeVisible();
-    const id = decodeURIComponent((await first.getAttribute('href')).slice(1));
-    for (const width of [1440, 390, 320]) {
-      await page.setViewportSize({width, height:844});
-      // GitHub can replace the Markdown tree during a responsive layout change.
-      // Resolve the locator again until the current heading is actually on screen.
+  // Navigating back and resizing the same GitHub document can restore its
+  // scroll position after the next anchor click. Load each article at its
+  // target viewport, without an outstanding navigation or responsive reflow.
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({width, height:844});
+    for (const file of paths) {
+      const url = repo + '/blob/' + ref + '/mds/' + file;
+      await page.goto(url, {waitUntil:'load'});
+      const article = page.locator('article.markdown-body').first();
+      const toc = article.getByRole('heading', {name:'目录', exact:true});
+      await expect(toc, file).toBeVisible({timeout:20000});
+      const first = toc.locator('xpath=following::ul[1]').locator('a[href^="#"]').first();
+      await expect(first, file).toBeVisible();
+      const id = decodeURIComponent((await first.getAttribute('href')).slice(1));
       await expect(async () => {
         await toc.scrollIntoViewIfNeeded({timeout:2500});
         await expect(toc, file).toBeInViewport({timeout:2000});
@@ -428,8 +429,9 @@ test('article contents navigate on desktop and narrow screens', async ({page}, t
         if (!target || !node.contains(target)) return false;
         const box = (target.closest('.markdown-heading') || target).getBoundingClientRect();
         return box.bottom >= 0 && box.top < innerHeight;
-      }, id), {message:file + ' #' + id}).toBe(true);
+      }, id), {message:file + ' #' + id + ' at ' + width}).toBe(true);
       await page.goBack({waitUntil:'domcontentloaded'});
+      await expect.poll(() => new URL(page.url()).hash).toBe('');
       await expect(toc).toBeVisible();
     }
   }
