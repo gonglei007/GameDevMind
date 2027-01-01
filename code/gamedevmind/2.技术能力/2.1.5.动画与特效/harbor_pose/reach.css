@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+body{margin:0;background:#edf2ef;color:#173f50;font:16px/1.65 system-ui,sans-serif}
+main{max-width:1020px;margin:auto;padding:20px}
+header,.row,label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+a{color:#006f66;font-weight:650;text-underline-offset:4px;display:block;padding:9px 0}
+h1{font-size:clamp(21px,4vw,32px);margin:10px 0 0}
+h2{font-size:19px;margin:0 0 12px}
+p{margin:6px 0 15px}
+.spread{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
+section{min-width:0;padding:20px;background:white;border:1px solid #c8dcd6;border-radius:18px}
+button{min-height:44px;min-width:44px;border-radius:10px;border:1px solid #a9c4bc;color:#173f50;background:#f8fbf9;font:600 15px system-ui,sans-serif;cursor:pointer;padding:4px 12px}
+button:hover{border-color:#006f66}
+button[aria-pressed=true],#play{background:#006f66;color:white}
+button:disabled{opacity:.45}
+:focus-visible{outline:3px solid #ae411e;outline-offset:2px}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.modes button{padding:2px}
+#play{min-width:60px;white-space:nowrap}
+#scene{position:relative;margin:12px 0 6px}
+svg{display:block;width:100%}
+#handle{width:44px;height:44px;transform:translate(-50%,-50%);position:absolute;cursor:grab;touch-action:none;border-radius:50%}
+#handle:hover,#handle:active{border:2px dotted #ae411e}
+#handle:active{cursor:grabbing}
+input{width:100%;height:40px;min-width:0;margin:0;accent-color:#006f66}
+output{font-variant-numeric:tabular-nums;font-weight:bold;color:#006f66}
+label{flex-wrap:wrap;gap:0}
+#explain,#budget{border-left:4px solid #e7ab4c;background:#fff6e5;padding:8px 12px;margin:10px 0}
+.fine{color:#476466;font-size:14px}
+p:last-child{margin-bottom:0}
+#match{margin-bottom:0}
+@media(max-width:760px){main{max-width:540px;padding:10px}.spread{grid-template-columns:100%}section{padding:10px}.row,header{gap:5px}button{font-size:14px;padding:4px 8px}body{font-size:15px}.modes{gap:3px}.modes button{font-size:13px}#over{font-size:14px}}

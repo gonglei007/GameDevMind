@@ -51,3 +51,56 @@ test('incomplete pose recording cannot play',async({page})=>{
   await expect(page.locator('#lab')).toBeHidden();
   await expect(page.locator('#reset')).toBeDisabled();
 });
+
+test('arm diagrams and IK match all four Unity turns',()=>{
+  const stats=require(path.join(root,url,'../check_reach.cjs'))();
+  expect(stats.frames).toEqual([38]);
+  expect(stats.over).toBe(22);
+});
+
+test('grip paths, reach limits, time sampling and archive round trip',async({page},info)=>{
+  await page.goto(url.replace('index.html','reach.html'));
+  const at=id=>page.locator('#'+id);
+  const mode=id=>page.locator('[data-mode="'+id+'"]');
+  await expect(at('explain')).toContainText('93.04 mm');
+  await screenshot(page,info,'reach-desktop',page.locator('main'));
+  await mode('key').click();
+  await expect(at('explain')).toContainText('0.00 mm');
+  await expect(at('over')).toContainText('22.09 mm · 超线 22 帧');
+  await expect(at('match')).toContainText('只有推算');
+  await at('worst').click();
+  await expect(at('frame')).toHaveValue('38');
+  await mode('ik').click();
+  await expect(at('over')).toContainText('峰值 0.00');
+  await at('frame').press('ArrowLeft');
+  await expect(at('frame')).toHaveValue('37');
+  await at('short').click();
+  await expect(at('budget')).toContainText('至少差 80.00');
+  await at('archive').click();
+  await expect(at('mm')).toHaveText('80.00');
+  await at('experiment').click();
+  await expect(at('a')).toHaveValue('245');
+  await at('shift').fill('80');
+  await expect(at('over')).toContainText('峰值 0.00');
+  await expect(at('archive')).toHaveAttribute('href','index.html?mode=ik&f=30');
+  await at('shift').fill('100');
+  await at('radius').fill('145');
+  await expect(at('budget')).toContainText('至少差 20.00');
+  await at('lag').click();
+  await expect(at('explain')).toContainText('43.66 mm');
+  await at('archive').click();
+  await expect(at('mm')).toHaveText('43.66');
+  await at('experiment').click();
+  await expect(at('frame')).toHaveValue('34');
+  await at('next').click();
+  await expect(at('explain')).toContainText('0.00 mm');
+  await at('interval').fill('2');
+  await expect(at('over')).toContainText('10.99 mm');
+  await at('frame').press('End');
+  await at('play').click();
+  await expect(at('frame')).not.toHaveValue('45');
+  await at('reset').click();
+  await expect(at('play')).toHaveText('慢放');
+  await expect(at('interval')).toBeDisabled();
+  await expect(at('explain')).toContainText('93.04 mm');
+});

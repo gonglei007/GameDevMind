@@ -187,6 +187,18 @@ class EngineeringRouteTests(TestCase):
             self.assertIn((guide, "从发射器到玩家视野"), self.destinations(self.root / page))
         self.assertIn((guide, ""), self.destinations(self.root / "mds/2.技术能力/2.1.客户端技术.md"))
 
+    def test_reach_lab_links(self):
+        lab = self.root / "code/gamedevmind/2.技术能力/2.1.5.动画与特效/harbor_pose"
+        article = self.root / "mds/2.技术能力/2.1.5.动画与特效.md"
+        guide = self.root / "docs/工程专题/游戏动画与角色表现.md"
+        for page in (article, guide, lab / "README.md", self.root / "mds/1.基础能力/1.3.1.数学.md"):
+            self.assertIn("https://gonglei007.github.io/GameDevMind/code/gamedevmind/2.技术能力/2.1.5.动画与特效/harbor_pose/reach.html", page.read_text(encoding="utf-8"))
+        for diagram in ("arcs", "limit", "lag"):
+            self.assertIn(f"/{diagram}.svg)", article.read_text(encoding="utf-8"))
+        self.assertIn((article, "两个姿势都对为什么中间会滑"), self.destinations(lab / "README.md"))
+        for page in (guide, article):
+            self.assertIn((lab / "README.md", ""), self.destinations(page))
+
     def test_harbor_pose_round_trip(self):
         guide = self.root / "docs/工程专题/游戏动画与角色表现.md"
         steps = self.destinations(guide)
