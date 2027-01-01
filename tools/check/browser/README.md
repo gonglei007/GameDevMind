@@ -28,6 +28,8 @@ npm run test:readme
 
 [复测雾港动作](../../../docs/工程专题/游戏动画与角色表现.md#复测雾港动作)随导航检查运行。用 `npm run test:local -- pose` 核对 305 条 Unity 记录的关节、目标和距离，并复查缺帧保护、打断、键盘与触控。
 
+[可调光照实验](../../../code/gamedevmind/2.技术能力/2.1.1.图形与渲染/harbor_light/README.md)随 `npm run test:local -- light` 比对地砖像素、阴影阈值、三张正文图和六处原图跳转，检查键盘、触摸拖动与复位。
+
 [复测雾港渲染](../../../docs/工程专题/游戏图形与渲染系统.md#复测雾港渲染)随导航检查运行。用 `npm run test:local -- light` 核对七张 Unity 原图、五种对照、取色、缺图提示、键盘与触控。
 
 [可调的防波堤实验](../../../code/gamedevmind/2.技术能力/2.1.2.物理/harbor_impact/README.md)随 `npm run test:local -- impact` 复核几何区间、斜撞响应、正文三幅图、触摸拖墙与实测步跳转。

@@ -205,6 +205,18 @@ class EngineeringRouteTests(TestCase):
             self.assertIn((guide, "从骨骼到握点"), self.destinations(self.root / page))
         self.assertIn((guide, ""), self.destinations(self.root / "mds/2.技术能力/2.1.客户端技术.md"))
 
+    def test_shading_lab_links(self):
+        lab = self.root / "code/gamedevmind/2.技术能力/2.1.1.图形与渲染/harbor_light"
+        article = self.root / "mds/2.技术能力/2.1.1.图形与渲染.md"
+        guide = self.root / "docs/工程专题/游戏图形与渲染系统.md"
+        for page in (article, guide, lab / "README.md"):
+            self.assertIn("https://gonglei007.github.io/GameDevMind/code/gamedevmind/2.技术能力/2.1.1.图形与渲染/harbor_light/shade.html", page.read_text(encoding="utf-8"))
+        for diagram in ("incidence", "transfer", "depth-gap"):
+            self.assertIn(f"/{diagram}.svg)", article.read_text(encoding="utf-8"))
+        self.assertIn((article, "同色地砖明暗为何不同"), self.destinations(lab / "README.md"))
+        for page in (guide, article):
+            self.assertIn((lab / "README.md", ""), self.destinations(page))
+
     def test_harbor_light_round_trip(self):
         guide = self.root / "docs/工程专题/游戏图形与渲染系统.md"
         steps = self.destinations(guide)
