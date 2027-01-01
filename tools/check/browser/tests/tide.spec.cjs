@@ -82,6 +82,14 @@ test('south loop overshoots the fork and exceeds allowance', async ({page})=>{
 });
 
 const margin=url.replace('index.html','margin.html');
+async function resume(page,track,remaining){
+  await page.locator('#resume').click();
+  await expect(page.locator('main')).toHaveAttribute('aria-busy','false');
+  await expect(page.locator('#chart')).toHaveAttribute('aria-label',/第4行第7列/);
+  await expect(page.locator('#trail')).toContainText(track==='south'?'→ ↓ ↓ → → → → ↑ ↑':'→ → → → →');
+  await expect(page.locator('#remaining')).toHaveText('余 '+remaining+' 步');
+}
+
 test('review at the junction, then play the exact 11 remaining moves',async({page},info)=>{
   require(require('node:path').join(require('../helpers.cjs').root,url,'../check_margin.cjs'))();
   const at=id=>page.locator('#'+id);
@@ -94,8 +102,7 @@ test('review at the junction, then play the exact 11 remaining moves',async({pag
   await expect(at('tip')).toContainText('已经来不及');
   await expect(at('result')).toContainText('差 2 步');
   await at('prev').click();
-  await at('resume').click();
-  await expect(at('remaining')).toHaveText('余 11 步');
+  await resume(page,'main',11);
   await walk(page,'LLUURRRDDRR');
   await expect(at('task')).toHaveText('已携灯回港');
   await at('review').click();
@@ -103,14 +110,13 @@ test('review at the junction, then play the exact 11 remaining moves',async({pag
   await at('south').click();
   await expect(at('step')).toHaveValue('9');
   await expect(at('result')).toContainText('差 4 步');
-  await at('resume').click();
-  await expect(at('remaining')).toHaveText('余 7 步');
+  await resume(page,'south',7);
   await walk(page,'LLUURRR');
   await expect(at('task')).toHaveText('步数用尽');
   await at('review').click();
   await at('budget').fill('20');
   await expect(at('result')).toContainText('刚好够');
-  await at('resume').click();
+  await resume(page,'south',11);
   await walk(page,'LLUUDDRRRRR');
   await expect(at('task')).toHaveText('已携灯回港');
 });
@@ -130,7 +136,7 @@ test('curtain, geometry and budget are independent',async({page})=>{
   await expect(at('reading')).toContainText('narrow · 不能过闸，看得见灯，开局最少 18');
   await at('budget').fill('18');
   await expect(at('result')).toContainText('刚好够');
-  await at('resume').click();
+  await resume(page,'main',13);
   await walk(page,'RUULLLRRRDDRR');
   await expect(at('task')).toHaveText('已携灯回港');
   await page.goto(url+'?profile=narrow&track=south&step=13&budget=18');
@@ -147,4 +153,26 @@ test('a mismatched Unity capture cannot label a model as measured',async({page})
   await expect(page.locator('#reading')).toContainText('仅作推演');
   await page.locator('#preset-both').click();
   await expect(page.locator('#reading')).not.toContainText('Unity 留档');
+});
+
+test('a delayed map keeps controls inert until the south trail is restored',async({page})=>{
+  let release;
+  const ready=new Promise(resolve=>{release=resolve;});
+  await page.route('**/level.json',async route=>{
+    await ready;
+    await route.continue();
+  });
+  await page.goto(url+'?profile=open&track=south&step=9&budget=20',{waitUntil:'domcontentloaded'});
+  try {
+    await expect(page.locator('main')).toHaveAttribute('inert','');
+    await expect(page.locator('#loading')).toBeVisible();
+    await walk(page,'R');
+  } finally {
+    release();
+  }
+  await expect(page.locator('main')).toHaveAttribute('aria-busy','false');
+  await expect(page.locator('#loading')).toBeHidden();
+  await expect(page.locator('#remaining')).toHaveText('余 11 步');
+  await walk(page,'LLUUDDRRRRR');
+  await expect(page.locator('#task')).toHaveText('已携灯回港');
 });

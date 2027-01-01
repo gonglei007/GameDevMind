@@ -5,7 +5,8 @@
 <title>雾港 · 潮门取灯</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="level.css">
-<main>
+<p id="loading" role="status">正在读取航道并恢复航迹…</p>
+<main inert aria-busy="true">
   <header><div><small>雾 港　 /　 航 道 练 习</small><h1>潮门取灯</h1></div>
     <button type="button" id="reset">重新出航</button>
   </header>
@@ -14,7 +15,7 @@
       <div class="strip"><b id="task">先取灯，再回港</b><span id="remaining"></span></div>
       <div id="chart" role="img" aria-label="航道图"></div>
       <div class="key"><span>▲ 船</span><span>灯　取灯点</span><span>港　终点</span><span>闸　潮门</span></div>
-      <p role="status" id="message">正在读取航道…</p>
+      <p role="status" id="message"></p>
       <div class="keys" aria-label="航行方向">
         <button data-dir="L" aria-label="向左">←</button>
         <button data-dir="U" aria-label="向上">↑</button>

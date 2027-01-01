@@ -140,4 +140,11 @@ async function start() {
     $('review').textContent='回看带入的航迹 →';
   }else lesson(0);
 }
-start().catch(()=>{ $('message').textContent = '航道未载入，请通过 HTTP 打开演练。'; });
+start().then(()=>{
+  const game=document.querySelector('main');
+  game.inert=false;
+  game.setAttribute('aria-busy','false');
+  $('loading').hidden=true;
+}).catch(()=>{
+  $('loading').textContent='航道未载入，请通过 HTTP 打开演练。';
+});
