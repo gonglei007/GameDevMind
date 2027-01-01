@@ -365,6 +365,21 @@ class EngineeringRouteTests(TestCase):
         for page in ("mds/3.研发能力/3.3.业务层功能.md", "mds/4.生产能力/4.2.工具开发.md"):
             self.assertIn((guide, ""), self.destinations(self.root / page))
 
+    def test_harbor_story_clue_lab(self):
+        lab = self.root / "code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/harbor_story"
+        article = self.root / "mds/2.技术能力/2.3.4.设计工具.md"
+        guide = self.root / "docs/工程专题/游戏世界观与剧情设计.md"
+        for page in (article, guide, lab / "README.md", self.root / "mds/3.研发能力/3.3.2.角色.md",
+                     self.root / "mds/3.研发能力/3.1.2.客户端3D场景开发.md"):
+            self.assertIn("https://gonglei007.github.io/GameDevMind/code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/harbor_story/clue.html", page.read_text(encoding="utf-8"))
+        for page, names in ((article, ("reef", "missed")), (guide, ("pier", "port"))):
+            for name in names:
+                self.assertIn(f"/clue-{name}.svg)", page.read_text(encoding="utf-8"))
+            self.assertIn((lab / "README.md", ""), self.destinations(page))
+        links = self.destinations(lab / "README.md")
+        self.assertIn((article, "值夜簿放在哪里才来得及"), links)
+        self.assertIn((guide, "复测雾港剧情"), links)
+
     def test_harbor_story_round_trip(self):
         guide = self.root / "docs/工程专题/游戏世界观与剧情设计.md"
         steps = self.destinations(guide)
