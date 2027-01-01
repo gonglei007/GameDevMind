@@ -1,0 +1,101 @@
+const {test,expect,root,screenshot}=require('../helpers.cjs');
+const dir='code/gamedevmind/5.管理能力/5.3.6.项目管理综合/lifecycle_replay';
+const url='/'+dir+'/bridge.html';
+const check=require(require('node:path').join(root,dir,'check_bridge.cjs'));
+const hit=async(page,name)=>page.locator('nav a[href="#'+name+'"]').click();
+const says=(page,text)=>expect(page.locator('#verdict')).toContainText(text);
+const verified=page=>expect(page.locator('#proof')).toContainText('Python 样例回放一致');
+
+test('compare prototype evidence with production capacity',async({page},info)=>{
+  expect(check()).toBe(13125);
+  await page.goto(url);
+  await says(page,'18 天');
+  await page.locator('#days').press('End');
+  await says(page,'0 天');
+  await page.click('#next');
+  await verified(page);
+  await page.click('[data-pairs=RRRFFFFF]');
+  await expect(page.locator('#picture')).toContainText('过桥 8 对 · 换位再开 3 对');
+  await says(page,'先查合作');
+  await page.locator('#teams button').nth(3).press('Enter');
+  await says(page,'可试做一关');
+  await expect(page.locator('#proof')).toContainText('无对应留档');
+  await page.click('[data-pairs=RRRRRFFX]');
+  await verified(page);
+  await hit(page,'scope');
+  await says(page,'最多交付 2 关');
+  await screenshot(page,info,'bridge-scope',page.locator('main'));
+  for(let i=0;i<2;i++) await page.locator('#budget').press('ArrowRight');
+  await says(page,'最多交付 3 关');
+  await verified(page);
+  await page.locator('#cost').press('End');
+  await says(page,'最多交付 2 关');
+  await page.locator('#budget').press('Home');
+  await says(page,'最多交付 0 关');
+  await page.click('#reset');
+  await expect(page.locator('#budget')).toHaveValue('16');
+});
+
+test('same supply total, different first missed deadline',async({page},info)=>{
+  await page.goto(url+'#ops');
+  await says(page,'第 4 周首次少发');
+  await verified(page);
+  await page.click('[data-plan=early]');
+  await says(page,'四次都能按期');
+  const total=await page.locator('#weekly').innerText();
+  await page.click('[data-plan=late]');
+  await expect(page.locator('#weekly')).toHaveText(total);
+  await says(page,'第 2 周首次少发');
+  await expect(page.locator('#why')).toContainText('共缺 2 关，期末余 2 关');
+  await verified(page);
+  await screenshot(page,info,'bridge-ops',page.locator('main'));
+  await page.locator('#stock').press('ArrowRight');
+  await says(page,'第 3 周首次少发');
+  await expect(page.locator('#proof')).toContainText('自选条件');
+  await page.locator('#stock').press('ArrowRight');
+  await says(page,'四次都能按期');
+  await page.click('#reset');
+  await page.locator('#rate').press('Home');
+  await verified(page);
+  await expect(page.locator('#why')).toContainText('期末余 3 关');
+});
+
+test('isolation, rollback and outstanding receipts are independent',async({page})=>{
+  await page.goto(url+'#launch');
+  await says(page,'只提交甲区');
+  await page.click('#upgrade');
+  await says(page,'两区都可提审');
+  await page.click('#isolated');
+  await says(page,'两区都暂缓');
+  await verified(page);
+  await hit(page,'save');
+  await says(page,'暂停新格式');
+  await page.click('#keep');
+  await says(page,'样例往返通过');
+  await page.click('#next');
+  await says(page,'仍有旧单');
+  await page.click('[data-step="1"]');
+  await says(page,'已过时');
+  await verified(page);
+  await page.click('[data-step="2"]');
+  await says(page,'人工复核');
+  await verified(page);
+  await page.click('#dispute');
+  await says(page,'暂缓签收');
+  await expect(page.locator('#proof')).toContainText('无对应留档');
+  await page.click('#prev');
+  await expect(page.locator('#keep')).toBeChecked();
+});
+
+test('wrong archive removes evidence labels but keeps experiment usable',async({page})=>{
+  await page.route('**/bridge-replay.json',async route=>{
+    const records=await (await route.fetch()).json();
+    records[0].result.cleared++;
+    await route.fulfill({json:records});
+  });
+  await page.goto(url+'#ops');
+  await expect(page.locator('#proof')).toContainText('对照缺失或不符');
+  await page.click('[data-plan=early]');
+  await says(page,'四次都能按期');
+  await expect(page.locator('#proof')).toContainText('仅作推演');
+});

@@ -1,0 +1,323 @@
+[
+  {
+    "stage": 2,
+    "inputs": [
+      "RRRFFFXX"
+    ],
+    "result": {
+      "pairs": 8,
+      "cleared": 6,
+      "replayed": 3,
+      "slice_trial": false
+    }
+  },
+  {
+    "stage": 2,
+    "inputs": [
+      "RRRRRFFX"
+    ],
+    "result": {
+      "pairs": 8,
+      "cleared": 7,
+      "replayed": 5,
+      "slice_trial": true
+    }
+  },
+  {
+    "stage": 2,
+    "inputs": [
+      "RRRFFFFF"
+    ],
+    "result": {
+      "pairs": 8,
+      "cleared": 8,
+      "replayed": 3,
+      "slice_trial": false
+    }
+  },
+  {
+    "stage": 3,
+    "inputs": [
+      16,
+      4
+    ],
+    "result": {
+      "requested_days": 18,
+      "levels": 2,
+      "days_left": 2
+    }
+  },
+  {
+    "stage": 3,
+    "inputs": [
+      18,
+      4
+    ],
+    "result": {
+      "requested_days": 18,
+      "levels": 3,
+      "days_left": 0
+    }
+  },
+  {
+    "stage": 4,
+    "inputs": [
+      false,
+      true
+    ],
+    "result": {
+      "A": [],
+      "B": [
+        "upgrade"
+      ]
+    }
+  },
+  {
+    "stage": 4,
+    "inputs": [
+      false,
+      false
+    ],
+    "result": {
+      "A": [
+        "isolation"
+      ],
+      "B": [
+        "upgrade",
+        "isolation"
+      ]
+    }
+  },
+  {
+    "stage": 4,
+    "inputs": [
+      true,
+      true
+    ],
+    "result": {
+      "A": [],
+      "B": []
+    }
+  },
+  {
+    "stage": 4,
+    "inputs": [
+      true,
+      false
+    ],
+    "result": {
+      "A": [
+        "isolation"
+      ],
+      "B": [
+        "isolation"
+      ]
+    }
+  },
+  {
+    "stage": 5,
+    "inputs": [
+      3,
+      2,
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "result": [
+      {
+        "week": 1,
+        "shipped": 2,
+        "stock": 2,
+        "short": 0
+      },
+      {
+        "week": 2,
+        "shipped": 2,
+        "stock": 1,
+        "short": 0
+      },
+      {
+        "week": 3,
+        "shipped": 2,
+        "stock": 0,
+        "short": 0
+      },
+      {
+        "week": 4,
+        "shipped": 1,
+        "stock": 0,
+        "short": 1
+      }
+    ]
+  },
+  {
+    "stage": 5,
+    "inputs": [
+      3,
+      1,
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "result": [
+      {
+        "week": 1,
+        "shipped": 1,
+        "stock": 3,
+        "short": 0
+      },
+      {
+        "week": 2,
+        "shipped": 1,
+        "stock": 3,
+        "short": 0
+      },
+      {
+        "week": 3,
+        "shipped": 1,
+        "stock": 3,
+        "short": 0
+      },
+      {
+        "week": 4,
+        "shipped": 1,
+        "stock": 3,
+        "short": 0
+      }
+    ]
+  },
+  {
+    "stage": 5,
+    "inputs": [
+      3,
+      2,
+      [
+        2,
+        1,
+        1,
+        1
+      ]
+    ],
+    "result": [
+      {
+        "week": 1,
+        "shipped": 2,
+        "stock": 3,
+        "short": 0
+      },
+      {
+        "week": 2,
+        "shipped": 2,
+        "stock": 2,
+        "short": 0
+      },
+      {
+        "week": 3,
+        "shipped": 2,
+        "stock": 1,
+        "short": 0
+      },
+      {
+        "week": 4,
+        "shipped": 2,
+        "stock": 0,
+        "short": 0
+      }
+    ]
+  },
+  {
+    "stage": 5,
+    "inputs": [
+      3,
+      2,
+      [
+        0,
+        0,
+        1,
+        4
+      ]
+    ],
+    "result": [
+      {
+        "week": 1,
+        "shipped": 2,
+        "stock": 1,
+        "short": 0
+      },
+      {
+        "week": 2,
+        "shipped": 1,
+        "stock": 0,
+        "short": 1
+      },
+      {
+        "week": 3,
+        "shipped": 1,
+        "stock": 0,
+        "short": 1
+      },
+      {
+        "week": 4,
+        "shipped": 2,
+        "stock": 2,
+        "short": 0
+      }
+    ]
+  },
+  {
+    "stage": 6,
+    "inputs": [
+      false
+    ],
+    "result": false
+  },
+  {
+    "stage": 6,
+    "inputs": [
+      true
+    ],
+    "result": true
+  },
+  {
+    "stage": 7,
+    "inputs": [
+      0,
+      false
+    ],
+    "result": {
+      "new_order": "rejected",
+      "check": "pending",
+      "retry": null
+    }
+  },
+  {
+    "stage": 7,
+    "inputs": [
+      1,
+      false
+    ],
+    "result": {
+      "new_order": "rejected",
+      "check": "mismatch",
+      "retry": "duplicate"
+    }
+  },
+  {
+    "stage": 7,
+    "inputs": [
+      2,
+      false
+    ],
+    "result": {
+      "new_order": "rejected",
+      "check": "review",
+      "retry": "duplicate"
+    }
+  }
+]

@@ -279,6 +279,7 @@ jobs:
         working-directory: code/gamedevmind/5.管理能力/5.3.6.项目管理综合/lifecycle_replay
         run: |
           python -m unittest test_lifecycle -v
+          python -X utf8 bridge_replay.py
           python -X utf8 lifecycle.py --out "$RUNNER_TEMP/lifecycle.json"
       - name: Archive product lifecycle replay
         uses: actions/upload-artifact@v6

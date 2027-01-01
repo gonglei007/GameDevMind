@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双人修桥 · 七次产品决策</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="bridge.css">
+<main>
+<header><a href="https://github.com/gonglei007/GameDevMind/blob/main/mds/5.管理能力/5.3.6.项目管理综合.md#从两天原型到三关承诺">← 回到立项图解</a><button id="reset">恢复全部样例</button></header>
+<h1>双人修桥的七次评审</h1>
+<p>一人能看见裂口，一人知道木板承重。今天评审会能答应什么？每次只改一项，看哪条判断跟着变。</p>
+<nav aria-label="选择评审阶段"></nav>
+<h2 id="question"></h2>
+<div class="grid">
+<div>
+<div id="picture"></div>
+<p id="legend"></p>
+</div>
+<div>
+<section hidden>
+<p>先批一轮试验。如果到期就决定暂停，哪几天仍可另作安排？</p>
+<label for="days">首轮试验 <output for="days"></output></label>
+<input type="range" id="days" min="1" max="20">
+<p>假设每天投入同一组人。试验首日就要约定谁观察、何时停止、下一轮是否还要预算。</p>
+</section>
+<section hidden>
+<div class="row"><button data-pairs="RRRFFFXX">首轮</button><button data-pairs="RRRFFFFF">全过桥</button><button data-pairs="RRRRRFFX">复测</button></div>
+<p>点一对改记录。只过桥 → 换位再开 → 未过桥 → 只过桥。</p>
+<div id="teams"></div>
+</section>
+<section hidden>
+<label for="budget">可用人日 <output for="budget"></output></label>
+<input type="range" id="budget" min="10" max="24">
+<label for="cost">每关制作与验收 <output for="cost"></output></label>
+<input type="range" id="cost" min="2" max="6">
+<p>共用能力固定 6 人日。先将预算从 16 调到 18，再试着把每关的返工加一天。</p>
+</section>
+<section hidden>
+<p>甲区新开，乙区有旧档。游玩、重连、结算、回退在两区都已验过 B2。乙区另有 B1 的升级记录。</p>
+<label class="toggle"><input type="checkbox" id="upgrade">乙区另补 B2 升级通过记录</label>
+<label class="toggle"><input type="checkbox" id="isolated">两区可独立开放和回退</label>
+</section>
+<section hidden>
+<div class="row" aria-label="验收节奏"><button data-plan="base">原排期</button><button data-plan="early">早验收</button><button data-plan="late">晚验收</button></div>
+<label for="stock">期初库存 <output for="stock"></output></label>
+<input type="range" id="stock" min="0" max="6">
+<label for="rate">每周承诺 <output for="rate"></output></label>
+<input type="range" id="rate" min="1" max="3">
+<div>每周验收多少关</div><div id="weeks"></div>
+<p id="weekly"></p>
+</section>
+<section hidden>
+<p>新版在位置 2 存下一块承重为 8 的桥板。旧版只认识位置，把板挪到 3，再保存。</p>
+<label class="toggle"><input type="checkbox" id="keep">旧版保留不认识的字段</label>
+<p>再用新版打开。只检查桥板有没有移动，会漏掉哪一条规则？</p>
+</section>
+<section hidden>
+<p>假设关服已批准，通知、续期检查、独立客服与交接都已完成。停购前受理 O1 和 O2。试着逐步核对。</p>
+<div class="row"><button data-step="0">关服当天</button><button data-step="1">凭据补到</button><button data-step="2">重新导出</button></div>
+<label class="toggle"><input type="checkbox" id="dispute">还有争议未结</label>
+</section>
+<div role="status"><strong id="verdict"></strong><div id="why"></div><div id="proof"></div></div>
+</div>
+</div>
+<div class="row pager"><button id="prev">← 上一次</button><button id="next">下一次 →</button></div>
+<footer>
+<p>各阶段使用独立的虚构条件。切换阶段保留改动，不会自动批准下一笔投入。Python 在本地实际运行规则、JSON 往返和文件读回，网页只比较已保存的结果。</p>
+<a href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏产品全生命周期管理.md#从立项到停服收尾">评审案例</a> · <a href="bridge-replay.json">对照结果</a> · <a href="https://github.com/gonglei007/GameDevMind/blob/main/code/gamedevmind/5.管理能力/5.3.6.项目管理综合/lifecycle_replay/README.md">复现方法</a>
+</footer>
+</main>
+<script src="bridge-model.js"></script>
+<script src="bridge-art.js"></script>
+<script src="bridge.js"></script>
+</html>
