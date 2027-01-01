@@ -293,7 +293,7 @@ jobs:
         working-directory: code/gamedevmind/6.运营能力/6.2.5.开发配合/community_replay
         run: |
           python -m unittest test_service -v
-          python -X utf8 service.py --out "$RUNNER_TEMP/service.json"
+          python -X utf8 service.py --check badge-replay.json --out "$RUNNER_TEMP/service.json"
       - name: Archive community service replay
         uses: actions/upload-artifact@v6
         with:

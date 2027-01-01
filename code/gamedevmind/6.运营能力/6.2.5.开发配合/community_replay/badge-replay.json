@@ -1,0 +1,157 @@
+{
+  "discussion": {
+    "posts": 8,
+    "originals": 3,
+    "shares": 5
+  },
+  "checkpoints": [
+    {
+      "status": "reconcile",
+      "missing": [
+        "r2",
+        "r4"
+      ],
+      "silent": [
+        "r4"
+      ],
+      "wrong": [],
+      "unverified": [
+        "r3"
+      ]
+    },
+    {
+      "status": "verify",
+      "missing": [],
+      "silent": [],
+      "wrong": [],
+      "unverified": [
+        "r3"
+      ]
+    },
+    {
+      "status": "review",
+      "missing": [],
+      "silent": [],
+      "wrong": [],
+      "unverified": []
+    }
+  ],
+  "routing": [
+    [
+      "c1",
+      "r1",
+      "G7",
+      "game",
+      0,
+      1
+    ],
+    [
+      "c2",
+      "r2",
+      "G7",
+      "game",
+      2,
+      2
+    ],
+    [
+      "c3",
+      "r1",
+      "G7",
+      "web",
+      3,
+      1
+    ],
+    [
+      "c4",
+      "r3",
+      "G7",
+      "game",
+      4,
+      3
+    ],
+    [
+      "c5",
+      "r2",
+      "P9",
+      "billing",
+      5,
+      4
+    ]
+  ],
+  "at14": {
+    "contacts": 5,
+    "tickets": 4,
+    "open": 4,
+    "on_time": 3,
+    "overdue": 0,
+    "waiting": 1,
+    "reopens": 0
+  },
+  "at15": {
+    "contacts": 5,
+    "tickets": 4,
+    "open": 4,
+    "on_time": 3,
+    "overdue": 1,
+    "waiting": 1,
+    "reopens": 0
+  },
+  "at16": {
+    "contacts": 5,
+    "tickets": 4,
+    "open": 4,
+    "on_time": 3,
+    "overdue": 1,
+    "waiting": 0,
+    "reopens": 0
+  },
+  "offset": {
+    "status": "reconcile",
+    "missing": [],
+    "silent": [],
+    "wrong": [
+      "r2",
+      "r4"
+    ],
+    "unverified": []
+  },
+  "incomplete": {
+    "status": "unknown"
+  },
+  "at25": {
+    "contacts": 5,
+    "tickets": 4,
+    "open": 1,
+    "on_time": 3,
+    "overdue": 1,
+    "waiting": 0,
+    "reopens": 0
+  },
+  "at30": {
+    "contacts": 6,
+    "tickets": 4,
+    "open": 2,
+    "on_time": 3,
+    "overdue": 1,
+    "waiting": 0,
+    "reopens": 1
+  },
+  "open_subjects": [
+    "G7",
+    "P9"
+  ],
+  "public": [
+    {
+      "activity": "公会远征",
+      "stage": "核对发放记录中"
+    },
+    {
+      "activity": "公会远征",
+      "stage": "复查游戏内显示中"
+    },
+    {
+      "activity": "公会远征",
+      "stage": "等待恢复评审"
+    }
+  ]
+}
