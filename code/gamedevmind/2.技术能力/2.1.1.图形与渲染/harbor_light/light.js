@@ -75,7 +75,11 @@ async function load(){
   };
   $('flip').onclick=()=>{reverse=!reverse;paint();};
   $('reset').onclick=()=>select(2);
-  select(2);
+  const probes={shadow:[1,1],tile:[1,2],window:[3,3],band:[2,0],foot:[2,1],edge:[4,5]};
+  const key=new URLSearchParams(location.search).get('probe');
+  const [pair,probe]=Object.hasOwn(probes,key)?probes[key]:[2,0];
+  select(pair);
+  point(probe);
   $('viewer').hidden=false;
   $('status').hidden=true;
 }
