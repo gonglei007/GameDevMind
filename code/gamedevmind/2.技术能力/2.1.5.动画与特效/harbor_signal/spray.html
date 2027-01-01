@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水花遮住了哪一段预警 · 雾港特效实验</title>
+<link rel="stylesheet" href="spray.css">
+<main>
+<header><a href="https://github.com/gonglei007/GameDevMind/blob/main/mds/2.技术能力/2.1.5.动画与特效.md#九十六朵水花落在哪里">← 动画与特效</a><button id="reset">恢复初始值</button></header>
+<h1>水花遮住了哪一段预警？</h1>
+<p>在右上角的黄点，两种方案都盖了三张方片。切换方案，猜哪一种能看见预警。</p>
+<div class="grid">
+<section>
+<div id="trials" role="group" aria-label="选择整组参数"></div>
+<div id="summary"></div>
+<div id="scene"><div id="plan" role="img"></div><span id="handle" aria-hidden="true"></span></div>
+<div class="row"><button id="upper">330.5°</button><input type="range" id="angle" min="0" max="359" value="330" aria-label="取样方向"><button id="lower">67.5°</button></div>
+<p class="fine">拖黄点或用方向键转动取样线。黄框是经过此点的方片，白虚线为半径 2.7 米的规则边界。内侧短线越长，模型保留的信号越多，低于 25% 标橙色。</p>
+<div id="reading" aria-live="polite"></div>
+<div class="scroll" tabindex="0" aria-label="逐层透过率"><div id="bars" role="img"></div></div>
+<p class="fine">从 100% 开始，按粒子编号逐层乘以透明部分。数值四舍五入。这里单独看水花，晚画的预警不经过这些层。</p>
+</section>
+<section>
+<h2>同一方向的 Unity 原图</h2>
+<div class="holder"><div id="record" style="visibility:hidden">
+<div id="photo"><img alt="Unity 雾港预警采集帧" width="960" height="540" id="image"><span id="cross"></span></div>
+<div class="row"><button id="switch" aria-pressed="true">预警层</button><b id="hits"></b></div>
+<div id="rgb"></div>
+</div>
+<p id="status" role="status"></p></div>
+<a id="archive" href="index.html">查看原始观察台 →</a>
+<h2>一次改一个条件</h2>
+<div id="sliders"></div>
+<div class="row"><button id="late">晚画</button><button id="fog">雾幕 64%</button><button id="zoom">推近</button></div>
+<p id="area"></p>
+<p class="fine">预设会恢复整组参数并保留方向。独立开关只改一项。按 1.5 m/s 径向飞行，寿命 1 秒。方片面积按世界平面求和，重叠处重复计入。</p>
+<p class="fine">模型忽略颜色饱和与逐层取整。原图用开关预警的最大 RGB 通道差 D，按 D ≥ 64 统计 360 个方向。两条参考线都不能换算玩家辨认率或 GPU 耗时。</p>
+</section>
+</div>
+</main>
+<script src="spray-model.js"></script>
+<script src="spray-art.js"></script>
+<script src="spray.js"></script>
+</html>

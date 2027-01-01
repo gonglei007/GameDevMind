@@ -167,6 +167,18 @@ class EngineeringRouteTests(TestCase):
             self.assertIn((guide, "从输入到最终机位"), self.destinations(self.root / page))
         self.assertIn((guide, ""), self.destinations(self.root / "mds/3.研发能力/3.3.业务层功能.md"))
 
+    def test_spray_lab_links(self):
+        lab = self.root / "code/gamedevmind/2.技术能力/2.1.5.动画与特效/harbor_signal"
+        article = self.root / "mds/2.技术能力/2.1.5.动画与特效.md"
+        guide = self.root / "docs/工程专题/游戏特效与视觉表现.md"
+        for page in (article, guide, lab / "README.md", self.root / "mds/3.研发能力/3.1.3.客户端优化.md"):
+            self.assertIn("https://gonglei007.github.io/GameDevMind/code/gamedevmind/2.技术能力/2.1.5.动画与特效/harbor_signal/spray.html", page.read_text(encoding="utf-8"))
+        for diagram in ("spray-small", "spray-few", "spray-layers"):
+            self.assertIn(f"/{diagram}.svg)", article.read_text(encoding="utf-8"))
+        self.assertIn((article, "九十六朵水花落在哪里"), self.destinations(lab / "README.md"))
+        for page in (guide, article):
+            self.assertIn((lab / "README.md", ""), self.destinations(page))
+
     def test_harbor_signal_round_trip(self):
         guide = self.root / "docs/工程专题/游戏特效与视觉表现.md"
         steps = self.destinations(guide)
