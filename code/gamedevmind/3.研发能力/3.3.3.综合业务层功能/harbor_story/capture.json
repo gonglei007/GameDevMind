@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-31",
+  "platform": "Windows 11 x64",
+  "unity_log": "HARBOR 2022.3.62f3 rows=18 steps=30",
+  "matching_runs": 2,
+  "sha256": {
+    "story.json": "671551e1b53357f1e286502e20bd1fbc248309372069a00ed192bb3e4c0f1141",
+    "HarborStory.cs": "96ed947b920d7e13c8dec886aa8827917a544268ea07b0e0a52dd7d1336355c2",
+    "capture.py": "01e9c03169c63884aa0a616185022798e402c798ef4c6ee95aff4e518868d224",
+    "results.csv": "65208786b0d4402653ee92e991fbbca59866d47843572f1d85c643beffc1e670"
+  }
+}

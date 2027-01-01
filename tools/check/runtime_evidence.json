@@ -1,0 +1,2553 @@
+[
+  {
+    "source": "docs/工程实践/GGFramework工程验证.md",
+    "record": "本次运行记录",
+    "version": "Unity 6000.7.0f1",
+    "environment": "Windows x64",
+    "revision": "d20207c02c1436338ed3f36ba75e47ed475c0b20",
+    "topics": {
+      "1.1.6": {
+        "scope": "资源引用",
+        "stage": "editor-smoke"
+      },
+      "1.2.1": {
+        "scope": "状态与复用",
+        "stage": "editor-smoke"
+      },
+      "3.1.1": {
+        "scope": "启动与退出",
+        "stage": "editor-startup"
+      },
+      "3.1.4": {
+        "scope": "取消与重连",
+        "stage": "editor-smoke"
+      },
+      "3.1.5": {
+        "scope": "特效租约",
+        "stage": "editor-smoke"
+      },
+      "3.1.6": {
+        "scope": "页面与窗口",
+        "stage": "editor-smoke"
+      },
+      "3.3.5": {
+        "scope": "身份切换",
+        "stage": "player-startup"
+      },
+      "4.3.3": {
+        "scope": "构建与回归",
+        "stage": "windows-player-build"
+      },
+      "6.2.3": {
+        "scope": "本地版本回退",
+        "stage": "editor-smoke"
+      }
+    },
+    "repository": "gonglei007/GGFramework-Demo",
+    "date": "2026-12-20",
+    "level": "unity",
+    "boundary": "分批复测，保留启动首次失败。仅 Windows Editor 和 Mono Player。"
+  },
+  {
+    "source": "docs/工程实践/GGFramework工程验证.md",
+    "record": "完整回归",
+    "version": "Unity 6000.7.0f1",
+    "environment": "Windows x64 Mono",
+    "revision": "3bbbda9668a1ab2d7ac0aa769851d5afb8083b42",
+    "topics": {
+      "1.1.6": {
+        "scope": "资源引用",
+        "stage": "editor-smoke",
+        "jobs": [
+          162958950378
+        ],
+        "witness": "PASS: Groups repeated config borrows add no holds"
+      },
+      "1.2.1": {
+        "scope": "状态与复用",
+        "stage": "editor-smoke",
+        "jobs": [
+          162958950378
+        ],
+        "witness": "PASS: Pool reuses same instance"
+      },
+      "3.1.1": {
+        "scope": "启动依赖与退出恢复",
+        "stage": "player-boot",
+        "jobs": [
+          162958950378
+        ],
+        "step": "Verify startup prerequisites, rollback, late session and host teardown in Windows Player"
+      },
+      "3.1.4": {
+        "scope": "取消与重连",
+        "stage": "editor-smoke",
+        "jobs": [
+          162958950378
+        ],
+        "witness": "PASS: WebSocket peer close reconnects with a new session"
+      },
+      "3.1.5": {
+        "scope": "特效租约",
+        "stage": "editor-smoke",
+        "jobs": [
+          162958950378
+        ],
+        "witness": "PASS: Groups concurrent effects share one prefab handle"
+      },
+      "3.1.6": {
+        "scope": "页面与窗口",
+        "stage": "editor-smoke",
+        "jobs": [
+          162958950378
+        ],
+        "witness": "PASS: Scope reopening Inventory rejects its own stale load and restores holds"
+      },
+      "3.3.5": {
+        "scope": "身份切换",
+        "stage": "player-startup",
+        "jobs": [
+          162958950378
+        ],
+        "witness": "PASS: Scope account replacement clears old page window room and account"
+      },
+      "4.2.3": {
+        "scope": "配置与脚本激活",
+        "stage": "player-smoke",
+        "witness": "PASS: Release failed candidates preserve the readable table and live Lua reward",
+        "jobs": [
+          162958950378
+        ]
+      },
+      "4.3.3": {
+        "scope": "构建与回归",
+        "stage": "windows-player-build",
+        "jobs": [
+          162958950378
+        ],
+        "witness": "output/showcase/GGFrameworkDemo.exe"
+      },
+      "6.2.3": {
+        "scope": "本地版本回退",
+        "stage": "editor-smoke",
+        "jobs": [
+          162958950378
+        ],
+        "witness": "PASS: Hot update rejects corrupt v3 and still reads v2"
+      },
+      "6.3.2": {
+        "scope": "支付请求重放",
+        "stage": "player-startup",
+        "witness": "PASS: Recovery faults Payment 401 and 503 each reach the server once without refresh or replay",
+        "jobs": [
+          162958950378
+        ]
+      },
+      "3.1.3": {
+        "scope": "性能与渲染对照",
+        "stage": "performance-pool",
+        "jobs": [
+          162958950378
+        ],
+        "step": "Measure Windows Player before and after in D3D11"
+      },
+      "2.1.3": {
+        "scope": "性能与渲染对照",
+        "stage": "performance-ui",
+        "jobs": [
+          162958950378
+        ],
+        "step": "Measure Windows Player before and after in D3D11"
+      },
+      "2.1.1": {
+        "scope": "性能与渲染对照",
+        "stage": "performance-grid",
+        "jobs": [
+          162958950378
+        ],
+        "step": "Measure Windows Player before and after in D3D11"
+      },
+      "2.1.5": {
+        "scope": "性能与渲染对照",
+        "stage": "performance-effects",
+        "jobs": [
+          162958950378
+        ],
+        "step": "Measure Windows Player before and after in D3D11"
+      },
+      "3.1.2": {
+        "scope": "性能与渲染对照",
+        "stage": "performance-room",
+        "jobs": [
+          162958950378
+        ],
+        "step": "Measure Windows Player before and after in D3D11"
+      },
+      "2.2.1": {
+        "scope": "结算断线联调",
+        "stage": "receipt-connection",
+        "step": "Verify Windows Player settlement across server restarts",
+        "jobs": [
+          162958950378
+        ]
+      },
+      "2.2.2": {
+        "scope": "结算断线联调",
+        "stage": "receipt-commit",
+        "step": "Verify Windows Player settlement across server restarts",
+        "jobs": [
+          162958950378
+        ]
+      },
+      "3.2.4": {
+        "scope": "结算断线联调",
+        "stage": "receipt-replay",
+        "step": "Verify Windows Player settlement across server restarts",
+        "jobs": [
+          162958950378
+        ]
+      },
+      "3.2.5": {
+        "scope": "结算断线联调",
+        "stage": "receipt-recovery",
+        "step": "Verify Windows Player settlement across server restarts",
+        "jobs": [
+          162958950378
+        ]
+      },
+      "2.1.2": {
+        "scope": "角色碰撞与镜头恢复",
+        "stage": "motion-wall",
+        "step": "Verify character collisions and camera recovery in D3D11",
+        "jobs": [
+          162958950378
+        ]
+      },
+      "3.3.1": {
+        "scope": "角色碰撞与镜头恢复",
+        "stage": "motion-camera",
+        "step": "Verify character collisions and camera recovery in D3D11",
+        "jobs": [
+          162958950378
+        ]
+      },
+      "3.3.2": {
+        "scope": "角色碰撞与镜头恢复",
+        "stage": "motion-actor",
+        "step": "Verify character collisions and camera recovery in D3D11",
+        "jobs": [
+          162958950378
+        ]
+      },
+      "3.3.4": {
+        "scope": "寻路与目标恢复",
+        "stage": "pursuit-ai",
+        "step": "Verify NavMesh pursuit, dynamic carving and reacquisition",
+        "jobs": [
+          162958950378
+        ]
+      },
+      "2.1.4": {
+        "scope": "声音并发与切场释放",
+        "stage": "audio-voices",
+        "step": "Verify audio voice replacement, pause gates and scene teardown",
+        "jobs": [
+          162958950378
+        ]
+      },
+      "4.1.3": {
+        "scope": "场景生命周期与状态恢复",
+        "stage": "lifecycle-rooms",
+        "step": "Verify additive scene lifecycle, actor reuse and checkpoint restoration",
+        "jobs": [
+          162958950378
+        ]
+      },
+      "4.1.4": {
+        "scope": "共享资源与异步取消",
+        "stage": "resource-leases",
+        "step": "Verify shared resource leases, cancelled waits and late asset delivery",
+        "jobs": [
+          162958950378
+        ]
+      },
+      "3.1.7": {
+        "scope": "插件初始化与回调隔离",
+        "stage": "channel-host",
+        "step": "Verify channel initialization, callback isolation and Unity host teardown",
+        "jobs": [
+          162958950378
+        ]
+      },
+      "4.2.2": {
+        "scope": "资源导入与错误恢复",
+        "stage": "editor-import",
+        "step": "Verify Unity texture import, rollback and prefab binding after Editor restart",
+        "jobs": [
+          162958950378
+        ]
+      },
+      "4.3.1": {
+        "scope": "实现替换与作用域隔离",
+        "stage": "client-scopes",
+        "step": "Verify interchangeable loaders, client scopes and teardown after a release fault",
+        "jobs": [
+          162958950378
+        ]
+      },
+      "4.2.1": {
+        "scope": "批量改名与引用保持",
+        "stage": "editor-rename",
+        "jobs": [
+          162958950378
+        ],
+        "step": "Verify Editor batch rename, GUID bindings and recovery across restarts"
+      },
+      "4.1.1": {
+        "scope": "资源依赖与交付验收",
+        "stage": "editor-delivery",
+        "jobs": [
+          162958950378
+        ],
+        "step": "Verify content dependencies, change impact and delivery acceptance after Editor restart"
+      },
+      "4.1.2": {
+        "scope": "候选资源复核与交付隔离",
+        "stage": "editor-candidate",
+        "jobs": [
+          162958950378
+        ],
+        "step": "Verify candidate approval, Unity admission and isolated bundle delivery"
+      }
+    },
+    "repository": "gonglei007/GGFramework-Demo",
+    "date": "2026-12-30",
+    "level": "unity",
+    "boundary": "Windows 桌面 11 个阶段通过。同一 D3D11 开发版 Player 采集 3,200 帧逐帧对照与 8 次进退场的 800 个绘制帧。另启无图形 Player 与独立服务端联调，核对 11 次观测和 3 次账本快照。D3D11 两轮角色碰撞、镜头遮挡和恢复共 120 步、240 次画面读回。另用 NavMeshAgent 两轮反向追击，验证绕障、目标丢失与重新寻路。另以静音 PCM 实测 GGAudio 声部轮转、双条件暂停和四次场景卸载。同一角色六次进出房间，验证两次回访恢复和新局清档。两轮验证共享配置、取消等待、迟到副本清理与最后归还。两轮验证渠道初始化重试、旧回调隔离及四个宿主销毁。两个 Editor 进程验证 PNG 导入、异常回滚、重开与重试。两轮替换读取来源，核对页面隔离与清理异常。三次启动 Editor 验证材质互换、引用保持、重名和占用拦截及中途失败恢复。另用两个 Editor 进程验证三入口资源依赖、变更影响和交付验收。独立检出完成六阶段协程回退。另以两次 Editor 启动核对候选复核、入库及交付隔离，仅用模拟审批。独立 Windows Player 以五次尝试验证启动恢复和宿主销毁，使用受控会话。Android 仅构建 ARM64 IL2CPP 开发包，未测真机、GPU 耗时或生产负载。",
+    "kind": "ci",
+    "run_id": 52651229398,
+    "results_sha256": "71f5bdb467b6d003579a2a6763e534d5399206639b55a5bde20181d5fda528fe",
+    "lock_sha256": "4bc45ca9cbad77ec940b74b47cc810f4ac2f6133ddc6e8cc14af4eeb1fb632ad",
+    "contract_sha256": "006014ee501c321973d23309d8237e7e6d357a757bd867c34b385913a02acf41",
+    "attempt": 1,
+    "artifact": {
+      "id": 18205113652,
+      "digest": "sha256:f008a07edb883da94234f33d98725a998d5f75632dab82ca38f4e6364427a3de",
+      "expires_at": "2027-01-13T02:44:24Z",
+      "archive": "tools/check/archives/unity/52651229398-1-18205113652.zip"
+    },
+    "android_sha256": "0174d516d3e3aca9c734380d4e593520826a5aee50029e3d2c614fd61239e82c",
+    "android_fixtures": 96,
+    "cross_cases": [
+      {
+        "file": "reconnect-session-boundary",
+        "title": "重连补拉还没到，玩家已经换号",
+        "modules": [
+          "GGClient",
+          "GGNetwork",
+          "GGUser",
+          "GGResource"
+        ],
+        "topics": [
+          "1.1.6",
+          "3.1.1",
+          "3.1.4",
+          "3.1.6",
+          "3.3.5"
+        ],
+        "stage": "startup",
+        "prefix": "Recovery boundary ",
+        "entry": "i3-03-重连中结束会话",
+        "source": "WebSocket/FrameworkShowcase.RecoveryBoundaries.cs",
+        "required": [
+          "Recovery boundary Logout revokes auth and retires the subscription",
+          "Recovery boundary Logout cancels the waiter and discards the held catch-up",
+          "Recovery boundary New login ignores the previous connection and starts at zero",
+          "Recovery boundary New login accepts exactly one fresh push",
+          "Recovery boundary Shutdown cancels the waiter and discards the held catch-up",
+          "Recovery boundary Repeated shutdown releases startup data and the last shared badge",
+          "Recovery boundary Account switch cancels the waiter and discards the held catch-up",
+          "Recovery boundary Account switch leaves the local replacement offline"
+        ]
+      },
+      {
+        "file": "refresh-replay-boundary",
+        "title": "两次断线后，资料能重读，支付能重发吗",
+        "modules": [
+          "GGClient",
+          "GGUser",
+          "GGNetwork"
+        ],
+        "topics": [
+          "3.1.4",
+          "3.3.5",
+          "6.3.2"
+        ],
+        "stage": "startup",
+        "prefix": "Recovery faults ",
+        "entry": "两次断线与并发刷新",
+        "source": "WebSocket/FrameworkShowcase.RecoveryVerification.cs",
+        "required": [
+          "Recovery faults Two forced drops share one recovery and one retry budget",
+          "Recovery faults Concurrent profile 401s share one refresh and only the failed read retries on 503",
+          "Recovery faults Only the final connection has a subscription and both gaps are replayed once",
+          "Recovery faults One live push follows the interrupted catch-up without duplicate credit",
+          "Recovery faults Continuous 503 stops at the configured limit without reconnect or background retry",
+          "Recovery faults Manual recovery starts a fresh budget and restores one subscription",
+          "Recovery faults Payment 401 and 503 each reach the server once without refresh or replay",
+          "Recovery faults Concurrent 401s with a rejected refresh retire the connection and require login",
+          "Recovery faults Login 401 and 503 each reach the server once without automatic replay",
+          "Recovery faults Only explicit sign-in resumes recovery with one fresh subscription"
+        ]
+      },
+      {
+        "file": "hot-release-fallback",
+        "title": "热更候选失败后，旧表和 Lua 还能一起用吗",
+        "modules": [
+          "GGHotUpdate",
+          "GGLua",
+          "ToLua"
+        ],
+        "topics": [
+          "4.2.3",
+          "6.2.3"
+        ],
+        "stage": "smoke",
+        "prefix": "Release ",
+        "entry": "热更新中的旧版本可用性",
+        "source": "HotUpdate/ReleaseExercise.cs",
+        "required": [
+          "Release rejects incompatible client before install",
+          "Release POST installs verified table ZIP",
+          "Release falls back from corrupt ZIP to one changed table",
+          "Release executes the first Lua patch in ToLua",
+          "Release updates Lua from 7 to 14 and removes obsolete content",
+          "Release skips unchanged version",
+          "Release rejects bad Lua digest and keeps active VM",
+          "Release rejects Lua syntax errors without replacing the live VM",
+          "Release reloads installed Lua v2 in a fresh VM",
+          "Release cancellation before activation preserves tables",
+          "Release failed candidates preserve the readable table and live Lua reward",
+          "Release can decline then repair same-size corruption at the same version",
+          "Release rejects incompatible table schema before activation",
+          "Release migrates legacy MD5 list to SHA-256 installation",
+          "Release set activates table Bundle and Lua together at v1",
+          "Release set switches all groups to v2 after incremental transfer",
+          "Release set skips an unchanged verified runtime",
+          "Release set rejects a bad table before changing live content",
+          "Release set rejects a corrupt Bundle after preparing tables",
+          "Release set rejects a corrupt script after preparing both other groups",
+          "Release set rejects a verified but invalid Lua candidate",
+          "Release set cancellation disposes the candidate and preserves v2",
+          "Release set reopens all v2 groups offline after rejected updates",
+          "Release set rolls back table Bundle and Lua together offline",
+          "Release set recovers all v1 groups after same-size v2 corruption",
+          "Release download resumes a partial file across owners with exact byte progress",
+          "Release download restarts safely when the origin ignores Range",
+          "Release download discards a mismatched Content-Range before a fresh request",
+          "Release download asks once for the full set and never activates a failed group",
+          "Release download reuses verified objects after another group fails",
+          "Release download checks disk space before requesting payloads",
+          "Release download bounds concurrent transfers and deduplicates identical digests",
+          "Release download trims its cache without removing live content",
+          "Release download shares the retry budget between status and digest errors",
+          "Release download stops on authorization failure without trying another mirror",
+          "Release download rejects an oversized response and uses a healthy mirror",
+          "Release repeated 404 responses cool a lagging replica across fifty payloads",
+          "Release download changes mirrors immediately on 404",
+          "Release download selects a smaller delta only for the matching base",
+          "Release download fetches a small changed file instead of the full archive",
+          "Release download prunes old installations and retains a working rollback",
+          "Release set repairs a damaged sole installation online",
+          "Release set repairs two damaged installations without retaining a broken rollback",
+          "Release set upgrades the client with two incompatible cached sets",
+          "Release set reopens the compatible replacement offline",
+          "Release set restores both committed pointers from a backup after truncation",
+          "Release set redownloads after both selectors break without guessing from directories",
+          "Release set bootstraps a backup for a preview 2 selector offline",
+          "Release set recreates a missing primary from its committed mirror",
+          "Release set requires a durable commit for explicit rollback",
+          "Release set preserves the durable choice during a transient read failure",
+          "Release set retries the original choice after IO resumes",
+          "Release set serves a verified offline fallback when selector repair cannot be written",
+          "Release set persists the healthy fallback once storage is writable",
+          "Release set checks authorization before restoring or rolling back Lua",
+          "Release set applies update authorization before any cached or remote factory",
+          "Release download cancels concurrent payloads and stops dispatch on 403",
+          "Release download falls back to another group for the same digest",
+          "Release download keeps a slow stream alive while it makes progress",
+          "Release download enforces a shared session deadline",
+          "Release download aborts a stalled response on inactivity",
+          "Release download keeps a resumable prefix larger than the blob budget",
+          "Release set never acknowledges a server rollback when persistence is blocked",
+          "Release set commits an online match for a memory only fallback without replacing the VM",
+          "Release set keeps the server rollback across two offline restarts",
+          "Release set cleans interrupted candidates before download and protects both pointers",
+          "Release download reserves only the remaining prefix growth and installation copy",
+          "Release download stops dispatch when all sources of a required file fail",
+          "Release cold rollout miss and pause install the signed stable baseline",
+          "Release eligible cold startup installs the canary and verifies its business result",
+          "Release signed packaged bootstrap works offline and cannot override a withdrawal",
+          "Release transient factory IO preserves the last healthy set after two failed starts",
+          "Release runtime Lua call failure rejects the candidate before selector commit",
+          "Release quarantined full rollout recovers the packaged baseline on the third startup",
+          "Release held stable runtime renews its signed proof without VM replacement",
+          "Release repairs corrupt selectors with a verified package and preserves the sequence floor",
+          "Release skips damaged v2 and retains temporarily unavailable v1 across two v3 failures",
+          "Release Lua instruction limit stops a looping candidate and retains the live VM",
+          "Release Lua heap limit rejects a growing table without committing it",
+          "Release Lua result validation rejects fractional rewards before committing",
+          "Release protection rejects invalid signature expiry channel and platform before activation",
+          "Release protection installs an authenticated table Bundle and Lua set",
+          "Release protection holds out of cohort and rejects conflicting or replayed grants",
+          "Release protection keeps the sequence floor across offline restarts",
+          "Release protection withdraws the bad runtime and blocks manual rollback",
+          "Release protection never restores a withdrawn set when the safe copy is corrupt",
+          "Release protection permits one unconfirmed startup retry",
+          "Release protection quarantines repeated startup failures and recovers the healthy runtime",
+          "Release protection reports health rollout and recovery events",
+          "Release preserves healthy v1 after withdrawing v2 and quarantining v3",
+          "Release fences withdrawn content across failed journal writes",
+          "Release replays withdrawal intent before offline restart",
+          "Release renews identical signed content without staging or replacing the runtime",
+          "Release rejects stale edges while restoring authenticated local content",
+          "Release transport deadline leaves local recovery usable",
+          "Release protected login 1 Online reached the server exactly once",
+          "Release protected login 2 RejectAuthentication reached the server exactly once",
+          "Release protected login 3 RejectAuthentication reached the server exactly once",
+          "Release protected login 4 OnlineHeld reached the server exactly once",
+          "Release protected login 5 OnlineHeld reached the server exactly once",
+          "Release protected login 6 Online reached the server exactly once",
+          "Release protected login survives repeated authentication rejection and cancellation",
+          "Release fences both failed withdrawal writes until storage recovers",
+          "Release primary journal survives an unwritable withdrawal intent across restart",
+          "Release online policy requires verified authorization before offline recovery",
+          "Release classifies invalid business data and keeps healthy fallback across launches",
+          "Release avoids a failed primary across fifty nested payloads with one mirror switch",
+          "Release protected startup retains real content under a persistent root",
+          "Release set prunes retired installations after healing a stale mirror"
+        ]
+      }
+    ],
+    "performance_sha256": "efda112601006d5c1d3a7c3ab33b53ea3ffa6518a92ba58572d5c0616c3a65af",
+    "settlement_sha256": "d94ec1bd37a5e6104f74ef85f53905c836b9f21e47029dd2a4645dbdeb5a9935",
+    "motion_sha256": "89faf8d6ebd1299eb9a4c81e180ed63152a461b1f450cc3902e943427e0a7fc5",
+    "pursuit_sha256": "035cfd4a245bf4867b54ac9a5b500bdef87db2b6c216b91370ea4df26a2cd02d",
+    "audio_sha256": "2f0c22118260727c6767dd059a4c6de0f8247641d68e47304fe620955be3d294",
+    "lifecycle_sha256": "47f65e5ba07a574aec1137791ab4c262fa47e246e049936152d18f4ddc2abff1",
+    "leases_sha256": "54c0310eeea1a4a6c3bafec9b77c89cf461ca63c28915fcd1306b3dab5def4a8",
+    "middleware_sha256": "4a588c8aaaa8bf7f633712a75fbe35de0c84f8ca5b7b9bf30cbb789717db96b4",
+    "import_sha256": "67953a2d71f8436471a0c0aeb946baef07711765531a1981607ac479251711c8",
+    "scopes_sha256": "281d1694f0eee5a4336d3af415145572106755b4e7d9d0c094014ca693e310af",
+    "rename_sha256": "7c58ed7d0e63a030d970360908a0bddcb64ed6d782b0c9311acb31f5ee35cb55",
+    "delivery_sha256": "ecc56b5918dc2bbd611347aed9c15f010df0cd1c39c964e3cf096dceae0b81fb",
+    "coroutine_sha256": "e73a5d663f27e20d852c1c55cc11a5b588f2190b1e22677852dc245cf953df55",
+    "candidate_sha256": "0cae8843aa90903e4d0c4d6ed3bc5bf4a2419f29985461e42d975a09f142122b",
+    "boot_sha256": "5f5999c370cc7b55658690411130eb8438f55116208ae9ff619433cff70ad5c2"
+  },
+  {
+    "source": "docs/仓库CI验证.md",
+    "record": "本次回归记录",
+    "kind": "ci",
+    "run_id": 50592737811,
+    "environment": "GitHub Actions",
+    "version": "Format Check",
+    "revision": "eff34a4bff0b0b4c8ec1cad982f4405574e57382",
+    "topics": {
+      "1.1.2": {
+        "scope": "公会与成员所有权",
+        "stage": "ownership",
+        "jobs": [
+          156110028442
+        ],
+        "job_names": [
+          "Check Guild Ownership Case"
+        ]
+      },
+      "2.2.1": {
+        "scope": "消息与回环通信",
+        "stage": "protocol",
+        "jobs": [
+          156110028588,
+          156110028751
+        ],
+        "level": "component",
+        "job_names": [
+          "Check Network Protocol and Sockets (ubuntu-latest)",
+          "Check Network Protocol and Sockets (windows-latest)"
+        ]
+      },
+      "2.2.2": {
+        "scope": "数据库事务",
+        "stage": "transactions",
+        "jobs": [
+          156110028708,
+          156110028634,
+          156110028728
+        ],
+        "level": "component",
+        "job_names": [
+          "Check SQLite Database Example (ubuntu-latest)",
+          "Check SQLite Database Example (windows-latest)",
+          "Check MySQL Transaction Contracts"
+        ]
+      },
+      "3.1.3": {
+        "scope": "渲染引用审计",
+        "stage": "render-audit",
+        "jobs": [
+          156110028679
+        ],
+        "job_names": [
+          "Check Client Render Audit"
+        ]
+      },
+      "3.1.4": {
+        "scope": "连接与迟到响应",
+        "stage": "lifecycle",
+        "jobs": [
+          156110028628,
+          156110028599
+        ],
+        "job_names": [
+          "Check Client Network Lifecycle (ubuntu-latest)",
+          "Check Client Network Lifecycle (windows-latest)"
+        ]
+      },
+      "3.2.2": {
+        "scope": "确定性与状态校正",
+        "stage": "sync",
+        "jobs": [
+          156110028607
+        ],
+        "job_names": [
+          "Check Network Synchronization Examples"
+        ]
+      },
+      "3.2.3": {
+        "scope": "排行榜与锁序",
+        "stage": "server",
+        "jobs": [
+          156110028562,
+          156110028672
+        ],
+        "level": "component",
+        "job_names": [
+          "Check Server Leaderboard Snapshot",
+          "Check Server Lock Order"
+        ]
+      }
+    },
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-20",
+    "level": "example",
+    "boundary": "编译样例、回环套接字和测试数据库。渲染审计运行在 .NET，未测 GPU 或生产负载。",
+    "attempt": 1,
+    "inputs": [
+      "code/gamedevmind/1.基础能力/1.1.2.C++语言/smart_pointer/guild_cycle_regression.cpp",
+      "code/gamedevmind/2.技术能力/2.2.1.网络与通信/network_sync",
+      "code/artile-sample-code/02-technical/05-networking",
+      "code/artile-sample-code/01-foundation/06-os-network",
+      "code/gamedevmind/3.研发能力/3.1.3.客户端优化/render_audit",
+      "code/gamedevmind/3.研发能力/3.1.4.客户端网络系统/client_network",
+      "code/artile-sample-code/03-rd/03-sync",
+      "code/gamedevmind/3.研发能力/3.2.3.服务端优化/leaderboard_snapshot",
+      "code/gamedevmind/3.研发能力/3.2.3.服务端优化/lock_order/lock_order_regression.cpp",
+      "code/artile-sample-code/02-technical/06-database",
+      "code/gamedevmind/2.技术能力/2.2.2.数据库/transaction_contract"
+    ],
+    "inputs_sha256": "b4458683eb66334f2b65cc65dcb9495780831aa0efa9bf4b160cb32b0ac4fdd9",
+    "environment_sha256": "97a9cfeb84d439c54914c579ee474b75653d149ed08ed3a6a25e58e9f4a8e491"
+  },
+  {
+    "source": "docs/补发与导出验证.md",
+    "record": "本地回归记录",
+    "version": "Python 3.12.14",
+    "environment": "Windows 11 x64",
+    "revision": "aee604f5721cc34fc4e6c9294244ab72549bef98",
+    "topics": {
+      "4.2.3": {
+        "scope": "配置校验与发布",
+        "stage": "config-export",
+        "level": "component"
+      },
+      "6.2.1": {
+        "scope": "补发与审批",
+        "stage": "gm-grant",
+        "level": "component"
+      }
+    },
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-20",
+    "level": "example",
+    "boundary": "本地 SQLite 和工作簿文件。未接正式审批、邮件或线上发布。"
+  },
+  {
+    "source": "docs/补发与导出验证.md",
+    "record": "仓库回归记录",
+    "kind": "ci",
+    "run_id": 50596049444,
+    "environment": "GitHub Actions",
+    "version": "Format Check",
+    "revision": "73c7aaa4466a1927c78879e26a5206f8af0c49c6",
+    "topics": {
+      "4.2.3": {
+        "scope": "导出回归",
+        "stage": "export-ci",
+        "jobs": [
+          156120209707
+        ],
+        "level": "component",
+        "step": "Verify configuration validation and atomic export"
+      },
+      "6.2.1": {
+        "scope": "补发回归",
+        "stage": "grant-ci",
+        "jobs": [
+          156120209707
+        ],
+        "level": "component",
+        "step": "Verify GM approvals and idempotent grants"
+      }
+    },
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-20",
+    "level": "example",
+    "boundary": "本地 SQLite 和工作簿文件。未接正式审批、邮件或线上发布。",
+    "attempt": 1,
+    "inputs": [
+      "code/artile-sample-code/06-operations/02-gm-backend",
+      "code/gamedevmind/4.生产能力/4.2.3.游戏数据文件/excel_to_json"
+    ],
+    "inputs_sha256": "227cebabf64ab0c3623d4803d7c1f390db89a9347249f361c19f004fe2c7c8a8",
+    "environment_sha256": "dcf3f829cafa5202fed3c4361ee45649cfe638714c555d9d129421947adfa8d5"
+  },
+  {
+    "source": "docs/交易与验收验证.md",
+    "record": "本地回归记录",
+    "version": "Python 3.12.14",
+    "environment": "Windows 11 x64",
+    "revision": "e46317caad88d07bb68fb1cea4ee2b91f9fdd9ed",
+    "topics": {
+      "6.3.2": {
+        "scope": "支付发放",
+        "stage": "payment",
+        "level": "component"
+      },
+      "6.1.2": {
+        "scope": "隔离恢复",
+        "stage": "restore",
+        "level": "component"
+      },
+      "3.2.5": {
+        "scope": "跨服发奖",
+        "stage": "settlement",
+        "level": "component"
+      },
+      "5.2.2": {
+        "scope": "放行预检",
+        "stage": "acceptance"
+      }
+    },
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-20",
+    "level": "example",
+    "boundary": "测试数据库及放行规则。未接支付渠道、真实跨区服务或生产备份。"
+  },
+  {
+    "source": "docs/交易与验收验证.md",
+    "record": "仓库回归记录",
+    "kind": "ci",
+    "run_id": 50597946303,
+    "environment": "GitHub Actions",
+    "version": "Format Check",
+    "revision": "79b781137055a9aba677da1366c5f043bd1b9353",
+    "topics": {
+      "6.3.2": {
+        "scope": "支付回归",
+        "stage": "purchase-ci",
+        "jobs": [
+          156126165976
+        ],
+        "level": "component",
+        "step": "Verify payment fulfillment and reconciliation"
+      },
+      "6.1.2": {
+        "scope": "恢复回归",
+        "stage": "restore-ci",
+        "jobs": [
+          156126165976
+        ],
+        "level": "component",
+        "step": "Verify backup restore and compensation"
+      },
+      "3.2.5": {
+        "scope": "跨服回归",
+        "stage": "rewards-ci",
+        "jobs": [
+          156126165976
+        ],
+        "level": "component",
+        "step": "Verify cross-region reward delivery"
+      },
+      "5.2.2": {
+        "scope": "验收回归",
+        "stage": "acceptance-ci",
+        "jobs": [
+          156126165976
+        ],
+        "step": "Verify release acceptance decisions"
+      }
+    },
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-20",
+    "level": "example",
+    "boundary": "测试数据库及放行规则。未接支付渠道、真实跨区服务或生产备份。",
+    "attempt": 1,
+    "inputs": [
+      "code/artile-sample-code/06-operations/06-payment",
+      "code/gamedevmind/6.运营能力/6.1.2.数据存储/recovery",
+      "code/gamedevmind/3.研发能力/3.2.5.服务端业务架构/settlement",
+      "code/artile-sample-code/05-management/06-qa"
+    ],
+    "inputs_sha256": "2bfafdca239dcd951bcb70a0fda0160994dd7d26dc4a6bdc44c08dc0c5d8287a",
+    "environment_sha256": "dcf3f829cafa5202fed3c4361ee45649cfe638714c555d9d129421947adfa8d5"
+  },
+  {
+    "source": "docs/服务器故障恢复验证.md",
+    "record": "本地回归记录",
+    "version": "Python 3.12.14",
+    "environment": "Windows 11 x64",
+    "revision": "c50eb4abaa1149933e410d0ee0147e9ae466ad32",
+    "topics": {
+      "2.2.3": {
+        "scope": "榜单投递",
+        "stage": "projection",
+        "level": "component"
+      },
+      "3.2.1": {
+        "scope": "房间受理",
+        "stage": "rooms",
+        "level": "component"
+      },
+      "3.2.4": {
+        "scope": "邮件领取",
+        "stage": "mail",
+        "level": "component"
+      },
+      "6.1.1": {
+        "scope": "回环超时",
+        "stage": "network",
+        "level": "component"
+      },
+      "6.1.5": {
+        "scope": "积压恢复",
+        "stage": "operations",
+        "level": "component"
+      }
+    },
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-20",
+    "level": "example",
+    "boundary": "SQLite 与回环连接。未做多机故障切换或容量测试。"
+  },
+  {
+    "source": "docs/服务器故障恢复验证.md",
+    "record": "仓库回归记录",
+    "kind": "ci",
+    "run_id": 50600117566,
+    "environment": "GitHub Actions",
+    "version": "Format Check",
+    "revision": "fd457d66cd716c07bfde13cb25eb99d71d230f33",
+    "topics": {
+      "2.2.3": {
+        "scope": "榜单投递回归",
+        "stage": "projection-ci",
+        "jobs": [
+          156132904599
+        ],
+        "level": "component",
+        "step": "Verify leaderboard snapshot delivery"
+      },
+      "3.2.1": {
+        "scope": "房间受理回归",
+        "stage": "rooms-ci",
+        "jobs": [
+          156132904599
+        ],
+        "level": "component",
+        "step": "Verify room admission and recovery"
+      },
+      "3.2.4": {
+        "scope": "邮件领取回归",
+        "stage": "mail-ci",
+        "jobs": [
+          156132904599
+        ],
+        "level": "component",
+        "step": "Verify mailbox claim transactions"
+      },
+      "6.1.1": {
+        "scope": "回环超时回归",
+        "stage": "network-ci",
+        "jobs": [
+          156132904599
+        ],
+        "level": "component",
+        "step": "Verify loopback reply failures"
+      },
+      "6.1.5": {
+        "scope": "积压恢复回归",
+        "stage": "operations-ci",
+        "jobs": [
+          156132904599
+        ],
+        "level": "component",
+        "step": "Verify consumer backlog and recovery alarms"
+      }
+    },
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-20",
+    "level": "example",
+    "boundary": "SQLite 与回环连接。未做多机故障切换或容量测试。",
+    "attempt": 1,
+    "inputs": [
+      "code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery"
+    ],
+    "inputs_sha256": "643292f45cedd515494c622fb301b0780714fdbcf7e3313693b2c2594f8af1d3",
+    "environment_sha256": "dcf3f829cafa5202fed3c4361ee45649cfe638714c555d9d129421947adfa8d5"
+  },
+  {
+    "source": "docs/战斗回放验证.md",
+    "record": "本地回归记录",
+    "version": "Python 3.12.14",
+    "environment": "Windows 11 x64",
+    "revision": "e430f1089878e5606e098c2d7ab2c510ca41e915",
+    "topics": {
+      "3.1.7": {
+        "scope": "插件回调",
+        "stage": "adapter"
+      },
+      "3.1.2": {
+        "scope": "区块交接",
+        "stage": "chunks"
+      },
+      "3.3.1": {
+        "scope": "镜头避障",
+        "stage": "camera"
+      },
+      "3.3.4": {
+        "scope": "追击重选",
+        "stage": "target"
+      },
+      "3.3.2": {
+        "scope": "指令仲裁",
+        "stage": "action"
+      },
+      "2.1.5": {
+        "scope": "动作重播",
+        "stage": "effects"
+      },
+      "2.1.2": {
+        "scope": "弹道命中",
+        "stage": "sweep"
+      },
+      "3.3.3": {
+        "scope": "任务结算",
+        "stage": "reward",
+        "level": "component"
+      }
+    },
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-20",
+    "level": "example",
+    "boundary": "确定性回放和结算样例。未接引擎、物理世界或真机输入。"
+  },
+  {
+    "source": "docs/战斗回放验证.md",
+    "record": "仓库回归记录",
+    "kind": "ci",
+    "run_id": 50602411330,
+    "environment": "GitHub Actions",
+    "version": "Format Check",
+    "revision": "5f6c15222925bc94d701c4e6ce56ddc486b50cec",
+    "topics": {
+      "3.1.7": {
+        "scope": "插件回调回归",
+        "stage": "adapter-ci",
+        "jobs": [
+          156140139492
+        ],
+        "step": "Verify plugin session callbacks"
+      },
+      "3.1.2": {
+        "scope": "区块交接回归",
+        "stage": "chunks-ci",
+        "jobs": [
+          156140139492
+        ],
+        "step": "Verify chunk ownership on return"
+      },
+      "3.3.1": {
+        "scope": "镜头避障回归",
+        "stage": "camera-ci",
+        "jobs": [
+          156140139492
+        ],
+        "step": "Verify camera obstruction recovery"
+      },
+      "3.3.4": {
+        "scope": "追击重选回归",
+        "stage": "target-ci",
+        "jobs": [
+          156140139492
+        ],
+        "step": "Verify pursuit target selection"
+      },
+      "3.3.2": {
+        "scope": "指令仲裁回归",
+        "stage": "action-ci",
+        "jobs": [
+          156140139492
+        ],
+        "step": "Verify same tick action priority"
+      },
+      "2.1.5": {
+        "scope": "动作重播回归",
+        "stage": "effects-ci",
+        "jobs": [
+          156140139492
+        ],
+        "step": "Verify animation event replay"
+      },
+      "2.1.2": {
+        "scope": "弹道命中回归",
+        "stage": "sweep-ci",
+        "jobs": [
+          156140139492
+        ],
+        "step": "Verify swept projectile contacts"
+      },
+      "3.3.3": {
+        "scope": "任务结算回归",
+        "stage": "reward-ci",
+        "jobs": [
+          156140139492
+        ],
+        "level": "component",
+        "step": "Verify quest reward routing"
+      }
+    },
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-20",
+    "level": "example",
+    "boundary": "确定性回放和结算样例。未接引擎、物理世界或真机输入。",
+    "attempt": 1,
+    "inputs": [
+      "code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/gameplay_replay"
+    ],
+    "inputs_sha256": "942a948116932193e8f4a4dc558859dce283e91361b49b856abe7d000b503dda",
+    "environment_sha256": "dcf3f829cafa5202fed3c4361ee45649cfe638714c555d9d129421947adfa8d5"
+  },
+  {
+    "source": "docs/技能资源交付验证.md",
+    "record": "本地回归记录",
+    "version": "Python 3.12.14",
+    "environment": "Windows 11 x64",
+    "revision": "1680dd6ede695b62d4756086367b3eb1dc7be010",
+    "topics": {
+      "4.1.1": {
+        "scope": "依赖入库",
+        "stage": "assets"
+      },
+      "4.1.2": {
+        "scope": "候选复核",
+        "stage": "review"
+      },
+      "4.2.1": {
+        "scope": "改名预览",
+        "stage": "rename"
+      },
+      "4.2.2": {
+        "scope": "构建发布",
+        "stage": "build",
+        "level": "component"
+      },
+      "4.3.1": {
+        "scope": "实现替换",
+        "stage": "loader"
+      },
+      "4.3.2": {
+        "scope": "故障复现",
+        "stage": "support"
+      },
+      "5.1.1": {
+        "scope": "规则验收",
+        "stage": "acceptance"
+      },
+      "5.1.2": {
+        "scope": "页面状态",
+        "stage": "states"
+      },
+      "5.1.3": {
+        "scope": "变更重验",
+        "stage": "impact"
+      }
+    },
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-20",
+    "level": "example",
+    "boundary": "本地文件及资源交付规则。未构建真实引擎资源或发布 CDN。"
+  },
+  {
+    "source": "docs/技能资源交付验证.md",
+    "record": "仓库回归记录",
+    "kind": "ci",
+    "run_id": 50604617964,
+    "environment": "GitHub Actions",
+    "version": "Format Check",
+    "revision": "799564855efaa17b4e7a2d4f73af399a9fd48ed0",
+    "topics": {
+      "4.1.1": {
+        "scope": "依赖入库回归",
+        "stage": "assets-ci",
+        "jobs": [
+          156147049029
+        ],
+        "step": "Verify skill asset dependencies"
+      },
+      "4.1.2": {
+        "scope": "候选复核回归",
+        "stage": "review-ci",
+        "jobs": [
+          156147049029
+        ],
+        "step": "Verify candidate review binding"
+      },
+      "4.2.1": {
+        "scope": "改名预览回归",
+        "stage": "rename-ci",
+        "jobs": [
+          156147049029
+        ],
+        "step": "Verify asset rename preview"
+      },
+      "4.2.2": {
+        "scope": "构建发布回归",
+        "stage": "build-ci",
+        "jobs": [
+          156147049029
+        ],
+        "level": "component",
+        "step": "Verify repeatable skill builds"
+      },
+      "4.3.1": {
+        "scope": "实现替换回归",
+        "stage": "loader-ci",
+        "jobs": [
+          156147049029
+        ],
+        "step": "Verify resource loader contract"
+      },
+      "4.3.2": {
+        "scope": "故障复现回归",
+        "stage": "support-ci",
+        "jobs": [
+          156147049029
+        ],
+        "step": "Verify support reproducer"
+      },
+      "5.1.1": {
+        "scope": "规则验收回归",
+        "stage": "acceptance-ci",
+        "jobs": [
+          156147049029
+        ],
+        "step": "Verify skill acceptance matrix"
+      },
+      "5.1.2": {
+        "scope": "页面状态回归",
+        "stage": "states-ci",
+        "jobs": [
+          156147049029
+        ],
+        "step": "Verify UI retry transitions"
+      },
+      "5.1.3": {
+        "scope": "变更重验回归",
+        "stage": "impact-ci",
+        "jobs": [
+          156147049029
+        ],
+        "step": "Verify rig revision impact"
+      }
+    },
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-20",
+    "level": "example",
+    "boundary": "本地文件及资源交付规则。未构建真实引擎资源或发布 CDN。",
+    "attempt": 1,
+    "inputs": [
+      "code/gamedevmind/4.生产能力/4.2.2.工具开发与应用/asset_delivery"
+    ],
+    "inputs_sha256": "21c959b2deba170381f6a76e92368385369e142ba114b0a71fe98d33134457c1",
+    "environment_sha256": "dcf3f829cafa5202fed3c4361ee45649cfe638714c555d9d129421947adfa8d5"
+  },
+  {
+    "source": "docs/活动热修验证.md",
+    "record": "本地回归记录",
+    "version": "Python 3.12.14",
+    "environment": "Windows 11 x64",
+    "revision": "38998731f8c7cc1f3908c44e30c7c5fd1e962c6f",
+    "topics": {
+      "5.2.1": {
+        "scope": "缺陷复测",
+        "stage": "review"
+      },
+      "5.2.3": {
+        "scope": "债务复查",
+        "stage": "debt"
+      },
+      "5.3.1": {
+        "scope": "阶段证据",
+        "stage": "milestone"
+      },
+      "5.3.2": {
+        "scope": "补丁回合并",
+        "stage": "hotfix",
+        "level": "component"
+      },
+      "5.3.3": {
+        "scope": "迭代减项",
+        "stage": "sprint"
+      },
+      "5.3.4": {
+        "scope": "交接责任",
+        "stage": "roles"
+      },
+      "5.3.5": {
+        "scope": "阻塞复盘",
+        "stage": "blockers"
+      },
+      "5.3.6": {
+        "scope": "排期推演",
+        "stage": "schedule"
+      },
+      "6.2.5": {
+        "scope": "活动停发",
+        "stage": "stop",
+        "level": "component"
+      }
+    },
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-20",
+    "level": "example",
+    "boundary": "临时 Git 仓库和停发演练。未连接真实发布系统。"
+  },
+  {
+    "source": "docs/活动热修验证.md",
+    "record": "仓库回归记录",
+    "kind": "ci",
+    "run_id": 50609029987,
+    "environment": "GitHub Actions",
+    "version": "Format Check",
+    "revision": "c38969c98a9d1e8b4fbed77843780e3a0e935a41",
+    "topics": {
+      "5.2.1": {
+        "scope": "缺陷复测回归",
+        "stage": "review-ci",
+        "jobs": [
+          156160916072
+        ],
+        "step": "Verify reward defect reproducer"
+      },
+      "5.2.3": {
+        "scope": "债务复查回归",
+        "stage": "debt-ci",
+        "jobs": [
+          156160916072
+        ],
+        "step": "Verify workaround retirement"
+      },
+      "5.3.1": {
+        "scope": "阶段证据回归",
+        "stage": "milestone-ci",
+        "jobs": [
+          156160916072
+        ],
+        "step": "Verify milestone evidence"
+      },
+      "5.3.2": {
+        "scope": "补丁回合并回归",
+        "stage": "hotfix-ci",
+        "jobs": [
+          156160916072
+        ],
+        "level": "component",
+        "step": "Verify hotfix return to development"
+      },
+      "5.3.3": {
+        "scope": "迭代减项回归",
+        "stage": "sprint-ci",
+        "jobs": [
+          156160916072
+        ],
+        "step": "Verify sprint capacity"
+      },
+      "5.3.4": {
+        "scope": "交接责任回归",
+        "stage": "roles-ci",
+        "jobs": [
+          156160916072
+        ],
+        "step": "Verify release responsibilities"
+      },
+      "5.3.5": {
+        "scope": "阻塞复盘回归",
+        "stage": "blockers-ci",
+        "jobs": [
+          156160916072
+        ],
+        "step": "Verify blocked work grouping"
+      },
+      "5.3.6": {
+        "scope": "排期推演回归",
+        "stage": "schedule-ci",
+        "jobs": [
+          156160916072
+        ],
+        "step": "Verify release critical path"
+      },
+      "6.2.5": {
+        "scope": "活动停发回归",
+        "stage": "stop-ci",
+        "jobs": [
+          156160916072
+        ],
+        "level": "component",
+        "step": "Verify event stop consistency"
+      }
+    },
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-20",
+    "level": "example",
+    "boundary": "临时 Git 仓库和停发演练。未连接真实发布系统。",
+    "attempt": 1,
+    "inputs": [
+      "code/gamedevmind/5.管理能力/5.3.2.版本管理/release_rehearsal"
+    ],
+    "inputs_sha256": "77f38334857c2a37f804d62b1440275929cd7803343f835f6c0e85d3c0342848",
+    "environment_sha256": "dcf3f829cafa5202fed3c4361ee45649cfe638714c555d9d129421947adfa8d5"
+  },
+  {
+    "source": "docs/跨区活动验证.md",
+    "record": "本地回归记录",
+    "version": "Python 3.12.14",
+    "environment": "Windows 11 x64",
+    "revision": "d120d55dbf045f559b5296b6ed1b05e2e589c64b",
+    "topics": {
+      "6.1.3": {
+        "scope": "资产核对",
+        "stage": "inventory"
+      },
+      "6.1.4": {
+        "scope": "日志增长",
+        "stage": "disk",
+        "level": "component"
+      },
+      "6.1.6": {
+        "scope": "访问边界",
+        "stage": "access"
+      },
+      "6.2.2": {
+        "scope": "次日留存",
+        "stage": "retention"
+      },
+      "6.2.4": {
+        "scope": "译文校验",
+        "stage": "locale"
+      },
+      "6.2.6": {
+        "scope": "反馈核查",
+        "stage": "feedback"
+      },
+      "6.2.7": {
+        "scope": "跨日领取",
+        "stage": "calendar",
+        "level": "component"
+      },
+      "6.3.3": {
+        "scope": "推送降级",
+        "stage": "provider"
+      },
+      "6.3.1": {
+        "scope": "积分复核",
+        "stage": "score"
+      },
+      "6.3.4": {
+        "scope": "材料核验",
+        "stage": "disclosure"
+      }
+    },
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-20",
+    "level": "example",
+    "boundary": "本地样本与跨区规则。未连接正式渠道、生产日志或真实用户数据。"
+  },
+  {
+    "source": "docs/跨区活动验证.md",
+    "record": "仓库回归记录",
+    "kind": "ci",
+    "run_id": 50612172688,
+    "environment": "GitHub Actions",
+    "version": "Format Check",
+    "revision": "e615eb9311a9e016c44e9f5ad811b227d3a14736",
+    "topics": {
+      "6.1.3": {
+        "scope": "资产核对回归",
+        "stage": "inventory-ci",
+        "jobs": [
+          156170775775
+        ],
+        "step": "Verify campaign asset coverage"
+      },
+      "6.1.4": {
+        "scope": "日志增长回归",
+        "stage": "disk-ci",
+        "jobs": [
+          156170775775
+        ],
+        "level": "component",
+        "step": "Verify log rotation and growth"
+      },
+      "6.1.6": {
+        "scope": "访问边界回归",
+        "stage": "access-ci",
+        "jobs": [
+          156170775775
+        ],
+        "step": "Verify temporary access scope"
+      },
+      "6.2.2": {
+        "scope": "次日留存回归",
+        "stage": "retention-ci",
+        "jobs": [
+          156170775775
+        ],
+        "step": "Verify local day retention"
+      },
+      "6.2.4": {
+        "scope": "译文校验回归",
+        "stage": "locale-ci",
+        "jobs": [
+          156170775775
+        ],
+        "step": "Verify localized reward messages"
+      },
+      "6.2.6": {
+        "scope": "反馈核查回归",
+        "stage": "feedback-ci",
+        "jobs": [
+          156170775775
+        ],
+        "step": "Verify feedback evidence coverage"
+      },
+      "6.2.7": {
+        "scope": "跨日领取回归",
+        "stage": "calendar-ci",
+        "jobs": [
+          156170775775
+        ],
+        "level": "component",
+        "step": "Verify campaign daily receipts"
+      },
+      "6.3.3": {
+        "scope": "推送降级回归",
+        "stage": "provider-ci",
+        "jobs": [
+          156170775775
+        ],
+        "step": "Verify notification fallback"
+      },
+      "6.3.1": {
+        "scope": "积分复核回归",
+        "stage": "score-ci",
+        "jobs": [
+          156170775775
+        ],
+        "step": "Verify authoritative score replay"
+      },
+      "6.3.4": {
+        "scope": "材料核验回归",
+        "stage": "disclosure-ci",
+        "jobs": [
+          156170775775
+        ],
+        "step": "Verify SDK review inventory"
+      }
+    },
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-20",
+    "level": "example",
+    "boundary": "本地样本与跨区规则。未连接正式渠道、生产日志或真实用户数据。",
+    "attempt": 1,
+    "inputs": [
+      "code/gamedevmind/6.运营能力/6.2.7.LiveOps/liveops_rollout"
+    ],
+    "inputs_sha256": "b7080e226cb7c3ade1d5aca14914831db860e0674333ead9e3dd5b374af9b33d",
+    "environment_sha256": "dcf3f829cafa5202fed3c4361ee45649cfe638714c555d9d129421947adfa8d5"
+  },
+  {
+    "source": "docs/小地图验证.md",
+    "record": "本地回归记录",
+    "version": "Python 3.12.14",
+    "environment": "Windows 11 x64",
+    "revision": "65597b07502596b0461b9334b4bd3358de5c811f",
+    "topics": {
+      "1.2.2": {
+        "scope": "分格查询",
+        "stage": "grid"
+      },
+      "1.2.3": {
+        "scope": "代价寻路",
+        "stage": "path"
+      },
+      "1.3.1": {
+        "scope": "坐标往返",
+        "stage": "projection"
+      },
+      "1.3.2": {
+        "scope": "受阻识别",
+        "stage": "metrics"
+      },
+      "1.2.4": {
+        "scope": "路径等价",
+        "stage": "compact"
+      },
+      "2.1.6": {
+        "scope": "场景代次",
+        "stage": "scene"
+      },
+      "4.1.3": {
+        "scope": "逐帧交付",
+        "stage": "frame"
+      },
+      "4.1.4": {
+        "scope": "图标归还",
+        "stage": "lease"
+      },
+      "2.1.1": {
+        "scope": "透明合成",
+        "stage": "blend"
+      },
+      "2.1.3": {
+        "scope": "手势归属",
+        "stage": "pointer"
+      },
+      "2.1.4": {
+        "scope": "提示混音",
+        "stage": "mix"
+      },
+      "2.1.7": {
+        "scope": "恢复顺序",
+        "stage": "resume"
+      }
+    },
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-20",
+    "level": "example",
+    "boundary": "Python 小地图模型。未采集引擎帧时间、触控或移动设备数据。"
+  },
+  {
+    "source": "docs/小地图验证.md",
+    "record": "仓库回归记录",
+    "kind": "ci",
+    "run_id": 50614590320,
+    "environment": "GitHub Actions",
+    "version": "Format Check",
+    "revision": "4fe89c491818ddd1a5e274b88c7dcec47091e132",
+    "topics": {
+      "1.2.2": {
+        "scope": "分格查询回归",
+        "stage": "grid-ci",
+        "jobs": [
+          156178401575
+        ],
+        "step": "Verify moving marker index"
+      },
+      "1.2.3": {
+        "scope": "代价寻路回归",
+        "stage": "path-ci",
+        "jobs": [
+          156178401575
+        ],
+        "step": "Verify weighted grid path"
+      },
+      "1.3.1": {
+        "scope": "坐标往返回归",
+        "stage": "projection-ci",
+        "jobs": [
+          156178401575
+        ],
+        "step": "Verify minimap coordinates"
+      },
+      "1.3.2": {
+        "scope": "受阻识别回归",
+        "stage": "metrics-ci",
+        "jobs": [
+          156178401575
+        ],
+        "step": "Verify blocked movement metrics"
+      },
+      "1.2.4": {
+        "scope": "路径等价回归",
+        "stage": "compact-ci",
+        "jobs": [
+          156178401575
+        ],
+        "step": "Verify route compression equivalence"
+      },
+      "2.1.6": {
+        "scope": "场景代次回归",
+        "stage": "scene-ci",
+        "jobs": [
+          156178401575
+        ],
+        "step": "Verify scene callback lifetime"
+      },
+      "4.1.3": {
+        "scope": "逐帧交付回归",
+        "stage": "frame-ci",
+        "jobs": [
+          156178401575
+        ],
+        "step": "Verify scene frame handoff"
+      },
+      "4.1.4": {
+        "scope": "图标归还回归",
+        "stage": "lease-ci",
+        "jobs": [
+          156178401575
+        ],
+        "step": "Verify shared marker ownership"
+      },
+      "2.1.1": {
+        "scope": "透明合成回归",
+        "stage": "blend-ci",
+        "jobs": [
+          156178401575
+        ],
+        "step": "Verify marker alpha blending"
+      },
+      "2.1.3": {
+        "scope": "手势归属回归",
+        "stage": "pointer-ci",
+        "jobs": [
+          156178401575
+        ],
+        "step": "Verify modal gesture handling"
+      },
+      "2.1.4": {
+        "scope": "提示混音回归",
+        "stage": "mix-ci",
+        "jobs": [
+          156178401575
+        ],
+        "step": "Verify arrival cue PCM"
+      },
+      "2.1.7": {
+        "scope": "恢复顺序回归",
+        "stage": "resume-ci",
+        "jobs": [
+          156178401575
+        ],
+        "step": "Verify resume event ordering"
+      }
+    },
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-20",
+    "level": "example",
+    "boundary": "Python 小地图模型。未采集引擎帧时间、触控或移动设备数据。",
+    "attempt": 1,
+    "inputs": [
+      "code/gamedevmind/2.技术能力/2.1.6.游戏引擎概念与应用/minimap_replay"
+    ],
+    "inputs_sha256": "b14738403bbdfc810b9c0006e353ca2dbcb9da971dc62656fa62cf727d6a6db6",
+    "environment_sha256": "dcf3f829cafa5202fed3c4361ee45649cfe638714c555d9d129421947adfa8d5"
+  },
+  {
+    "source": "docs/结算排障验证.md",
+    "record": "本地回归记录",
+    "version": "Python 3.12.14",
+    "environment": "Windows 11 x64",
+    "revision": "05382fc9863344ba4fa9aa880ebec2fb78ad04c5",
+    "topics": {
+      "1.1.1": {
+        "scope": "伤害边界",
+        "stage": "damage"
+      },
+      "1.1.2": {
+        "scope": "房间所有权",
+        "stage": "ownership"
+      },
+      "1.1.3": {
+        "scope": "面板复用",
+        "stage": "panel"
+      },
+      "1.1.4": {
+        "scope": "异步退场",
+        "stage": "promise"
+      },
+      "1.1.7": {
+        "scope": "闭包取消",
+        "stage": "closure"
+      },
+      "1.3.3": {
+        "scope": "转账锁序",
+        "stage": "locks"
+      },
+      "1.3.4": {
+        "scope": "访问布局",
+        "stage": "layout"
+      },
+      "1.3.5": {
+        "scope": "消息分帧",
+        "stage": "stream"
+      },
+      "2.3.1": {
+        "scope": "复现清单",
+        "stage": "manifest",
+        "level": "component"
+      },
+      "2.3.2": {
+        "scope": "采集开销",
+        "stage": "capture"
+      },
+      "2.3.3": {
+        "scope": "区间归因",
+        "stage": "spans"
+      },
+      "2.3.4": {
+        "scope": "原型出口",
+        "stage": "prototype"
+      },
+      "2.3.5": {
+        "scope": "归档冲突",
+        "stage": "archive",
+        "level": "component"
+      }
+    },
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-20",
+    "level": "example",
+    "boundary": "多语言诊断样例与临时文件。未对生产进程抓包或测量性能。"
+  },
+  {
+    "source": "docs/结算排障验证.md",
+    "record": "仓库回归记录",
+    "kind": "ci",
+    "run_id": 50617376920,
+    "environment": "GitHub Actions",
+    "version": "Format Check",
+    "revision": "1d18cfbed3429d32aabb04f0f4fe242e9f745fc3",
+    "topics": {
+      "1.1.1": {
+        "scope": "伤害边界回归",
+        "stage": "damage-ci",
+        "jobs": [
+          156187105332
+        ],
+        "step": "Verify damage limits"
+      },
+      "1.1.2": {
+        "scope": "房间所有权回归",
+        "stage": "ownership-ci",
+        "jobs": [
+          156187105332
+        ],
+        "step": "Verify room ownership"
+      },
+      "1.1.3": {
+        "scope": "面板复用回归",
+        "stage": "panel-ci",
+        "jobs": [
+          156187105332
+        ],
+        "step": "Verify panel subscriptions"
+      },
+      "1.1.4": {
+        "scope": "异步退场回归",
+        "stage": "promise-ci",
+        "jobs": [
+          156187105332
+        ],
+        "step": "Verify async scene completion"
+      },
+      "1.1.5": {
+        "scope": "队列停机回归",
+        "stage": "queue-ci",
+        "jobs": [
+          156187105332
+        ],
+        "step": "Verify room queue cancellation"
+      },
+      "1.1.7": {
+        "scope": "闭包取消回归",
+        "stage": "closure-ci",
+        "jobs": [
+          156187105332
+        ],
+        "step": "Verify delayed skill capture"
+      },
+      "1.3.3": {
+        "scope": "转账锁序回归",
+        "stage": "locks-ci",
+        "jobs": [
+          156187105332
+        ],
+        "step": "Verify wallet lock order"
+      },
+      "1.3.4": {
+        "scope": "访问布局回归",
+        "stage": "layout-ci",
+        "jobs": [
+          156187105332
+        ],
+        "step": "Verify score memory layout"
+      },
+      "1.3.5": {
+        "scope": "消息分帧回归",
+        "stage": "stream-ci",
+        "jobs": [
+          156187105332
+        ],
+        "step": "Verify receipt framing"
+      },
+      "2.3.1": {
+        "scope": "复现清单回归",
+        "stage": "manifest-ci",
+        "jobs": [
+          156187105332
+        ],
+        "level": "component",
+        "step": "Verify reproduction manifest"
+      },
+      "2.3.2": {
+        "scope": "采集开销回归",
+        "stage": "capture-ci",
+        "jobs": [
+          156187105332
+        ],
+        "step": "Verify paired capture samples"
+      },
+      "2.3.3": {
+        "scope": "区间归因回归",
+        "stage": "spans-ci",
+        "jobs": [
+          156187105332
+        ],
+        "step": "Verify request span accounting"
+      },
+      "2.3.4": {
+        "scope": "原型出口回归",
+        "stage": "prototype-ci",
+        "jobs": [
+          156187105332
+        ],
+        "step": "Verify prototype exits"
+      },
+      "2.3.5": {
+        "scope": "归档冲突回归",
+        "stage": "archive-ci",
+        "jobs": [
+          156187105332
+        ],
+        "level": "component",
+        "step": "Verify evidence copy safety"
+      }
+    },
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-20",
+    "level": "example",
+    "boundary": "多语言诊断样例与临时文件。未对生产进程抓包或测量性能。",
+    "attempt": 1,
+    "inputs": [
+      "code/gamedevmind/2.技术能力/2.3.1.通用工具/session_diagnostics"
+    ],
+    "inputs_sha256": "bc0c2df9a4379651fbd0c8ee4d9b754e66e9147b63cf34a6ceb7e5c07378cb7a",
+    "environment_sha256": "134d9f1c06f08da090cd36810624170f9effac9bac88ff0917461d0779f45b04"
+  },
+  {
+    "source": "docs/历史技术复核.md",
+    "record": "本地回归记录",
+    "environment": "Windows x64",
+    "version": "MSVC 19.44.35226、R8 8.10.9-dev、.NET 10.0.12",
+    "revision": "292edc3c88805a148bb171c35ec42bb56cdf98ad",
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-23",
+    "level": "component",
+    "boundary": "C++ 语言模式、.NET 对象存活和 R8 类加载对照，未运行 Linux。",
+    "topics": {
+      "1.1.2": {
+        "scope": "标准库与语言模式",
+        "stage": "span-local"
+      },
+      "1.1.3": {
+        "scope": "托管对象可达性",
+        "stage": "cycle-local"
+      },
+      "1.1.6": {
+        "scope": "托管对象可达性",
+        "stage": "cycle-local"
+      },
+      "2.1.7": {
+        "scope": "反射回调与保留规则",
+        "stage": "r8-local"
+      },
+      "2.3.2": {
+        "scope": "反射回调与保留规则",
+        "stage": "r8-local"
+      }
+    }
+  },
+  {
+    "source": "docs/历史技术复核.md",
+    "record": "仓库回归记录",
+    "environment": "GitHub Actions",
+    "version": "Format Check",
+    "revision": "292edc3c88805a148bb171c35ec42bb56cdf98ad",
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-23",
+    "level": "component",
+    "boundary": "C++ 编译运行、.NET 对象存活、R8 类文件与 Linux 本机监听。未测试产品发行包、发行版迁移或真机。",
+    "topics": {
+      "1.1.2": {
+        "scope": "标准库与语言模式",
+        "stage": "span-ci",
+        "jobs": [
+          158223063397
+        ],
+        "step": "Verify C++ span feature boundary"
+      },
+      "1.1.3": {
+        "scope": "托管对象可达性",
+        "stage": "cycle-ci",
+        "jobs": [
+          158223063397
+        ],
+        "step": "Verify managed cycle reachability"
+      },
+      "1.1.6": {
+        "scope": "托管对象可达性",
+        "stage": "cycle-ci",
+        "jobs": [
+          158223063397
+        ],
+        "step": "Verify managed cycle reachability"
+      },
+      "1.3.3": {
+        "scope": "回环监听状态",
+        "stage": "listen-ci",
+        "jobs": [
+          158223063397
+        ],
+        "step": "Verify Linux loopback listener states"
+      },
+      "2.1.7": {
+        "scope": "反射回调与保留规则",
+        "stage": "r8-ci",
+        "jobs": [
+          158223063397
+        ],
+        "step": "Verify Android R8 callback retention"
+      },
+      "2.3.2": {
+        "scope": "反射回调与保留规则",
+        "stage": "r8-ci",
+        "jobs": [
+          158223063397
+        ],
+        "step": "Verify Android R8 callback retention"
+      },
+      "6.1.4": {
+        "scope": "回环监听状态",
+        "stage": "listen-ci",
+        "jobs": [
+          158223063397
+        ],
+        "step": "Verify Linux loopback listener states"
+      }
+    },
+    "kind": "ci",
+    "run_id": 51224716972,
+    "attempt": 1,
+    "inputs": [
+      "code/gamedevmind/2.技术能力/2.1.7.平台开发/version_probes"
+    ],
+    "inputs_sha256": "463233990bd4182ba088f32e6083105bf20aaf93136687d54eda06e0f5686cef",
+    "environment_sha256": "22fc4b5ca3276dd3bbf0f70ff380e0c8411f5efa5cb87a9820dc17687ad13493"
+  },
+  {
+    "source": "docs/工程专题/多人游戏弱网、预测与状态恢复.md",
+    "record": "Windows 本机运行",
+    "version": "Python 3.12.14",
+    "environment": "Windows 11 x64",
+    "revision": "00c27a3b581b588570a89d8e3b311198a34faecc",
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-24",
+    "level": "component",
+    "boundary": "三个独立进程通过 UDP 回环交换数据。九组受控注入与呈现采样，未验证公网、无线设备或生产服。",
+    "kind": "local",
+    "topics": {
+      "2.2.1": {
+        "scope": "双向传输",
+        "stage": "udp-proxy"
+      },
+      "3.2.2": {
+        "scope": "预测与校正",
+        "stage": "udp-prediction"
+      },
+      "3.1.4": {
+        "scope": "断线后追赶",
+        "stage": "udp-resume"
+      },
+      "3.2.1": {
+        "scope": "权威输入队列",
+        "stage": "udp-authority"
+      }
+    }
+  },
+  {
+    "source": "docs/工程专题/多人游戏弱网、预测与状态恢复.md",
+    "record": "Linux 仓库回归",
+    "version": "Python 3.11.18",
+    "environment": "GitHub Actions · ubuntu-latest",
+    "revision": "00c27a3b581b588570a89d8e3b311198a34faecc",
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-24",
+    "level": "component",
+    "boundary": "三个独立进程通过 UDP 回环交换数据。九组受控注入与呈现采样，未验证公网、无线设备或生产服。",
+    "kind": "ci",
+    "topics": {
+      "2.2.1": {
+        "scope": "双向传输",
+        "stage": "udp-proxy-ci",
+        "step": "Exercise multiplayer prediction over impaired UDP loopback",
+        "jobs": [
+          159097693359
+        ]
+      },
+      "3.2.2": {
+        "scope": "预测与校正",
+        "stage": "udp-prediction-ci",
+        "step": "Exercise multiplayer prediction over impaired UDP loopback",
+        "jobs": [
+          159097693359
+        ]
+      },
+      "3.1.4": {
+        "scope": "断线后追赶",
+        "stage": "udp-resume-ci",
+        "step": "Exercise multiplayer prediction over impaired UDP loopback",
+        "jobs": [
+          159097693359
+        ]
+      },
+      "3.2.1": {
+        "scope": "权威输入队列",
+        "stage": "udp-authority-ci",
+        "step": "Exercise multiplayer prediction over impaired UDP loopback",
+        "jobs": [
+          159097693359
+        ]
+      }
+    },
+    "run_id": 51482324420,
+    "attempt": 1,
+    "inputs": [
+      "code/gamedevmind/3.研发能力/3.2.2.网游网络同步/weak_network"
+    ],
+    "measurement": {
+      "date": "2026-12-24",
+      "revision": "00c27a3b581b588570a89d8e3b311198a34faecc",
+      "run_id": 51482324420,
+      "job": 159097693359,
+      "attempt": 1,
+      "sha256": {
+        "Windows": "054b3ba4cc6ac873759a91303b8a8a6f1a3be92c56017ed36ed14304e6b05aa8",
+        "Linux": "7ed81b36743df85d0ac907b438c7d5719a3441707011ad44c10451a71fb32fe1"
+      },
+      "zip": "sha256:a815cdc6180e053fbe37eda2fb73f4e601e8c41a18830c2914d695bf34b57088"
+    },
+    "inputs_sha256": "847c42377210a74b24c68825ae099854fa5248f2d40047afb53914f01adfdacb",
+    "environment_sha256": "87469ef190a260771ddba38f1218b62fb24d6a66769888990bfebadb87e36db2"
+  },
+  {
+    "source": "docs/工程专题/服务端多进程与故障恢复实测.md",
+    "record": "本机进程实测",
+    "version": "Python 3.12.3",
+    "environment": "Windows 11 · WSL Ubuntu 24.04",
+    "revision": "3fa907e2fdea4b7f19de8b173bbd857e2dc4970d",
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-24",
+    "level": "component",
+    "boundary": "单机 PostgreSQL、Redis 消息流与独立榜单缓存。短进程、单角色、两场奖励。未测跨机容灾、支付或容量。",
+    "kind": "local",
+    "topics": {
+      "3.2.1": {
+        "scope": "房间重启",
+        "stage": "settle-room"
+      },
+      "2.2.2": {
+        "scope": "事务中断",
+        "stage": "settle-commit"
+      },
+      "2.2.3": {
+        "scope": "消息接管",
+        "stage": "settle-stream"
+      },
+      "3.2.4": {
+        "scope": "结算对账",
+        "stage": "settle-ledger"
+      },
+      "6.1.5": {
+        "scope": "缓存恢复",
+        "stage": "settle-cache"
+      }
+    }
+  },
+  {
+    "source": "docs/工程专题/服务端多进程与故障恢复实测.md",
+    "record": "容器仓库回归",
+    "version": "Format Check",
+    "environment": "GitHub Actions · Ubuntu 24.04 容器",
+    "revision": "3fa907e2fdea4b7f19de8b173bbd857e2dc4970d",
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-24",
+    "level": "component",
+    "boundary": "单机 PostgreSQL、Redis 消息流与独立榜单缓存。短进程、单角色、两场奖励。未测跨机容灾、支付或容量。",
+    "kind": "ci",
+    "topics": {
+      "3.2.1": {
+        "scope": "房间重启",
+        "stage": "settle-room-ci",
+        "step": "Exercise PostgreSQL settlement and Redis recovery",
+        "jobs": [
+          159137442190
+        ]
+      },
+      "2.2.2": {
+        "scope": "事务中断",
+        "stage": "settle-commit-ci",
+        "step": "Exercise PostgreSQL settlement and Redis recovery",
+        "jobs": [
+          159137442190
+        ]
+      },
+      "2.2.3": {
+        "scope": "消息接管",
+        "stage": "settle-stream-ci",
+        "step": "Exercise PostgreSQL settlement and Redis recovery",
+        "jobs": [
+          159137442190
+        ]
+      },
+      "3.2.4": {
+        "scope": "结算对账",
+        "stage": "settle-ledger-ci",
+        "step": "Exercise PostgreSQL settlement and Redis recovery",
+        "jobs": [
+          159137442190
+        ]
+      },
+      "6.1.5": {
+        "scope": "缓存恢复",
+        "stage": "settle-cache-ci",
+        "step": "Exercise PostgreSQL settlement and Redis recovery",
+        "jobs": [
+          159137442190
+        ]
+      }
+    },
+    "run_id": 51494314400,
+    "attempt": 1,
+    "inputs": [
+      "code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/settlement_recovery"
+    ],
+    "measurement": {
+      "date": "2026-12-24",
+      "revision": "3fa907e2fdea4b7f19de8b173bbd857e2dc4970d",
+      "run_id": 51494314400,
+      "job": 159137442190,
+      "attempt": 1,
+      "sha256": {
+        "WSL": "bf3a53428febb30cd05987e9419696a41b9d9f475efb817d90174aad4ea71398",
+        "CI": "64351889e9cf4c07476ea02cb9258361a199231c8cf19678ed38e2e1347bc547"
+      },
+      "zip": "sha256:ddf3ac2e99fcece7e51de28e897a2a13c2c0f8679c29c0e423492fdf03654a46"
+    },
+    "inputs_sha256": "eaff8f426c6f49d0b20c0fb4485c5fcc30f373d0af3a454557102acd147b4c10",
+    "environment_sha256": "a0ec5e3e2669e558603baf226662ffb1288510780b3dea08e12643a904ca5228"
+  },
+  {
+    "source": "docs/工程专题/失败案例与反向验证.md",
+    "record": "服务端本地记录",
+    "version": "Python 3.12.14",
+    "environment": "Windows · SQLite 3.53.1",
+    "revision": "7600fae30f4f6f3b9075905ec6e35617e870e36e",
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-25",
+    "level": "component",
+    "boundary": "TCP 回环重连与独立 SQLite 结果库和角色库，未测真实跨机投递。",
+    "kind": "local",
+    "topics": {
+      "6.1.1": {
+        "scope": "重连发奖",
+        "stage": "reconnect-control"
+      },
+      "3.2.5": {
+        "scope": "跨服重试",
+        "stage": "region-control"
+      }
+    }
+  },
+  {
+    "source": "docs/工程专题/失败案例与反向验证.md",
+    "record": "服务端仓库回归",
+    "version": "Format Check",
+    "environment": "GitHub Actions · Ubuntu",
+    "revision": "7600fae30f4f6f3b9075905ec6e35617e870e36e",
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-25",
+    "level": "component",
+    "boundary": "TCP 回环重连与独立 SQLite 结果库和角色库，未测真实跨机投递。",
+    "kind": "ci",
+    "topics": {
+      "6.1.1": {
+        "scope": "重连发奖",
+        "stage": "reconnect-control-ci",
+        "jobs": [
+          159758754934
+        ],
+        "step": "Verify failure controls for reconnect and settlement"
+      },
+      "3.2.5": {
+        "scope": "跨服重试",
+        "stage": "region-control-ci",
+        "jobs": [
+          159758754934
+        ],
+        "step": "Verify failure controls for reconnect and settlement"
+      }
+    },
+    "run_id": 51681790186,
+    "attempt": 1,
+    "measurement": {
+      "revision": "7600fae30f4f6f3b9075905ec6e35617e870e36e",
+      "date": "2026-12-25",
+      "job": 159758754934,
+      "run_id": 51681790186,
+      "zip": "sha256:7340a9da064d41d892becd3eaa521df0e2be2e230df0525b5dd50130394dfbb5",
+      "sha256": {
+        "Windows": "e756c9fde52a9c60810bafb3d2928b6d9e3eac2160a9cbe87a95107ec9832b12",
+        "CI": "1f0b2af175b80e23a052a51625b832e706c11b12ba46e6673ca1c5f274fa7136"
+      },
+      "attempt": 1
+    },
+    "inputs": [
+      "code/gamedevmind/3.研发能力/3.2.5.服务端业务架构/failure_controls",
+      "code/gamedevmind/3.研发能力/3.2.5.服务端业务架构/settlement",
+      "code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/server_recovery"
+    ],
+    "inputs_sha256": "ccb2c78ad68fdab097e2255817c1983758fca6fa1a138cd522833f1e97f26f35",
+    "environment_sha256": "87469ef190a260771ddba38f1218b62fb24d6a66769888990bfebadb87e36db2"
+  },
+  {
+    "source": "docs/第二轮历史技术复核.md",
+    "record": "本地回归记录",
+    "version": "Node.js 22.14.0",
+    "environment": "Windows",
+    "revision": "c68825cbb4d0ebfab89cf0df3c4c7918afaeece7",
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-25",
+    "level": "component",
+    "boundary": "Node 22 模块和手写映射、TCP 回环、纯规则意图。未测设备、引擎或模型。",
+    "kind": "local",
+    "topics": {
+      "1.1.4": {
+        "scope": "脚本后到的副作用",
+        "stage": "module-race"
+      },
+      "2.3.3": {
+        "scope": "部署后的错误定位",
+        "stage": "mapped-frame"
+      },
+      "1.3.5": {
+        "scope": "字节流与消息边界",
+        "stage": "tcp-boundary"
+      },
+      "3.3.4": {
+        "scope": "追击意图校验",
+        "stage": "intent-check",
+        "level": "example"
+      }
+    }
+  },
+  {
+    "source": "docs/第二轮历史技术复核.md",
+    "record": "仓库回归记录",
+    "version": "Format Check",
+    "environment": "GitHub Actions",
+    "revision": "c68825cbb4d0ebfab89cf0df3c4c7918afaeece7",
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-25",
+    "level": "component",
+    "boundary": "Node 22 模块和手写映射、TCP 回环、纯规则意图。未测设备、引擎或模型。",
+    "kind": "ci",
+    "topics": {
+      "1.1.4": {
+        "scope": "脚本后到的副作用",
+        "stage": "module-race-ci",
+        "jobs": [
+          159870799566
+        ],
+        "step": "Verify Node modules source maps TCP frames and AI decisions"
+      },
+      "2.3.3": {
+        "scope": "部署后的错误定位",
+        "stage": "mapped-frame-ci",
+        "jobs": [
+          159870799566
+        ],
+        "step": "Verify Node modules source maps TCP frames and AI decisions"
+      },
+      "1.3.5": {
+        "scope": "字节流与消息边界",
+        "stage": "tcp-boundary-ci",
+        "jobs": [
+          159870799566
+        ],
+        "step": "Verify Node modules source maps TCP frames and AI decisions"
+      },
+      "3.3.4": {
+        "scope": "追击意图校验",
+        "stage": "intent-check-ci",
+        "level": "example",
+        "jobs": [
+          159870799566
+        ],
+        "step": "Verify Node modules source maps TCP frames and AI decisions"
+      }
+    },
+    "run_id": 51715913561,
+    "attempt": 1,
+    "inputs": [
+      "code/gamedevmind/2.技术能力/2.1.7.平台开发/compatibility_checks"
+    ],
+    "measurement": {
+      "revision": "c68825cbb4d0ebfab89cf0df3c4c7918afaeece7",
+      "date": "2026-12-25",
+      "job": 159870799566,
+      "run_id": 51715913561,
+      "zip": "sha256:98401b9aede92ce1c66c770c47292c116a905ddf78062102918841cf7c1f8ff8",
+      "attempt": 1,
+      "sha256": {
+        "Windows": "9623d10ee2ac11d617103ef7b3a2cf8212e013f7c361abf938cb37a0cda866fe",
+        "CI": "396b29650076211ff1c785afccb4a686a7e47099081283a7845b4ecf61a645dc"
+      }
+    },
+    "inputs_sha256": "62b0617c8491ec85009abd293377d9a4c947cc263c03c2110011245a52934bbd",
+    "environment_sha256": "224ba1b1b2cefd2d579aac4c9d079a60b5fee7a7d7dfa76199273c98f558a788"
+  },
+  {
+    "source": "docs/管理交付验证.md",
+    "record": "本地演练记录",
+    "version": "Python 3.12.14",
+    "environment": "Windows",
+    "revision": "3598ec66936894e4ae7d5e6e82b57bdc357102a5",
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-25",
+    "level": "example",
+    "boundary": "虚构热修材料与 SQLite 顺序写入对照，未验证真实审批、上线或团队成效。",
+    "kind": "local",
+    "topics": {
+      "5.1.1": {
+        "scope": "失败路径",
+        "stage": "failure"
+      },
+      "5.1.2": {
+        "scope": "界面重试",
+        "stage": "retry"
+      },
+      "5.1.3": {
+        "scope": "依赖换版",
+        "stage": "dependency"
+      },
+      "5.2.1": {
+        "scope": "技术选型",
+        "stage": "choice"
+      },
+      "5.2.2": {
+        "scope": "发布阻断",
+        "stage": "blocker"
+      },
+      "5.2.3": {
+        "scope": "债务复查",
+        "stage": "debt"
+      },
+      "5.3.1": {
+        "scope": "里程碑验收",
+        "stage": "milestone"
+      },
+      "5.3.2": {
+        "scope": "候选制品",
+        "stage": "artifact"
+      },
+      "5.3.3": {
+        "scope": "迭代取舍",
+        "stage": "capacity"
+      },
+      "5.3.4": {
+        "scope": "负责人交接",
+        "stage": "handover"
+      },
+      "5.3.5": {
+        "scope": "事故复盘",
+        "stage": "incident"
+      },
+      "5.3.6": {
+        "scope": "发布窗口",
+        "stage": "window"
+      }
+    }
+  },
+  {
+    "source": "docs/管理交付验证.md",
+    "record": "仓库演练记录",
+    "version": "Format Check",
+    "environment": "GitHub Actions",
+    "revision": "3598ec66936894e4ae7d5e6e82b57bdc357102a5",
+    "repository": "gonglei007/GameDevMind",
+    "date": "2026-12-25",
+    "level": "example",
+    "boundary": "虚构热修材料与 SQLite 顺序写入对照，未验证真实审批、上线或团队成效。",
+    "kind": "ci",
+    "topics": {
+      "5.1.1": {
+        "scope": "失败路径",
+        "stage": "failure-ci",
+        "jobs": [
+          159896384006
+        ],
+        "step": "Rehearse management decisions against a release artifact"
+      },
+      "5.1.2": {
+        "scope": "界面重试",
+        "stage": "retry-ci",
+        "jobs": [
+          159896384006
+        ],
+        "step": "Rehearse management decisions against a release artifact"
+      },
+      "5.1.3": {
+        "scope": "依赖换版",
+        "stage": "dependency-ci",
+        "jobs": [
+          159896384006
+        ],
+        "step": "Rehearse management decisions against a release artifact"
+      },
+      "5.2.1": {
+        "scope": "技术选型",
+        "stage": "choice-ci",
+        "jobs": [
+          159896384006
+        ],
+        "step": "Rehearse management decisions against a release artifact"
+      },
+      "5.2.2": {
+        "scope": "发布阻断",
+        "stage": "blocker-ci",
+        "jobs": [
+          159896384006
+        ],
+        "step": "Rehearse management decisions against a release artifact"
+      },
+      "5.2.3": {
+        "scope": "债务复查",
+        "stage": "debt-ci",
+        "jobs": [
+          159896384006
+        ],
+        "step": "Rehearse management decisions against a release artifact"
+      },
+      "5.3.1": {
+        "scope": "里程碑验收",
+        "stage": "milestone-ci",
+        "jobs": [
+          159896384006
+        ],
+        "step": "Rehearse management decisions against a release artifact"
+      },
+      "5.3.2": {
+        "scope": "候选制品",
+        "stage": "artifact-ci",
+        "jobs": [
+          159896384006
+        ],
+        "step": "Rehearse management decisions against a release artifact"
+      },
+      "5.3.3": {
+        "scope": "迭代取舍",
+        "stage": "capacity-ci",
+        "jobs": [
+          159896384006
+        ],
+        "step": "Rehearse management decisions against a release artifact"
+      },
+      "5.3.4": {
+        "scope": "负责人交接",
+        "stage": "handover-ci",
+        "jobs": [
+          159896384006
+        ],
+        "step": "Rehearse management decisions against a release artifact"
+      },
+      "5.3.5": {
+        "scope": "事故复盘",
+        "stage": "incident-ci",
+        "jobs": [
+          159896384006
+        ],
+        "step": "Rehearse management decisions against a release artifact"
+      },
+      "5.3.6": {
+        "scope": "发布窗口",
+        "stage": "window-ci",
+        "jobs": [
+          159896384006
+        ],
+        "step": "Rehearse management decisions against a release artifact"
+      }
+    },
+    "run_id": 51723759349,
+    "attempt": 1,
+    "inputs": [
+      "code/gamedevmind/5.管理能力/5.3.6.项目管理综合/management_review"
+    ],
+    "measurement": {
+      "revision": "3598ec66936894e4ae7d5e6e82b57bdc357102a5",
+      "date": "2026-12-25",
+      "job": 159896384006,
+      "run_id": 51723759349,
+      "zip": "sha256:a5ce84736d6dd52f119524c13d01ae61590bebf1d1f1d2ee961be74254c5b662",
+      "attempt": 1,
+      "sha256": {
+        "Windows": "9d920e2619f8335923f555335504b8476657274bd9446cc2929dc80d85af6982",
+        "CI": "b0d31ffcdeb975ce79640505b3ae94cfa74aab479584f05278e7f88e3b844ff6"
+      }
+    },
+    "inputs_sha256": "99ad74c2bd3ff93b9c85802399355cfa86f81dbfe73807e12838f59eda535470",
+    "environment_sha256": "87469ef190a260771ddba38f1218b62fb24d6a66769888990bfebadb87e36db2"
+  }
+]

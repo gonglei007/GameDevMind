@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雾港信号灯 · 输入回放</title>
+<link rel="stylesheet" href="input.css">
+<main>
+  <header>
+    <div><small>GAMEDEVMIND　/　操作实验</small><h1>按了八次，灯闪几次？</h1></div>
+    <a href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏输入与操作控制.md">返回专题 ↗</a>
+  </header>
+  <p role="status" id="status">正在核对 Unity 记录…</p>
+  <section hidden id="viewer">
+    <nav aria-label="输入更新频率"><button>30 Hz</button><button>60 Hz</button><button>120 Hz</button></nav>
+    <div class="summary">
+      <div>按下回调<b></b></div><div>帧末上升沿<b></b></div><div>按帧复制<b></b></div><div>按时分步<b></b></div>
+    </div>
+    <section class="scope" aria-label="全程对照">
+      <div class="top"><h2>一秒信号记录</h2><span>逻辑步长 20 ms</span></div>
+      <svg id="chart" role="img" viewBox="0 0 750 218"></svg>
+      <div class="legend"><span>按下时刻</span><span>帧末上升沿</span><span>按帧复制</span><span>按时分步</span></div>
+    </section>
+    <div class="presets"><button>105 ms　短按</button><button>404 ms　双击</button><button>800 ms　边界</button></div>
+    <section class="inspect">
+      <div class="top"><h2 id="title"></h2><span id="stamp"></span></div>
+      <div class="rail"><button id="prev" aria-label="上一次更新">−</button>
+        <input id="frame" aria-label="更新序号" type="range" min="1">
+        <button id="next" aria-label="下一次更新">＋</button></div>
+      <div id="detail" aria-live="polite">
+        <div>本次按下 <strong id="pressed"></strong></div><div>帧末状态 <strong id="held"></strong></div>
+        <div>推进逻辑步 <strong id="steps"></strong></div><div>尚未消费 <strong id="pending"></strong></div>
+      </div>
+      <div id="note"></div>
+    </section>
+    <footer>Unity 2022.3 · Input System 1.7 · 虚拟键盘<br>每个点代表一次记录。邻近记录上下错开，横轴为毫秒。频率为合成时钟，灯闪次数按命令计。</footer>
+  </section>
+</main>
+<script src="input.js"></script>
+</html>

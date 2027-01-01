@@ -9,3 +9,5 @@
 ```bash
 python3 ab_test.py
 ```
+
+[返回知识图谱 · LiveOps（实时运营）](../../../../mds/6.运营能力/6.2.7.LiveOps.md#延伸实践)

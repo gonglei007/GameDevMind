@@ -7,7 +7,8 @@
 
 import random
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass
+from statistics import median
 from datetime import datetime, timedelta
 from typing import Dict, List, Tuple
 from collections import defaultdict
@@ -109,7 +110,7 @@ class GameAnalytics:
 
     @staticmethod
     def _retention_probability(days_since_reg: int) -> float:
-        """留存概率函数: D1~40%, D7~15%, D30~5%"""
+        """留存概率函数: D1~41%, D7~22%, D30~2%"""
         return max(0.01, 0.45 * math.exp(-0.1 * days_since_reg))
 
     def calculate_retention(self, day_n: int = 1) -> Dict[int, float]:
@@ -150,44 +151,43 @@ class GameAnalytics:
         }
 
     def calculate_ltv(self, cohort_days: int = 30) -> Dict:
-        """计算LTV (用户生命周期价值) — 按注册批次"""
-        ltv_by_cohort = {}
-        for d, metrics in enumerate(self.daily_metrics):
-            reg_date = metrics.date
-            reg_users = {uid for uid, date in self.user_registry.items()
-                         if date == reg_date}
-            if not reg_users:
+        """仅纳入完整覆盖 D0 至 D(N-1) 的注册批次，计算该窗口每注册帐号收款。"""
+        if type(cohort_days) is not int or cohort_days < 1:
+            raise ValueError("cohort_days must be positive")
+        cohorts = defaultdict(list)
+        for user, registered in self.user_registry.items():
+            cohorts[registered].append(user)
+        by_cohort = {}
+        revenue = population = 0
+        for registered, users in sorted(cohorts.items()):
+            start = datetime.fromisoformat(registered)
+            window = {(start + timedelta(days=d)).date().isoformat() for d in range(cohort_days)}
+            if not window.issubset(self.daily_logins):
                 continue
-
-            total_revenue = 0.0
-            for uid in reg_users:
-                for pay_date, amount in self.payments[uid]:
-                    total_revenue += amount
-
-            ltv = total_revenue / len(reg_users)
-            ltv_by_cohort[reg_date] = round(ltv, 2)
-
-        all_ltv = list(ltv_by_cohort.values())
+            amount = sum(value for user in users for day, value in self.payments.get(user, [])
+                         if day in window)
+            by_cohort[registered] = round(amount / len(users), 2)
+            revenue += amount
+            population += len(users)
         return {
-            "by_cohort": ltv_by_cohort,
-            "avg_ltv": round(sum(all_ltv) / len(all_ltv), 2) if all_ltv else 0,
-            "latest_ltv": all_ltv[-1] if all_ltv else 0,
+            "by_cohort": by_cohort,
+            "avg_ltv": round(revenue / population, 2) if population else None,
+            "latest_ltv": next(reversed(by_cohort.values()), None),
         }
 
     def calculate_arpu_arppu(self) -> Dict:
-        """计算 ARPU 和 ARPPU"""
-        total_revenue = sum(m.revenue for m in self.daily_metrics)
-        total_dau = sum(m.dau for m in self.daily_metrics)
-        total_paying = sum(m.paying_users for m in self.daily_metrics)
-
-        arpu = total_revenue / total_dau if total_dau > 0 else 0
-        arppu = total_revenue / total_paying if total_paying > 0 else 0
-
+        """统计期间至少登录一次的帐号，以及这些帐号期间的正向收款。"""
+        days = {m.date for m in self.daily_metrics}
+        active = {u for day in days for u in self.daily_logins[day]}
+        payments = {u: sum(v for day, v in self.payments.get(u, []) if day in days and v > 0)
+                    for u in active}
+        revenue = sum(payments.values())
+        paying = sum(v > 0 for v in payments.values())
         return {
-            "total_revenue": round(total_revenue, 2),
-            "arpu": round(arpu, 2),
-            "arppu": round(arppu, 2),
-            "pay_rate": f"{total_paying / total_dau * 100:.1f}%" if total_dau > 0 else "0%",
+            "total_revenue": round(revenue, 2),
+            "arpu": round(revenue / len(active), 2) if active else None,
+            "arppu": round(revenue / paying, 2) if paying else None,
+            "pay_rate": f"{paying / len(active) * 100:.1f}%" if active else None,
         }
 
     def report(self) -> str:
@@ -211,20 +211,23 @@ class GameAnalytics:
         for batch, rate in list(d7_retention.items())[:5]:
             date = self.daily_metrics[batch].date if batch < len(self.daily_metrics) else f"batch_{batch}"
             lines.append(f"  {date}: {rate*100:.1f}%")
-        avg_d7 = sum(d7_retention.values()) / len(d7_retention) if d7_retention else 0
-        lines.append(f"  平均 D7 留存: {avg_d7*100:.1f}%")
+        if d7_retention:
+            avg_d7 = sum(d7_retention.values()) / len(d7_retention)
+            lines.append(f"  批次等权平均 D7 留存 {avg_d7*100:.1f}%")
+        else:
+            lines.append("  D7 暂无完整批次")
 
-        # LTV
-        lines.append(f"\n💰 用户生命周期价值 (LTV):")
-        lines.append(f"  平均 LTV: ¥{ltv['avg_ltv']}")
-        lines.append(f"  最新 LTV: ¥{ltv['latest_ltv']}")
+        def money(amount):
+            return "无样本" if amount is None else f"¥{amount:,.2f}"
 
-        # ARPU / ARPPU
-        lines.append(f"\n💳 收入指标:")
-        lines.append(f"  总收入: ¥{arpu_arppu['total_revenue']:,.2f}")
-        lines.append(f"  ARPU (每用户): ¥{arpu_arppu['arpu']}")
-        lines.append(f"  ARPPU (每付费用户): ¥{arpu_arppu['arppu']}")
-        lines.append(f"  付费率: {arpu_arppu['pay_rate']}")
+        lines.append("首 30 个自然日人均收款（D0 至 D29）")
+        lines.append(f"  按注册人数加权 {money(ltv['avg_ltv'])}")
+        lines.append(f"  最近完整批次 {money(ltv['latest_ltv'])}")
+        lines.append("期间收款指标")
+        lines.append(f"  总收款 {money(arpu_arppu['total_revenue'])}")
+        lines.append(f"  ARPU（每活跃帐号） {money(arpu_arppu['arpu'])}")
+        lines.append(f"  ARPPU（每付费帐号） {money(arpu_arppu['arppu'])}")
+        lines.append(f"  付费率 {arpu_arppu['pay_rate'] or '无样本'}")
 
         # 付费分布
         lines.append(f"\n📊 付费分布 (最近7天):")
@@ -236,8 +239,8 @@ class GameAnalytics:
                     recent_paying.append(amount)
         if recent_paying:
             recent_paying.sort()
-            lines.append(f"  总付费人次: {len(recent_paying)}")
-            lines.append(f"  中位付费: ¥{recent_paying[len(recent_paying)//2]:.2f}")
+            lines.append(f"  付费笔数: {len(recent_paying)}")
+            lines.append(f"  中位付费: ¥{median(recent_paying):.2f}")
             lines.append(f"  最高付费: ¥{recent_paying[-1]:.2f}")
             lines.append(f"  最低付费: ¥{recent_paying[0]:.2f}")
 

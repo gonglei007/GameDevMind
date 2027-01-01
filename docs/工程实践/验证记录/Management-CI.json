@@ -1,0 +1,108 @@
+{
+  "revision": "3598ec66936894e4ae7d5e6e82b57bdc357102a5",
+  "utc": "2026-12-25T04:23:11.177848+00:00",
+  "on": "2026-12-25",
+  "system": "Linux",
+  "python": "3.11.18",
+  "sqlite": "3.46.1",
+  "forms": [
+    "\u4e8b\u6545\u590d\u76d8\u6a21\u677f",
+    "\u6280\u672f\u503a\u52a1\u767b\u8bb0\u8868",
+    "\u6280\u672f\u8d1f\u8d23\u4eba\u4ea4\u63a5\u6e05\u5355",
+    "\u6280\u672f\u9009\u578b\u8bc4\u5ba1\u8868",
+    "\u7248\u672c\u53d1\u5e03\u68c0\u67e5\u8868",
+    "\u91cc\u7a0b\u7891\u9a8c\u6536\u8868",
+    "\u9879\u76ee\u98ce\u9669\u6e05\u5355"
+  ],
+  "artifact": "75bf43a6134a5d1e1e03514cea124f6eb49ea13403574d079e06e755137b2a1b",
+  "before": [
+    [
+      7,
+      17,
+      2,
+      20
+    ],
+    [
+      7,
+      18,
+      1,
+      10
+    ],
+    [
+      8,
+      17,
+      1,
+      10
+    ]
+  ],
+  "after": [
+    [
+      7,
+      17,
+      1,
+      10
+    ],
+    [
+      7,
+      18,
+      1,
+      10
+    ],
+    [
+      8,
+      17,
+      1,
+      10
+    ]
+  ],
+  "controls": {
+    "failure": {
+      "rejected": "\u7f3a\u5c11\u5931\u8d25\u8def\u5f84",
+      "rechecked": true
+    },
+    "retry": {
+      "rejected": "\u91cd\u8bd5\u672a\u9a8c\u6536",
+      "rechecked": true
+    },
+    "dependency": {
+      "rejected": "\u4e0b\u6e38\u672a\u590d\u6838",
+      "rechecked": true
+    },
+    "choice": {
+      "rejected": "\u9009\u578b\u81ea\u5ba1",
+      "rechecked": true
+    },
+    "blocker": {
+      "rejected": "\u4ecd\u6709\u963b\u65ad\u9879",
+      "rechecked": true
+    },
+    "debt": {
+      "rejected": "\u503a\u52a1\u5230\u671f",
+      "rechecked": true
+    },
+    "milestone": {
+      "rejected": "\u9a8c\u6536\u8303\u56f4\u4e0d\u7b26",
+      "rechecked": true
+    },
+    "artifact": {
+      "rejected": "\u5236\u54c1\u4e0d\u7b26",
+      "rechecked": true
+    },
+    "capacity": {
+      "rejected": "\u6d4b\u8bd5\u5bb9\u91cf\u4e0d\u8db3",
+      "rechecked": true
+    },
+    "handover": {
+      "rejected": "\u5c1a\u672a\u63a5\u73ed",
+      "rechecked": true
+    },
+    "incident": {
+      "rejected": "\u7f3a\u5c11\u884c\u52a8\u8d1f\u8d23\u4eba",
+      "rechecked": true
+    },
+    "window": {
+      "rejected": "\u8d85\u51fa\u53d1\u5e03\u7a97\u53e3",
+      "rechecked": true
+    }
+  }
+}

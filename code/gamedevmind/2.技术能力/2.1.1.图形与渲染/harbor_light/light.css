@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+body{margin:0;background:#edf3f2;color:#14343d;font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1000px;margin:auto;padding:clamp(12px,3vw,24px)}
+header,.labels,.tools{display:flex;align-items:center;justify-content:space-between;gap:6px}
+h1{margin:3px 0;font-size:clamp(24px,4vw,34px)}
+p{margin:8px 0 14px}
+small{color:#435f66;display:block;font-size:14px}
+nav,.pair{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+button,select{min-height:44px;background:white;color:#173842;border:1px solid #99b5b9;border-radius:9px;padding:6px 12px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#124655;border-color:#124655}
+button:hover{box-shadow:inset 0 0 0 2px #27b5a1}
+:focus-visible{outline:3px solid #bd5818;outline-offset:2px}
+section{padding:clamp(9px,1.7vw,16px);background:white;border-radius:14px;margin-top:12px}
+.labels{margin-bottom:9px;font-weight:bold;font-size:15px}
+.stage{position:relative;aspect-ratio:16/9;overflow:hidden;cursor:crosshair;background:#184251;touch-action:pan-y}
+.stage img{position:absolute;width:100%;height:100%;pointer-events:none}
+#a{clip-path:inset(0 calc(100% - var(--divider)) 0 0)}
+#split{position:absolute;height:100%;left:var(--divider);border-left:2px solid white;box-shadow:0 0 3px #111;pointer-events:none}
+#cursor{position:absolute;width:16px;height:16px;border-radius:100%;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 2px #102932,inset 0 0 0 1px #102932;pointer-events:none}
+input{width:100%;margin:0;height:42px;accent-color:#117563;cursor:ew-resize}
+.pair{grid-template-columns:1fr 1fr;margin:12px 0}
+article{background:#e9f3f1;border-radius:10px;padding:10px;display:flex;align-items:center;gap:14px;min-width:0}
+canvas{width:132px;height:132px;image-rendering:pixelated;background:#214249}
+#note{border-left:4px solid #d9974d;padding:7px 10px;background:#fff5e4}
+@media(max-width:760px){
+ nav{grid-template-columns:repeat(6,1fr);gap:6px}
+ nav button{grid-column:span 2}
+ nav button:nth-child(n+4){grid-column:span 3}
+ button,select{padding:5px;font-size:14px}
+ article{display:block;padding:6px;font-size:13px;text-align:center}
+ canvas{width:min(100%,165px);height:auto}
+ .labels,small,.tools{font-size:13px}
+}

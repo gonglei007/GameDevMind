@@ -1,0 +1,34 @@
+{
+  "revision": "c68825cbb4d0ebfab89cf0df3c4c7918afaeece7",
+  "utc": "2026-12-25T03:18:44.295372+00:00",
+  "os": "Windows",
+  "python": "3.12.14",
+  "js": {
+    "node": "22.14.0",
+    "esm": "undefined",
+    "common": "function",
+    "events": [
+      "deadline",
+      "side-effect"
+    ]
+  },
+  "trace": [
+    "bundle.cjs:1",
+    "handler.ts:2"
+  ],
+  "tcp": {
+    "bytes": 9,
+    "frames": [
+      "\u533a",
+      "ok"
+    ],
+    "short": "EOFError"
+  },
+  "ai": [
+    "chase",
+    "patrol",
+    "patrol",
+    "patrol",
+    "patrol"
+  ]
+}

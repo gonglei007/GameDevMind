@@ -7,7 +7,7 @@ main 的实际保护配置、17 项必需检查、正反向验收证据和 PR �
 所有检查均在 main 的 Push、Pull Request 和手动触发时执行，只需 `contents: read` 权限。
 
 - [check-links.yml](check-links.yml)：离线验证发布内容的内部文件、图片链接与标题锚点。外链网络可达性不在此门禁范围内。
-- [format-check.yml](format-check.yml)：检查器单元测试、正文必填字段、图片引用；另以 C++17 和 sanitizers 执行循环引用案例与网络同步回归，使用 .NET 10 执行客户端只读渲染审计的引用身份、候选过滤和快照回归。
+- [format-check.yml](format-check.yml)：[内容成熟度与正文质量](../../tools/check/README.md#内容成熟度与质量检查)、[房间结算](../../docs/结算排障验证.md#复跑命令)、[小地图](../../docs/小地图验证.md#复跑命令)、[跨区活动](../../docs/跨区活动验证.md#复跑命令)、[活动热修](../../docs/活动热修验证.md#复跑命令)、[技能资源交付](../../docs/技能资源交付验证.md#复跑命令)、[战斗交互回放](../../docs/战斗回放验证.md#复跑命令)、[服务器故障恢复](../../docs/服务器故障恢复验证.md#复跑命令)、[交易与验收回归](../../docs/交易与验收验证.md#复跑命令)、[补发与配置导出回归](../../docs/补发与导出验证.md#如何复跑)、检查器单元测试、正文必填字段、图片引用；另以 C++17 和 sanitizers 执行循环引用案例与网络同步回归，使用 .NET 10 执行客户端只读渲染审计的引用身份、候选过滤和快照回归。
 - [generate-index.yml](generate-index.yml)：验证两个导航页共用的数据、模块目录、文档索引、关键词索引与统计是否和正文一致。
 - [browser-regression.yml](browser-regression.yml)：以锁定版本的 Playwright/Chromium 执行当前 checkout 的导航、全景、手机触屏、键盘回归，并检查提交 SHA 对应的 GitHub README 展示；main push 另查公共首页。
 
@@ -41,13 +41,19 @@ main 的实际保护配置、17 项必需检查、正反向验收证据和 PR �
 
 ```bash
 python tools/check/generate_catalog.py
+python tools/check/check_quality.py --write
 python tools/check/generate_catalog.py --check
+python tools/check/check_quality.py --check
 ```
 
 生成脚本只更新指定生成区块，不覆盖其余手工内容。`generate-index.yml` 现在执行只读一致性检查，不再在 main 上自动提交文件；过期输出应与正文一起在 PR 中审查。
 
 完整范围、统计口径和验证命令见 [tools/check/README.md](../../tools/check/README.md)。
 
+## 外部 GGFramework Unity 回归
+
+GGFramework Demo、Core、GGResource、GGNetwork、GGUI、GGUser 在各自仓库执行真实 Unity 6000.3.13f1 回归，包含 Demo 两轮播放/退出、资源释放与 Windows Mono Player，以及模块自己的测试契约。触发、一次性授权 runner、artifact 和未覆盖范围统一见 [GGFramework 自动化回归与 CI 复现](../../docs/工程实践/GGFramework自动化回归与CI.md)。这些外部工作流不替代本知识库的文档/浏览器检查，也不加入这里的 17 项必需检查清单。
+
 ## 其他维护流程
 
-[update-readme.yml](update-readme.yml) 保留历史最近提交流程，不属于 PR 门禁；若要实际写入 main，应先改为创建 PR，不为机器人添加绕过。正文统计由统一内容生成工具负责。
+[update-readme.yml](update-readme.yml) 每小时或手动检查 README 的可选最近提交区块，有变化时创建或复用固定更新 PR，不直推 main；无标记或无差异时不创建 PR。通过显式 `workflow_dispatch` 调度四个现有 CI 工作流，仍需通过 17 项必需检查后普通合并。只在该任务授予 contents、pull-requests、actions 写权限，不为机器人添加分支保护绕过。完整行为与本地验证见 [README 最近提交维护](../../tools/check/README.md#readme-最近提交维护)。正文统计由统一内容生成工具负责。

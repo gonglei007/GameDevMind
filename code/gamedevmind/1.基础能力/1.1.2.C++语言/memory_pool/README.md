@@ -202,3 +202,5 @@ cmake --build build_debug
   - _Fast Efficient Fixed-Size Memory Pool_ — Ben Kenwright
   - _Memory Management: Algorithms and Implementations_ — Bill Blunden
 - **对应图谱章节**：`mds/1.基础能力/1.1.2.C++语言.md` 的「内存」部分详细讨论了智能指针、RAII、内存池等 C++ 内存管理技术。
+
+[返回知识图谱 · C++语言](../../../../../mds/1.基础能力/1.1.2.C++语言.md#延伸实践)

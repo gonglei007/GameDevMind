@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-31",
+  "system": "Windows 11 64-bit",
+  "pipeline": "Built-in",
+  "matching_runs": 2,
+  "unity_log_excerpt": [
+    "HARBOR 2022.3.62f3 NVIDIA GeForce RTX 4060 Ti Direct3D11 Gamma",
+    "HARBOR unlit 960x540 triangles=8946",
+    "HARBOR busy 960x540 triangles=9202",
+    "HARBOR lit 960x540 triangles=9202",
+    "HARBOR low 480x270 triangles=8874"
+  ],
+  "counts": {
+    "unlit": {
+      "lamp": 0,
+      "village": 0
+    },
+    "busy": {
+      "lamp": 2566,
+      "village": 2142
+    },
+    "lit": {
+      "lamp": 2566,
+      "village": 0
+    },
+    "low": {
+      "lamp": 745,
+      "village": 0
+    }
+  },
+  "sha256": {
+    "render.py": "b44e1f1daddfb9987755ba853938947b7f8a296dfdf1cb6b2785b0e939cdd959",
+    "HarborCapture.cs": "c29e8997a3d447dae68163279081bb066ec697e36f7258c842a87591117794c1",
+    "Facets.shader": "179719d5f4b69b070ded9d02cb4a3db55d46f2b1f90c0ecceb06d8fd7d6c803d",
+    "unlit.png": "2f2f7ce081b17fa96709a36a371141da3a68313e81fefc69a1a705c0a73be222",
+    "busy.png": "1a42866d92b7bec31e5c5c93cfdc303de2cfb0b6a71272e5d6780bf3cf849d50",
+    "lit.png": "ef4ede18b86c064db7cb7dd6c0ef2af7624507158167a8d06b76dfa97fe60c6f",
+    "low.png": "b036428e9afff97326147550792d3c99c6f198d79e16143dd132773441db0575"
+  }
+}

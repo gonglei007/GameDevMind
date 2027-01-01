@@ -126,3 +126,5 @@ hex_grid/
 
 - [Red Blob Games: Hexagonal Grids](https://www.redblobgames.com/grids/hexagons/) — 六边形网格权威指南
 - [Amit's A* Pages](http://theory.stanford.edu/~amitp/GameProgramming/) — A* 寻路详解
+
+[返回知识图谱 · 客户端3D场景开发](../../../../../mds/3.研发能力/3.1.2.客户端3D场景开发.md#延伸实践)

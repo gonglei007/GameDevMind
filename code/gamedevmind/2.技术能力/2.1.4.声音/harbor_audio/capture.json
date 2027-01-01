@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-31",
+  "platform": "Windows 11 x64",
+  "unity_log": "HARBOR 2022.3.62f3 48000 Hz Stereo dsp=1024",
+  "matching_runs": 2,
+  "sha256": {
+    "HarborAudio.cs": "7c1aa0bb9d54da3179266f3bde9a574d265301f32492b01031253c89d7ea5dff",
+    "render.py": "72caf5c56c4d656387d272a29275c5a9861165917d3f79d5775f1514ebba0803",
+    "levels.csv": "c5800c7a4dbeb7b8029e47be7f09a7e829fdadd0ab053a7f044c00ea8ec7de83"
+  }
+}

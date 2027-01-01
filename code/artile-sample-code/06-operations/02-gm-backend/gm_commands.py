@@ -1,318 +1,209 @@
 #!/usr/bin/env python3
-"""
-GM命令系统 - 命令注册/执行/权限/日志
-文章: 06-operations/02-gm-backend (GM后台与命令系统)
-纯标准库，python3 直接运行
-"""
-
+"""单库 GM 演练。actor 由可信调用方提供，权限由服务端角色表决定。"""
 import json
-import time
-import hashlib
-from dataclasses import dataclass, field
-from datetime import datetime
-from typing import Dict, List, Callable, Any, Optional
+import re
+import sqlite3
 from enum import Enum
+from threading import RLock
 
 
 class Permission(Enum):
-    """GM权限级别"""
-    PLAYER = 0       # 玩家自用命令
-    MODERATOR = 1    # 客服/版主
-    GM = 2           # 游戏管理员
-    ADMIN = 3        # 超级管理员
-    DEVELOPER = 4    # 开发者
+    PLAYER = 0
+    MODERATOR = 1
+    GM = 2
+    ADMIN = 3
+    DEVELOPER = 4
 
 
-@dataclass
-class GMCommand:
-    """GM命令定义"""
-    name: str
-    description: str
-    handler: Callable
-    permission: Permission = Permission.GM
-    params: List[str] = field(default_factory=list)  # 参数名列表
-    cooldown_seconds: float = 0  # 冷却时间（秒）
+DEMO_ROLES = {
+    "客服": Permission.MODERATOR, "运营": Permission.GM,
+    "甲": Permission.ADMIN, "乙": Permission.ADMIN, "丙": Permission.ADMIN,
+    "开发": Permission.DEVELOPER,
+}
+ADMIN = {Permission.ADMIN}
+OPS = ADMIN | {Permission.GM}
+READ = OPS | {Permission.MODERATOR}
+COMMANDS = {
+    "lookup_player": READ, "online_count": READ, "list_commands": READ,
+    "ban_player": OPS, "unban_player": OPS, "broadcast": ADMIN,
+    "add_gold": OPS, "add_item": OPS, "approve": ADMIN, "reject": ADMIN,
+    "deliver": OPS, "inspect": OPS,
+}
 
 
-@dataclass
-class CommandLog:
-    """命令执行日志"""
-    timestamp: float
-    gm_name: str
-    command: str
-    params: List[Any]
-    result: Any
-    success: bool
-    error: Optional[str] = None
+class Denied(ValueError):
+    pass
 
 
-# ============================================================
-# 模拟游戏世界状态
-# ============================================================
-class GameWorld:
-    """模拟的游戏世界"""
-
-    def __init__(self):
-        self.players: Dict[int, Dict] = {
-            1001: {"name": "勇者小明", "level": 42, "gold": 5000, "diamond": 120,
-                   "vip_level": 3, "banned": False},
-            1002: {"name": "法师小红", "level": 38, "gold": 3200, "diamond": 80,
-                   "vip_level": 1, "banned": False},
-            1003: {"name": "刺客小黑", "level": 55, "gold": 15000, "diamond": 500,
-                   "vip_level": 5, "banned": False},
-        }
-        self.items: Dict[int, Dict] = {
-            2001: {"name": "传说之剑", "price": 5000, "stock": 10},
-            2002: {"name": "生命药水", "price": 50, "stock": 999},
-            2003: {"name": "强化石", "price": 200, "stock": 500},
-        }
-        self.server_announcements: List[str] = []
-        self._item_id_counter = 2004
-
-    def get_player(self, player_id: int) -> Optional[Dict]:
-        return self.players.get(player_id)
-
-    def add_gold(self, player_id: int, amount: int) -> str:
-        player = self.get_player(player_id)
-        if not player:
-            return f"玩家 {player_id} 不存在"
-        player["gold"] += amount
-        return f"玩家 {player['name']}({player_id}) 获得 {amount} 金币，现有 {player['gold']}"
-
-    def add_item(self, player_id: int, item_id: int, count: int) -> str:
-        player = self.get_player(player_id)
-        if not player:
-            return f"玩家 {player_id} 不存在"
-        item = self.items.get(item_id)
-        if not item:
-            return f"物品 {item_id} 不存在"
-        return f"已为玩家 {player['name']}({player_id}) 发放 {item['name']} x{count}"
-
-    def ban_player(self, player_id: int, reason: str) -> str:
-        player = self.get_player(player_id)
-        if not player:
-            return f"玩家 {player_id} 不存在"
-        player["banned"] = True
-        return f"已封禁玩家 {player['name']}({player_id})，原因: {reason}"
-
-    def unban_player(self, player_id: int) -> str:
-        player = self.get_player(player_id)
-        if not player:
-            return f"玩家 {player_id} 不存在"
-        player["banned"] = False
-        return f"已解封玩家 {player['name']}({player_id})"
-
-    def broadcast(self, message: str) -> str:
-        self.server_announcements.append(message)
-        return f"全服公告已发送: {message}"
-
-    def online_count(self) -> str:
-        import random
-        return f"当前在线: {random.randint(500, 5000)} 人"
+def require(condition, message):
+    if not condition:
+        raise Denied(message)
 
 
-# ============================================================
-# GM 命令系统
-# ============================================================
+def positive(value):
+    number = str(value)
+    require(re.fullmatch(r"[1-9][0-9]{0,8}", number), "必须是 1 到 999999999 的整数")
+    return int(number)
+
+
 class GMSystem:
-    """GM命令管理系统"""
+    """一个实例使用一个连接。多个实例可共享同一 SQLite 文件。"""
 
-    def __init__(self):
-        self.commands: Dict[str, GMCommand] = {}
-        self.logs: List[CommandLog] = []
-        self._last_use: Dict[str, float] = {}
-        self.world = GameWorld()
+    def __init__(self, database=":memory:", roles=None):
+        self.roles = dict(DEMO_ROLES if roles is None else roles)
+        self.lock = RLock()
+        self.db = sqlite3.connect(database, timeout=10, check_same_thread=False)
+        self.db.row_factory = sqlite3.Row
+        self.db.executescript("""
+            CREATE TABLE IF NOT EXISTS players(
+                id INTEGER PRIMARY KEY, name TEXT, gold INTEGER, banned INTEGER DEFAULT 0);
+            INSERT OR IGNORE INTO players(id,name,gold) VALUES
+                (1001,'勇者小明',5000),(1002,'法师小红',3200),(1003,'刺客小黑',15000);
+            CREATE TABLE IF NOT EXISTS inventory(
+                player INTEGER, item INTEGER, quantity INTEGER, PRIMARY KEY(player,item));
+            CREATE TABLE IF NOT EXISTS tickets(
+                id TEXT PRIMARY KEY, applicant TEXT, action TEXT, player INTEGER,
+                item INTEGER, quantity INTEGER, reason TEXT, state TEXT);
+            CREATE TABLE IF NOT EXISTS approvals(
+                ticket TEXT, reviewer TEXT, PRIMARY KEY(ticket,reviewer));
+            CREATE TABLE IF NOT EXISTS grants(
+                ticket TEXT PRIMARY KEY, receipt TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS audit(
+                id INTEGER PRIMARY KEY, at TEXT DEFAULT CURRENT_TIMESTAMP, actor TEXT,
+                command TEXT, ticket TEXT, success INTEGER, detail TEXT);
+            CREATE TABLE IF NOT EXISTS announcements(message TEXT);
+        """)
 
-        self._register_default_commands()
+    def close(self):
+        self.db.close()
 
-    def _register_default_commands(self):
-        """注册内置GM命令"""
-        # 查询命令 (MODERATOR+)
-        self.register(GMCommand(
-            "lookup_player", "查询玩家信息",
-            lambda args: self.world.get_player(int(args[0])),
-            Permission.MODERATOR, ["player_id"]
-        ))
-        self.register(GMCommand(
-            "online_count", "查看在线人数",
-            lambda args: self.world.online_count(),
-            Permission.MODERATOR, []
-        ))
+    def _player(self, raw):
+        row = self.db.execute("SELECT * FROM players WHERE id=?", (positive(raw),)).fetchone()
+        require(row, "玩家不存在")
+        player = dict(row)
+        player["items"] = dict(self.db.execute(
+            "SELECT item,quantity FROM inventory WHERE player=?", (player["id"],)))
+        return player
 
-        # 操作命令 (GM+)
-        self.register(GMCommand(
-            "add_gold", "给玩家增加金币",
-            lambda args: self.world.add_gold(int(args[0]), int(args[1])),
-            Permission.GM, ["player_id", "amount"], cooldown_seconds=5
-        ))
-        self.register(GMCommand(
-            "add_item", "给玩家发放物品",
-            lambda args: self.world.add_item(int(args[0]), int(args[1]), int(args[2])),
-            Permission.GM, ["player_id", "item_id", "count"], cooldown_seconds=3
-        ))
-        self.register(GMCommand(
-            "ban_player", "封禁玩家",
-            lambda args: self.world.ban_player(int(args[0]), args[1] if len(args) > 1 else "违规行为"),
-            Permission.GM, ["player_id", "reason?"]
-        ))
-        self.register(GMCommand(
-            "unban_player", "解封玩家",
-            lambda args: self.world.unban_player(int(args[0])),
-            Permission.GM, ["player_id"]
-        ))
+    def execute(self, gm_name, permission, command_name, args, *, ticket="", reason=""):
+        """补发命令只创建工单。审批与执行只接受原工单号，不接收重填的金额。"""
+        # BEGIN IMMEDIATE serializes competing connections before the first read.
+        with self.lock, self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            try:
+                role = self.roles.get(gm_name)
+                require(role is permission and role in COMMANDS.get(command_name, ()), "权限不足或命令未知")
+                require(isinstance(args, (list, tuple)), "参数格式错误")
+                result = self._dispatch(gm_name, role, command_name, tuple(args), ticket, reason)
+                error = None
+            except Denied as exc:
+                # 业务拒绝均发生在修改之前。其他异常由连接上下文回滚整个事务。
+                error = str(exc)
+                result = None
+            self.db.execute(
+                "INSERT INTO audit(actor,command,ticket,success,detail) VALUES(?,?,?,?,?)",
+                (gm_name, command_name, str(ticket), error is None,
+                 error or (str(result) if ticket else "完成")))
+            return {"success": error is None, "result": result, "error": error}
 
-        # 管理命令 (ADMIN+)
-        self.register(GMCommand(
-            "broadcast", "发送全服公告",
-            lambda args: self.world.broadcast(" ".join(args)),
-            Permission.ADMIN, ["message"]
-        ))
-        self.register(GMCommand(
-            "list_commands", "列出可用命令",
-            lambda args: self._list_commands(int(args[0]) if args else 0),
-            Permission.MODERATOR, ["permission_level?"]
-        ))
+    def _dispatch(self, actor, role, command, args, ticket, reason):
+        if command in {"add_gold", "add_item", "approve", "reject", "deliver", "inspect"}:
+            require(isinstance(ticket, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", ticket),
+                    "缺少有效业务工单号")
+            row = self.db.execute("SELECT * FROM tickets WHERE id=?", (ticket,)).fetchone()
+            if command in {"add_gold", "add_item"}:
+                require(len(args) == (2 if command == "add_gold" else 3), "补发参数错误")
+                require(isinstance(reason, str) and 0 < len(reason.strip()) <= 200, "请填写补发原因")
+                player = self._player(args[0])["id"]
+                item = positive(args[1]) if command == "add_item" else 0
+                require(item in (0, 2001, 2002, 2003), "物品不存在")
+                fields = (actor, command, player, item, positive(args[-1]), reason.strip())
+                if row:
+                    require(tuple(row[k] for k in ("applicant", "action", "player", "item", "quantity", "reason")) == fields, "工单已绑定其他申请内容")
+                    return row["state"]
+                self.db.execute("INSERT INTO tickets VALUES(?,?,?,?,?,?,?,'pending')", (ticket, *fields))
+                return "pending"
 
-    def register(self, cmd: GMCommand):
-        """注册命令"""
-        self.commands[cmd.name] = cmd
+            require(row and not args and not reason, "请仅提供已有工单号")
+            if command == "inspect":
+                return dict(row, reviewers=self._reviewers(ticket))
+            if command == "deliver":
+                return self._deliver(actor, row)
+            require(row["applicant"] != actor, "禁止自批")
+            require(row["state"] == "pending", "工单不在待审批状态")
+            if command == "reject":
+                self.db.execute("UPDATE tickets SET state='rejected' WHERE id=?", (ticket,))
+                return "rejected"
+            reviewers = self._reviewers(ticket)
+            require(actor not in reviewers, "不能重复审批")
+            self.db.execute("INSERT INTO approvals VALUES(?,?)", (ticket, actor))
+            if reviewers:
+                self.db.execute("UPDATE tickets SET state='approved' WHERE id=?", (ticket,))
+                return "approved"
+            return "pending"
 
-    def _list_commands(self, perm_level: int = 0) -> str:
-        """列出可用命令"""
-        available = [c for c in self.commands.values()
-                     if c.permission.value <= perm_level]
-        lines = ["可用命令:"]
-        for c in available:
-            params = " ".join(f"<{p}>" for p in c.params)
-            lines.append(f"  /{c.name} {params}  [{c.permission.name}] {c.description}")
-        return "\n".join(lines)
+        require(not ticket and not reason, "普通命令不接受补发参数")
+        if command == "list_commands":
+            return sorted(k for k, roles in COMMANDS.items() if role in roles)
+        if command == "online_count":
+            return "模拟在线人数 3"
+        if command == "broadcast":
+            require(len(args) == 1 and str(args[0]).strip(), "请输入公告")
+            self.db.execute("INSERT INTO announcements VALUES(?)", args)
+            return "已发送"
+        require(len(args) == 1 or (command == "ban_player" and len(args) == 2), "玩家参数错误")
+        player = self._player(args[0])
+        if command == "lookup_player":
+            return player
+        require(command in {"ban_player", "unban_player"}, "未知命令")
+        self.db.execute("UPDATE players SET banned=? WHERE id=?", (command == "ban_player", player["id"]))
+        return "已封禁" if command == "ban_player" else "已解封"
 
-    def execute(self, gm_name: str, permission: Permission,
-                command_name: str, args: List[str]) -> Dict:
-        """
-        执行GM命令
-        返回: {"success": bool, "result": Any, "error": str|None}
-        """
-        # 查找命令
-        cmd = self.commands.get(command_name)
-        if not cmd:
-            return self._log_and_return(gm_name, command_name, args,
-                                        False, None, f"未知命令: {command_name}")
+    def _reviewers(self, ticket):
+        return [r[0] for r in self.db.execute("SELECT reviewer FROM approvals WHERE ticket=?", (ticket,))]
 
-        # 权限检查
-        if permission.value < cmd.permission.value:
-            return self._log_and_return(gm_name, command_name, args, False, None,
-                                        f"权限不足! 需要 {cmd.permission.name}，当前 {permission.name}")
+    def _deliver(self, actor, row):
+        require(actor == row["applicant"], "仅申请人可执行")
+        ticket = row["id"]
+        if row["state"] == "delivered":
+            receipt = self.db.execute("SELECT receipt FROM grants WHERE ticket=?", (ticket,)).fetchone()
+            return json.loads(receipt[0])
+        reviewers = self._reviewers(ticket)
+        require(row["state"] == "approved" and len(reviewers) == 2 and
+                all(self.roles.get(r) in ADMIN and r != actor for r in reviewers), "需要两名有效审批人")
+        player, item, quantity = row["player"], row["item"], row["quantity"]
+        if row["action"] == "add_gold":
+            self.db.execute("UPDATE players SET gold=gold+? WHERE id=?", (quantity, player))
+        else:
+            self.db.execute("""INSERT INTO inventory VALUES(?,?,?)
+                ON CONFLICT(player,item) DO UPDATE SET quantity=quantity+excluded.quantity""",
+                (player, item, quantity))
+        receipt = dict(ticket=ticket, player=player, action=row["action"], item=item, quantity=quantity)
+        self.db.execute("INSERT INTO grants VALUES(?,?)", (ticket, json.dumps(receipt)))
+        self.db.execute("UPDATE tickets SET state='delivered' WHERE id=?", (ticket,))
+        return receipt
 
-        # 冷却检查
-        if cmd.cooldown_seconds > 0:
-            cooldown_key = f"{gm_name}:{command_name}"
-            last_use = self._last_use.get(cooldown_key, 0)
-            elapsed = time.time() - last_use
-            if elapsed < cmd.cooldown_seconds:
-                remaining = cmd.cooldown_seconds - elapsed
-                return self._log_and_return(gm_name, command_name, args, False, None,
-                                            f"冷却中! 请等待 {remaining:.1f} 秒")
+    def get_recent_logs(self, count=20):
+        with self.lock:
+            return [dict(r) for r in self.db.execute("SELECT * FROM audit ORDER BY id DESC LIMIT ?", (count,))]
 
-            self._last_use[cooldown_key] = time.time()
-
-        # 执行命令
-        try:
-            result = cmd.handler(args)
-            return self._log_and_return(gm_name, command_name, args, True, result)
-        except Exception as e:
-            return self._log_and_return(gm_name, command_name, args,
-                                        False, None, f"执行异常: {str(e)}")
-
-    def _log_and_return(self, gm_name: str, cmd: str, params: List,
-                        success: bool, result: Any,
-                        error: Optional[str] = None) -> Dict:
-        """记录日志并返回"""
-        log = CommandLog(
-            timestamp=time.time(),
-            gm_name=gm_name,
-            command=cmd,
-            params=params,
-            result=result,
-            success=success,
-            error=error
-        )
-        self.logs.append(log)
-        return {"success": success, "result": result or error, "error": error}
-
-    def get_recent_logs(self, count: int = 20) -> List[CommandLog]:
-        """获取最近日志"""
-        return self.logs[-count:]
-
-    def audit_report(self) -> str:
-        """生成审计报告"""
-        if not self.logs:
-            return "无操作记录"
-
-        # 按GM分组统计
-        gm_stats: Dict[str, int] = {}
-        for log in self.logs:
-            gm_stats[log.gm_name] = gm_stats.get(log.gm_name, 0) + 1
-
-        lines = ["========== GM 操作审计报告 =========="]
-        lines.append(f"总操作数: {len(self.logs)}")
-        lines.append(f"成功: {sum(1 for l in self.logs if l.success)}")
-        lines.append(f"失败: {sum(1 for l in self.logs if not l.success)}")
-        lines.append("\n按GM统计:")
-        for name, count in sorted(gm_stats.items(), key=lambda x: -x[1]):
-            lines.append(f"  {name}: {count} 次")
-        lines.append("\n最近10条操作:")
-        for log in self.logs[-10:]:
-            status = "✅" if log.success else "❌"
-            dt = datetime.fromtimestamp(log.timestamp).strftime("%H:%M:%S")
-            lines.append(f"  [{dt}] {status} {log.gm_name}: /{log.command} "
-                         f"{log.params} -> {log.result}")
-        return "\n".join(lines)
+    def audit_report(self):
+        return "\n".join(f"{r['actor']} {r['command']} {r['ticket']} {r['success']} {r['detail']}"
+                         for r in reversed(self.get_recent_logs()))
 
 
 def run_demo():
-    """运行演示"""
-    print("=" * 60)
-    print("  游戏GM命令系统 - 演示")
-    print("=" * 60)
-
     gm = GMSystem()
-
-    # 模拟GM操作序列
-    operations = [
-        # (GM名称, 权限, 命令, 参数)
-        ("客服小王", Permission.MODERATOR, "lookup_player", ["1001"]),
-        ("客服小王", Permission.MODERATOR, "lookup_player", ["9999"]),
-        ("客服小王", Permission.MODERATOR, "online_count", []),
-        ("客服小王", Permission.MODERATOR, "ban_player", ["1003"]),  # 权限不足
-
-        ("管理员老张", Permission.GM, "add_gold", ["1001", "1000"]),
-        ("管理员老张", Permission.GM, "add_item", ["1002", "2001", "1"]),
-        ("管理员老张", Permission.GM, "ban_player", ["1003", "使用外挂"]),
-
-        ("超级管理", Permission.ADMIN, "broadcast",
-         ["服务器将于22:00进行维护，请提前下线"]),
-        ("超级管理", Permission.ADMIN, "unban_player", ["1003"]),
-    ]
-
-    print("\n🎮 模拟GM操作序列:\n")
-    for gm_name, perm, cmd, args in operations:
-        result = gm.execute(gm_name, perm, cmd, args)
-        icon = "✅" if result["success"] else "❌"
-        print(f"  {icon} [{perm.name}] {gm_name}: /{cmd} {args}")
-        print(f"     -> {result['result']}")
-
-    # 审计报告
-    print("\n" + gm.audit_report())
-
-    # 命令列表
-    print("\n📋 所有注册命令:")
-    for name, cmd in gm.commands.items():
-        params = " ".join(f"<{p}>" for p in cmd.params)
-        print(f"  /{name} {params}")
-        print(f"     权限: {cmd.permission.name} | {cmd.description}")
-
-    print("\n✅ GM命令系统演示完成!")
+    try:
+        for actor, command in [("运营", "add_gold"), ("甲", "approve"), ("乙", "approve"),
+                               ("运营", "deliver"), ("运营", "deliver")]:
+            create = command == "add_gold"
+            gm.execute(actor, gm.roles[actor], command, [1002, 10] if create else [],
+                       ticket="T-7", reason="结算漏发" if create else "")
+        print(gm.audit_report())
+        print(gm.execute("客服", Permission.MODERATOR, "lookup_player", [1002])["result"])
+    finally:
+        gm.close()
 
 
 if __name__ == "__main__":

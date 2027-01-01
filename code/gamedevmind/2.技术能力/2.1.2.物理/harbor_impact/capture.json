@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-31",
+  "platform": "Windows 11 x64",
+  "unity_log": "IMPACT Unity 2022.3.62f3 trials=10 rows=47",
+  "matching_runs": 2,
+  "sha256": {
+    "trials.json": "09a99a7179cabd33d8dad993c6a6c48a5401a084fce00c06b2e632862eb33351",
+    "capture.py": "8de4864fc63cf80345237a371e9e14604dcfce32e46993688db79d0b2750a973",
+    "HarborImpact.cs": "33a1f763b23bc5e750b0ee07502496457b3bdb6c45e46a4bc2390da1454e9b25",
+    "results.csv": "51016cbc3b180440922e6263d6068a3d8d2aa710cdcd0e7cf3d8d152744e48a5"
+  }
+}

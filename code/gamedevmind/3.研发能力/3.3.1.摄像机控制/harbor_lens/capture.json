@@ -1,0 +1,78 @@
+{
+  "date": "2027-01-01 UTC+08",
+  "environment": "Windows 11 x64, Unity Editor, Built-in, 480x270, fixed 1/30 s",
+  "runs": 2,
+  "log": [
+    "LENS 2022.3.62f3 NVIDIA GeForce RTX 4060 Ti Direct3D11 Gamma radius=0.463481",
+    "LENS blend 49",
+    "LENS ray 49",
+    "LENS safe 49",
+    "LENS late 49"
+  ],
+  "summary": {
+    "groups": {
+      "blend": {
+        "partial": [
+          12,
+          13,
+          20
+        ],
+        "hidden": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "overlap": [],
+        "plane": []
+      },
+      "ray": {
+        "partial": [
+          12
+        ],
+        "hidden": [],
+        "overlap": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "plane": []
+      },
+      "safe": {
+        "partial": [],
+        "hidden": [],
+        "overlap": [],
+        "plane": []
+      },
+      "late": {
+        "partial": [],
+        "hidden": [],
+        "overlap": [
+          11,
+          27
+        ],
+        "plane": []
+      }
+    },
+    "sha256": {
+      "track.csv": "a8b6e754a6be6be19fd10dd54fdde5abcb322a42b520413d4a76b766a8088f29",
+      "Lens.cs": "cf68234fa70ef6e0df7347c47049a65258244ed8db6080d9d72554312c99b14a",
+      "Lens.shader": "2476329826371001501694b3f7bd5c063fa96aa621cb1909bd5263a1e69667a4",
+      "Quayside.cs": "47308389d5911517d76db365f7ba461d83f206e31cd5a6cd2dc7a38aa918dbab",
+      "capture.py": "d9ef56a134d30e4a4b3d3344ba5252b5722191ee1a56aa9dcd820774941b399c",
+      "blend.png": "58297ea81f72f58ec428601c3f0b4baaa96fd1fcaf6a3de57b4ede3c33010b7b",
+      "ray.png": "adf46b55d7ce962df77ea21ce265756719c37d1232420d5ccb3b071be8da228c",
+      "safe.png": "51e10451b9a5ee17f8eee4a6de0286c13e7df59d84a21046a11ccd04604828c7",
+      "late.png": "9c910a5400cc2ec30563fb2c871169c6191e8d193c43849caf85a7bbc36cb1c2"
+    }
+  }
+}

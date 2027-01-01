@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+body{margin:0;background:#eef3f4;color:#173642;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:966px;margin:auto;padding:clamp(12px,3vw,32px)}
+header,.controls{display:flex;align-items:center;justify-content:space-between;gap:6px}
+h1{margin:2px 0;font-size:clamp(22px,4vw,33px)}
+h2{margin:8px 0;font-size:22px}
+p{margin:9px 0 18px}
+small,figcaption,.note{font-size:14px;color:#45606a}
+small,label,output{display:block}
+nav,.layout{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}
+.layout{grid-template-columns:1.42fr 1fr;gap:16px}
+section,aside{background:white;border-radius:16px;padding:clamp(12px,2vw,20px);min-width:0}
+button,select{font:inherit;background:white;color:#173642;border:1px solid #94b3bb;border-radius:8px;min-height:44px;padding:6px 12px;cursor:pointer}
+select,input{width:100%;margin:4px 0}
+button[aria-pressed=true]{background:#123e4e;color:white}
+button:disabled{opacity:.5;cursor:default}
+button:not(:disabled):hover{box-shadow:inset 0 0 0 2px #15a990}
+:focus-visible{outline:3px solid #bd5717;outline-offset:2px}
+input{accent-color:#0b786f;min-height:38px;cursor:pointer}
+figure{margin:12px 0}
+svg{display:block;width:100%;height:auto;margin-bottom:8px}
+#reading{font-variant-numeric:tabular-nums;color:#125c5c;font-weight:bold}
+.estimate{background:#e6f5f1;border-radius:12px;padding:14px}
+.estimate label,.estimate small{margin-top:10px}
+output{font-weight:bold}
+@media(max-width:710px){.layout{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr}button,select{padding:6px}header button{min-width:48px}.controls b{font-size:14px}}

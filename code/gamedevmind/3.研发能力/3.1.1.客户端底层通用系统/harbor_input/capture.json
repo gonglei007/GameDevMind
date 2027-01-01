@@ -1,0 +1,114 @@
+{
+  "date": "2027-01-01 UTC+08",
+  "environment": "Windows 11 x64, Editor Play Mode, batchmode, nographics",
+  "runs": 2,
+  "log": [
+    "PILOT PlayMode 2022.3.62f3 InputSystem 1.7.0"
+  ],
+  "events_ms": [
+    [
+      40,
+      82
+    ],
+    [
+      105,
+      114
+    ],
+    [
+      233,
+      264
+    ],
+    [
+      404,
+      409
+    ],
+    [
+      413,
+      419
+    ],
+    [
+      627,
+      680
+    ],
+    [
+      800,
+      810
+    ],
+    [
+      911,
+      962
+    ]
+  ],
+  "summary": {
+    "groups": {
+      "30": {
+        "rise": 5,
+        "copies": 9,
+        "commands": [
+          "40@2",
+          "105@6",
+          "233@12",
+          "404@21",
+          "413@21",
+          "627@32",
+          "800@40",
+          "911@46"
+        ]
+      },
+      "60": {
+        "rise": 6,
+        "copies": 4,
+        "commands": [
+          "40@2",
+          "105@6",
+          "233@12",
+          "404@21",
+          "413@21",
+          "627@32",
+          "800@40",
+          "911@46"
+        ]
+      },
+      "120": {
+        "rise": 7,
+        "copies": 2,
+        "commands": [
+          "40@2",
+          "105@6",
+          "233@12",
+          "404@21",
+          "413@21",
+          "627@32",
+          "800@40",
+          "911@46"
+        ]
+      }
+    },
+    "devices": {
+      "Space": 0.0,
+      "E": 1.0,
+      "South": 1.0,
+      "Began": 1.0,
+      "Ended": 0.0,
+      "Mouse": 24.0,
+      "Idle": 0.0,
+      "DriftX": 0.0,
+      "DriftY": 0.0,
+      "Drift": 0.0,
+      "HalfX": 0.3,
+      "HalfY": 0.4,
+      "Half": 2.0,
+      "FullX": 0.707107,
+      "FullY": 0.707107,
+      "Full": 4.0,
+      "Diagonal": 5.656854,
+      "Clamped": 4.0
+    },
+    "sha256": {
+      "track.csv": "6056d95de415c5e9a4f108db4137f7fb68a57a4236be7abb6814835f90e3ab98",
+      "devices.csv": "6f3ca27a5934ce8e8dced4e09b2231a55f6655c9848dcde1a610f5416333072d",
+      "Pilot.cs": "d4118dc812955dbc54e7b29f9db8470935e52d7b86e53cf44352c9acfd3cd3b6",
+      "capture.py": "3de6bf5c5a785bfd8795d8f49ba206d0ffbc6ccb24073e7649a1bc68172be994"
+    }
+  }
+}

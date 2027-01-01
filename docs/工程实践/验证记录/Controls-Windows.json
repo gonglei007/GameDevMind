@@ -1,0 +1,44 @@
+{
+  "revision": "7600fae30f4f6f3b9075905ec6e35617e870e36e",
+  "platform": "Windows",
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "rows": {
+    "Reconnect": {
+      "broken": {
+        "reply": "eof",
+        "committed": 10,
+        "balance": 20,
+        "receipts": [
+          "M",
+          "M-replacement"
+        ]
+      },
+      "repaired": {
+        "reply": "eof",
+        "committed": 10,
+        "balance": 10,
+        "receipts": [
+          "M"
+        ]
+      }
+    },
+    "CrossRegion": {
+      "broken": {
+        "A": 20,
+        "B": 6,
+        "results": 2,
+        "pending": 0,
+        "wins": 2
+      },
+      "repaired": {
+        "A": 10,
+        "B": 3,
+        "results": 1,
+        "pending": 0,
+        "wins": 1
+      }
+    }
+  },
+  "utc": "2026-12-24T22:57:08.468040+00:00"
+}

@@ -29,3 +29,5 @@ python ui_layout.py
 ### 延伸阅读
 
 - 开源合集：https://github.com/gonglei007/GameDevMind
+
+[返回知识图谱 · UI](../../../../mds/2.技术能力/2.1.3.UI.md#延伸实践)

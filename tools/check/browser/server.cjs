@@ -4,6 +4,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const root = path.resolve(__dirname, '../../..');
 const publicRoots = ['nav','mds','code','images','overview','exports'];
+const problemGuide = '/docs/按遇到的问题查找.md';
 const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
   '.css':'text/css; charset=utf-8','.md':'text/plain; charset=utf-8',
   '.png':'image/png','.svg':'image/svg+xml','.jpg':'image/jpeg','.json':'application/json'};
@@ -13,7 +14,7 @@ const server = http.createServer(async (req,res) => {
     if (pathname === '/healthz') { res.end('gamedevmind-browser-regression'); return; }
     if (pathname === '/favicon.ico') { res.writeHead(204); res.end(); return; }
     if (!['GET','HEAD'].includes(req.method) ||
-        !/^\/(nav|mds|code|images|overview|exports)\//.test(pathname)) {
+        (pathname !== problemGuide && !/^\/(nav|mds|code|images|overview|exports)\//.test(pathname))) {
       res.writeHead(404); res.end(); return;
     }
     let file = path.resolve(root, '.' + pathname);
@@ -24,7 +25,8 @@ const server = http.createServer(async (req,res) => {
       file = await fs.stat(index).then(()=>index,()=>path.join(file,'README.md'));
     }
     const real = await fs.realpath(file);
-    if (!real.startsWith(root + path.sep) || !publicRoots.includes(path.relative(root,real).split(path.sep)[0])) {
+    if (!real.startsWith(root + path.sep) || (real !== path.join(root,problemGuide) &&
+        !publicRoots.includes(path.relative(root,real).split(path.sep)[0]))) {
       res.writeHead(403); res.end(); return;
     }
     res.setHeader('Content-Type', types[path.extname(real)] || 'application/octet-stream');

@@ -27,3 +27,5 @@ python3 anti_cheat.py
 ### 延伸阅读
 
 - 开源合集：https://github.com/gonglei007/GameDevMind
+
+[返回知识图谱 · 游戏安全](../../../../mds/6.运营能力/6.3.1.游戏安全.md#延伸实践)

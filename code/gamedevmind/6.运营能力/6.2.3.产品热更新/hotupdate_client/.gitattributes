@@ -1,0 +1,3 @@
+demo_cdn/config/game.json text eol=lf
+demo_cdn/lua/main.lua text eol=lf
+local_assets/config/game.json text eol=lf

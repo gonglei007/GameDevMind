@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雾港 · 守卫的视线</title>
+<link rel="stylesheet" href="guard.css">
+<main>
+  <header><div><small>雾港　/　北堤哨所</small><h1>守卫的视线</h1></div><button id="reset">重开</button></header>
+  <p>别让守卫击中你。每次操作推进一步，试着在他出手前拉帘或换行。</p>
+  <div class="layout">
+    <section aria-label="哨所">
+      <div class="bar"><b id="tick"></b><span id="status"></span></div>
+      <div id="grid" role="img"></div>
+      <p class="key">金色为守卫，青色为你。虚线内是你的活动区。点位标出守卫要接近的观察位。</p>
+      <div class="keys">
+        <button data-key="U">上移 ↑</button><button data-key="D">下移 ↓</button>
+        <button data-key="H">拉帘</button><button data-key="B">放箱</button>
+        <button data-key=".">等一步 →</button>
+      </div>
+    </section>
+    <aside>
+      <label>攻击前摇 <select id="delay"><option value="2">标准 · 2 步</option><option value="1">紧迫 · 1 步</option></select></label>
+      <dl>
+        <dt>守卫视线</dt><dd id="sense"></dd>
+        <dt>最后目击</dt><dd id="memory"></dd>
+        <dt>行为分支</dt><dd id="action"></dd>
+      </dl>
+      <p id="reason" role="status"></p>
+      <details><summary>复走实测输入</summary>
+        <select aria-label="选择实测路线" id="run"></select>
+        <button id="load">从头演练</button>
+        <button id="next" disabled>推进记录</button>
+        <p id="script"></p>
+      </details>
+    </aside>
+  </div>
+  <h2>最近六步</h2>
+  <ol id="trail"></ol>
+  <p class="key">方向键上、下换行，向右键等一步。改变前摇会重开。守卫每步只做一件事，命中后本局结束。</p>
+</main>
+<script src="guard.js"></script>
+</html>

@@ -1,0 +1,48 @@
+*{box-sizing:border-box}
+body{margin:0;background:#edf3ef;color:#123c48;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1080px;margin:auto;padding:24px}
+header,nav,.line,.labels,.legend{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1,h2,p{margin:0}
+h1{font-size:32px;letter-spacing:-1px}
+small{font-weight:700;color:#17695e}
+nav{display:grid;grid-template-columns:repeat(5,1fr);margin:16px 0}
+button{font:inherit;font-weight:600;min-height:44px;padding:6px 14px;border-radius:9px;border:1px solid #90aaa8;background:#fff;color:inherit;cursor:pointer}
+button:hover{background:#dcf1e7}
+button[aria-pressed=true],#play{background:#144655;color:#fff}
+:focus-visible{outline:3px solid #e55d2d;outline-offset:2px}
+.grid{display:grid;grid-template-columns:2.1fr 1fr;background:white;border-radius:16px;overflow:hidden}
+.scene{align-self:center;background:#103945}
+svg{width:100%;display:block}
+.legend{justify-content:center;gap:7%;padding:7px 0;font-size:14px;font-weight:600;color:#fff}
+.legend span:nth-child(2){color:#69ffe1}
+.legend span:last-child{color:#ff9684}
+aside{padding:20px;align-self:center}
+h2{margin-top:12px;font-size:16px}
+strong{font-size:46px;line-height:1.15;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+#note{margin:12px 0 8px;font-size:14px;color:#17695e}
+#hint{margin-bottom:16px}
+#worst{width:100%}
+.line{justify-content:start;margin:16px 0 4px}
+.line button{min-width:44px}
+#frame{margin-left:auto;font-variant-numeric:tabular-nums}
+input{width:100%;display:block;margin:0;height:40px;accent-color:#137062;cursor:pointer}
+.labels,.foot{font-size:14px}
+.foot{margin-top:18px;color:#486569}
+@media(max-width:820px){
+  main{padding:12px}
+  h1{font-size:23px}
+  .grid{grid-template-columns:1fr}
+  nav{grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+  nav button{grid-column:span 2;font-size:14px;padding:4px}
+  nav button:nth-last-child(-n+2){grid-column:span 3}
+  aside{padding:12px 14px}
+  h2{margin:3px 8px 3px 0;display:inline-block;font-size:14px}
+  #state{display:block}
+  strong{font-size:30px;letter-spacing:-1px}
+  #hint{font-size:14px;margin-bottom:9px}
+  #note{margin:4px 0}
+  .line{font-size:14px;margin-top:10px}
+  .labels,.legend{font-size:12px;gap:2px}
+  .legend{gap:20px}
+  .foot{font-size:13px}
+}

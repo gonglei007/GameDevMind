@@ -41,3 +41,5 @@ nc localhost 9000
 ### 延伸阅读
 
 - 开源合集：https://github.com/gonglei007/GameDevMind
+
+[返回知识图谱 · 服务端底层架构](../../../../mds/3.研发能力/3.2.1.服务端底层架构.md#延伸实践)

@@ -1,0 +1,44 @@
+*{box-sizing:border-box}
+body{margin:0;background:#eaf2ef;color:#123b46;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1008px;padding:20px 24px;margin:auto}
+h1,p{margin:0}
+h1{font-size:32px;letter-spacing:-1px}
+small{font-weight:700;color:#146659}
+header,nav,.controls,.metrics{display:flex;align-items:center;gap:8px}
+header{justify-content:space-between;margin-bottom:6px}
+button{min-height:44px;font:inherit;font-weight:600;cursor:pointer;background:white;color:inherit;border-radius:9px;border:1px solid #96b0b0;padding:6px 16px}
+button:hover{background:#dbf3ee}
+button[aria-pressed=true]{background:#124759;color:white;border-color:#124759}
+:focus-visible{outline:3px solid #df650e;outline-offset:2px}
+nav{margin:14px 0}
+nav button{flex:1;padding-inline:4px;white-space:nowrap}
+canvas{display:block;width:100%;height:auto;background:#153441;border-radius:14px 14px 0 0}
+.controls{background:#fff;padding:12px;border-radius:0 0 14px 14px;flex-wrap:wrap}
+.controls button:before{content:"＋ ";font-weight:600}
+.controls button[aria-pressed=true]:before{content:"✓ "}
+#config{margin-left:auto;font-size:14px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr) 2fr;gap:12px;margin:12px 0}
+.metrics div,label{display:flex;background:white;border-radius:10px;align-items:center;justify-content:space-around;font-size:14px;padding:7px 12px}
+strong{font-size:28px;font-variant-numeric:tabular-nums}
+#hit{color:#00745f}
+#miss{color:#ac390d}
+label{display:block}
+input{display:block;width:100%;margin:0;height:32px;accent-color:#116b64;cursor:pointer}
+#tip{border-left:4px solid #cb661c;padding:6px 12px;background:#fffaec}
+.foot{margin-top:12px;color:#425f65;font-size:14px}
+@media(max-width:800px){
+  main{padding:12px}
+  h1{font-size:23px}
+  nav{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+  nav button{grid-column:span 2;font-size:14px}
+  nav button:nth-child(3),nav button:nth-child(4){grid-column:span 3}
+  nav button:first-child,nav button:nth-child(2){grid-column:span 3}
+  .metrics{grid-template-columns:repeat(3,1fr);gap:6px}
+  .metrics div{flex-direction:column;padding:5px}
+  label{grid-column:1/-1;padding:5px 12px}
+  input{height:40px}
+  body,.controls button,#config{font-size:14px}
+  .controls{justify-content:center;padding:8px;gap:6px}
+  #config{margin:0;width:100%;text-align:center}
+  .foot{font-size:13px}
+}

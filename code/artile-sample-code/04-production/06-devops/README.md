@@ -33,3 +33,5 @@ python3 ci_pipeline.py
 ### 延伸阅读
 
 - 开源合集：https://github.com/gonglei007/GameDevMind
+
+[返回知识图谱 · DevOps](../../../../mds/4.生产能力/4.3.3.DevOps.md#延伸实践)

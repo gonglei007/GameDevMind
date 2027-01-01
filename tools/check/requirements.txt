@@ -1,2 +1,3 @@
 PyYAML>=6.0
 Pillow>=10.0.0
+markdown-it-py==4.2.0

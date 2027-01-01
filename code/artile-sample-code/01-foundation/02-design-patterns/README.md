@@ -21,3 +21,5 @@ g++ -std=c++17 singleton.cpp -o singleton && ./singleton
 # Python
 python3 observer.py
 ```
+
+[返回知识图谱 · 设计模式](../../../../mds/1.基础能力/1.2.1.设计模式.md#延伸实践)

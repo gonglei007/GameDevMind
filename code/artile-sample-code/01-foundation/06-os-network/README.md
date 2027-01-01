@@ -20,3 +20,5 @@ python -m unittest discover -s code/artile-sample-code/01-foundation/06-os-netwo
 ```
 
 Windows/Linux CI 执行真实 TCP/UDP 回环和错误报文测试；断言消息完全一致、重复/乱序不回退，线程异常与超时使运行失败。纯协议的部分写入/背压/分帧边界另由 net_demo 回归验证。
+
+[返回知识图谱 · 计算机网络](../../../../mds/1.基础能力/1.3.5.计算机网络.md#延伸实践)

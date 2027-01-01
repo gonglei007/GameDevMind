@@ -50,6 +50,7 @@ venv/
 
 # 压缩文件（如果不想提交）
 *.zip
+!/tools/check/archives/unity/*.zip
 *.rar
 *.7z
 

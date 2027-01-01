@@ -1,0 +1,48 @@
+*{box-sizing:border-box}
+body{margin:0;color:#132e44;background:#eaf2f3;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1024px;margin:auto;padding:24px}
+header,.rail,h2{display:flex;justify-content:space-between;align-items:center}
+small,a{font-size:13px;color:#146563;font-weight:700}
+small{letter-spacing:1px}
+h1{font-size:32px;margin:0 0 12px;letter-spacing:2px}
+button,input{cursor:pointer;accent-color:#087371;min-height:44px;min-width:0}
+button{font:inherit;font-size:15px;font-weight:600;color:inherit;background:#fff;border:1px solid #b9d1d5;border-radius:9px;padding:6px}
+button:hover{border-color:#0a6d6a}
+:focus-visible{outline:3px solid #ce5900;outline-offset:2px}
+button[aria-pressed=true],#play{background:#086965;color:white;border-color:transparent}
+button:disabled{cursor:auto;opacity:.55}
+nav,.keys,.pair,.metrics{display:grid;gap:8px;grid-template-columns:repeat(4,1fr)}
+.pair{grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+article{min-width:0;background:white;border-radius:12px;overflow:hidden}
+h2{margin:0;background:#15334a;color:#fff;font-size:16px;letter-spacing:1px;padding:9px 16px}
+h2:after{content:'主镜头';font-size:12px;color:#bde6ee}
+article+article h2:after{content:'同帧对照'}
+canvas{width:100%;height:auto;display:block}
+.metrics{grid-template-columns:1fr 1fr;padding:12px 16px;font-size:14px;color:#425c70;align-items:center;gap:6px 4px;font-variant-numeric:tabular-nums}
+.metrics div:nth-child(even),.count,.metrics div:last-child{text-align:right}
+.metrics div:nth-child(4),.metrics div:nth-child(6){text-align:left}
+.metrics div:nth-child(5){text-align:right}
+strong,b{color:#086965}
+strong{font-size:20px}
+.warn{color:#b13212}
+.bar{grid-column:span 2;height:5px;border-radius:3px;background:linear-gradient(to right,#16847d var(--pct),#f1c6b0 var(--pct))}
+.rail{gap:12px;margin-bottom:12px}
+.rail button{min-width:44px}
+#frame{flex:1;width:0}
+#play{min-width:68px}
+output{font-variant-numeric:tabular-nums}
+#note{padding:12px 16px;border-left:4px solid #cb7439;background:#fff8eb}
+footer{font-size:14px;color:#425c70}
+@media(max-width:720px){
+main{padding:12px}
+.pair{grid-template-columns:1fr;margin:10px 0;gap:10px}
+.metrics{font-size:13px;gap:2px;padding:6px 10px}
+h1{font-size:25px;margin-bottom:6px}
+h2{padding:5px 10px;font-size:14px}
+small,a{font-size:11px}
+.rail,nav,.keys{gap:4px}
+button{font-size:13px;padding:3px 1px}
+strong{font-size:16px}
+#play{min-width:48px}
+.keys{grid-template-columns:1fr 1fr}
+}

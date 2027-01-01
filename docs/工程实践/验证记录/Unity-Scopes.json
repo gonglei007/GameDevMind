@@ -1,0 +1,120 @@
+{
+  "run": "7cad0f2176914eb694d31547900e7f33",
+  "unity": "6000.7.0f1",
+  "graphics": "Direct3D11",
+  "trials": [
+    {
+      "first": "memory",
+      "second": "file",
+      "firstResult": "fire/flame",
+      "secondResult": "fire/flame",
+      "order": "left,right,guard,left,module",
+      "memoryReads": 2,
+      "fileReads": 2,
+      "rejected": 2,
+      "ignored": 3,
+      "errors": 0,
+      "releases": 3,
+      "isolated": true,
+      "replaced": true,
+      "invalidated": true,
+      "stopped": true,
+      "samples": [
+        {
+          "stage": "open",
+          "displayed": "fire/flame",
+          "listeners": 2,
+          "objects": 2,
+          "left": 1,
+          "right": 1,
+          "next": 0
+        },
+        {
+          "stage": "close",
+          "displayed": "",
+          "listeners": 1,
+          "objects": 1,
+          "left": 1,
+          "right": 2,
+          "next": 0
+        },
+        {
+          "stage": "replace",
+          "displayed": "fire/flame",
+          "listeners": 1,
+          "objects": 1,
+          "left": 1,
+          "right": 2,
+          "next": 1
+        },
+        {
+          "stage": "stop",
+          "displayed": "",
+          "listeners": 0,
+          "objects": 0,
+          "left": 1,
+          "right": 2,
+          "next": 1
+        }
+      ]
+    },
+    {
+      "first": "file",
+      "second": "memory",
+      "firstResult": "fire/flame",
+      "secondResult": "fire/flame",
+      "order": "left,right,guard,left,module",
+      "memoryReads": 2,
+      "fileReads": 2,
+      "rejected": 2,
+      "ignored": 3,
+      "errors": 1,
+      "releases": 3,
+      "isolated": true,
+      "replaced": true,
+      "invalidated": true,
+      "stopped": true,
+      "samples": [
+        {
+          "stage": "open",
+          "displayed": "fire/flame",
+          "listeners": 2,
+          "objects": 2,
+          "left": 1,
+          "right": 1,
+          "next": 0
+        },
+        {
+          "stage": "close",
+          "displayed": "",
+          "listeners": 1,
+          "objects": 1,
+          "left": 1,
+          "right": 2,
+          "next": 0
+        },
+        {
+          "stage": "replace",
+          "displayed": "fire/flame",
+          "listeners": 1,
+          "objects": 1,
+          "left": 1,
+          "right": 2,
+          "next": 1
+        },
+        {
+          "stage": "stop",
+          "displayed": "",
+          "listeners": 0,
+          "objects": 0,
+          "left": 1,
+          "right": 2,
+          "next": 1
+        }
+      ]
+    }
+  ],
+  "revision": "3bbbda9668a1ab2d7ac0aa769851d5afb8083b42",
+  "startedUtc": "2026-12-30T02:23:55.083528+00:00",
+  "finishedUtc": "2026-12-30T02:23:59.115861+00:00"
+}
