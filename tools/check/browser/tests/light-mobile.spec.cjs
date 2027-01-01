@@ -23,3 +23,30 @@ for(const width of [320,390]){
     }
   });
 }
+
+for(const width of [320,390]){
+  test('drag sunlight, reset and check the original tower at '+width,async({page},info)=>{
+    await page.setViewportSize({width,height:820});
+    await page.goto('/code/gamedevmind/2.技术能力/2.1.1.图形与渲染/harbor_light/shade.html');
+    await screenshot(page,info,'shade-'+width,page.locator('main'));
+    const box=await page.locator('#sunHandle').boundingBox();
+    const x=box.x+box.width/2,y=box.y+box.height/2;
+    const cdp=await page.context().newCDPSession(page);
+    const touch=(type,dy=0)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y:y+dy}]});
+    await touch('touchStart');
+    await touch('touchMove',42);
+    await touch('touchEnd');
+    await expect.poll(async()=>Number(await page.locator('#angle').inputValue())).toBeGreaterThan(60);
+    await page.tap('#reset');
+    await expect(page.locator('#angleText')).toHaveText('46.8°');
+    await page.tap('#adjust');
+    await expect(page.locator('#verdict')).toContainText('投影保留');
+    await page.tap('#excess');
+    await expect(page.locator('#verdict')).toContainText('投影丢失');
+    await page.tap('a[href$="=band"]');
+    await expect(page.locator('#rgbA')).toHaveText('109, 44, 39');
+    await page.tap('a[href="shade.html"]');
+    await expect(page.locator('#angleText')).toHaveText('46.8°');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+  });
+}

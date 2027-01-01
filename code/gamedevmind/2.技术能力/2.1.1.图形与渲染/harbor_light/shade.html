@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同色地砖，明暗为何不同？ · 雾港光照实验</title>
+<link rel="stylesheet" href="shade.css">
+<main>
+  <header><div><small>雾港　/　灯塔下的地砖</small><h1>同色地砖，明暗为何不同？</h1></div><button id="reset">复位</button></header>
+  <p>先拖太阳，看光照角度。再挡住太阳，看看哪一项消失了。下面的图都是算例，蓝色链接打开 Unity 原图。</p>
+  <div class="pair">
+    <section>
+      <h2>01　光从哪里来</h2>
+      <div id="sky"><div id="anglePlot" role="img"></div><span id="sunHandle" aria-hidden="true"></span></div>
+      <label for="angle">法线与光向夹角 <b id="angleText"></b></label>
+      <input id="angle" type="range" min="0" max="90" step="0.1">
+      <nav aria-label="受光条件">
+        <button id="clear">看见太阳</button><button id="blocked">挡住太阳</button><button id="ground">原光向</button>
+      </nav>
+      <p id="formula" class="answer" role="status"></p>
+    </section>
+    <section>
+      <h2>02　红通道怎么变成 255</h2>
+      <div id="curve" role="img"></div>
+      <p class="key">圆点追踪红通道。两块色样分别显示截断、映射后再编码的 RGB。</p>
+      <p id="output"></p>
+      <b>Unity 原图 · 固定光向</b>
+      <nav><a href="index.html?probe=shadow">塔影内</a><a href="index.html?probe=tile">亮地砖</a><a href="index.html?probe=window">灯室高光</a></nav>
+    </section>
+  </div>
+  <h2 id="bias">03　为什么没有挡板也会出现暗纹？</h2>
+  <p>换到太阳视角。黑线是一小段斜面，黑点是正在着色的位置，红点是阴影图取样中心对应的表面。向上越过绿色虚线就会被判为遮挡。横纵轴分别缩放，请读数值判断坡度。</p>
+  <div class="pair">
+    <section>
+      <div id="height" role="img"></div>
+      <label for="offset">取样偏移 · 占纹素对角线 <b id="offsetText"></b></label>
+      <input id="offset" type="range" min="-49" max="49" value="45">
+      <p id="stripTitle">同一斜面上连续四个纹素的明暗示意</p>
+      <div id="strip"><span id="marker" aria-hidden="true"></span></div>
+      <p class="key">白线是当前点。暗段表示误遮挡。加大偏移后，真阴影还能留下吗？</p>
+    </section>
+    <section>
+      <nav aria-label="阴影比较"><button id="fixed">固定偏移</button><button id="adjust">按朝向调整</button><button id="excess">偏移过大</button></nav>
+      <p id="verdict" class="answer" role="status"></p>
+      <label for="slope">斜面法线与光向夹角 <b id="slopeText"></b></label>
+      <input id="slope" type="range" min="0" max="88" value="80">
+      <label for="amount">比较偏移 <b id="amountText"></b></label>
+      <input id="amount" type="range" min="0" max="150" value="35">
+      <label for="span">太阳视图宽度 <b id="spanText"></b></label>
+      <input id="span" type="range" min="7" max="56" value="28">
+      <label for="resolution">阴影图边长
+        <select id="resolution"><option>512</option><option>1024</option><option selected>2048</option><option>4096</option></select>
+      </label>
+      <p id="pitch"></p>
+      <nav><a href="index.html?probe=band">红带条纹</a><a href="index.html?probe=foot">塔影复核</a><a href="index.html?probe=edge">主画面减半</a></nav>
+    </section>
+  </div>
+  <footer><a href="https://github.com/gonglei007/GameDevMind/blob/main/mds/2.技术能力/2.1.1.图形与渲染.md#同色地砖明暗为何不同">回到推导</a><a href="index.html">七张 Unity 原图</a></footer>
+</main>
+<script src="shading.js"></script>
+<script src="diagrams.js"></script>
+<script src="shade.js"></script>
+</html>
