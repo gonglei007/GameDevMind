@@ -546,6 +546,27 @@ class EngineeringRouteTests(TestCase):
             self.assertIn((guide, "从创意到迭代验证"), self.destinations(self.root / page))
         self.assertIn((guide, ""), self.destinations(self.root / "mds/3.研发能力/3.3.业务层功能.md"))
 
+    def test_bridge_lifecycle_lab(self):
+        lab = self.root / "code/gamedevmind/5.管理能力/5.3.6.项目管理综合/lifecycle_replay"
+        article = self.root / "mds/5.管理能力/5.3.6.项目管理综合.md"
+        guide = self.root / "docs/工程专题/游戏产品全生命周期管理.md"
+        for page in (article, guide, lab / "README.md", self.root / "mds/5.管理能力/5.3.1.项目里程.md",
+                     self.root / "mds/6.运营能力/6.2.7.LiveOps.md"):
+            self.assertIn("https://gonglei007.github.io/GameDevMind/code/gamedevmind/5.管理能力/5.3.6.项目管理综合/lifecycle_replay/bridge.html", page.read_text(encoding="utf-8"))
+        for page, names in ((article, ("pairs", "capacity")), (guide, ("early", "late"))):
+            for name in names:
+                self.assertIn(f"/bridge-{name}.svg)", page.read_text(encoding="utf-8"))
+            self.assertIn((lab / "README.md", ""), self.destinations(page))
+        links = self.destinations(lab / "README.md")
+        self.assertIn((article, "从两天原型到三关承诺"), links)
+        self.assertIn((guide, "重放双人修桥的七次决策"), links)
+        for name in ("bridge_replay.py", "bridge-replay.json", "check_bridge.cjs"):
+            self.assertIn((lab / name, ""), links)
+        for page, _ in self.destinations(guide):
+            if page.parent.parent == self.root / "mds":
+                self.assertIn("[游戏产品全生命周期管理](../../docs/工程专题/游戏产品全生命周期管理.md)",
+                              page.read_text(encoding="utf-8"), page.name)
+
     def test_product_lifecycle_round_trip(self):
         guide = self.root / "docs/工程专题/游戏产品全生命周期管理.md"
         steps = self.destinations(guide)
