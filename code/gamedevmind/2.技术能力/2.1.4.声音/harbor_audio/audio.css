@@ -1,0 +1,41 @@
+* {box-sizing:border-box}
+body {margin:0;color:#123848;background:#f4f6f1;font:1rem/1.65 system-ui,sans-serif}
+main {width:min(100% - 2rem,58rem);margin:auto;padding-block:1rem 4rem}
+a {color:#05645f;text-underline-offset:4px}
+header,#stages {display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+header {justify-content:space-between}
+h1 {font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:0}
+h2 {font-size:1.25rem;margin:0 0 .75rem}
+p {margin:.6rem 0 1rem}
+section {padding:1rem 0 1.4rem;border-top:1px solid #acc4c4;scroll-margin-top:1rem}
+button {font:inherit;background:white;color:#144453;border:1px solid #739696;padding:.38rem .8rem;border-radius:.55rem;min-height:44px;cursor:pointer}
+button[aria-pressed=true],#play {background:#126866;color:white}
+button:disabled {opacity:.6;cursor:default}
+:focus-visible {outline:3px solid #b34d16;outline-offset:3px}
+.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.7rem;align-items:start}
+#stages {margin-bottom:.9rem}
+#map {touch-action:none;cursor:crosshair;user-select:none}
+/* Keep touchstart and touchend on the same element as the SVG is redrawn. */
+#map svg {pointer-events:none}
+svg {display:block;width:100%}
+.fine,#match {font-size:.92rem;color:#3e6069}
+label {display:block}
+output {float:right;font-variant-numeric:tabular-nums;font-weight:650}
+input {accent-color:#126866;vertical-align:middle}
+input[type=range] {width:100%;height:32px;margin:0;cursor:pointer}
+input[type=checkbox] {width:1.2rem;height:1.2rem}
+#math,#pair {border-left:4px solid #d49529;background:#fff7df;padding:.65rem .8rem;margin:.7rem 0}
+#meters div {display:flex;align-items:center;gap:.6rem;margin-top:.5rem;font-variant-numeric:tabular-nums}
+#meters span {flex:1;background:#cfdedd}
+#meters b {display:block;height:.75rem;background:#007975}
+#records {overflow:auto}
+table {border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td {padding:.38rem .2rem;border-bottom:1px solid #b2c8c5;text-align:right}
+th:first-child {text-align:left}
+.selected {background:#ffe5a4}
+@media(max-width:43rem){
+  .grid {grid-template-columns:minmax(0,1fr);gap:0}
+  main {width:min(100% - 1.5rem,29rem)}
+  table {font-size:.88rem}
+  #caseB {margin-top:.4rem}
+}
