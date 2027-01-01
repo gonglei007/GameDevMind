@@ -8,6 +8,7 @@ let fuel, pending, phase, submissions;
 
 function reset() {
   fuel = Number(start.value);
+  byId('lab').href = 'targets.html?fuel=' + fuel;
   tower.src = unlit;
   phase = 'ready';
   pending = null;
@@ -72,4 +73,6 @@ dialog.onclose = () => { if (phase === 'ready') light.focus(); };
 byId('accept').onclick = () => { dialog.close(); send(true); };
 lookup.onclick = () => { if (phase === 'unknown') receive(pending); };
 again.onclick = () => { reset(); sail.focus(); };
+const initialFuel = new URLSearchParams(location.search).get('fuel');
+if (['2','3','4'].includes(initialFuel)) start.value = initialFuel;
 reset();

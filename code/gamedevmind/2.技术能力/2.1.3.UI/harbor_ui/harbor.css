@@ -19,6 +19,7 @@ body {
 main { width: min(61rem, 100%); min-width: 0; }
 header, footer, .meter, label { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
 header, footer { justify-content: space-between; padding: 1rem 0; color: var(--mist); }
+footer a { color: var(--gold); padding: .6rem 0; }
 header span:first-child { color: var(--gold); font: bold 1.2rem serif; }
 .voyage, dialog { border: 1px solid #41616a; background: #102c38; border-radius: 1rem; }
 .voyage { display: grid; grid-template-columns: 46% minmax(0,1fr); }

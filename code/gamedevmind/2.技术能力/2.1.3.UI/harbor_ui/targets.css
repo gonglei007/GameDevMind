@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+body{margin:0;background:#ecf3f0;color:#143746;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:18px}
+header,.row,label,nav{display:flex;align-items:center;gap:6px}
+header,.row,label{justify-content:space-between}
+nav{gap:22px}
+h1{font-size:clamp(21px,4vw,32px);margin:10px 0 0}
+h2{font-size:clamp(17px,3vw,21px);margin:0 0 13px}
+h3{font-size:16px;margin:10px 0 5px}
+p{margin:6px 0 10px}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:24px}
+.grid{row-gap:6px}
+#layout .grid>div:nth-child(2){grid-row:1/3;grid-column:2}
+#math{background:#e5f3ef;padding:9px 12px;border-radius:10px}
+.grid>div{min-width:0}
+section{background:white;padding:18px;border:1px solid #ccddd9;border-radius:18px;margin:10px 0 18px}
+a{color:#006961;font-weight:650;text-underline-offset:4px;display:block;padding:9px 0}
+button{border:1px solid #abc6c1;min-height:44px;background:#f7fbfa;padding:4px 10px;cursor:pointer;color:#133747;border-radius:9px;font:600 15px system-ui,sans-serif;white-space:nowrap}
+.row button{flex:1}
+button:hover{border-color:#007268}
+button[aria-pressed=true]{background:#006961;color:white}
+:focus-visible{outline:3px solid #b34b0b;outline-offset:2px}
+.diagram{position:relative}
+svg{display:block;width:100%;height:auto}
+#handle{transform:translate(-50%,-50%);position:absolute;border-radius:50%;cursor:ew-resize;touch-action:none;width:44px;height:44px;top:50.87%}
+#handle:hover,#handle:active{border:2px dotted #ffc962}
+#answer,#calc{padding:9px 12px;background:#fff5de;border-left:4px solid #eab043;margin:10px 0}
+input{accent-color:#006961}
+input[type=range]{width:100%;height:38px;min-width:0;margin:0}
+input[type=checkbox]{width:22px;height:22px;margin:0}
+label{flex-wrap:wrap;gap:0;min-height:44px;cursor:pointer}
+output{color:#006961;font-weight:650}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:14px}
+td,th{padding:5px 1px;border-bottom:1px solid #d2e0dd}
+tr.selected{background:#d7f4e9;font-weight:bold}
+.fine,footer{font-size:14px;color:#476466}
+.row{margin-bottom:10px}
+@media(max-width:760px){#layout .grid>div:nth-child(2){grid-row:auto;grid-column:auto}main{max-width:530px;padding:10px}.grid{grid-template-columns:100%;gap:8px}section{padding:10px}button{font-size:14px;padding:3px 6px}body{font-size:15px}.row{gap:4px}nav{gap:10px;font-size:13px}table{font-size:13px}}

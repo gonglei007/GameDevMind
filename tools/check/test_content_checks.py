@@ -381,6 +381,19 @@ class EngineeringRouteTests(TestCase):
                     self.assertIn(f"[{name}](../../docs/工程专题/{filename})",
                                   topic.read_text(encoding="utf-8"), topic.name)
 
+    def test_target_lab_links(self):
+        lab = self.root / "code/gamedevmind/2.技术能力/2.1.3.UI/harbor_ui"
+        article = self.root / "mds/2.技术能力/2.1.3.UI.md"
+        guide = self.root / "docs/工程专题/游戏UI设计与用户体验.md"
+        for page in (article, guide, lab / "README.md", self.root / "mds/3.研发能力/3.1.6.UI系统.md",
+                     self.root / "mds/6.运营能力/6.2.4.产品本地化.md"):
+            self.assertIn("https://gonglei007.github.io/GameDevMind/code/gamedevmind/2.技术能力/2.1.3.UI/harbor_ui/targets.html", page.read_text(encoding="utf-8"))
+        for diagram in ("route-wide", "route-narrow", "route-layer"):
+            self.assertIn(f"/{diagram}.svg)", article.read_text(encoding="utf-8"))
+        self.assertIn((article, "两枚按钮什么时候改成上下排"), self.destinations(lab / "README.md"))
+        for page in (guide, article):
+            self.assertIn((lab / "README.md", ""), self.destinations(page))
+
     def test_harbor_ui_round_trip(self):
         guide = self.root / "docs/工程专题/游戏UI设计与用户体验.md"
         steps = self.destinations(guide)
