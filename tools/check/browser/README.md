@@ -32,6 +32,8 @@ npm run test:readme
 
 [复测防波堤碰撞](../../../docs/工程专题/游戏物理与碰撞系统.md#复测防波堤碰撞)随导航检查运行。用 `npm run test:local -- impact` 比较 47 条 Unity 采样与网页读数、球心坐标，复查参数隔离、记录缺失、键盘与触控。
 
+[寻路图解与复现](../../../code/gamedevmind/3.研发能力/3.3.4.游戏AI系统/harbor_guard/README.md)也随 `npm run test:local -- guard` 运行。核对三幅图、最短步数与最低费用、原始移动记录、进度回看、手机改图和断路恢复。
+
 [复测雾港守卫](../../../docs/工程专题/游戏AI设计与行为实现.md#复测雾港守卫)随导航检查运行。用 `npm run test:local -- guard` 逐步比较 9 组 Unity 记录和网页动作，检查遮挡、换行、前摇与手机触控。
 
 [潮门关卡](../../../docs/工程专题/游戏关卡设计与场景体验.md#复测潮门关卡)随导航检查运行。用 `npm run test:local -- tide` 核对携灯返港、绕行、闸宽编辑、撤销和窄屏触控。
