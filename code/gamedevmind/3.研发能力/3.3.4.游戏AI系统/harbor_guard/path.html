@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两步近路，为什么走四步？ · 雾港寻路实验</title>
+<link rel="stylesheet" href="path.css">
+<main>
+  <header><div><small>雾港　/　北堤哨所　　寻路实验</small><h1>两步近路，为什么走四步？</h1></div>
+    <button id="reset">复位</button></header>
+  <p>从「起」走到「终」。上下左右走一格花 1，进入泥地按标价付费。先猜猜，泥地降到多少才值得直穿？</p>
+  <section aria-label="地图预设" class="row" id="presets">
+    <button id="wet">泥地</button><button id="flat">平地</button><button id="box">放箱</button><button id="shut">断路</button>
+  </section>
+  <div class="layout">
+    <section class="paper">
+      <div class="row"><strong id="mode"></strong><select id="pick" aria-label="切换算法"><option value="bfs">BFS 步数</option><option value="cost">Dijkstra g</option><option value="star">A* g + h</option></select>
+        <select id="brush" aria-label="点格操作"><option value="walls">点格放箱或移箱</option><option value="start">移动起点</option><option value="goal">移动终点</option></select>
+      </div>
+      <div id="board"><div id="plan" aria-hidden="true"></div><div id="tiles" role="group" aria-label="编辑地图"></div></div>
+      <div id="charge">
+      <label class="row" for="price">进入泥地 (4,2) <b id="fee"></b></label>
+      <input id="price" type="range" min="1" max="9" value="5">
+      <p class="key" id="tip"></p>
+      </div>
+      <div class="key">虚线待选　▼ 下一格　橙圈当前格<br>绿线连到当前格，抵达后才是全程。</div>
+      <label class="row" for="step">取出次序 <b id="progress"></b></label>
+      <div class="row">
+        <button id="back" aria-label="上一步">−</button><input id="step" type="range" min="0" value="0"><button id="next" aria-label="下一步">＋</button>
+        <button id="end">到底</button>
+      </div>
+      <p id="why" role="status"></p>
+    </section>
+    <section class="paper" id="summary">
+      <h2>同图跑到底</h2>
+      <div class="compare" id="head"><span>选算法</span><span>步数</span><span>代价</span><span>取出</span></div>
+      <div id="methods"></div>
+      <p id="lesson"></p>
+      <h2>读一次队列</h2>
+      <p>点「泥地」，把取出次序调到 1。看上邻居和右邻居的数字。BFS 比步数，Dijkstra 比已付代价 g，A* 再加到终点的行列距离 h。数字相同就先取最早入队的格子。</p>
+      <h2>Unity 原始对照</h2>
+      <p>固定从 (3,2) 去 (5,2)，每步代价为 1。点击查看第 2 步。自定义地图只在此页计算。</p>
+      <div class="row"><a href="index.html?route=normal">平地 → (4,2)</a><a href="index.html?route=detour">放箱 ↑ (3,1)</a></div>
+    </section>
+  </div>
+  <footer><a href="https://github.com/gonglei007/GameDevMind/blob/main/mds/3.研发能力/3.3.4.游戏AI系统.md#导航与寻路">回到推导</a>
+    <a href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/Unity游戏AI寻路与目标恢复实测.md">看 NavMesh 绕障轨迹</a></footer>
+</main>
+<script src="search.js"></script>
+<script src="map.js"></script>
+<script src="path.js"></script>
+</html>

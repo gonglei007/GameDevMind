@@ -261,6 +261,17 @@ class EngineeringRouteTests(TestCase):
             self.assertIn((guide, "从目击到出手"), self.destinations(self.root / page))
         self.assertIn((guide, ""), self.destinations(self.root / "mds/3.研发能力/3.3.业务层功能.md"))
 
+    def test_path_lab_round_trip(self):
+        lab = self.root / "code/gamedevmind/3.研发能力/3.3.4.游戏AI系统/harbor_guard"
+        article = self.root / "mds/3.研发能力/3.3.4.游戏AI系统.md"
+        guide = self.root / "docs/工程专题/游戏AI设计与行为实现.md"
+        for page in (article, guide, lab / "README.md", self.root / "cases/weighted-detour.md"):
+            self.assertIn("https://gonglei007.github.io/GameDevMind/code/gamedevmind/3.研发能力/3.3.4.游戏AI系统/harbor_guard/path.html", page.read_text(encoding="utf-8"))
+        for mode in ("bfs", "cost", "star"):
+            self.assertIn(f"/route-{mode}.svg)", article.read_text(encoding="utf-8"))
+        self.assertIn((article, "导航与寻路"), self.destinations(lab / "README.md"))
+        self.assertIn((lab / "README.md", ""), self.destinations(guide))
+
     def test_harbor_level_round_trip(self):
         guide = self.root / "docs/工程专题/游戏关卡设计与场景体验.md"
         steps = self.destinations(guide)

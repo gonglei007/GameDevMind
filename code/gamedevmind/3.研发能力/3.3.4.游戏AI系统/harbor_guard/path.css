@@ -1,0 +1,43 @@
+*{box-sizing:border-box}
+body{margin:0;background:#edf3ee;color:#183f41;font:16px/1.6 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:clamp(10px,3vw,32px)}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(20px,4vw,32px);line-height:1.3}
+h2{font-size:18px;margin-top:16px}
+p{margin:10px 0}
+.key,small,#head{font-size:14px;color:#486160}
+button,select,a{border:1px solid #95b1a7;background:#fff;color:#185c56;font:inherit;padding:6px 10px;min-height:44px;border-radius:9px;cursor:pointer;flex-shrink:0}
+a{display:inline-flex;align-items:center;font-size:14px;text-underline-offset:4px}
+button:hover,a:hover{background:#ecf6ef}
+button:disabled{opacity:.48;cursor:default}
+button[aria-pressed=true]{background:#125952;color:white;border-color:#125952}
+:focus-visible{outline:3px solid #ac3e15;outline-offset:2px}
+#presets{justify-content:flex-start;margin:14px 0}
+.layout{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}
+.paper{background:white;border:1px solid #d4e0d7;border-radius:16px;padding:clamp(10px,2vw,20px);min-width:0}
+#board{position:relative;margin:12px 0}
+svg{display:block;width:100%}
+#tiles{position:absolute;inset:5.738% 0.24% 0.82% 3.606%;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,1fr)}
+#tiles button{min-height:0;border:none;background:transparent;outline-offset:-4px}
+#tiles button:hover{background:#11534a16}
+label{font-weight:bold;margin-top:10px}
+#price+ p{margin:0}
+input{accent-color:#146c64;min-width:0;width:100%;margin:0;height:38px;cursor:pointer}
+#back,#next{width:44px}
+#why{background:#f2f5ec;padding:10px 12px;border-radius:10px;margin-bottom:0;min-height:5em}
+.compare{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;width:100%;text-align:center;padding:8px;margin-top:6px;align-items:center}
+.compare span:first-child{text-align:left}
+#lesson{min-height:3.2em}
+footer{margin:20px 0;flex-wrap:wrap}
+@media(max-width:760px){.layout{grid-template-columns:1fr}main{max-width:550px}.row a,select{font-size:14px;padding:6px}body{font-size:15px}}
+#pick{display:none}
+#charge{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;margin-bottom:6px}
+#charge label{margin:0}
+#tip{grid-column:span 2}
+#board{margin:8px 0 2px}
+#summary h2:first-child{margin:0}
+@media(max-width:760px){
+  #pick{display:block;min-width:0}
+  #mode{display:none}
+}

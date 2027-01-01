@@ -136,4 +136,12 @@ fetch('encounters.json').then(r=>r.json()).then(({runs})=>{
   $('load').disabled=false;
   $('run').onchange=$('load').onclick=()=>reset(runs[$('run').selectedIndex]);
   $('next').onclick=()=>advance(recording.keys[s.tick]);
+  const route = new URLSearchParams(location.search).get('route');
+  if (['normal','detour'].includes(route)) {
+    $('run').value=route;
+    $('run').closest('details').open=true;
+    $('load').click();
+    $('next').click();
+    $('next').click();
+  }
 }).catch(()=>{$('script').textContent='记录加载失败，请通过 HTTP 打开。';});
