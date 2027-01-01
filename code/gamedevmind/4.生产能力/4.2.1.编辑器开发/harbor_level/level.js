@@ -97,6 +97,8 @@ async function start() {
 
   function launch(config) {
     active = config;
+    $('review').href='margin.html';
+    $('review').textContent='看航迹余量与闸口剖面 →';
     position = origin;
     path = [];
     visited = new Set([origin]);
@@ -130,6 +132,12 @@ async function start() {
     document.querySelector('details').open = false;
     $('reset').focus();
   };
-  lesson(0);
+  const replay=Tide.query({grid,radius,profiles},new URLSearchParams(location.search));
+  if(replay){
+    launch({...profiles.find(p=>p.id===replay.profile),limit:replay.budget,id:-1,name:'航迹回放'});
+    for(const key of Tide.tracks[replay.track].slice(0,replay.step))move(key);
+    $('review').href='margin.html?'+Tide.encode(replay);
+    $('review').textContent='回看带入的航迹 →';
+  }else lesson(0);
 }
 start().catch(()=>{ $('message').textContent = '航道未载入，请通过 HTTP 打开演练。'; });

@@ -80,3 +80,71 @@ test('south loop overshoots the fork and exceeds allowance', async ({page})=>{
   await expect(page.locator('#task')).toHaveText('步数用尽');
   await expect(page.locator('#remaining')).toHaveText('余 0 步');
 });
+
+const margin=url.replace('index.html','margin.html');
+test('review at the junction, then play the exact 11 remaining moves',async({page},info)=>{
+  require(require('node:path').join(require('../helpers.cjs').root,url,'../check_margin.cjs'))();
+  const at=id=>page.locator('#'+id);
+  await at('review').click();
+  await expect(at('reading')).toContainText('Unity 留档 open');
+  await expect(at('result')).toContainText('刚好够');
+  await screenshot(page,info,'margin',page.locator('main'));
+  await at('step').press('ArrowRight');
+  await expect(at('tip')).toContainText('2 条最短取灯路线');
+  await expect(at('tip')).toContainText('已经来不及');
+  await expect(at('result')).toContainText('差 2 步');
+  await at('prev').click();
+  await at('resume').click();
+  await expect(at('remaining')).toHaveText('余 11 步');
+  await walk(page,'LLUURRRDDRR');
+  await expect(at('task')).toHaveText('已携灯回港');
+  await at('review').click();
+  await expect(at('step')).toHaveValue('5');
+  await at('south').click();
+  await expect(at('step')).toHaveValue('9');
+  await expect(at('result')).toContainText('差 4 步');
+  await at('resume').click();
+  await expect(at('remaining')).toHaveText('余 7 步');
+  await walk(page,'LLUURRR');
+  await expect(at('task')).toHaveText('步数用尽');
+  await at('review').click();
+  await at('budget').fill('20');
+  await expect(at('result')).toContainText('刚好够');
+  await at('resume').click();
+  await walk(page,'LLUUDDRRRRR');
+  await expect(at('task')).toHaveText('已携灯回港');
+});
+
+test('curtain, geometry and budget are independent',async({page})=>{
+  await page.goto(margin);
+  const at=id=>page.locator('#'+id);
+  await at('east').click();
+  await expect(at('instructions')).toContainText('→ → → ↓ ↓ → →');
+  await at('curtain').press('Space');
+  await expect(at('reading')).toContainText('screen · 能过闸，看不见灯，开局最少 12');
+  await at('narrow').click();
+  await expect(at('reading')).toContainText('both · 不能过闸，看不见灯');
+  await expect(at('fork')).toBeDisabled();
+  await expect(at('resume')).not.toHaveAttribute('href',/.+/);
+  await at('preset-narrow').click();
+  await expect(at('reading')).toContainText('narrow · 不能过闸，看得见灯，开局最少 18');
+  await at('budget').fill('18');
+  await expect(at('result')).toContainText('刚好够');
+  await at('resume').click();
+  await walk(page,'RUULLLRRRDDRR');
+  await expect(at('task')).toHaveText('已携灯回港');
+  await page.goto(url+'?profile=narrow&track=south&step=13&budget=18');
+  await expect(at('remaining')).toHaveText('余 16 步');
+  await expect(at('active')).toContainText('初航');
+});
+
+test('a mismatched Unity capture cannot label a model as measured',async({page})=>{
+  await page.route('**/results.csv',async route=>{
+    const response=await route.fetch();
+    await route.fulfill({response,body:(await response.text()).replace('open,1,1,12','open,1,1,18')});
+  });
+  await page.goto(margin);
+  await expect(page.locator('#reading')).toContainText('仅作推演');
+  await page.locator('#preset-both').click();
+  await expect(page.locator('#reading')).not.toContainText('Unity 留档');
+});
