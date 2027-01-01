@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>还来得及回头吗 · 潮门关卡实验</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="margin.css">
+<main>
+<header><a href="https://github.com/gonglei007/GameDevMind/blob/main/mds/3.研发能力/3.1.2.客户端3D场景开发.md#最晚在哪一格提醒玩家回头">← 回到关卡图解</a><button id="reset">恢复初始值</button></header>
+<h1>再往东一格，还来得及吗？</h1>
+<p>先取北岸的灯，再带灯进港。沿主航道走到南岸汇合点，试着把航迹往前拨一步。</p>
+<p id="loading" role="alert">正在载入地图…</p>
+<div id="lab" hidden>
+<section>
+<h2>01　回放一艘空船</h2>
+<div class="grid"><div>
+<div id="map" role="img"></div>
+<div class="motion">
+<button id="prev" aria-label="退一步">−</button>
+<label for="step">航迹 <output id="progress"></output><input id="step" type="range" min="0" value="5"></label>
+<button id="next" aria-label="走一步">＋</button>
+</div>
+<p id="result" aria-live="polite"></p>
+</div><div>
+<div class="row"><button id="main">主航道</button><button id="south">南岸支路</button></div>
+<p class="note">切换路线会回到同一汇合点。拖动航迹或用方向键逐步回看，撞墙不扣步。</p>
+<label for="budget">总预算 <output id="limit"></output></label>
+<input type="range" min="12" max="22" id="budget">
+<div class="row"><button id="wide">宽闸 0.90 米</button><button id="narrow">窄闸 0.60 米</button></div>
+<label class="check"><input type="checkbox" id="curtain"> 岔口挂帆布</label>
+<p id="tip"></p>
+<a id="resume" class="action">从这一步接着玩 →</a>
+<p class="note">带入已走的空船路线。若开局就无解，先调高预算。<a href="index.html">也可以从头试玩</a>。</p>
+</div></div>
+</section>
+<section id="routes"><h2>02　拿到灯以后走哪边</h2>
+<div class="grid"><div id="returnMap" role="img"></div><div>
+<p id="ways"></p>
+<div class="row"><button id="fork">向南过闸</button><button id="east">沿北岸走</button></div>
+<p id="instructions"></p>
+<p class="note">这里从灯位单独起算。两张图上的绿线分别表示去取灯和带灯回港。</p>
+</div></div></section>
+<section id="gate"><h2>03　看得见就过得去吗</h2>
+<div class="grid"><div id="section" role="img"></div><div>
+<p>金点是从岔口射向灯的视线，圆是船的碰撞代理。选一组几何条件，观察上方航道和返程怎样变化。预算保留。</p>
+<div class="row" id="presets"></div>
+<p id="reading" role="status"></p>
+<p class="note">Unity 2022.3.62f3 留档只有通行、单条视线和开局最短步数。航迹余量、提醒位置与路线数量均由网页计算。</p>
+<a href="results.csv">原始 CSV</a> · <a href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏关卡设计与场景体验.md#复测潮门关卡">采集条件</a> · <a href="#lab">回到航迹 ↑</a>
+</div></div></section>
+</div></main>
+<script src="margin-model.js"></script>
+<script src="margin-art.js"></script>
+<script src="margin.js"></script>
+</html>

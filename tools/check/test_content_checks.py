@@ -333,6 +333,19 @@ class EngineeringRouteTests(TestCase):
         self.assertIn((article, "导航与寻路"), self.destinations(lab / "README.md"))
         self.assertIn((lab / "README.md", ""), self.destinations(guide))
 
+    def test_tide_margin_lab(self):
+        lab = self.root / "code/gamedevmind/4.生产能力/4.2.1.编辑器开发/harbor_level"
+        article = self.root / "mds/3.研发能力/3.1.2.客户端3D场景开发.md"
+        guide = self.root / "docs/工程专题/游戏关卡设计与场景体验.md"
+        for page in (article, guide, lab / "README.md", self.root / "mds/1.基础能力/1.3.1.数学.md",
+                     self.root / "mds/4.生产能力/4.2.1.编辑器开发.md"):
+            self.assertIn("https://gonglei007.github.io/GameDevMind/code/gamedevmind/4.生产能力/4.2.1.编辑器开发/harbor_level/margin.html", page.read_text(encoding="utf-8"))
+        for page, names in ((article, ("main", "choice", "south")), (guide, ("narrow", "screen"))):
+            for name in names:
+                self.assertIn(f"/margin-{name}.svg)", page.read_text(encoding="utf-8"))
+            self.assertIn((lab / "README.md", ""), self.destinations(page))
+        self.assertIn((article, "最晚在哪一格提醒玩家回头"), self.destinations(lab / "README.md"))
+
     def test_harbor_level_round_trip(self):
         guide = self.root / "docs/工程专题/游戏关卡设计与场景体验.md"
         steps = self.destinations(guide)
