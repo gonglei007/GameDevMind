@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>塔钟为什么变轻了 · 雾港声音实验</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="audio.css">
+<main>
+<header><a href="https://github.com/gonglei007/GameDevMind/blob/main/mds/2.技术能力/2.1.4.声音.md#右声道减半就能断定船走远了吗">← 回到声音正文</a><button id="reset">恢复初始值</button></header>
+<h1>塔钟为什么变轻了？</h1>
+<p>试着把金点从船的右侧拖到左侧。再让船转半圈，哪一边的表头会亮起来？</p>
+<section id="harbor">
+<h2>01　谁在动，谁在听</h2>
+<div id="stages" role="group" aria-label="还原 Unity 条件"></div>
+<div class="grid"><div>
+<div id="map" role="img"></div>
+<div id="meters" aria-live="polite"></div>
+<p id="match"></p>
+</div><div>
+<p class="fine">点海图或拖金点，每格一个场景单位。键盘可用滑块的方向键。读数以听者朝向为准。</p>
+<div id="controls"></div>
+<label><input type="checkbox" id="spatial"> 空间声源（关闭后固定居中）</label>
+<div id="math"></div>
+<button id="play">试听一次</button>
+<span id="status" role="status"></span>
+<p class="fine">先调低设备音量。手动播放 0.6 秒的 375 Hz 校准音，带短淡入淡出。改海图参数即停止。设备可能合并声道。</p>
+</div></div>
+</section>
+<section id="compare">
+<h2>02　读数相同，再走一步呢</h2>
+<p>听者朝北。甲在右侧 6，增益 100%。乙在右侧 1，增益 50%。先猜谁会先安静，再让两者沿右侧移远相同的距离。</p>
+<div class="grid"><div id="plot" role="img"></div><div>
+<div id="stepControl"></div>
+<p id="pair" aria-live="polite"></p>
+<button id="caseA">带甲回海图</button> <button id="caseB">带乙回海图</button>
+<p class="fine">曲线按线性衰减模型计算。把任一组条件带回去，可以试听或改变听者朝向。</p>
+</div></div>
+</section>
+<section id="archive"><h2>03　翻开 Unity 留档</h2>
+<p>Unity 2022.3.62f3 Editor · 48 kHz 立体声。下列数值来自离线渲染。选海图上方的阶段，比较同一条件下两侧的均方根值（RMS）。</p>
+<div id="records"></div>
+<p class="fine">居中、压低、恢复和停止用二维播放。停止取稳定静音窗口。只有左 1、右 1 和右 6 用三维播放。任意角度的声道分配只在网页中推演。</p>
+<a href="levels.csv">原始 CSV</a> · <a href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏音频设计与声音系统.md#复测雾港声音">核对采集条件</a> · <a href="#harbor">回到海图 ↑</a>
+</section>
+</main>
+<script src="probe.js"></script>
+<script src="charts.js"></script>
+<script src="audio.js"></script>
+</html>

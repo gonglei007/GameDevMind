@@ -47,7 +47,10 @@ for(const width of [320,390]){
     await page.tap('#reset');
     await expect(page.locator('#wall')).toHaveValue('1000');
     await send('touchStart',-85);
-    await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-85,y:y-105}]});
+    // End a deliberate scroll at rest. A tap during a fling just brakes the page.
+    for(let i=1;i<=7;i++)
+      await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-85,y:y-15*i}]});
+    await page.waitForTimeout(150);
     await send('touchEnd',0);
     await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBeGreaterThan(0);
     await page.tap('a[href$="bounce"]');

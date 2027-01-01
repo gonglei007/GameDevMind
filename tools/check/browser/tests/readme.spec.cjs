@@ -379,6 +379,7 @@ test('article contents navigate on desktop and narrow screens', async ({page}, t
   test.setTimeout(180000);
   const paths = [
     '2.技术能力/2.1.3.UI.md',
+    '2.技术能力/2.1.4.声音.md',
     '3.研发能力/3.3.1.摄像机控制.md',
     '2.技术能力/2.1.2.物理.md',
     '2.技术能力/2.1.7.平台开发.md',
@@ -402,7 +403,10 @@ test('article contents navigate on desktop and narrow screens', async ({page}, t
       const article = page.locator('article.markdown-body').first();
       const toc = article.getByRole('heading', {name:'目录', exact:true});
       await expect(toc, file).toBeVisible({timeout:20000});
-      const first = toc.locator('xpath=following::ul[1]').locator('a[href^="#"]').first();
+      const links = toc.locator('xpath=following::ul[1]');
+      const first = file.endsWith('2.1.4.声音.md')
+        ? links.getByRole('link', {name:'右声道减半就能断定船走远了吗', exact:true})
+        : links.locator('a[href^="#"]').first();
       await expect(first, file).toBeVisible();
       const id = decodeURIComponent((await first.getAttribute('href')).slice(1));
       await expect(async () => {
@@ -422,6 +426,22 @@ test('article contents navigate on desktop and narrow screens', async ({page}, t
       });
       rows.push({file, width, ...sizes});
       expect(sizes.pageWidth, file + ' at ' + width).toBeLessThanOrEqual(width + 2);
+      // GitHub can finish restoring the document scroll after the TOC appears.
+      // Stabilize the link before clicking, without moving the target heading.
+      await expect(async () => {
+        await first.evaluate(link => link.scrollIntoView({block:'center',behavior:'instant'}));
+        await first.click({trial:true,timeout:2500});
+        const stable = await first.evaluate(async link => {
+          const top = link.getBoundingClientRect().top;
+          const start = performance.now();
+          while (performance.now() - start < 350) {
+            await new Promise(requestAnimationFrame);
+            if (!link.isConnected || Math.abs(link.getBoundingClientRect().top - top) > 1) return false;
+          }
+          return true;
+        });
+        expect(stable).toBe(true);
+      }).toPass({timeout:10000});
       await first.click();
       await expect.poll(() => decodeURIComponent(new URL(page.url()).hash.slice(1))).toBe(id);
       await expect.poll(() => article.evaluate((node, anchor) => {
