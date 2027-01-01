@@ -1,0 +1,9 @@
+{
+  "matching_runs": 2,
+  "log": "BEACON PlayMode 2022.3.62f3 WindowsEditor rows=54",
+  "sha256": {
+    "BeaconProbe.cs": "237fa6c96d677cfcd56e6b4bea58cc7d38179e11685a3e18e88888426ed31b10",
+    "capture_beacon.py": "97bfb35ac231c3abeaa7c1ba31dbfea4327229ead1d8c611205700d2d34bb6ee",
+    "beacon.csv": "6c29d3c943e9c13d62815f124ff895b32a00d32f899a611916c9a43338b70c1a"
+  }
+}
