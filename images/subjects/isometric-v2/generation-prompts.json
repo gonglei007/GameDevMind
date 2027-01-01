@@ -3,7 +3,9 @@
   "date": "2026-11-15",
   "revision": "v2",
   "design_intent": "各主题使用不同背景及互补配色；一个核心场景组织全部要素，减少符号堆叠；保留等距微缩与哑光材质。",
-  "style_reference": "../isometric-v1/01-foundations.png",
+  "style_reference": "../../../../../archives/images/subjects/isometric-v1/01-foundations.png",
+  "style_reference_note": "V1 基础能力封面，仅用于生成时的风格参考。路径相对于本文件，指向仓库外的本地归档，克隆仓库不包含该图。",
+  "style_reference_sha256": "5848bafd2d4b07b57b929e675460fb9bec5630b286c80031d01d10ff5e0a6c82",
   "shared_prompt": "Use case: stylized-concept. Create ONE revised cover image for a professional game-development knowledge library, 4:3 landscape, 1448x1086 if possible. Attached image role: reference ONLY for isometric viewpoint, crisp charcoal edges, tactile matte 3D editorial illustration and soft shadows. This is a substantially redesigned second series: use the NEW distinct rich color palette and colored background specified below, not the beige-and-orange colors of the reference. Reduce the busy symbol collage to ONE cohesive hero scene with a clear physical or semantic relationship between every element. Use large readable shapes, roughly half the tiny detail of the reference, generous negative space, carefully limited hierarchy, strong readability as a 200x150 thumbnail. A low simple square display plinth, much thinner and less visually dominant than the reference, anchors the scene. Gentle upper-left studio light, matte clay/painted metal materials, sophisticated color blocking with a dominant hue, a complementary accent and an understated dark structural color. Seamless colored backdrop with subtle tonal variation, not a white or beige background. No labels, writing, titles, letters, numbers, logos, watermark, border or collage. No gratuitous symbols, floating screens, disconnected cables, extra tools, arbitrary arrows, decorative circuit traces, excessive outline details, gritty surface noise or glossy plastic. No montage or grid. Follow the specific scene below exactly; do not add extra motifs to cover more topics.",
   "assets": [
     {
