@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多采一次，怎么反而漏了？ · 防波堤碰撞实验</title>
+<link rel="stylesheet" href="sweep.css">
+<main>
+  <header><div><small>雾港　/　防波堤　　01　检测</small><h1>多采一次，怎么反而漏了？</h1></div><button id="reset">复位</button></header>
+  <p>让球自由穿过墙，只观察，不施加反弹。先试两段，再试三段。哪个采样点落在黄色区域？</p>
+  <div class="layout">
+    <section aria-label="轨迹与时间">
+      <nav aria-label="均分本步"><button data-n="1">一段</button><button data-n="2">两段</button><button data-n="3">三段</button><button data-n="10">十段</button></nav>
+      <div id="scene"><div id="plot" role="img"></div><span id="drag" aria-hidden="true"></span></div>
+      <p class="key">虚线圆是两端，青球可沿时间轴移动。棕墙可拖，黄色表示接触区间，红点表示采到接触。</p>
+      <div class="row"><label for="time">回看时间</label><button id="jump">到首次接触</button></div>
+      <input id="time" type="range" min="0" max="1" step="any" value=".4">
+      <p class="callout" role="status" id="report"></p>
+    </section>
+    <section aria-label="调整检测条件">
+      <h2>改一个条件试试</h2>
+      <div id="sliders"></div>
+      <p id="bound"></p>
+    </section>
+  </div>
+  <div class="record"><b>Unity 原记录 · 固定参数</b>
+    <p>球速 100 m/s，半径 0.2 m，墙占 1 至 1.1 m。比较同一段 20 ms 的刚体结果，尤其留意第 4 和第 5 步的速度。</p>
+    <nav><a href="index.html?trial=discrete">离散一步</a><a href="index.html?trial=continuous">连续一步</a><a href="index.html?trial=substeps&step=4">第 4 步</a><a href="index.html?trial=substeps&step=5">第 5 步</a></nav>
+  </div>
+  <small>雾港　/　防波堤　　02　响应</small>
+  <h2 id="response">撞墙后，沿墙的速度去哪了？</h2>
+  <p>另起一组。质量 2 kg，球心从 (0.8, 0) m 接触处出发，向右 4 m/s。静止墙无摩擦，试着让球贴着墙走。</p>
+  <div class="layout">
+    <section aria-label="速度图">
+      <div id="arrows" role="img"></div>
+      <p class="key">箭头表示速度。比较入射和出射箭头在竖直方向的高度。</p>
+    </section>
+    <section aria-label="调整响应条件">
+      <div id="bounce"></div>
+      <p id="post" class="callout" role="status"></p>
+      <p id="energy"></p>
+      <b>Unity 原记录 · 沿墙 3 m/s</b>
+      <nav><a href="index.html?trial=slide">滑动 · e = 0</a><a href="index.html?trial=bounce">反弹 · e = 0.5</a></nav>
+    </section>
+  </div>
+  <footer><a href="https://github.com/gonglei007/GameDevMind/blob/main/mds/2.技术能力/2.1.2.物理.md#为什么多采一次反而漏掉了墙">回到图解</a><a href="index.html">十组 Unity 对照</a></footer>
+</main>
+<script src="model.js"></script>
+<script src="draw.js"></script>
+<script src="sweep.js"></script>
+</html>
