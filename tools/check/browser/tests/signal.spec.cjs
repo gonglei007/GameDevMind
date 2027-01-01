@@ -42,3 +42,84 @@ test('missing off frame invalidates the pair',async({page})=>{
   await expect(page.locator('#viewer')).toBeHidden();
   await expect(page.locator('#reset')).toBeDisabled();
 });
+
+const spray=url.replace('index.html','spray.html');
+test('spray coverage, alpha, and static diagrams',()=>{
+  require(path.join(root,url,'../check_spray.cjs'))();
+});
+
+test('compare all 1080 early warning samples against the archived pairs',async({page})=>{
+  await page.goto(spray);
+  const errors=await page.evaluate(async()=>{
+    const clear=await fetchRecordForTest('clear');
+    async function fetchRecordForTest(id){
+      const pixels=await Promise.all(['on','off'].map(async state=>{
+        const image=new Image();
+        image.src='frames/'+id+'-'+state+'.png';
+        await image.decode();
+        const c=document.createElement('canvas');
+        c.width=960;c.height=540;
+        const ctx=c.getContext('2d');
+        ctx.drawImage(image,0,0);
+        return ctx.getImageData(0,0,960,540).data;
+      }));
+      return Spray.measure(...pixels,false);
+    }
+    return Promise.all(['crowd','small','few'].map(async id=>{
+      const rows=Spray.scene(Spray.preset(id)).rows;
+      const actual=await fetchRecordForTest(id);
+      return Math.max(...rows.map((r,i)=>Math.abs(clear[i].d*r.through-actual[i].d)));
+    }));
+  });
+  for(const e of errors) expect(e).toBeLessThan(2);
+});
+
+test('probe a single exit, compare equal areas, fade, crop and return',async({page},info)=>{
+  const at=id=>page.locator('#'+id);
+  await page.goto(spray);
+  await expect(at('rgb')).toContainText('(620, 190) · D = 0');
+  await expect(at('hits')).toContainText('达线 144');
+  await screenshot(page,info,'spray-desktop',page.locator('main'));
+  await at('trial-few').click();
+  await expect(at('reading')).toContainText('84.44%');
+  await expect(at('rgb')).toContainText('D = 180');
+  await at('lower').click();
+  await expect(at('rgb')).toContainText('D = 7');
+  await at('trial-small').click();
+  await expect(at('rgb')).toContainText('D = 238');
+  await at('switch').click();
+  await expect(at('image')).toHaveAttribute('src','frames/small-off.png');
+  await at('angle').press('ArrowRight');
+  await expect(at('angle')).toHaveValue('68');
+  await at('opacity').fill('0');
+  await expect(at('reading')).toContainText('100.00%');
+  await expect(at('record')).toBeHidden();
+  await expect(at('status')).toContainText('只有模型');
+  await at('trial-crowd').click();
+  await at('angle').press('Home');
+  await at('late').click();
+  await expect(at('rgb')).toContainText('D = 196');
+  await at('fog').click();
+  await expect(at('rgb')).toContainText('D = 71');
+  await at('fog').click();
+  await at('zoom').click();
+  await at('angle').fill('90');
+  await expect(at('hits')).toContainText('画外 136');
+  await expect(at('cross')).toBeHidden();
+  await expect(at('rgb')).toContainText('画外');
+  await at('archive').click();
+  await expect(at('out')).toHaveText('136');
+  await at('model').click();
+  await expect(at('hits')).toContainText('画外 136');
+  await at('reset').click();
+  await expect(at('rgb')).toContainText('(620, 190) · D = 0');
+});
+
+test('a broken pair cannot leave a stale Unity reading',async({page})=>{
+  await page.route('**/few-off.png',r=>r.abort());
+  await page.goto(spray);
+  await expect(page.locator('#rgb')).toContainText('D = 0');
+  await page.click('#trial-few');
+  await expect(page.locator('#status')).toContainText('原图缺失');
+  await expect(page.locator('#record')).toBeHidden();
+});

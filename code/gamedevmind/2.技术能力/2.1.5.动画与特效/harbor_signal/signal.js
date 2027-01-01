@@ -22,16 +22,6 @@ function pixels(im){
   ctx.drawImage(im,0,0);
   return ctx.getImageData(0,0,960,540).data;
 }
-function probes(name,a,b){
-  const radius=name==='close'?324:162;
-  return Array.from({length:360},(_,i)=>{
-    const angle=(i+.5)*Math.PI/180;
-    const x=Math.floor(480+radius*Math.cos(angle)),y=Math.floor(270+radius*Math.sin(angle));
-    if(x<0||y<0||x>=960||y>=540)return null;
-    const k=(960*y+x)*4;
-    return {x,y,d:Math.max(...[0,1,2].map(i=>Math.abs(a[k+i]-b[k+i])))};
-  });
-}
 function draw(){
   const [,config,tip,images,points]=trials[index],limit=+$('threshold').value;
   ctx.drawImage(images[on?0:1],0,0);
@@ -57,6 +47,14 @@ function draw(){
   $('miss').textContent=miss;
   $('out').textContent=360-hit-miss;
   $('cut').textContent=limit;
+  const probe=new URLSearchParams(location.search).get('i');
+  const selected=probe!==null&&Number.isInteger(+probe)&&+probe>=0&&+probe<360;
+  $('model').href='spray.html?trial='+trials[index][0]+(selected?'&i='+(+probe):'');
+  $('sample').hidden=!selected;
+  if(selected){
+    const r=points[+probe];
+    $('sample').textContent='实验取样 '+(+probe+.5)+'° · '+(r?'像素 ('+r.x+', '+r.y+') · D = '+r.d:'画外');
+  }
   $('tip').textContent=tip;
   $('config').textContent=dots?'绿点达线 · 橙点未达线':config;
   canvas.setAttribute('aria-label',buttons[index].textContent+'，预警'+(on?'开启':'关闭')+'，达线 '+hit+'，未达线 '+miss+'，画外 '+(360-hit-miss));
@@ -64,8 +62,11 @@ function draw(){
 async function start(){
   await Promise.all(trials.map(async t=>{
     const pair=await Promise.all(['on','off'].map(s=>load(t[0],s)));
-    t.push(pair,probes(t[0],pixels(pair[0]),pixels(pair[1])));
+    t.push(pair,Spray.measure(pixels(pair[0]),pixels(pair[1]),t[0]==='close'));
   }));
+  const id=new URLSearchParams(location.search).get('trial');
+  const selected=trials.findIndex(t=>t[0]===id);
+  if(selected>=0) index=selected;
   buttons.forEach((b,i)=>b.onclick=()=>{index=i;draw();});
   $('layer').onclick=()=>{on=!on;draw();};
   $('dots').onclick=()=>{dots=!dots;draw();};
