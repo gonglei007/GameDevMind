@@ -619,6 +619,24 @@ class EngineeringRouteTests(TestCase):
             self.assertIn((guide, "从社区提问到回访"), self.destinations(self.root / page))
         self.assertIn((guide, ""), self.destinations(self.root / "mds/6.运营能力/6.2.产品运营支持.md"))
 
+    def test_global_relay_lab(self):
+        lab = self.root / "code/gamedevmind/6.运营能力/6.2.4.产品本地化/global_replay"
+        article = self.root / "mds/6.运营能力/6.2.4.产品本地化.md"
+        guide = self.root / "docs/工程专题/游戏出海与全球化运营.md"
+        url = "https://gonglei007.github.io/GameDevMind/code/gamedevmind/6.运营能力/6.2.4.产品本地化/global_replay/relay.html"
+        for page in (article, guide, lab / "README.md", self.root / "mds/6.运营能力/6.2.7.LiveOps.md",
+                     self.root / "mds/6.运营能力/6.3.2.帐号与支付.md", self.root / "mds/6.运营能力/6.3.3.第三方服务.md"):
+            self.assertIn(url, page.read_text(encoding="utf-8"))
+        for page, names in ((article, ("shop",)), (guide, ("autumn", "spring", "sale"))):
+            for name in names:
+                self.assertIn(f"/relay-{name}.svg)", page.read_text(encoding="utf-8"))
+            self.assertIn((lab / "README.md", ""), self.destinations(page))
+        links = self.destinations(lab / "README.md")
+        self.assertIn((article, "切成日语就该显示日元吗"), links)
+        self.assertIn((guide, "重放德国和日本的活动日"), links)
+        for name in ("regions.py", "relay-replay.json", "check_relay.cjs"):
+            self.assertIn((lab / name, ""), links)
+
     def test_global_operations_round_trip(self):
         guide = self.root / "docs/工程专题/游戏出海与全球化运营.md"
         steps = self.destinations(guide)

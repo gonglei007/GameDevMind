@@ -1,0 +1,43 @@
+* {box-sizing:border-box}
+body {margin:0; background:#f2f5fa; color:#182d4b; font:17px/1.65 system-ui,sans-serif}
+main {width:min(1050px,92%);margin:auto;padding:1rem 0 3rem}
+header,nav,.choices,.toggle {display:flex;align-items:center;gap:6px}
+header {justify-content:space-between}
+a {color:#1d539c;text-underline-offset:4px}
+h1,h2,p {margin:0 0 .7em}
+h1,h2 {line-height:1.32;letter-spacing:-.025em}
+h1 {text-wrap:balance;font-size:clamp(1.7rem,5vw,3rem)}
+h1 span {display:inline-block}
+h2 {font-size:clamp(1.25rem,3vw,1.65rem)}
+.stamp {font-size:.88rem;letter-spacing:.1em;color:#94522b;margin:1.2em 0 .4em;font-weight:700}
+nav {margin:1.25em auto 0}
+nav a,button {background:#fffefa;color:inherit;font:inherit;font-size:.94rem;cursor:pointer;border:1px solid #94a8c0;border-radius:8px;text-align:center;min-height:44px;padding:.5em .8em}
+nav a {flex:1;text-decoration:none;font-weight:650}
+button:hover,nav a:hover {border-color:#123932;background:#dfeafb}
+button[aria-pressed=true],a[aria-current=step] {background:#174473;color:white;border-color:#174473}
+:focus-visible {outline:3px solid #b55018;outline-offset:2px}
+section {padding:1.2em 0;border-bottom:1px solid #b6c8bf;scroll-margin-top:8em}
+.spread {display:grid;grid-template-columns:1.18fr 1fr;gap:3%;align-items:center}
+svg {display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 3px 18px #153a3610}
+.choices {flex-wrap:wrap;margin:.7em 0}
+.choices button {flex:auto;padding:.4em .46em}
+label {display:block;margin-top:.7em;font-weight:600}
+input {accent-color:#1d539c;cursor:pointer}
+input[type=range] {display:block;margin:0;width:100%;height:44px}
+input[type=checkbox] {width:21px;height:21px}
+.toggle {min-height:44px}
+output {float:right;font-variant-numeric:tabular-nums;color:#954117}
+.result {padding:.7em .85em;background:#e0ede4;border-left:4px solid #247669;margin:.65em 0}
+small,footer {font-size:.9rem;color:#455f5a}
+footer {margin-top:1rem}
+@media(max-width:760px){
+  body {font-size:16px}
+  .spread {display:block}
+  footer {text-wrap:pretty}
+  footer a {display:inline-block}
+  svg {max-width:490px;margin:0 auto 1em}
+  nav a,.choices button {font-size:.89rem;padding:.65em .33em}
+  .choices {gap:4px}
+}
+button:disabled {opacity:.55;cursor:default}
+.choices b {margin-right:.4em;font-size:.92rem}

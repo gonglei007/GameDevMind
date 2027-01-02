@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>东京收场，柏林还剩多久？ · GameDevMind</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="relay.css">
+<main>
+  <header><a href="https://github.com/gonglei007/GameDevMind/blob/main/mds/6.运营能力/6.2.4.产品本地化.md#切成日语就该显示日元吗">← 返回产品本地化</a><button id="reset">重置实验</button></header>
+  <p class="stamp">全球化运营实验　/　首胜活动 42</p>
+  <h1>东京收场，<span>柏林还剩多久？</span></h1>
+  <p>日语界面，德国商店，欧洲角色。先猜猜切换其中一项，会改变文案、报价还是领奖时间？</p>
+  <nav aria-label="交班演练">
+    <a href="#shop">01 报价</a><a href="#clock">02 活动日</a><a href="#sale">03 停售</a>
+  </nav>
+  <section id="shop">
+    <h2>切成日语，就该显示日元吗？</h2>
+    <div class="spread">
+      <div id="profile"></div>
+      <div>
+        <p>固定在东京活动刚结束的那一刻。每次只换一行，找出没变的两行。</p>
+        <div class="choices" role="group" aria-label="界面语言">
+          <b>界面</b><button data-lang="ja">日语</button><button data-lang="de">德语</button><button data-lang="en">英语</button>
+        </div>
+        <div class="choices" role="group" aria-label="当前商店">
+          <b>商店</b><button data-market="DE">德国商店</button><button data-market="JP">日本商店</button>
+        </div>
+        <div class="choices" role="group" aria-label="对照角色">
+          <b>角色</b><button data-home="EU">r1 欧洲</button><button data-home="JP">r2 日本</button>
+        </div>
+        <p class="result" id="shopText" aria-live="polite"></p>
+        <small id="shopProof"></small>
+      </div>
+    </div>
+  </section>
+  <section id="clock" hidden>
+    <h2>同一天，能直接加 24 小时吗？</h2>
+    <div class="spread">
+      <div id="axis"></div>
+      <div>
+        <div class="choices" role="group" aria-label="活动日">
+          <button data-season="autumn">秋季 10 月 25 日</button><button data-season="spring">春季 3 月 29 日</button>
+        </div>
+        <label>观察时刻 <output id="instant" for="tick"></output><input type="range" id="tick" min="-20" max="48" value="30"></label>
+        <div class="choices" role="group" aria-label="跳到指定 UTC 时刻">
+          <button data-tick="1">00:30</button><button data-tick="3">01:30</button><button data-tick="30">15:00</button><button data-tick="45">22:30</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="compare" checked>对照柏林起点加 24 小时</label>
+        <p class="result" id="clockText" aria-live="polite"></p>
+        <small id="clockProof"></small>
+      </div>
+    </div>
+  </section>
+  <section id="sale" hidden>
+    <h2>停售以后，旧单还要发吗？</h2>
+    <div class="spread">
+      <div id="ledger"></div>
+      <div>
+        <p>独立回放德国商店的订单 o1。拖动滑块重看任一步，观察哪一步新增了发货记录，哪一步拦住了新单。</p>
+        <label>处理进度 <output id="stage" for="step"></output><input type="range" id="step" min="0" max="4" value="0"></label>
+        <div class="choices"><button id="prev">上一步</button><button id="next">下一步</button></div>
+        <p class="result" id="saleText" aria-live="polite"></p>
+        <small id="saleProof"></small>
+      </div>
+    </div>
+  </section>
+  <footer>三个实验独立调参。「重置实验」恢复全部初值。报价和查单结果均为虚构输入。<a href="relay-replay.json">原始回放</a> · <a href="https://github.com/gonglei007/GameDevMind/blob/main/code/gamedevmind/6.运营能力/6.2.4.产品本地化/global_replay/README.md">本地复现</a></footer>
+  <noscript>请启用 JavaScript 或返回正文阅读静态推导。</noscript>
+</main>
+<script src="relay-model.js"></script>
+<script src="relay-art.js"></script>
+<script src="relay.js"></script>
+</html>

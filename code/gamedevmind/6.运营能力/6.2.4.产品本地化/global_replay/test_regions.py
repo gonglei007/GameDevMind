@@ -105,6 +105,24 @@ class RegionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             claim(self.db, "r3", "JP", at.replace(tzinfo=None))
 
+    def test_sample_slots_match_actual_claims(self):
+        data = replay()["samples"]
+        for home, samples in data[DAY.isoformat()].items():
+            self.assertEqual(len(samples), 69)
+            for i, sample in enumerate(samples):
+                t = datetime(2026, 10, 25, tzinfo=UTC) + timedelta(minutes=30 * (i - 20))
+                status = claim(self.db, f"{home}-{i}", home, t)
+                self.assertEqual(status, "claimed" if sample.endswith(" 1") else "closed")
+        spring = data["2026-03-29"]["EU"]
+        self.assertEqual(sum(s.endswith(" 1") for s in spring), 46)
+        self.assertFalse(any(s.startswith("2026-03-29T02:") for s in spring))
+
+    def test_snapshot_counts_survive_conflict(self):
+        self.assertEqual(replay()["steps"], [
+            ["wait", 1, 0, 0], ["offer unavailable", 1, 0, 0], ["granted", 1, 1, 100],
+            ["repeat", 1, 1, 100], ["review second transaction", 1, 1, 100],
+        ])
+
     def test_restart_and_repeated_hour(self):
         data = replay()
         self.assertEqual(data["berlin_local"], ["2026-10-25T02:30:00+02:00", "2026-10-25T02:30:00+01:00"])
