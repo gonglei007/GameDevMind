@@ -112,7 +112,8 @@ def outputs(root: Path = ROOT) -> dict[Path, str]:
 
     index = root / "INDEX.md"
     lines = ["# GameDevMind 文档索引", "", "> 由 `python tools/check/generate_catalog.py` 自动生成，请勿手动编辑。", "",
-             md_link("按遇到的问题查找", PROBLEM_GUIDE), "",
+             md_link("按遇到的问题查找", PROBLEM_GUIDE) +
+             " · [交互实验室](https://gonglei007.github.io/GameDevMind/nav/labs.html)", "",
              "## 按能力模块分类", ""]
     for doc in docs:
         if not doc["parent"]:

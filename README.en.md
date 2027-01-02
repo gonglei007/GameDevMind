@@ -15,6 +15,8 @@ GameDevMind is an open collection of game development experiments, diagnostic ex
 
 ## Try three experiments
 
+[Explore all 18 browser labs](https://gonglei007.github.io/GameDevMind/nav/labs.html) and filter by topic or keyword. The controls and guides are in Chinese.
+
 ### When is a four-step detour cheaper than a two-step shortcut?
 
 Open the [harbor pathfinding lab](https://gonglei007.github.io/GameDevMind/code/gamedevmind/3.研发能力/3.3.4.游戏AI系统/harbor_guard/path.html) in a browser. The board starts with one muddy tile between the guard and the goal.

@@ -2,7 +2,7 @@ const {test,expect,docs,paths,openNav,openPanorama,tabTo,transform,focusedNodeVi
 
 test('Tab order, filter Enter/Space and redraws retain visible focus',async({page},testInfo)=>{
   await openNav(page);
-  for(const selector of ['a[href="panorama.html"]','a[href="https://github.com/gonglei007/GameDevMind"]','#search']) {
+  for(const selector of ['a[href="labs.html"]','a[href="panorama.html"]','a[href="https://github.com/gonglei007/GameDevMind"]','#search']) {
     await page.keyboard.press('Tab'); await expect(page.locator(selector)).toBeFocused();
   }
   await page.keyboard.type('网络');await expect(page.locator('#search')).toBeFocused();

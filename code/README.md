@@ -9,6 +9,8 @@
 
 ## 快速跳转
 
+[交互实验室](https://gonglei007.github.io/GameDevMind/nav/labs.html) · 直接在浏览器里调参数、看结果，或从每个实验回到专题推导。
+
 - 图谱配套示例 → [gamedevmind/README.md](gamedevmind/README.md)
 - 文章样例代码 → [artile-sample-code/README.md](artile-sample-code/README.md)
 - 根仓库导航 → [../README.md](../README.md)
