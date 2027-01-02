@@ -691,6 +691,25 @@ class EngineeringRouteTests(TestCase):
             self.assertIn((guide, "从市场调研到追加预算"), self.destinations(self.root / page))
         self.assertIn((guide, ""), self.destinations(self.root / "mds/6.运营能力/6.3.产品商业化.md"))
 
+    def test_growth_cohort_lab(self):
+        lab = self.root / "code/gamedevmind/6.运营能力/6.2.2.数据统计分析/growth_replay"
+        article = self.root / "mds/6.运营能力/6.2.2.数据统计分析.md"
+        guide = self.root / "docs/工程专题/游戏数据分析与用户增长.md"
+        url = "https://gonglei007.github.io/GameDevMind/code/gamedevmind/6.运营能力/6.2.2.数据统计分析/growth_replay/cohort.html"
+        for page in (article, guide, lab / "README.md", self.root / "mds/6.运营能力/6.2.7.LiveOps.md",
+                     self.root / "mds/6.运营能力/6.2.5.开发配合.md", self.root / "mds/6.运营能力/6.3.2.帐号与支付.md",
+                     self.root / "mds/3.研发能力/3.1.6.UI系统.md"):
+            self.assertIn(url, page.read_text(encoding="utf-8"))
+        for page, names in ((article, ("mix", "extra")), (guide, ("people", "time"))):
+            for name in names:
+                self.assertIn(f"/cohort-{name}.svg)", page.read_text(encoding="utf-8"))
+            self.assertIn((lab / "README.md", ""), self.destinations(page))
+        links = self.destinations(lab / "README.md")
+        self.assertIn((article, "两类玩家各自变差总体怎么还会变好"), links)
+        self.assertIn((guide, "重放两版新手引导"), links)
+        for name in ("growth.py", "cohort-replay.json", "check_cohort.cjs"):
+            self.assertIn((lab / name, ""), links)
+
     def test_analytics_growth_round_trip(self):
         guide = self.root / "docs/工程专题/游戏数据分析与用户增长.md"
         steps = self.destinations(guide)

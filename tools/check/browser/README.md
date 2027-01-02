@@ -56,6 +56,8 @@ npm run test:readme
 
 [塔防试投实验](../../../code/gamedevmind/6.运营能力/6.2.2.数据统计分析/publishing_replay/README.md)随导航检查运行。用 `npm run test:local -- bid` 核对首胜、回传归属、打平点、独立保留组、证据失配和键盘触屏操作。
 
+[新手引导增长实验](../../../code/gamedevmind/6.运营能力/6.2.2.数据统计分析/growth_replay/README.md)随导航检查运行。用 `npm run test:local -- cohort` 核对名册、登录和退款截点、来源权重、单人反例、键盘和窄屏触控。
+
 [雾港点灯实验](../../../code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/beacon_design/README.md)随导航检查运行。用 `npm run test:local -- budget` 核对三关、调参、换序、触控与 Unity 结算记录。
 
 [雾港美术实验](../../../code/gamedevmind/4.生产能力/4.1.1.数字内容生产/harbor_art/README.md)随导航检查运行。用 `npm run test:local -- focus` 核对中心投影、四张 Unity 原图、摘要与计数失配、键盘和手机取样框。

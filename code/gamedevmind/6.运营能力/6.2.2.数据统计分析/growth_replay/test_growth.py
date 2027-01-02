@@ -5,7 +5,7 @@ from contextlib import closing
 import sys
 import unittest
 
-from growth import Event, account_rows, fixture, replay, summarize
+from growth import Event, account_rows, fixture, replay, standardized, summarize
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "artile-sample-code/06-operations/03-analytics"))
 from game_analytics import DailyMetrics, GameAnalytics
@@ -17,6 +17,29 @@ class GrowthTests(unittest.TestCase):
 
     def rows(self, cutoff=72):
         return account_rows(self.roster, self.events, cutoff)
+
+    def test_shared_weights_and_small_cell(self):
+        a, b = replay()["revised"]["groups"].values()
+        for weight in range(101):
+            self.assertGreater(standardized(a, weight), standardized(b, weight))
+        self.events.append(Event("what-if", "B9", "login", 26, 27))
+        changed = summarize([r for r in self.rows() if r["arm"] == "B"])
+        self.assertEqual(standardized(changed, 50), .6875)
+        self.assertGreater(standardized(changed, 66), standardized(a, 66))
+        self.assertLess(standardized(changed, 67), standardized(a, 67))
+        self.assertIsNone(standardized(summarize(self.rows()[:1]), 50))
+        for bad in (-1, 101, True):
+            with self.assertRaises(ValueError):
+                standardized(a, bad)
+
+    def test_dashboard_slots(self):
+        checks = replay()["checks"]
+        self.assertEqual(checks["visible"], [.5, 1])
+        self.assertEqual(checks["people"]["B7"], ["organic", False, True])
+        self.assertEqual(len(checks["timeline"]), 25)
+        for hour, back, gross, net, payers in checks["timeline"]:
+            self.assertEqual(back, 6 if hour <= 51 else 7)
+            self.assertEqual((gross, net, payers), (1800, 1800 if hour <= 53 else 900, 1))
 
     def test_mix_reversal(self):
         groups = replay()["revised"]["groups"]
