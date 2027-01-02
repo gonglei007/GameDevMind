@@ -17,7 +17,7 @@
   · <a href="LICENSE.md">MIT</a>
 </p>
 
-[动手实验](#动手实验) · [能力图谱](#六大核心能力域) · [工程实践](#ggframework-工程实践) · [AI 研发](#ai-研发与应用) · [交流](#参与与联系)
+[动手实验](#动手实验) · [能力图谱](#六大核心能力域) · [工程实践](#ggframework-工程实践) · [AI 研发](#ai-研发与应用) · [社区案例](#其他项目如何使用-gamedevmind) · [交流](#参与与联系)
 
 <!-- BEGIN GENERATED:content-stats -->
 [124 篇文档](INDEX.md#统计口径) · 2 类示例 · 88 个案例
@@ -179,6 +179,19 @@ python code/artile-sample-code/03-rd/03-sync/net_sync.py
 <a id="延伸专题"></a>
 
 [职业路径](mds/topics/游戏程序员职业发展路径.md) · [SLG 研运](mds/游戏研运资产样例-SLG手游（2D）.md) · [常见问题](mds/topics/常见问题.md)
+
+## 其他项目如何使用 GameDevMind
+
+### 开发流程与工具复现
+
+- **Cats & Owl’s Diary** 将 GameDevMind 的开发方法写进了[项目专用的 Codex Skill](https://github.com/willzhan1983/Cats-Owl-s-Diary/blob/fb98d65e9ea23e5a3a958c81bacf73246a0fc4ca/.codex/skills/kids-html5-game-development/SKILL.md?plain=1#L8-L21)，涵盖小步修改、测试与素材管理。[项目规则](https://github.com/willzhan1983/Cats-Owl-s-Diary/blob/fb98d65e9ea23e5a3a958c81bacf73246a0fc4ca/AGENTS.md?plain=1#L1-L9)要求所有游戏开发任务参考这份指南，相关改动已在 [PR #85](https://github.com/willzhan1983/Cats-Owl-s-Diary/pull/85) 合并。
+- **GameDevMind-mini** 用 Python [复现了目录生成、关键词检索和交互导航](https://github.com/SDD520-cpu/GameDevMind-mini/blob/eca426a08ed25dff5e0eb8c286a1b010e0264e02/README.md?plain=1#L69-L79)。开发者用 16 篇自编文档演示[索引生成器](https://github.com/SDD520-cpu/GameDevMind-mini/blob/eca426a08ed25dff5e0eb8c286a1b010e0264e02/gdm/indexer.py)，并编写了 [19 个单元测试](https://github.com/SDD520-cpu/GameDevMind-mini/blob/eca426a08ed25dff5e0eb8c286a1b010e0264e02/tests/test_gdm.py)。
+
+### 技术选型与设计参考
+
+- **NBC-3D-Networked-Battle** 在[开放世界调研](https://github.com/FridayNoob/NBC-3D-Networked-Battle/blob/e9321566120a48750a369331418c9f1e1930039b/Docs/%E6%96%B0%E9%A1%B9%E7%9B%AE%E6%96%87%E6%A1%A3/%E5%BC%80%E6%94%BE%E4%B8%96%E7%95%8C%E6%96%B9%E5%90%91%E8%B0%83%E7%A0%94.md?plain=1#L17-L20)中引用《网游网络同步》，比较状态同步、帧同步与兴趣区域管理（AOI）的取舍。项目随后[用九宫格计算玩家可见范围](https://github.com/FridayNoob/NBC-3D-Networked-Battle/commit/8de1a037716bc90069d96baa4895bf90593fc666)。
+- **Croupier** 在[游戏运营后台调研](https://github.com/cuihairu/croupier/blob/9bbb2f798112c53bfbd5baf928bd47dceb692169/docs/research/commercial-backend-survey.md?plain=1#L139-L145)中参考了 GameDevMind 的 SLG 手游样例，梳理管理员权限、操作日志与高风险操作的二次确认。这份调研为[插件设计](https://github.com/cuihairu/croupier/commit/892335d4869f5805acd6b455d88bc388bfdcd2e6)提供了依据。
+- **claude-vibecoding** 在[西班牙语调研文档](https://github.com/Emaleo0522/claude-vibecoding/blob/fd10c35dde6ebe3b766fd2db5ffd44203d84ad43/docs/game-dev-improvements.md?plain=1#L301-L314)中列出了从 GameDevMind 借鉴的六大知识领域和问题排查清单。开发者参考多个开源项目，[扩充了游戏设计文档并更新了编程助手的指令](https://github.com/Emaleo0522/claude-vibecoding/commit/a1108e0424fff068eeb8c39eaa87718d47f8a1aa)。
 
 <a id="参与与交流"></a>
 <a id="联系我们"></a>
