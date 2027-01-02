@@ -7,7 +7,7 @@
 **Game engineering for programmers and technical leads**<br>
 Reproduce a bug, inspect the code and test a fix.
 
-[简体中文](README.md) · [Interactive map](https://gonglei007.github.io/GameDevMind/nav/) · [Examples](code/README.md) · [Case studies](cases/README.md) · [MIT](LICENSE.md)
+[简体中文](README.md) · [Interactive map](https://gonglei007.github.io/GameDevMind/nav/) · [Examples](code/README.md) · [Case studies](cases/README.md) · [Community use](#how-other-projects-use-gamedevmind) · [MIT](LICENSE.md)
 
 </div>
 
@@ -72,6 +72,19 @@ Start with the [symptom index](docs/按遇到的问题查找.md) if you are debu
 | [Live operations](mds/6.运营能力/6.运营能力.md) | Releases, updates and production support |
 
 For more, see the [C++, C#, Go and Python examples](code/gamedevmind/README.md), [AI-assisted development guides](docs/AI/README.md) and [separate English collection](https://github.com/gonglei007/GameDevMind-EN).
+
+## How other projects use GameDevMind
+
+### Development workflows and tools
+
+- **Cats & Owl’s Diary** adapted GameDevMind’s approach to small changes, testing and asset management into a [project-specific Codex skill](https://github.com/willzhan1983/Cats-Owl-s-Diary/blob/fb98d65e9ea23e5a3a958c81bacf73246a0fc4ca/.codex/skills/kids-html5-game-development/SKILL.md?plain=1#L8-L21). Its [repository instructions](https://github.com/willzhan1983/Cats-Owl-s-Diary/blob/fb98d65e9ea23e5a3a958c81bacf73246a0fc4ca/AGENTS.md?plain=1#L1-L9) direct all game development tasks to that skill. The project merged both in [PR #85](https://github.com/willzhan1983/Cats-Owl-s-Diary/pull/85).
+- **GameDevMind-mini** [reimplemented catalog generation, keyword search and interactive navigation](https://github.com/SDD520-cpu/GameDevMind-mini/blob/eca426a08ed25dff5e0eb8c286a1b010e0264e02/README.md?plain=1#L69-L79) in Python. The author used 16 original sample documents to demonstrate the [index generator](https://github.com/SDD520-cpu/GameDevMind-mini/blob/eca426a08ed25dff5e0eb8c286a1b010e0264e02/gdm/indexer.py) and wrote [19 unit tests](https://github.com/SDD520-cpu/GameDevMind-mini/blob/eca426a08ed25dff5e0eb8c286a1b010e0264e02/tests/test_gdm.py).
+
+### Engineering and design references
+
+- **NBC-3D-Networked-Battle** cited GameDevMind’s multiplayer networking guide in an [open-world design study](https://github.com/FridayNoob/NBC-3D-Networked-Battle/blob/e9321566120a48750a369331418c9f1e1930039b/Docs/%E6%96%B0%E9%A1%B9%E7%9B%AE%E6%96%87%E6%A1%A3/%E5%BC%80%E6%94%BE%E4%B8%96%E7%95%8C%E6%96%B9%E5%90%91%E8%B0%83%E7%A0%94.md?plain=1#L17-L20) covering state synchronization, lockstep and area-of-interest management (AOI). The project later [implemented visibility checks using a 3×3 grid of cells](https://github.com/FridayNoob/NBC-3D-Networked-Battle/commit/8de1a037716bc90069d96baa4895bf90593fc666).
+- **Croupier** surveyed game operations tools [in preparation for plugin design](https://github.com/cuihairu/croupier/commit/892335d4869f5805acd6b455d88bc388bfdcd2e6). Its [survey](https://github.com/cuihairu/croupier/blob/9bbb2f798112c53bfbd5baf928bd47dceb692169/docs/research/commercial-backend-survey.md?plain=1#L139-L145) draws on GameDevMind’s mobile strategy game example to describe administrator roles, audit logs and confirmation prompts for sensitive actions.
+- **claude-vibecoding** credits GameDevMind for six knowledge domains and a troubleshooting checklist in its [Spanish-language research notes](https://github.com/Emaleo0522/claude-vibecoding/blob/fd10c35dde6ebe3b766fd2db5ffd44203d84ad43/docs/game-dev-improvements.md?plain=1#L301-L314). The project drew on several repositories to [expand its game design documentation and update its coding agents’ instructions](https://github.com/Emaleo0522/claude-vibecoding/commit/a1108e0424fff068eeb8c39eaa87718d47f8a1aa).
 
 ## Verify a change or contribute
 
