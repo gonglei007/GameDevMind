@@ -8,20 +8,42 @@
 
 # 游戏开发图谱
 
-游戏程序员与技术负责人的知识库<br>从技术原理到上线运营
+**GameDevMind** · 面向游戏程序员和技术负责人的开源知识库<br>
+用可运行的示例复现问题，用回归测试验证修复
 
 <p>
   <a href="https://github.com/gonglei007/GameDevMind/stargazers"><img src="https://img.shields.io/github/stars/gonglei007/GameDevMind.svg" alt="GitHub Stars"></a>
-  · <a href="https://github.com/gonglei007/GameDevMind-EN">English</a>
+  · <a href="README.en.md"><strong>English</strong></a>
+  · <a href="LICENSE.md">MIT</a>
 </p>
 
-[能力图谱](#六大核心能力域) · [工程实践](#ggframework-工程实践) · [AI 研发](#ai-研发与应用) · [交流](#参与与联系)
+[动手实验](#动手实验) · [能力图谱](#六大核心能力域) · [工程实践](#ggframework-工程实践) · [AI 研发](#ai-研发与应用) · [交流](#参与与联系)
 
 <!-- BEGIN GENERATED:content-stats -->
 [124 篇文档](INDEX.md#统计口径) · 2 类示例 · 88 个案例
 <!-- END GENERATED:content-stats -->
 
 </div>
+
+## 动手实验
+
+### [雾港寻路](https://gonglei007.github.io/GameDevMind/code/gamedevmind/3.研发能力/3.3.4.游戏AI系统/harbor_guard/path.html) · 为什么绕路反而更省？
+
+看「同图跑到底」。BFS 直穿泥地，走两步花费 5 + 1 = 6。Dijkstra 和 A* 绕行四步，只花 4。把「进入泥地」调到 2，直路的代价就降到 3。对照[搜索源码](code/gamedevmind/3.研发能力/3.3.4.游戏AI系统/harbor_guard/search.js)和[回归测试](code/gamedevmind/3.研发能力/3.3.4.游戏AI系统/harbor_guard/check_path.cjs)核算每一步。
+
+### [移动同步](code/artile-sample-code/03-rd/03-sync/README.md) · 终点一致，途中还会回弹吗？
+
+在仓库根目录用 Python 3.11 或更高版本运行双人移动模拟，只需标准库。
+
+```bash
+python code/artile-sample-code/03-rd/03-sync/net_sync.py
+```
+
+两名玩家各发送 31 条输入，单向模拟延迟为 100 毫秒。队列清空后，输出中每名玩家的 `client` 和 `server` 坐标应一致。要判断途中有没有跳变，还得对照[角色回弹案例](cases/network-reconciliation.md)和[本机 UDP 弱网实验](code/gamedevmind/3.研发能力/3.2.2.网游网络同步/weak_network/README.md)逐次检查校正量。
+
+### [结算故障](code/gamedevmind/3.研发能力/3.2.1.服务端底层架构/settlement_recovery/README.md) · 进程退出后，奖励还能再发吗？
+
+同一条 Redis 消息还在等确认，钱包里却可能是 0 分，也可能是 10 分。沿着[两次退出的时间线](docs/工程专题/服务端多进程与故障恢复实测.md#事务中断)，查 PostgreSQL 中的回执，判断该重试还是直接确认消息。
 
 > [!TIP]
 > **GGFramework · Unity 实践**
@@ -163,7 +185,11 @@
 
 ## 参与与联系
 
-**参与**　[贡献指南](CONTRIBUTING.md) · [更新记录](HISTORY.md)
+发现一个反例？请在 [Issue](https://github.com/gonglei007/GameDevMind/issues) 中附上运行环境、最小输入、预期结果和实际输出。提交修复时，欢迎把能复现旧行为的测试一并放进 PR。
+
+维护者可以从[检查清单](.github/workflows/README.md)找到对应的测试命令，在 [GitHub Actions](https://github.com/gonglei007/GameDevMind/actions) 查看运行记录。例如 [PR #163](https://github.com/gonglei007/GameDevMind/pull/163) 用同一组教学数据核对交互图表和 Python 回放结果。
+
+**参与**　[贡献指南](CONTRIBUTING.md) · [更新记录](HISTORY.md) · [英文资料仓库](https://github.com/gonglei007/GameDevMind-EN)
 
 **交流**　[讨论区](https://github.com/gonglei007/GameDevMind/discussions) · [QQ 群 242500383](https://qm.qq.com/cgi-bin/qm/qr?k=fy4Z65nE-5Jd1ay8FkJpDc9iPJyW3d38&jump_from=webapi)
 
