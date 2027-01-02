@@ -248,6 +248,7 @@ async function audit(page,testInfo,url) {
     const link=article.getByRole('link',{name:`${i+1}. ${name}`,exact:true});
     expect(decodeURIComponent(new URL(await link.getAttribute('href'),repo).pathname)).toContain(`/mds/${i+1}.${name}/${i+1}.${name}.md`);
   }
+  await expect(article.getByRole('link',{name:'进入交互实验室 →',exact:true})).toHaveAttribute('href','https://gonglei007.github.io/GameDevMind/nav/labs.html');
   await expect(article.getByRole('link',{name:'交互式导航',exact:true})).toHaveAttribute('href','https://gonglei007.github.io/GameDevMind/nav/');
   await expect(article.getByRole('link',{name:'交互式知识全景',exact:true})).toHaveAttribute('href','https://gonglei007.github.io/GameDevMind/nav/panorama.html');
   for(const name of ['新人入门','研发实战','上线运营']) {

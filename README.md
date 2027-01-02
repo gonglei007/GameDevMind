@@ -27,6 +27,8 @@
 
 ## 动手实验
 
+**[进入交互实验室 →](https://gonglei007.github.io/GameDevMind/nav/labs.html)**　18 个浏览器实验，按问题搜索，改参数看结果。
+
 ### [雾港寻路](https://gonglei007.github.io/GameDevMind/code/gamedevmind/3.研发能力/3.3.4.游戏AI系统/harbor_guard/path.html) · 为什么绕路反而更省？
 
 看「同图跑到底」。BFS 直穿泥地，走两步花费 5 + 1 = 6。Dijkstra 和 A* 绕行四步，只花 4。把「进入泥地」调到 2，直路的代价就降到 3。对照[搜索源码](code/gamedevmind/3.研发能力/3.3.4.游戏AI系统/harbor_guard/search.js)和[回归测试](code/gamedevmind/3.研发能力/3.3.4.游戏AI系统/harbor_guard/check_path.cjs)核算每一步。

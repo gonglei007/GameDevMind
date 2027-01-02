@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交互实验室 · GameDevMind</title>
+<link rel="stylesheet" href="labs.css">
+<script defer src="labs.js"></script>
+<header>
+  <div class="wrap">
+    <nav aria-label="知识库">
+      <a href="https://github.com/gonglei007/GameDevMind"><strong>GameDevMind</strong></a>
+      <div><a href="index.html">交互式导航</a><a href="panorama.html">知识全景</a><a href="https://github.com/gonglei007/GameDevMind/tree/main/docs/工程专题">工程专题</a></div>
+    </nav>
+    <div class="heading">
+      <div><h1>交互实验室</h1><p>选一个问题，先猜结果。改变一个条件，看看哪里和预想不同。</p></div>
+      <svg aria-hidden="true" viewBox="0 0 420 150">
+        <defs><linearGradient id="beam"><stop stop-color="#ffda87" stop-opacity="0"/><stop offset="1" stop-color="#ffda87" stop-opacity=".65"/></linearGradient></defs>
+        <circle cx="348" cy="42" r="23" fill="#ffdb90"/>
+        <path fill="url(#beam)" d="M0 7 262 49v6L0 92z"/>
+        <path fill="#2b5a69" d="M0 121 60 93l62 14 49-25 44 11 33-22 46 38 63-31 63 32v40H0z"/>
+        <path fill="#78cabe" d="M249 120 258 59h23l11 61z"/>
+        <path fill="#eff7e9" d="M249 120 258 59h12l-3 61z"/>
+        <path fill="#ed8d5b" d="M256 73h27l2 13h-31zM249 45l21-17 20 17z"/>
+        <path fill="#ffda87" d="M258 47h23v11h-23z"/>
+        <path fill="#0e293b" d="M250 57h39v5h-39zM198 124l36-19 47 5 15-11 57 25zM0 124h420v26H0z"/>
+        <path stroke="#76c9bd" stroke-width="2" stroke-linecap="round" fill="none" d="M21 132h73m18 10h92m-61-10h20m65 3h34m40 8h84m-50-11h64M80 72q16-4 23 6 3-12 18-14m38-25q8-1 12 4 1-6 9-8"/>
+      </svg>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="tools" hidden>
+    <input id="query" type="search" aria-label="搜索实验" placeholder="搜索实验，如 遮挡、A*、留存">
+    <div class="filters" role="group" aria-label="按主题筛选">
+      <button value="">全部</button>
+      <button value="motion">运动与空间</button>
+      <button value="media">画面与声音</button>
+      <button value="design">玩法与体验</button>
+      <button value="ops">产品与运营</button>
+    </div>
+  </div>
+  <p id="count" role="status"></p>
+  <noscript>网页实验需要 JavaScript。也可以打开「阅读推导」查看静态图解。</noscript>
+  <div id="empty" hidden>
+    <p>没有匹配的实验。试试减少关键词，或查看其他主题。</p>
+    <button id="clear">清除搜索和筛选</button>
+  </div>
+  <div class="grid">
+    <article id="path" data-group="motion" data-keywords="绕路 走格子 BFS Dijkstra A* 导航">
+      <div class="meta">AI 寻路<span>01</span></div>
+      <svg aria-hidden="true" viewBox="0 0 200 82"><path class="soft" d="M40 10h120v60H40z M80 10v60m40 0V10M40 40h120"/><path class="dot" d="M80 40h40v30H80z"/><path class="guide" d="M60 55h80"/><path d="M60 55V25h80v30l-6-7m6 7 6-7"/><circle cx="60" cy="55" r="5" class="dot"/></svg>
+      <h2>两步近路，为什么走四步？</h2>
+      <p>把进入泥地的代价从 5 调到 2，比较三条路线的步数和花费。</p>
+      <div class="actions">
+        <a class="start" href="../code/gamedevmind/3.研发能力/3.3.4.游戏AI系统/harbor_guard/path.html" aria-label="开始实验 · AI 寻路">开始实验 →</a>
+        <a class="read" href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏AI设计与行为实现.md" aria-label="阅读推导 · AI 寻路">阅读推导</a>
+      </div>
+    </article>
+    <article id="space" data-group="motion" data-keywords="镜头 相机 遮挡 球扫 视角">
+      <div class="meta">摄像机控制<span>02</span></div>
+      <svg aria-hidden="true" viewBox="0 0 200 82"><path class="soft" d="M42 40 161 9v62Z"/><path class="guide" d="M42 40h119"/><path d="M21 31h21v18H21zM42 36l12-6v20l-12-6"/><path class="dot" d="M104 9h11v27h-11z"/><circle cx="156" cy="40" r="11" class="dot"/></svg>
+      <h2>射线没碰墙，角色就看得见吗？</h2>
+      <p>停在换肩第 12 帧，横移挡板，对照中心射线和角色可见比例。</p>
+      <div class="actions">
+        <a class="start" href="../code/gamedevmind/3.研发能力/3.3.1.摄像机控制/harbor_lens/space.html" aria-label="开始实验 · 摄像机控制">开始实验 →</a>
+        <a class="read" href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏摄像机与镜头表现.md" aria-label="阅读推导 · 摄像机控制">阅读推导</a>
+      </div>
+    </article>
+    <article id="sweep" data-group="motion" data-keywords="穿墙 检测 漏检 连续 离散 刚体">
+      <div class="meta">物理碰撞<span>03</span></div>
+      <svg aria-hidden="true" viewBox="0 0 200 82"><path class="soft" d="M89 6h22v68H89z"/><path class="guide" d="M25 23h150M25 57h150"/><circle cx="25" cy="23" r="7"/><circle class="dot" cx="100" cy="23" r="7"/><circle cx="175" cy="23" r="7"/><circle cx="25" cy="57" r="7"/><circle cx="75" cy="57" r="7"/><circle cx="125" cy="57" r="7"/><circle cx="175" cy="57" r="7"/></svg>
+      <h2>多采一次，怎么反而漏了？</h2>
+      <p>让球穿过薄墙。先分两段，再分三段，数一数墙内的采样点。</p>
+      <div class="actions">
+        <a class="start" href="../code/gamedevmind/2.技术能力/2.1.2.物理/harbor_impact/sweep.html" aria-label="开始实验 · 物理碰撞">开始实验 →</a>
+        <a class="read" href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏物理与碰撞系统.md" aria-label="阅读推导 · 物理碰撞">阅读推导</a>
+      </div>
+    </article>
+    <article id="timing" data-group="motion" data-keywords="按键 移动 方向 手柄 采样 延迟">
+      <div class="meta">输入与操作<span>04</span></div>
+      <svg aria-hidden="true" viewBox="0 0 200 82"><path class="soft" d="M24 55h152v12H24zM62 55v12m38-12v12m38-12v12"/><path d="M24 38h52V17h36v21h64"/><path class="guide" d="M76 17v50"/><circle class="dot" cx="76" cy="17" r="7"/></svg>
+      <h2>按下的那一刻属于哪一步？</h2>
+      <p>移动点按时刻，检查哪一步点亮了灯。再试试摇杆轻推和推到底。</p>
+      <div class="actions">
+        <a class="start" href="../code/gamedevmind/3.研发能力/3.1.1.客户端底层通用系统/harbor_input/timing.html" aria-label="开始实验 · 输入与操作">开始实验 →</a>
+        <a class="read" href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏输入与操作控制.md" aria-label="阅读推导 · 输入与操作">阅读推导</a>
+      </div>
+    </article>
+    <article id="shade" data-group="media" data-keywords="光影 阴影 材质 着色器 shader">
+      <div class="meta">图形与渲染<span>05</span></div>
+      <svg aria-hidden="true" viewBox="0 0 200 82"><path class="soft" d="M26 65h148l-36-18H62z"/><path d="M100 56V8l-5 6m5-6 5 6M52 22l48 34-10-1"/><path class="guide" d="M100 56l48-34"/><circle class="dot" cx="48" cy="20" r="12"/></svg>
+      <h2>同色地砖，明暗为何不同？</h2>
+      <p>拖动太阳改变入射角，再挡住太阳，观察哪一项光照消失了。</p>
+      <div class="actions">
+        <a class="start" href="../code/gamedevmind/2.技术能力/2.1.1.图形与渲染/harbor_light/shade.html" aria-label="开始实验 · 图形与渲染">开始实验 →</a>
+        <a class="read" href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏图形与渲染系统.md" aria-label="阅读推导 · 图形与渲染">阅读推导</a>
+      </div>
+    </article>
+    <article id="reach" data-group="media" data-keywords="IK 骨骼 动作 插值">
+      <div class="meta">动画与角色<span>06</span></div>
+      <svg aria-hidden="true" viewBox="0 0 200 82"><circle class="soft" cx="136" cy="40" r="31"/><path class="guide" d="M136 40l20-22M34 57l54-4 48-13"/><path d="M34 57 87 22l69-4"/><circle class="dot" cx="156" cy="18" r="7"/><circle cx="87" cy="22" r="6" fill="white"/><circle cx="34" cy="57" r="5"/></svg>
+      <h2>绞盘上的手为什么滑开了？</h2>
+      <p>拖动把手，比较姿势混合和逆向运动学算出的手腕位置。</p>
+      <div class="actions">
+        <a class="start" href="../code/gamedevmind/2.技术能力/2.1.5.动画与特效/harbor_pose/reach.html" aria-label="开始实验 · 动画与角色">开始实验 →</a>
+        <a class="read" href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏动画与角色表现.md" aria-label="阅读推导 · 动画与角色">阅读推导</a>
+      </div>
+    </article>
+    <article id="spray" data-group="media" data-keywords="粒子 遮挡 技能 视觉">
+      <div class="meta">特效与预警<span>07</span></div>
+      <svg aria-hidden="true" viewBox="0 0 200 82"><ellipse class="dot" cx="100" cy="48" rx="72" ry="21"/><ellipse cx="100" cy="48" rx="55" ry="12" fill="white"/><path d="M80 47Q74 15 48 11m52 32Q111 9 136 13m-19 35q20-24 44-26"/><circle class="dot" cx="145" cy="12" r="5"/><circle cx="89" cy="19" r="4"/></svg>
+      <h2>水花遮住了哪一段预警？</h2>
+      <p>保持取样方向不变，切换水花方案，检查同一位置的颜色差。</p>
+      <div class="actions">
+        <a class="start" href="../code/gamedevmind/2.技术能力/2.1.5.动画与特效/harbor_signal/spray.html" aria-label="开始实验 · 特效与预警">开始实验 →</a>
+        <a class="read" href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏特效与视觉表现.md" aria-label="阅读推导 · 特效与预警">阅读推导</a>
+      </div>
+    </article>
+    <article id="audio" data-group="media" data-keywords="声音 听觉 音效 混音 音量">
+      <div class="meta">空间音频<span>08</span></div>
+      <svg aria-hidden="true" viewBox="0 0 200 82"><path class="soft" d="M30 35h14l20-17v44L44 45H30z"/><path d="M76 29q9 11 0 22m12-32q18 21 0 42m13-51q26 30 0 60"/><path class="dot" d="M132 58l14-40 15 40-15-8z"/></svg>
+      <h2>塔钟为什么变轻了？</h2>
+      <p>把钟移到船的另一侧，再让船转半圈，对比左右声道读数。</p>
+      <div class="actions">
+        <a class="start" href="../code/gamedevmind/2.技术能力/2.1.4.声音/harbor_audio/index.html" aria-label="开始实验 · 空间音频">开始实验 →</a>
+        <a class="read" href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏音频设计与声音系统.md" aria-label="阅读推导 · 空间音频">阅读推导</a>
+      </div>
+    </article>
+    <article id="focus" data-group="media" data-keywords="原画 构图 模型 视角 遮挡">
+      <div class="meta">美术与资源<span>09</span></div>
+      <svg aria-hidden="true" viewBox="0 0 200 82"><path class="dot" d="M124 32h30v22h-30z"/><path class="soft" d="M108 32l31-22 31 22zM118 70l6-16h30l6 16z"/><path class="guide" d="M35 12l89 30M35 12l89 42"/><circle cx="35" cy="12" r="6"/></svg>
+      <h2>屋檐吃掉了多少光？</h2>
+      <p>加宽屋檐，再抬高俯视角，看灯塔还有多大一块亮面露在外面。</p>
+      <div class="actions">
+        <a class="start" href="../code/gamedevmind/4.生产能力/4.1.1.数字内容生产/harbor_art/focus.html" aria-label="开始实验 · 美术与资源">开始实验 →</a>
+        <a class="read" href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏美术设计与资源制作.md" aria-label="阅读推导 · 美术与资源">阅读推导</a>
+      </div>
+    </article>
+    <article id="targets" data-group="design" data-keywords="用户体验 触屏 布局 手机 误触 适配">
+      <div class="meta">UI 与交互<span>10</span></div>
+      <svg aria-hidden="true" viewBox="0 0 200 82"><rect class="soft" x="18" y="13" width="92" height="54" rx="6"/><path class="dot" d="M28 43h31v14H28zm40 0h31v14H68z"/><rect x="134" y="6" width="45" height="68" rx="6"/><path class="dot" d="M141 32h31v13h-31zm0 19h31v13h-31z"/></svg>
+      <h2>按钮挪了，点击交给谁？</h2>
+      <p>缩窄选路界面，看按钮何时换行，再试着取消弹窗并核对回调。</p>
+      <div class="actions">
+        <a class="start" href="../code/gamedevmind/2.技术能力/2.1.3.UI/harbor_ui/targets.html" aria-label="开始实验 · UI 与交互">开始实验 →</a>
+        <a class="read" href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏UI设计与用户体验.md" aria-label="阅读推导 · UI 与交互">阅读推导</a>
+      </div>
+    </article>
+    <article id="margin" data-group="design" data-keywords="地图 引导 路线 难度 场景">
+      <div class="meta">关卡设计<span>11</span></div>
+      <svg aria-hidden="true" viewBox="0 0 200 82"><path d="M20 58h152m-40 0V22H74v36"/><path class="guide" d="M30 16h28v24H30zM151 12h24v24h-24z"/><path class="dot" d="M102 22l8-9 8 9-8 9zM87 49l20 9-20 9z"/></svg>
+      <h2>再往东一格，还来得及吗？</h2>
+      <p>把航迹向前拨一步，检查剩余预算还够不够回头取灯再进港。</p>
+      <div class="actions">
+        <a class="start" href="../code/gamedevmind/4.生产能力/4.2.1.编辑器开发/harbor_level/margin.html" aria-label="开始实验 · 关卡设计">开始实验 →</a>
+        <a class="read" href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏关卡设计与场景体验.md" aria-label="阅读推导 · 关卡设计">阅读推导</a>
+      </div>
+    </article>
+    <article id="clue" data-group="design" data-keywords="故事 对话 叙事 角色 任务">
+      <div class="meta">剧情与世界观<span>12</span></div>
+      <svg aria-hidden="true" viewBox="0 0 200 82"><path d="M21 40h46l32-21h64M67 40l32 21h64"/><circle cx="67" cy="40" r="6" fill="white"/><path class="dot" d="M118 6h32v22h-18l-8 7v-7h-6z"/><circle cx="163" cy="61" r="6"/></svg>
+      <h2>晚一幕看到线索，台词会变吗？</h2>
+      <p>把值夜簿移到东堤，回看阿禾在暗礁能说哪一句话。</p>
+      <div class="actions">
+        <a class="start" href="../code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/harbor_story/clue.html" aria-label="开始实验 · 剧情与世界观">开始实验 →</a>
+        <a class="read" href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏世界观与剧情设计.md" aria-label="阅读推导 · 剧情与世界观">阅读推导</a>
+      </div>
+    </article>
+    <article id="budget" data-group="design" data-keywords="策划 核心循环 数值 燃料 策略">
+      <div class="meta">核心玩法<span>13</span></div>
+      <svg aria-hidden="true" viewBox="0 0 200 82"><path class="soft" d="M38 11h124v20H38zM63 11v20m25-20v20m25-20v20m25-20v20"/><path class="dot" d="M38 11h50v20H38z"/><path d="M32 53h48l20 17 20-17h48"/><path class="guide" d="M80 53h40"/><circle class="dot" cx="100" cy="69" r="6"/></svg>
+      <h2>五格油，能拿几格绕路？</h2>
+      <p>先试着带回五分，再换一张地图，看看同一套点灯策略还能否抵港。</p>
+      <div class="actions">
+        <a class="start" href="../code/gamedevmind/3.研发能力/3.3.3.综合业务层功能/beacon_design/budget.html" aria-label="开始实验 · 核心玩法">开始实验 →</a>
+        <a class="read" href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏策划与核心玩法设计.md" aria-label="阅读推导 · 核心玩法">阅读推导</a>
+      </div>
+    </article>
+    <article id="bridge" data-group="ops" data-keywords="立项 预算 制作 上线 停服 版本">
+      <div class="meta">产品生命周期<span>14</span></div>
+      <svg aria-hidden="true" viewBox="0 0 200 82"><path class="soft" d="M21 67V25h14v42m130 0V25h14v42M14 41h172v8H14z"/><path d="M28 25q72 36 144 0M51 35v6m98-6v6"/><circle class="dot" cx="100" cy="23" r="11"/><path d="M95 23l4 4 7-8"/></svg>
+      <h2>原型做完，能承诺三关吗？</h2>
+      <p>调整可用人日和每关成本，检查双人修桥项目在哪次评审需要缩减范围。</p>
+      <div class="actions">
+        <a class="start" href="../code/gamedevmind/5.管理能力/5.3.6.项目管理综合/lifecycle_replay/bridge.html" aria-label="开始实验 · 产品生命周期">开始实验 →</a>
+        <a class="read" href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏产品全生命周期管理.md" aria-label="阅读推导 · 产品生命周期">阅读推导</a>
+      </div>
+    </article>
+    <article id="badge" data-group="ops" data-keywords="客服 舆情 补偿 反馈">
+      <div class="meta">社区与玩家服务<span>15</span></div>
+      <svg aria-hidden="true" viewBox="0 0 200 82"><path class="soft" d="M21 10h58v34H45L31 56V44H21z"/><path d="M33 22h32M33 32h18M80 55h35l-8-7m8 7-8 7"/><path class="dot" d="M137 40v29l13-9 13 9V40"/><circle class="dot" cx="150" cy="29" r="20"/><path d="M141 28l7 7 12-14"/></svg>
+      <h2>八条帖子，该给谁补徽章？</h2>
+      <p>增加公开转发次数，看看工单数会不会变。再核对每个人的入账记录。</p>
+      <div class="actions">
+        <a class="start" href="../code/gamedevmind/6.运营能力/6.2.5.开发配合/community_replay/badge.html" aria-label="开始实验 · 社区与玩家服务">开始实验 →</a>
+        <a class="read" href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏社区运营与玩家服务.md" aria-label="阅读推导 · 社区与玩家服务">阅读推导</a>
+      </div>
+    </article>
+    <article id="relay" data-group="ops" data-keywords="时区 本地化 多语言 夏令时 海外 运营">
+      <div class="meta">出海与全球化<span>16</span></div>
+      <svg aria-hidden="true" viewBox="0 0 200 82"><circle class="soft" cx="57" cy="40" r="28"/><circle class="dot" cx="143" cy="40" r="28"/><path d="M57 19v21l14 9m72-30v21l-14-5M93 40h14l-5-5m5 5-5 5"/></svg>
+      <h2>东京收场，柏林还剩多久？</h2>
+      <p>切换商店和角色区域，分别核对商品报价与活动截止时间。</p>
+      <div class="actions">
+        <a class="start" href="../code/gamedevmind/6.运营能力/6.2.4.产品本地化/global_replay/relay.html" aria-label="开始实验 · 出海与全球化">开始实验 →</a>
+        <a class="read" href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏出海与全球化运营.md" aria-label="阅读推导 · 出海与全球化">阅读推导</a>
+      </div>
+    </article>
+    <article id="bid" data-group="ops" data-keywords="买量 广告 ROI 投放 转化 渠道 增量">
+      <div class="meta">发行与市场推广<span>17</span></div>
+      <svg aria-hidden="true" viewBox="0 0 200 82"><path class="soft" d="M20 10h70L63 47v21H47V47z"/><path d="M31 25h48M42 40h26M112 66h65"/><path class="dot" d="M118 66V35h16v31zm31 0V16h16v50z"/></svg>
+      <h2>点击翻倍，预算给谁？</h2>
+      <p>给两条素材相同预算，对照首胜人数，再算各自的回收率。</p>
+      <div class="actions">
+        <a class="start" href="../code/gamedevmind/6.运营能力/6.2.2.数据统计分析/publishing_replay/bid.html" aria-label="开始实验 · 发行与市场推广">开始实验 →</a>
+        <a class="read" href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏发行与市场推广.md" aria-label="阅读推导 · 发行与市场推广">阅读推导</a>
+      </div>
+    </article>
+    <article id="cohort" data-group="ops" data-keywords="统计 A/B 测试 分群 辛普森悖论 付费">
+      <div class="meta">数据分析与用户增长<span>18</span></div>
+      <svg aria-hidden="true" viewBox="0 0 200 82"><path d="M46 9v60h116"/><path class="soft" d="M46 15h60v18H46z"/><path class="dot" d="M46 42h105v18H46z"/><path class="guide" d="M106 9v60"/></svg>
+      <h2>回访从四人到七人，能全量吗？</h2>
+      <p>把两组新人的来源权重调成一样，再看次日留存差距有没有反转。</p>
+      <div class="actions">
+        <a class="start" href="../code/gamedevmind/6.运营能力/6.2.2.数据统计分析/growth_replay/cohort.html" aria-label="开始实验 · 数据分析与用户增长">开始实验 →</a>
+        <a class="read" href="https://github.com/gonglei007/GameDevMind/blob/main/docs/工程专题/游戏数据分析与用户增长.md" aria-label="阅读推导 · 数据分析与用户增长">阅读推导</a>
+      </div>
+    </article>
+  </div>
+  <footer>网页只重算教学示例。引擎采集条件与原始记录见各篇推导，运营数据均为虚构样例。</footer>
+</main>
+</html>
