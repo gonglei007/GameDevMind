@@ -25,6 +25,21 @@ class PublishingTests(unittest.TestCase):
             self.assertEqual(sum(g[key] for g in a["groups"].values()),
                              sum(g[key] for g in b["groups"].values()))
 
+    def test_short_window_keeps_unassigned_value(self):
+        early = report(self.data, 55, window=7)
+        self.assertEqual(early["owners"]["i41"], "unknown")
+        self.assertEqual(early["groups"]["unknown"]["gross"], 120)
+        for row in replay()["checks"]["routes"]:
+            self.assertEqual(sum(row["opens"]), 91)
+            self.assertEqual(sum(row["balances"]) + row["other"], -300)
+        self.assertEqual(report(self.data, 55, window=8)["owners"]["i41"], "A")
+        self.assertEqual(report(self.data, 56, window=2)["owners"]["i41"], "B")
+
+    def test_cost_and_control_thresholds(self):
+        rows = replay()["checks"]
+        self.assertEqual([c["balance"] for c in rows["costs"]], [-360, 0, 60, 0])
+        self.assertEqual([c["incremental_roi"] for c in rows["trials"]], [-.125, -.125, 0, 0])
+
     def test_click_boundaries(self):
         for hour, expected in [(5, "unknown"), (6, "A"), (29, "A"), (30, "unknown"), (31, "unknown")]:
             with self.subTest(hour=hour):

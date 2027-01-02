@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>点击翻倍，预算给谁？ · GameDevMind</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="bid.css">
+<main>
+  <header><a href="https://github.com/gonglei007/GameDevMind/blob/main/mds/6.运营能力/6.2.2.数据统计分析.md#两条广告都认领同一次首开怎么办">← 返回数据统计分析</a><button id="reset">重置实验</button></header>
+  <p class="stamp">发行与推广实验　/　塔防试投</p>
+  <h1>点击翻倍，<span>预算给谁？</span></h1>
+  <p>两条素材各花 600 元媒体费。A 拍爆炸与胜利，B 拍选塔与调整。先选一条，再看看哪一步让你改了主意。</p>
+  <nav aria-label="试投决策">
+    <a href="#funnel">01 首胜</a><a href="#route">02 归因</a><a href="#cost">03 回收</a><a href="#lift">04 增量</a>
+  </nav>
+  <section id="funnel">
+    <h2>多一倍点击，能多带来几次首胜？</h2>
+    <div class="spread">
+      <div id="bars"></div>
+      <div>
+        <p>只改 A 的点击到首次打开比例。假设 A 每 4 次首开有 1 人首胜，B 每 2 次有 1 人首胜。找出两条素材打平的位置。</p>
+        <label>A 的首开率 <output id="rateText" for="rate"></output><input type="range" id="rate" min="0" max="30" value="10"></label>
+        <div class="choices" role="group" aria-label="首开率">
+          <button data-rate="10">10%</button><button data-rate="25">25%</button><button data-rate="26">26%</button>
+        </div>
+        <p class="result" id="funnelText" aria-live="polite"></p>
+        <small id="funnelProof"></small>
+      </div>
+    </div>
+  </section>
+  <section id="route" hidden>
+    <h2>把截点推迟一小时，谁的账变了？</h2>
+    <div class="spread">
+      <div id="axis"></div>
+      <div>
+        <p>第 30 小时首开。圆点是点击，方块是收到回传，空心表示尚未计入。只在绿底时段内找最后一次有效点击。</p>
+        <label>接收截点 <output id="cutText" for="cut"></output><input type="range" id="cut" min="48" max="72" value="55"></label>
+        <div class="choices" role="group" aria-label="接收截点">
+          <button data-cut="48">48</button><button data-cut="55">55</button><button data-cut="56">56</button><button data-cut="72">72</button>
+        </div>
+        <label>归因窗 <output id="windowText" for="window"></output><input type="range" id="window" min="2" max="24" value="24"></label>
+        <p class="result" id="routeText" aria-live="polite"></p>
+        <small id="routeProof"></small>
+      </div>
+    </div>
+  </section>
+  <section id="cost" hidden>
+    <h2>收款超过媒体费，就回本了吗？</h2>
+    <div class="spread">
+      <div id="bill"></div>
+      <div>
+        <p>固定第 72 小时归属和完整七日账单。只改媒体费，找出红条右端刚好碰到贡献线的位置。</p>
+        <div class="choices" role="group" aria-label="素材"><button data-ad="A">A 爆炸</button><button data-ad="B">B 选塔</button></div>
+        <label>媒体费 <output id="spendText" for="spend"></output><input type="range" id="spend" min="120" max="900" value="600" step="10"></label>
+        <div class="choices"><button id="original">原投放 600 元</button><button id="zero">算打平点</button></div>
+        <p class="result" id="costText" aria-live="polite"></p>
+        <small id="costProof"></small>
+      </div>
+    </div>
+  </section>
+  <section id="lift" hidden>
+    <h2>停掉推广，本来还能有多少贡献？</h2>
+    <div class="spread">
+      <div id="baseline"></div>
+      <div>
+        <p>另做一次假设试验。投放组 1,000 人，保留组不做本次推广。两组都按最初分配人数计算，包含没安装的人。</p>
+        <label>保留组每 500 人贡献 <output id="valueText" for="value"></output><input type="range" id="value" min="0" max="450" value="225" step="5"></label>
+        <div class="choices" role="group" aria-label="保留组人数">
+          <button data-n="500">500 人</button><button data-n="1000">1,000 人</button>
+        </div>
+        <div class="choices"><button id="base">样例 225 元</button><button id="even">试试 180 元</button></div>
+        <p class="result" id="liftText" aria-live="polite"></p>
+        <small id="liftProof"></small>
+      </div>
+    </div>
+  </section>
+  <footer>四组参数独立。「重置实验」恢复全部初值。试投与保留组均为教学数据。<a href="bid-replay.json">固定读数</a> · <a href="https://github.com/gonglei007/GameDevMind/blob/main/code/gamedevmind/6.运营能力/6.2.2.数据统计分析/publishing_replay/README.md">本地复现</a></footer>
+  <noscript>请启用 JavaScript 或返回正文查看静态图解。</noscript>
+</main>
+<script src="bid-model.js"></script>
+<script src="bid-art.js"></script>
+<script src="bid.js"></script>
+</html>
