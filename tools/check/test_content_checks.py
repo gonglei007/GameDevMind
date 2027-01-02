@@ -654,6 +654,25 @@ class EngineeringRouteTests(TestCase):
             self.assertIn((guide, "从市场选择到跨区值守"), self.destinations(self.root / page))
         self.assertIn((guide, ""), self.destinations(self.root / "mds/6.运营能力/6.2.产品运营支持.md"))
 
+    def test_campaign_bid_lab(self):
+        lab = self.root / "code/gamedevmind/6.运营能力/6.2.2.数据统计分析/publishing_replay"
+        article = self.root / "mds/6.运营能力/6.2.2.数据统计分析.md"
+        guide = self.root / "docs/工程专题/游戏发行与市场推广.md"
+        url = "https://gonglei007.github.io/GameDevMind/code/gamedevmind/6.运营能力/6.2.2.数据统计分析/publishing_replay/bid.html"
+        for page in (article, guide, lab / "README.md", self.root / "mds/6.运营能力/6.2.7.LiveOps.md",
+                     self.root / "mds/6.运营能力/6.2.5.开发配合.md", self.root / "mds/5.管理能力/5.3.6.项目管理综合.md",
+                     self.root / "mds/4.生产能力/4.1.1.数字内容生产.md"):
+            self.assertIn(url, page.read_text(encoding="utf-8"))
+        for page, names in ((article, ("route",)), (guide, ("funnel", "cost", "lift"))):
+            for name in names:
+                self.assertIn(f"/bid-{name}.svg)", page.read_text(encoding="utf-8"))
+            self.assertIn((lab / "README.md", ""), self.destinations(page))
+        links = self.destinations(lab / "README.md")
+        self.assertIn((article, "两条广告都认领同一次首开怎么办"), links)
+        self.assertIn((guide, "重放两条素材的试投"), links)
+        for name in ("publishing.py", "bid-replay.json", "check_bid.cjs"):
+            self.assertIn((lab / name, ""), links)
+
     def test_publishing_marketing_round_trip(self):
         guide = self.root / "docs/工程专题/游戏发行与市场推广.md"
         steps = self.destinations(guide)

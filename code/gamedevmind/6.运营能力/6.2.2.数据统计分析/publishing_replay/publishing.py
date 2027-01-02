@@ -81,10 +81,10 @@ def economics(spend, production, gross, refund, fee, service):
                 balance=contribution - investment)
 
 
-def report(data, cutoff, observed_days=7):
+def report(data, cutoff, observed_days=7, *, window=24):
     if observed_days < 7:
         raise ValueError("D0-D6 incomplete")
-    owners = attribute(data["opens"], data["clicks"], cutoff)
+    owners = attribute(data["opens"], data["clicks"], cutoff, window)
     ledger = {r["install"]: r for r in data["ledger"]}
     if len(ledger) != len(data["ledger"]) or set(ledger) != set(owners):
         raise ValueError("need one D0-D6 statement per install")
@@ -125,21 +125,55 @@ def holdout(treated_n, treated_value, control_n, control_value, extra_cost):
     return dict(baseline=baseline, lift=lift, incremental_roi=(lift - extra_cost) / extra_cost)
 
 
+def checkpoints(data):
+    """只存网页需要核对的读数，完整明细仍随原回放归档。"""
+    routes = []
+    for cutoff, window in [(48, 24), (55, 24), (56, 24), (72, 24), (55, 8), (55, 7), (56, 2)]:
+        run = report(data, cutoff, window=window)
+        groups = run["groups"]
+        routes.append(dict(cutoff=cutoff, window=window, owner=run["owners"]["i41"],
+                           opens=[g["opens"] for g in groups.values()],
+                           balances=[groups[k]["balance"] for k in ("A", "B")],
+                           other=economics(0, 0, **{k: groups["unknown"][k] for k in
+                                                   ("gross", "refund", "fee", "service")})["contribution"]))
+    groups = report(data, 72)["groups"]
+    funnel, costs = [], []
+    for ad, media in data["media"].items():
+        row = groups[ad]
+        funnel.append([media["impressions"], media["clicks"], row["opens"], row["wins"], row["cpw"]])
+        amounts = {k: row[k] for k in ("gross", "refund", "fee", "service")}
+        for spend in (media["spend"], row["contribution"] - media["production"]):
+            costs.append(dict(ad=ad, spend=spend, production=media["production"], **amounts,
+                              **economics(spend, media["production"], **amounts)))
+    trials = []
+    for n, value in [(500, 225), (1000, 450), (500, 180), (1000, 360)]:
+        trials.append(dict(n=n, value=value, **holdout(1000, 1080, n, value, 720)))
+    return dict(funnel=funnel, routes=routes, costs=costs, trials=trials)
+
+
 def replay():
     data = fixture()
     # 固定同一份成熟账单，仅重算归因截止时间，再做一个独立的保留组算例。
     inputs = dict(treated_n=1000, treated_value=1080, control_n=500, control_value=225,
                   extra_cost=720)
     return dict(data={**data, "clicks": [asdict(c) for c in data["clicks"]]},
-                first=report(data, 48), revised=report(data, 72),
+                first=report(data, 48), revised=report(data, 72), checks=checkpoints(data),
                 separate_trial=dict(inputs=inputs, **holdout(**inputs)))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--check", type=Path, help="核对网页的固定样例")
+    parser.add_argument("--save-checks", type=Path, help="另存固定样例到新文件")
     args = parser.parse_args()
     result = replay()
+    checks = json.dumps(result["checks"], indent=2) + "\n"
+    if args.check and args.check.read_text(encoding="utf-8") != checks:
+        parser.error("replay differs from " + str(args.check))
+    if args.save_checks:
+        with args.save_checks.open("x", encoding="utf-8") as target:
+            target.write(checks)
     for version in ("first", "revised"):
         print(version, json.dumps(result[version]["groups"], sort_keys=True))
     print("separate_trial", result["separate_trial"])

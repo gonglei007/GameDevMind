@@ -1,0 +1,213 @@
+{
+  "funnel": [
+    [
+      10000,
+      400,
+      40,
+      10,
+      60.0
+    ],
+    [
+      10000,
+      200,
+      50,
+      25,
+      24.0
+    ]
+  ],
+  "routes": [
+    {
+      "cutoff": 48,
+      "window": 24,
+      "owner": "A",
+      "opens": [
+        41,
+        49,
+        1
+      ],
+      "balances": [
+        -262,
+        -38
+      ],
+      "other": 0
+    },
+    {
+      "cutoff": 55,
+      "window": 24,
+      "owner": "A",
+      "opens": [
+        41,
+        49,
+        1
+      ],
+      "balances": [
+        -262,
+        -38
+      ],
+      "other": 0
+    },
+    {
+      "cutoff": 56,
+      "window": 24,
+      "owner": "B",
+      "opens": [
+        40,
+        50,
+        1
+      ],
+      "balances": [
+        -360,
+        60
+      ],
+      "other": 0
+    },
+    {
+      "cutoff": 72,
+      "window": 24,
+      "owner": "B",
+      "opens": [
+        40,
+        50,
+        1
+      ],
+      "balances": [
+        -360,
+        60
+      ],
+      "other": 0
+    },
+    {
+      "cutoff": 55,
+      "window": 8,
+      "owner": "A",
+      "opens": [
+        41,
+        49,
+        1
+      ],
+      "balances": [
+        -262,
+        -38
+      ],
+      "other": 0
+    },
+    {
+      "cutoff": 55,
+      "window": 7,
+      "owner": "unknown",
+      "opens": [
+        40,
+        49,
+        2
+      ],
+      "balances": [
+        -360,
+        -38
+      ],
+      "other": 98
+    },
+    {
+      "cutoff": 56,
+      "window": 2,
+      "owner": "B",
+      "opens": [
+        40,
+        50,
+        1
+      ],
+      "balances": [
+        -360,
+        60
+      ],
+      "other": 0
+    }
+  ],
+  "costs": [
+    {
+      "ad": "A",
+      "spend": 600,
+      "production": 120,
+      "gross": 720,
+      "refund": 120,
+      "fee": 120,
+      "service": 120,
+      "contribution": 360,
+      "investment": 720,
+      "gross_roas": 1.2,
+      "roi": -0.5,
+      "balance": -360
+    },
+    {
+      "ad": "A",
+      "spend": 240,
+      "production": 120,
+      "gross": 720,
+      "refund": 120,
+      "fee": 120,
+      "service": 120,
+      "contribution": 360,
+      "investment": 360,
+      "gross_roas": 3.0,
+      "roi": 0.0,
+      "balance": 0
+    },
+    {
+      "ad": "B",
+      "spend": 600,
+      "production": 120,
+      "gross": 1080,
+      "refund": 120,
+      "fee": 120,
+      "service": 60,
+      "contribution": 780,
+      "investment": 720,
+      "gross_roas": 1.8,
+      "roi": 0.08333333333333333,
+      "balance": 60
+    },
+    {
+      "ad": "B",
+      "spend": 660,
+      "production": 120,
+      "gross": 1080,
+      "refund": 120,
+      "fee": 120,
+      "service": 60,
+      "contribution": 780,
+      "investment": 780,
+      "gross_roas": 1.6363636363636365,
+      "roi": 0.0,
+      "balance": 0
+    }
+  ],
+  "trials": [
+    {
+      "n": 500,
+      "value": 225,
+      "baseline": 450.0,
+      "lift": 630.0,
+      "incremental_roi": -0.125
+    },
+    {
+      "n": 1000,
+      "value": 450,
+      "baseline": 450.0,
+      "lift": 630.0,
+      "incremental_roi": -0.125
+    },
+    {
+      "n": 500,
+      "value": 180,
+      "baseline": 360.0,
+      "lift": 720.0,
+      "incremental_roi": 0.0
+    },
+    {
+      "n": 1000,
+      "value": 360,
+      "baseline": 360.0,
+      "lift": 720.0,
+      "incremental_roi": 0.0
+    }
+  ]
+}
