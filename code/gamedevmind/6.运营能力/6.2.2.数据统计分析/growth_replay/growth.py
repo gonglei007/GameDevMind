@@ -106,6 +106,34 @@ def summarize(rows):
                 net_per_assigned=net / n if n else None)
 
 
+def standardized(group, organic_percent):
+    """按共同来源权重计算回访率，不填补没有样本的来源。"""
+    if type(organic_percent) is not int or not 0 <= organic_percent <= 100:
+        raise ValueError("invalid mix")
+    rates = group["sources"]
+    organic, ad = rates["organic"]["rate"], rates["ad"]["rate"]
+    if organic is None or ad is None:
+        return None
+    return (organic_percent * organic + (100 - organic_percent) * ad) / 100
+
+
+def checkpoints(roster, events):
+    """记录名册、滑块的逐小时读数以及五种共同权重。"""
+    timeline = []
+    for cutoff in range(48, 73):
+        rows = account_rows(roster, events, cutoff)
+        b = summarize([r for r in rows if r["arm"] == "B"])
+        timeline.append([cutoff, b["back"], b["gross"], b["net"], b["payers"]])
+
+    final = account_rows(roster, events, 72)
+    people = {r["user"]: [r["source"], r["seen"], r["d1"]] for r in final}
+    arms = [[r for r in final if r["arm"] == arm] for arm in ("A", "B")]
+    groups = [summarize(arm) for arm in arms]
+    visible = [summarize([r for r in arm if r["seen"]])["d1"] for arm in arms]
+    mix = [[w, *(standardized(g, w) for g in groups)] for w in (0, 20, 50, 80, 100)]
+    return dict(people=people, visible=visible, timeline=timeline, mix=mix)
+
+
 def replay():
     roster, events = fixture()
     result = dict(roster=roster, events=[asdict(e) for e in events])
@@ -113,14 +141,23 @@ def replay():
         rows = account_rows(roster, events, cutoff)
         groups = {a: summarize([r for r in rows if r["arm"] == a]) for a in ("A", "B")}
         result[name] = dict(cutoff=cutoff, accounts=rows, groups=groups)
+    result["checks"] = checkpoints(roster, events)
     return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--check", type=Path, help="核对交互实验固定读数")
+    parser.add_argument("--save-checks", type=Path, help="另存交互实验读数到新文件")
     args = parser.parse_args()
     report = replay()
+    checks = json.dumps(report["checks"], indent=2) + "\n"
+    if args.check and args.check.read_text(encoding="utf-8") != checks:
+        parser.error("growth replay differs from " + str(args.check))
+    if args.save_checks:
+        with args.save_checks.open("x", encoding="utf-8") as target:
+            target.write(checks)
     for version in ("early", "revised"):
         print(version, json.dumps(report[version]["groups"], sort_keys=True))
     if args.out:

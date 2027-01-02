@@ -332,7 +332,7 @@ jobs:
         working-directory: code/gamedevmind/6.运营能力/6.2.2.数据统计分析/growth_replay
         run: |
           python -m unittest test_growth -v
-          python growth.py --out "$RUNNER_TEMP/growth.json"
+          python growth.py --check cohort-replay.json --out "$RUNNER_TEMP/growth.json"
       - name: Archive growth analysis replay
         uses: actions/upload-artifact@v6
         with:

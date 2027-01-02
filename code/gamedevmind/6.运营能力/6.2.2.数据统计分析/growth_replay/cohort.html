@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>回访从四人到七人，新版能全量吗？ · GameDevMind</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="cohort.css">
+<main>
+  <header><a href="https://github.com/gonglei007/GameDevMind/blob/main/mds/6.运营能力/6.2.2.数据统计分析.md#两类玩家各自变差总体怎么还会变好">← 返回数据统计分析</a><button id="reset">重置实验</button></header>
+  <p class="stamp">用户增长实验　/　两版新手引导</p>
+  <h1><span>回访从四人到七人，</span><span>新版能全量吗？</span></h1>
+  <p>A 保留旧引导，B 少了两步。每组十名新人。把同一批帐号换三种看法，找出看板变绿的原因。</p>
+  <nav aria-label="复核看板">
+    <a href="#people">01 名册</a><a href="#time">02 截点</a><a href="#mix">03 来源</a>
+  </nav>
+  <section id="people">
+    <h2>只看展示记录，会漏掉谁？</h2>
+    <div class="spread">
+      <div id="dots"></div>
+      <div>
+        <p>先用第 72 小时补算结果。观察金色的 B7。切换统计范围，被划掉的人不再计入分母，其中的回访者也会退出分子。</p>
+        <div class="choices" role="group" aria-label="统计范围">
+          <button data-count="all">全部入组</button><button data-count="seen">仅有展示记录</button>
+        </div>
+        <p class="result" id="peopleText" aria-live="polite"></p>
+        <small id="peopleProof"></small>
+      </div>
+    </div>
+  </section>
+  <section id="time" hidden>
+    <h2>多等两小时，哪一项会反转？</h2>
+    <div class="spread">
+      <div id="axis"></div>
+      <div>
+        <p>推迟报表截点，次日仍是第 24 小时起至第 48 小时前。竖线左侧的事件已入库，还要看发生时刻是否在窗内。</p>
+        <label>接收截点 <output id="hourText" for="hour"></output><input id="hour" type="range" min="48" max="72" value="52"></label>
+        <div class="choices" role="group" aria-label="跳到指定小时">
+          <button data-hour="48">48</button><button data-hour="51">51</button><button data-hour="52">52</button><button data-hour="54">54</button><button data-hour="72">72</button>
+        </div>
+        <p class="result" id="timeText" aria-live="polite"></p>
+        <small id="timeProof"></small>
+      </div>
+    </div>
+  </section>
+  <section id="mix" hidden>
+    <h2>来源占比相同，谁还领先？</h2>
+    <div class="spread">
+      <div id="lines"></div>
+      <div>
+        <p>补算后，A 的自然来源占 20%，B 占 80%。拖动竖线，用同一个占比读两条线。先猜它们会不会相交。</p>
+        <label>共同的自然来源占比 <output id="weightText" for="weight"></output><input id="weight" type="range" min="0" max="100" value="50"></label>
+        <div class="choices" role="group" aria-label="自然来源占比">
+          <button data-weight="0">0%</button><button data-weight="20">20%</button><button data-weight="50">50%</button><button data-weight="80">80%</button><button data-weight="100">100%</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="extra">假设 B9 次日也回访</label>
+        <div class="choices" id="edge" role="group" aria-label="交点附近" hidden>
+          <button data-weight="66">66%</button><button data-weight="67">67%</button>
+        </div>
+        <p class="result" id="mixText" aria-live="polite"></p>
+        <small id="mixProof"></small>
+      </div>
+    </div>
+  </section>
+  <footer>各视图独立调参。「重置实验」恢复全部初值。帐号与订单均为教学输入。<a href="cohort-replay.json">固定读数</a> · <a href="https://github.com/gonglei007/GameDevMind/blob/main/code/gamedevmind/6.运营能力/6.2.2.数据统计分析/growth_replay/README.md">本地复现</a></footer>
+  <noscript>请启用 JavaScript 或返回正文查看静态图解。</noscript>
+</main>
+<script src="cohort-model.js"></script>
+<script src="cohort-art.js"></script>
+<script src="cohort.js"></script>
+</html>
