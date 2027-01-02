@@ -136,18 +136,45 @@ def settle(db, receipt):
         return "granted"
 
 
+def probe_day(day):
+    """从前一天 14:00 UTC 到次日 00:00 UTC，每半小时对照两地日历。"""
+    midnight = datetime.combine(day, time.min, UTC)
+    result = {}
+    for home, key in ZONES.items():
+        start, end = bounds(home, day)
+        zone = ZoneInfo(key)
+        samples = []
+        for tick in range(-20, 49):
+            t = midnight + timedelta(minutes=30 * tick)
+            local = t.astimezone(zone)
+            samples.append(f"{local.isoformat(timespec='minutes')} {int(start <= t < end)}")
+        result[home] = samples
+    return result
+
+
+def order_snapshot(db, outcome):
+    orders = db.execute("SELECT COUNT(*) FROM orders").fetchone()[0]
+    grants, units = db.execute("SELECT COUNT(*), coalesce(sum(units),0) FROM grants").fetchone()
+    return [outcome, orders, grants, units]
+
+
 def replay():
     instants = [datetime(2026, 10, 25, hour, 30, tzinfo=UTC) for hour in (0, 1)]
     receipt = Receipt("o1", "tx1", "store-a", "DE", "pass.de", "EUR", 499, "paid")
     report = dict(releases=[asdict(DE), asdict(JP)], receipt=asdict(receipt),
                   windows={home: calendar(home, DAY) for home in ZONES},
                   berlin_spring=calendar("EU", date(2026, 3, 29)))
+    report["samples"] = {d.isoformat(): probe_day(d) for d in (DAY, date(2026, 3, 29))}
+    report["quotes"] = {r.market: {lang: quote(r, r, r.market, lang) for lang in TEXT}
+                        for r in (DE, JP)}
+    steps = report["steps"] = []
     with TemporaryDirectory() as tmp:
         path = Path(tmp) / "ledger.db"
         with closing(connect(path)) as db:
             report["de_in_japanese"] = place(db, "o1", "r1", "EU", DE, DE, "DE", "ja")
             report["first"] = claim(db, "r1", "EU", instants[0])
             report["pending"] = settle(db, replace(receipt, state="pending"))
+            steps.append(order_snapshot(db, report["pending"]))
         with closing(connect(path)) as db:
             report["berlin_local"] = [t.astimezone(ZoneInfo(ZONES["EU"])).isoformat() for t in instants]
             report["second"] = claim(db, "r1", "EU", instants[1])
@@ -156,10 +183,17 @@ def replay():
                 place(db, "o2", "r1", "EU", paused, DE, "DE", "de")
             except ValueError as exc:
                 report["new_order"] = str(exc)
+            steps.append(order_snapshot(db, report["new_order"]))
             report["jp"] = quote(JP, JP, "JP", "ja")
             report["paid"] = settle(db, receipt)
+            steps.append(order_snapshot(db, report["paid"]))
             report["retry"] = settle(db, receipt)
+            steps.append(order_snapshot(db, report["retry"]))
             report["grants"] = [list(r) for r in db.execute("SELECT * FROM grants ORDER BY order_id")]
+            try:
+                settle(db, replace(receipt, txn="tx2"))
+            except ValueError as exc:
+                steps.append(order_snapshot(db, str(exc)))
             report["claims"] = db.execute("SELECT COUNT(*) FROM claims").fetchone()[0]
     return report
 
@@ -167,8 +201,11 @@ def replay():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--check", type=Path, help="核对已提交的交互实验回放")
     args = parser.parse_args()
     data = json.dumps(replay(), ensure_ascii=False, indent=2)
+    if args.check and args.check.read_text(encoding="utf-8") != data + "\n":
+        parser.error("regional replay differs from " + str(args.check))
     if args.out:
         with args.out.open("x", encoding="utf-8") as f:
             f.write(data + "\n")
